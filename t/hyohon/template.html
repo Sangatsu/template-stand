@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><!--not_index_area--><%sub_title> ｜ <!--/not_index_area--><%blog_name></title>
+<meta name="description" content="<%introduction>">
+<link rel="stylesheet" href="<%css_link>">
+<link rel="alternate" type="application/rss+xml" title="RSS" href="<%url>?xml">
+</head>
+<body id="page-top" class="hy">
+
+<!-- ===== 押し花の型（ページ内で使い回す絵） ===== -->
+<svg class="hy-defs" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- 桜の花びら（先が割れている） -->
+    <path id="hy-petal" d="M0-3C-10-8-13-22-6-30L0-25.5L6-30C13-22 10-8 0-3Z"/>
+    <g id="hy-blossom">
+      <g class="hy-c-petal">
+        <use href="#hy-petal"/><use href="#hy-petal" transform="rotate(72)"/><use href="#hy-petal" transform="rotate(144)"/><use href="#hy-petal" transform="rotate(216)"/><use href="#hy-petal" transform="rotate(288)"/>
+      </g>
+      <g class="hy-c-vein"><path d="M0-6V-20"/><path d="M0-6V-20" transform="rotate(72)"/><path d="M0-6V-20" transform="rotate(144)"/><path d="M0-6V-20" transform="rotate(216)"/><path d="M0-6V-20" transform="rotate(288)"/></g>
+      <circle r="5" class="hy-c-heart"/>
+      <g class="hy-c-stamen"><path d="M0 0L0-11M0 0L7-8M0 0L10 2M0 0L5 9M0 0L-5 9M0 0L-10 2M0 0L-7-8"/></g>
+      <g class="hy-c-anther"><circle cy="-11" r="1.3"/><circle cx="7" cy="-8" r="1.3"/><circle cx="10" cy="2" r="1.3"/><circle cx="5" cy="9" r="1.3"/><circle cx="-5" cy="9" r="1.3"/><circle cx="-10" cy="2" r="1.3"/><circle cx="-7" cy="-8" r="1.3"/></g>
+    </g>
+    <!-- たんぽぽの花 -->
+    <path id="hy-ray" d="M0-5L-2.4-27Q0-30.5 2.4-27Z"/>
+    <path id="hy-ray2" d="M0-3L-2-17Q0-19.5 2-17Z"/>
+    <g id="hy-dandelion">
+      <g class="hy-c-ray">
+        <use href="#hy-ray"/><use href="#hy-ray" transform="rotate(15)"/><use href="#hy-ray" transform="rotate(30)"/><use href="#hy-ray" transform="rotate(45)"/><use href="#hy-ray" transform="rotate(60)"/><use href="#hy-ray" transform="rotate(75)"/><use href="#hy-ray" transform="rotate(90)"/><use href="#hy-ray" transform="rotate(105)"/><use href="#hy-ray" transform="rotate(120)"/><use href="#hy-ray" transform="rotate(135)"/><use href="#hy-ray" transform="rotate(150)"/><use href="#hy-ray" transform="rotate(165)"/><use href="#hy-ray" transform="rotate(180)"/><use href="#hy-ray" transform="rotate(195)"/><use href="#hy-ray" transform="rotate(210)"/><use href="#hy-ray" transform="rotate(225)"/><use href="#hy-ray" transform="rotate(240)"/><use href="#hy-ray" transform="rotate(255)"/><use href="#hy-ray" transform="rotate(270)"/><use href="#hy-ray" transform="rotate(285)"/><use href="#hy-ray" transform="rotate(300)"/><use href="#hy-ray" transform="rotate(315)"/><use href="#hy-ray" transform="rotate(330)"/><use href="#hy-ray" transform="rotate(345)"/>
+      </g>
+      <g class="hy-c-ray hy-c-ray-in">
+        <use href="#hy-ray2" transform="rotate(7)"/><use href="#hy-ray2" transform="rotate(37)"/><use href="#hy-ray2" transform="rotate(67)"/><use href="#hy-ray2" transform="rotate(97)"/><use href="#hy-ray2" transform="rotate(127)"/><use href="#hy-ray2" transform="rotate(157)"/><use href="#hy-ray2" transform="rotate(187)"/><use href="#hy-ray2" transform="rotate(217)"/><use href="#hy-ray2" transform="rotate(247)"/><use href="#hy-ray2" transform="rotate(277)"/><use href="#hy-ray2" transform="rotate(307)"/><use href="#hy-ray2" transform="rotate(337)"/>
+      </g>
+      <circle r="5.5" class="hy-c-disc"/>
+    </g>
+    <!-- すみれの花 -->
+    <g id="hy-violet">
+      <g class="hy-c-violet">
+        <ellipse cx="-7" cy="-14" rx="7.5" ry="14" transform="rotate(-24 -7 -14)"/>
+        <ellipse cx="7" cy="-14" rx="7.5" ry="14" transform="rotate(24 7 -14)"/>
+        <ellipse cx="-13" cy="1" rx="6.5" ry="12" transform="rotate(-72 -13 1)"/>
+        <ellipse cx="13" cy="1" rx="6.5" ry="12" transform="rotate(72 13 1)"/>
+      </g>
+      <path class="hy-c-violet-lip" d="M0 0C-12 6-13 24 0 26C13 24 12 6 0 0Z"/>
+      <path class="hy-c-violet-line" d="M0 5V20M-3 6L-5 17M3 6L5 17"/>
+      <circle r="2.6" class="hy-c-violet-eye"/>
+    </g>
+
+    <!-- 標本：桜 -->
+    <symbol id="hy-sp-sakura" viewBox="0 0 160 220">
+      <path class="hy-c-twig" d="M86 218C84 190 80 160 76 128C73 104 72 80 66 52"/>
+      <path class="hy-c-twig hy-c-twig-thin" d="M77 136C90 124 100 112 108 96M74 96C64 88 56 78 52 70M70 72C78 60 88 50 98 42"/>
+      <path class="hy-c-calyx" d="M108 96L104 82M52 70L54 82M98 42L94 34"/>
+      <use href="#hy-blossom" transform="translate(110 96) scale(.95) rotate(12)"/>
+      <use href="#hy-blossom" transform="translate(50 66) scale(.85) rotate(-20)"/>
+      <use href="#hy-blossom" transform="translate(64 44) scale(.62) rotate(30)"/>
+      <ellipse class="hy-c-bud" cx="99" cy="38" rx="5" ry="8" transform="rotate(30 99 38)"/>
+      <use href="#hy-petal" class="hy-c-loose" transform="translate(118 160) rotate(140) scale(.7)"/>
+      <use href="#hy-petal" class="hy-c-loose" transform="translate(40 178) rotate(-60) scale(.6)"/>
+    </symbol>
+
+    <!-- 標本：たんぽぽ -->
+    <symbol id="hy-sp-tanpopo" viewBox="0 0 160 220">
+      <path class="hy-c-leaf" d="M80 214C66 206 52 196 42 182L52 183L36 168L48 169L32 150L45 154L34 132C50 142 62 160 70 180C74 192 78 204 80 214Z"/>
+      <path class="hy-c-leaf" d="M82 214C96 204 108 192 116 178L106 180L122 164L110 166L126 148L113 152L124 130C108 140 96 158 90 178C86 192 84 204 82 214Z"/>
+      <path class="hy-c-leaf-vein" d="M80 212C68 190 52 162 37 136M82 212C94 190 108 162 121 134"/>
+      <path class="hy-c-stem" d="M81 214C80 170 76 120 82 68"/>
+      <path class="hy-c-stem hy-c-stem-thin" d="M80 200C88 176 100 150 112 132"/>
+      <use href="#hy-dandelion" transform="translate(82 60) scale(1.05)"/>
+      <ellipse class="hy-c-budg" cx="113" cy="126" rx="5" ry="9" transform="rotate(34 113 126)"/>
+      <path class="hy-c-budtip" d="M116 119L119 112M113 118L114 111"/>
+    </symbol>
+
+    <!-- 標本：すみれ -->
+    <symbol id="hy-sp-sumire" viewBox="0 0 160 220">
+      <path class="hy-c-leaf" d="M76 214C66 190 54 168 44 150C40 140 44 132 52 138C62 150 72 180 76 214Z"/>
+      <path class="hy-c-leaf" d="M82 214C88 186 100 160 112 146C120 138 126 146 120 156C108 174 92 196 82 214Z"/>
+      <path class="hy-c-leaf" d="M79 214C76 184 74 160 76 136C78 126 86 128 86 138C86 162 82 190 79 214Z"/>
+      <path class="hy-c-leaf-vein" d="M76 212C66 186 56 162 48 144M82 212C94 186 106 166 118 150M79 212C79 180 80 156 81 134"/>
+      <path class="hy-c-stem" d="M80 214C84 160 92 110 96 76C97 66 102 62 108 64"/>
+      <path class="hy-c-stem hy-c-stem-thin" d="M78 208C70 170 58 136 52 108C50 100 46 96 40 98"/>
+      <use href="#hy-violet" transform="translate(106 62) rotate(14)"/>
+      <use href="#hy-violet" transform="translate(42 98) rotate(-20) scale(.78)"/>
+    </symbol>
+
+    <!-- 小さな花印（ロゴ・区切り） -->
+    <symbol id="hy-mark" viewBox="-32 -32 64 64">
+      <use href="#hy-blossom"/>
+    </symbol>
+  </defs>
+</svg>
+
+<a class="hy-skip" href="#main">本文へ</a>
+
+<!-- ===== ヘッダー（標本帖の表紙） ===== -->
+<header class="hy-header">
+  <div class="hy-wrap">
+    <div class="hy-bar">
+      <a class="hy-logo" href="<%url>">
+        <svg class="hy-logo-mark" aria-hidden="true"><use href="#hy-mark"/></svg>
+        <span class="hy-logo-name"><%blog_name></span>
+      </a>
+      <nav class="hy-gnav" aria-label="案内">
+        <ul>
+          <li><a href="<%url>">表紙</a></li>
+          <li><a href="<%url>archives.html">標本目録</a></li>
+          <li><a href="#hy-side">索引</a></li>
+          <li><a href="<%url>?xml">RSS</a></li>
+        </ul>
+      </nav>
+    </div>
+
+<!--index_area-->
+    <div class="hy-cover">
+      <svg class="hy-cover-fl hy-cover-l" aria-hidden="true"><use href="#hy-sp-tanpopo"/></svg>
+      <div class="hy-plate">
+        <p class="hy-plate-kicker">HERBARIUM<span>春の部</span></p>
+        <h1 class="hy-plate-title"><%blog_name></h1>
+        <p class="hy-plate-lead"><%introduction></p>
+      </div>
+      <svg class="hy-cover-fl hy-cover-r" aria-hidden="true"><use href="#hy-sp-sumire"/></svg>
+      <svg class="hy-cover-fl hy-cover-s" aria-hidden="true"><use href="#hy-sp-sakura"/></svg>
+    </div>
+<!--/index_area-->
+<!--not_index_area-->
+    <div class="hy-cover hy-cover-sub">
+      <div class="hy-plate hy-plate-sub">
+      <!--permanent_area--><p class="hy-plate-kicker">標本</p><p class="hy-plate-pt"><%blog_name></p><!--/permanent_area-->
+      <!--category_area--><p class="hy-plate-kicker">分類</p><h1 class="hy-plate-pt"><%sub_title></h1><!--/category_area-->
+      <!--date_area--><p class="hy-plate-kicker">採集の月</p><h1 class="hy-plate-pt"><%sub_title></h1><!--/date_area-->
+      <!--search_area--><p class="hy-plate-kicker">検索</p><h1 class="hy-plate-pt">「<%search_word>」</h1><!--/search_area-->
+      <!--tag_area--><p class="hy-plate-kicker">タグ</p><h1 class="hy-plate-pt">#<%tag_word></h1><!--/tag_area-->
+      <!--titlelist_area--><p class="hy-plate-kicker">目録</p><h1 class="hy-plate-pt">標本目録</h1><!--/titlelist_area-->
+      <!--edit_area--><p class="hy-plate-kicker">観察メモ</p><h1 class="hy-plate-pt">メモの書き直し</h1><!--/edit_area-->
+      </div>
+    </div>
+<!--/not_index_area-->
+  </div>
+  <i class="hy-petals" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i>
+  <!-- 紙の耳（手漉きの縁） -->
+  <svg class="hy-deckle" viewBox="0 0 1200 24" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 0H1200V10L1186 13 1171 9 1158 14 1140 10 1126 15 1110 11 1092 14 1080 9 1062 13 1046 10 1030 15 1012 11 996 13 980 8 962 12 948 10 930 15 914 11 898 14 880 9 866 12 850 10 832 15 816 11 800 14 784 9 768 13 752 10 736 14 718 9 702 13 688 10 670 15 654 11 640 13 622 9 606 12 590 10 574 15 558 11 540 14 526 9 508 13 494 10 476 14 460 9 444 13 428 10 410 15 394 11 380 13 362 9 346 12 330 10 314 15 298 11 280 14 266 9 248 13 234 10 216 14 200 9 184 13 168 10 150 15 136 11 120 13 102 9 88 12 70 10 54 15 38 11 20 14 0 10Z"/>
+  </svg>
+</header>
+
+<!-- ===== パンくず ===== -->
+<nav class="hy-crumb" aria-label="パンくずリスト">
+  <ol class="hy-wrap hy-narrow">
+    <li><a href="<%url>">表紙</a></li>
+<!--not_index_area-->
+    <!--not_titlelist_area--><!--not_permanent_area--><li><a href="<%url>archives.html">標本目録</a></li><!--/not_permanent_area--><!--/not_titlelist_area-->
+    <!--titlelist_area--><li aria-current="page">標本目録</li><!--/titlelist_area-->
+    <!--not_titlelist_area--><li aria-current="page"><%sub_title></li><!--/not_titlelist_area-->
+<!--/not_index_area-->
+  </ol>
+</nav>
+
+<main id="main" class="hy-main">
+  <div class="hy-wrap hy-narrow">
+<!--not_edit_area-->
+<!--not_titlelist_area-->
+
+<!--topentry-->
+    <article class="hy-sheet" id="entry-<%topentry_no>" data-no="<%topentry_no>">
+      <header class="hy-sheet-head">
+        <div class="hy-sheet-headtext">
+          <p class="hy-sheet-no">No.<%topentry_no><!--topentry_isnew--><span class="hy-new">新採集</span><!--/topentry_isnew--></p>
+          <p class="hy-sheet-class"><span class="hy-k">分類</span><a href="<%topentry_category_link>"><%topentry_category></a></p>
+          <h2 class="hy-sheet-title"><a href="<%topentry_link>"><%topentry_title></a></h2>
+          <p class="hy-sheet-date"><span class="hy-k">採集日</span><time><%topentry_year>年<%topentry_month>月<%topentry_day>日（<%topentry_wayoubi>）</time></p>
+        </div>
+        <div class="hy-specimen" aria-hidden="true">
+          <span class="hy-sp hy-sp-sakura"><svg viewBox="0 0 160 220"><use href="#hy-sp-sakura"/></svg><i>Prunus × yedoensis</i></span>
+          <span class="hy-sp hy-sp-tanpopo"><svg viewBox="0 0 160 220"><use href="#hy-sp-tanpopo"/></svg><i>Taraxacum japonicum</i></span>
+          <span class="hy-sp hy-sp-sumire"><svg viewBox="0 0 160 220"><use href="#hy-sp-sumire"/></svg><i>Viola mandshurica</i></span>
+          <b class="hy-tape hy-tape-1"></b><b class="hy-tape hy-tape-2"></b>
+        </div>
+      </header>
+
+      <div class="hy-body"><%topentry_body></div>
+      <!--more_link--><p class="hy-more"><a class="hy-btn" href="<%topentry_link>#more">続きをひらく</a></p><!--/more_link-->
+      <!--more--><div id="more" class="hy-body hy-body-more"><%topentry_more></div><!--/more-->
+
+      <footer class="hy-sheet-foot">
+        <div class="hy-sheet-foot-l">
+          <!--topentry_tag--><ul class="hy-tags" aria-label="タグ"><!--tag_list--><li><a href="<%url>?tag=<%topentry_tag_list_parsename>"><%topentry_tag_list_name></a></li><!--/tag_list--></ul><!--/topentry_tag-->
+          <p class="hy-sheet-links">
+            <a href="<%topentry_link>">この標本のURL</a>
+            <!--allow_comment--><a href="<%topentry_link>#comments">観察メモ <b><%topentry_comment_num></b></a><!--/allow_comment-->
+          </p>
+        </div>
+        <div class="hy-label">
+          <p class="hy-label-head"><span>HERBARIUM</span><span>No.<%topentry_no></span></p>
+          <dl>
+            <div><dt>和名</dt><dd><%topentry_title></dd></div>
+            <div><dt>分類</dt><dd><%topentry_category></dd></div>
+            <div><dt>採集日</dt><dd><%topentry_year>.<%topentry_month>.<%topentry_day> <%topentry_hour>:<%topentry_minute></dd></div>
+            <div><dt>採集者</dt><dd><%author_name></dd></div>
+          </dl>
+        </div>
+      </footer>
+    </article>
+<!--/topentry-->
+
+    <nav class="hy-pager" aria-label="ページ移動">
+    <!--not_permanent_area-->
+      <!--prevpage--><a class="hy-pager-link hy-prev" href="<%prevpage_url>"><span class="hy-pager-k">前の頁</span>新しい標本</a><!--/prevpage-->
+      <a class="hy-pager-index" href="<%url>archives.html">目録</a>
+      <!--nextpage--><a class="hy-pager-link hy-next" href="<%nextpage_url>"><span class="hy-pager-k">次の頁</span>以前の標本</a><!--/nextpage-->
+    <!--/not_permanent_area-->
+    <!--permanent_area-->
+      <!--preventry--><a class="hy-pager-link hy-prev" href="<%preventry_url>"><span class="hy-pager-k">前の頁</span><%preventry_title></a><!--/preventry-->
+      <a class="hy-pager-index" href="<%url>archives.html">目録</a>
+      <!--nextentry--><a class="hy-pager-link hy-next" href="<%nextentry_url>"><span class="hy-pager-k">次の頁</span><%nextentry_title></a><!--/nextentry-->
+    <!--/permanent_area-->
+    </nav>
+<!--/not_titlelist_area-->
+
+<!--titlelist_area-->
+    <section class="hy-list">
+      <h2 class="hy-sec-title"><span>標本目録</span></h2>
+      <ol>
+      <!--titlelist-->
+        <li><a href="<%titlelist_url>"><time><%titlelist_year>.<%titlelist_month>.<%titlelist_day></time><span class="hy-list-c"><%titlelist_category></span><span class="hy-list-t"><%titlelist_title></span></a></li>
+      <!--/titlelist-->
+      </ol>
+    </section>
+<!--/titlelist_area-->
+
+<!--comment_area-->
+    <section class="hy-comments" id="comments">
+      <h2 class="hy-sec-title"><span>観察メモ</span></h2>
+      <div class="hy-comment-list">
+      <!--comment-->
+        <article class="hy-comment" id="comment<%comment_no>">
+          <header class="hy-comment-head">
+            <h3 class="hy-comment-title"><%comment_title></h3>
+            <p class="hy-comment-meta"><span class="hy-comment-name"><%comment_url+name></span>　<time><%comment_year>.<%comment_month>.<%comment_day> <%comment_hour>:<%comment_minute></time>
+            <!--comment_edit--><a class="hy-comment-edit" href="<%comment_edit_link>">書き直す</a><!--/comment_edit--></p>
+          </header>
+          <div class="hy-comment-body"><%comment_body></div>
+        </article>
+      <!--/comment-->
+      </div>
+      <p class="hy-message" role="status"><%edit_message></p>
+
+      <form action="./" method="post" name="comment_form" id="comment_form" class="hy-form">
+        <h3 class="hy-form-title">観察メモを書き添える</h3>
+        <p class="hy-form-note"><span class="hy-req">必須</span> の項目はご記入ください。</p>
+        <input type="hidden" name="mode" value="regist">
+        <input type="hidden" name="comment[no]" value="<%pno>">
+        <div class="hy-form-grid">
+          <p><label for="hy-f-name">お名前</label><input type="text" id="hy-f-name" name="comment[name]" autocomplete="name"></p>
+          <p><label for="hy-f-title">題名</label><input type="text" id="hy-f-title" name="comment[title]"></p>
+          <p><label for="hy-f-mail">メールアドレス</label><input type="text" id="hy-f-mail" inputmode="email" name="comment[mail]" autocomplete="email"></p>
+          <p><label for="hy-f-url">URL</label><input type="text" id="hy-f-url" inputmode="url" name="comment[url]" autocomplete="url"></p>
+          <p class="hy-form-wide"><label for="hy-f-body">本文 <span class="hy-req">必須</span></label><textarea id="hy-f-body" name="comment[body]" rows="7" required></textarea></p>
+          <p><label for="hy-f-pass">編集用パスワード</label><input type="password" id="hy-f-pass" name="comment[pass]" autocomplete="new-password"></p>
+          <!--accept_secret_comment--><p class="hy-form-check"><label class="hy-check"><input type="checkbox" name="comment[himitu]">管理者にだけ表示を許可する</label></p><!--/accept_secret_comment-->
+        </div>
+        <div class="hy-actions"><button type="submit" class="hy-btn hy-btn-fill">メモを挟む</button></div>
+      </form>
+    </section>
+<!--/comment_area-->
+<!--/not_edit_area-->
+
+<!--edit_area-->
+    <section class="hy-comments">
+      <p class="hy-message" role="status"><%edit_message></p>
+      <form action="./" method="post" class="hy-form" id="comment_edit_form">
+        <h2 class="hy-form-title">観察メモの書き直し</h2>
+        <input type="hidden" name="mode" value="edit">
+        <input type="hidden" name="mode2" value="edited">
+        <input type="hidden" name="edit[rno]" value="<%eno>">
+        <div class="hy-form-grid">
+          <p><label for="hy-e-name">お名前</label><input type="text" id="hy-e-name" name="edit[name]" value="<%edit_name>"></p>
+          <p><label for="hy-e-title">題名</label><input type="text" id="hy-e-title" name="edit[title]" value="<%edit_title>"></p>
+          <p><label for="hy-e-mail">メールアドレス</label><input type="text" id="hy-e-mail" name="edit[mail]" value="<%edit_mail>"></p>
+          <p><label for="hy-e-url">URL</label><input type="text" id="hy-e-url" name="edit[url]" value="<%edit_url>"></p>
+          <p class="hy-form-wide"><label for="hy-e-body">本文</label><textarea id="hy-e-body" name="edit[body]" rows="7"><%edit_body></textarea></p>
+          <p><label for="hy-e-pass">パスワード</label><input type="password" id="hy-e-pass" name="edit[pass]" autocomplete="current-password"></p>
+          <p class="hy-form-check"><label class="hy-check"><input type="checkbox" name="edit[himitu]">管理者にだけ表示を許可する</label></p>
+        </div>
+        <div class="hy-actions">
+          <button type="submit" class="hy-btn hy-btn-fill">書き直す</button>
+          <button type="submit" name="edit[delete]" value="削除" formnovalidate class="hy-btn">削除する</button>
+        </div>
+      </form>
+    </section>
+<!--/edit_area-->
+  </div>
+</main>
+
+<!-- ===== 索引（プラグイン置き場） =====
+     検索・カテゴリ・月別アーカイブなどは、管理画面の
+     「プラグインの設定」から追加すると、ここに並びます。 -->
+<section class="hy-side" id="hy-side" aria-label="ブログ内の索引">
+  <div class="hy-wrap">
+    <h2 class="hy-sec-title"><span>索引</span></h2>
+<!--plugin-->
+    <div class="hy-plugins">
+    <!--plugin_first-->
+      <section class="hy-plugin hy-plugin-<%plugin_first_tag>" id="hy-plugin-<%plugin_first_no>">
+        <h3 class="hy-plugin-title" style="text-align:<%plugin_first_talign>"><span><%plugin_first_title></span></h3>
+        <div class="hy-plugin-body">
+          <!--plugin_first_description--><div class="hy-plugin-desc" style="text-align:<%plugin_first_ialign>"><%plugin_first_description></div><!--/plugin_first_description-->
+          <div class="hy-plugin-content" style="text-align:<%plugin_first_align>"><%plugin_first_content></div>
+          <!--plugin_first_description2--><div class="hy-plugin-desc" style="text-align:<%plugin_first_ialign>"><%plugin_first_description2></div><!--/plugin_first_description2-->
+        </div>
+      </section>
+    <!--/plugin_first-->
+    <!--plugin_second-->
+      <section class="hy-plugin hy-plugin-<%plugin_second_tag>" id="hy-plugin-<%plugin_second_no>">
+        <h3 class="hy-plugin-title" style="text-align:<%plugin_second_talign>"><span><%plugin_second_title></span></h3>
+        <div class="hy-plugin-body">
+          <!--plugin_second_description--><div class="hy-plugin-desc" style="text-align:<%plugin_second_ialign>"><%plugin_second_description></div><!--/plugin_second_description-->
+          <div class="hy-plugin-content" style="text-align:<%plugin_second_align>"><%plugin_second_content></div>
+          <!--plugin_second_description2--><div class="hy-plugin-desc" style="text-align:<%plugin_second_ialign>"><%plugin_second_description2></div><!--/plugin_second_description2-->
+        </div>
+      </section>
+    <!--/plugin_second-->
+    <!--plugin_third-->
+      <section class="hy-plugin hy-plugin-<%plugin_third_tag>" id="hy-plugin-<%plugin_third_no>">
+        <h3 class="hy-plugin-title" style="text-align:<%plugin_third_talign>"><span><%plugin_third_title></span></h3>
+        <div class="hy-plugin-body">
+          <!--plugin_third_description--><div class="hy-plugin-desc" style="text-align:<%plugin_third_ialign>"><%plugin_third_description></div><!--/plugin_third_description-->
+          <div class="hy-plugin-content" style="text-align:<%plugin_third_align>"><%plugin_third_content></div>
+          <!--plugin_third_description2--><div class="hy-plugin-desc" style="text-align:<%plugin_third_ialign>"><%plugin_third_description2></div><!--/plugin_third_description2-->
+        </div>
+      </section>
+    <!--/plugin_third-->
+    </div>
+<!--/plugin-->
+<!--not_plugin-->
+    <p class="hy-side-empty">管理画面の「プラグインの設定」から、検索・カテゴリ・月別アーカイブなどを追加できます。</p>
+<!--/not_plugin-->
+  </div>
+</section>
+
+<!-- ===== フッター（若草色のクロス装） ===== -->
+<footer class="hy-footer">
+  <div class="hy-wrap">
+    <div class="hy-ads"><%ad> <%ad2></div>
+    <p class="hy-footer-name"><svg class="hy-footer-mark" aria-hidden="true"><use href="#hy-mark"/></svg><%blog_name></p>
+    <ul class="hy-footer-nav">
+      <li><a href="<%url>">表紙</a></li>
+      <li><a href="<%url>archives.html">標本目録</a></li>
+      <li><a href="#hy-side">索引</a></li>
+      <li><a href="<%url>?xml">RSS</a></li>
+    </ul>
+    <p class="hy-copy"><small>© <%now_year> <%blog_name></small></p>
+  </div>
+</footer>
+
+<a class="hy-totop" href="#page-top" aria-label="ページの先頭へ">上へ</a>
+</body>
+</html>

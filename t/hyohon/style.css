@@ -1,0 +1,483 @@
+@charset "utf-8";
+/* =========================================================
+   花の標本帖（hyohon） — FC2ブログ用テンプレート
+   1カラム・1ページ1記事 / 春の押し花を添えた植物標本帳
+   ヘッダー＝桜色の表紙と題簽、記事＝生成りの台紙に押し花と標本ラベル、
+   フッター＝若草色のクロス装。日付＝採集日、カテゴリ＝分類
+   押し花は記事番号の末尾で 桜（1・4・7・0）／たんぽぽ（2・5・8）／すみれ（3・6・9）
+   検索・カテゴリ・アーカイブはプラグインで追加（ページ下の「索引」に並ぶ）
+   フォント：Shippori Mincho / Cormorant Garamond（Google Fonts。読めなくても代替書体で成立）
+   ========================================================= */
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Shippori+Mincho:wght@400;600;800&display=swap");
+
+:root {
+  /* 紙 */
+  --kinari: #f4eee0;        /* 生成り（地） */
+  --daishi: #fcf9f1;        /* 台紙（記事の地） */
+  --label: #fffdf7;         /* ラベルの紙 */
+  /* 淡いピンク */
+  --sakura: #f8dfe4;        /* 桜色 */
+  --usubeni: #eebcc7;       /* 薄紅 */
+  --toki: #d9879a;          /* 鴇色 */
+  --beni: #b8526a;          /* 紅（差し色・「新採集」「必須」） */
+  /* 若草色 */
+  --wakaba: #e3ecd0;        /* 若葉（淡） */
+  --wakakusa: #b7cf8c;      /* 若草 */
+  --moegi: #7f9f4e;         /* 萌黄 */
+  --matsuba: #4f6b2e;       /* 松葉＝リンク */
+  /* 墨 */
+  --sumi: #3e3630;
+  --sumi-soft: #7a6f64;
+  --line: #e3d9c4;
+  --wrap: 1120px;
+  --narrow: 820px;
+  --mincho: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "HG明朝E", "MS PMincho", serif;
+  --latin: "Cormorant Garamond", "Garamond", "Times New Roman", serif;
+
+  /* 紙の繊維 */
+  --fiber: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .06' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .28 0 0 0 .55 -.22'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+  /* 紙のむら */
+  --mottle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='500'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='3' seed='9'/%3E%3CfeColorMatrix values='0 0 0 0 .6 0 0 0 0 .45 0 0 0 0 .3 0 0 0 .35 -.12'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");
+  /* 散る花びら */
+  --petal: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -32 24 32'%3E%3Cpath d='M0-3C-10-8-13-22-6-30L0-25.5L6-30C13-22 10-8 0-3Z' fill='%23f2c3cd' stroke='%23e0a0b0' stroke-width='.8'/%3E%3Cpath d='M0-6V-20' stroke='%23e6a9b7' stroke-width='.7'/%3E%3C/svg%3E");
+  /* クロス（布）の織り目 */
+  --cloth:
+    repeating-linear-gradient(0deg, rgba(60, 80, 30, .07) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, .12) 0 1px, transparent 1px 3px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--sumi);
+  background: var(--fiber), var(--mottle), var(--kinari);
+  font-family: var(--mincho);
+  font-size: 17px;
+  line-height: 1.95;
+  letter-spacing: .02em;
+  overflow-wrap: break-word;
+}
+img { max-width: 100%; height: auto; }
+a { color: var(--matsuba); text-underline-offset: .2em; text-decoration-color: var(--wakakusa); }
+a:hover { color: var(--beni); text-decoration-color: var(--usubeni); }
+:focus-visible { outline: 3px solid var(--toki); outline-offset: 2px; }
+
+.hy-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+.hy-wrap { width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
+.hy-narrow { max-width: var(--narrow); }
+
+.hy-skip { position: absolute; left: -9999px; top: 8px; z-index: 100; padding: 8px 16px; background: var(--label); color: var(--matsuba); }
+.hy-skip:focus { left: 8px; }
+
+/* ===== 押し花の色（defs の中の絵に効く） ===== */
+.hy-c-petal { fill: #f6cdd6; stroke: #e2a1b1; stroke-width: .8; }
+.hy-c-vein { fill: none; stroke: #eab0bd; stroke-width: .7; }
+.hy-c-heart { fill: #dc8597; }
+.hy-c-stamen { fill: none; stroke: #c9707f; stroke-width: .8; }
+.hy-c-anther { fill: #c99c45; }
+.hy-c-bud { fill: #eeaabb; stroke: #d48496; stroke-width: .8; }
+.hy-c-loose { fill: #f4cbd4; stroke: #e2a1b1; stroke-width: .8; }
+.hy-c-twig { fill: none; stroke: #8b6a54; stroke-width: 3.2; stroke-linecap: round; }
+.hy-c-twig-thin { stroke-width: 2; }
+.hy-c-calyx { fill: none; stroke: #a5675c; stroke-width: 2; stroke-linecap: round; }
+
+.hy-c-ray { fill: #f1cf5c; stroke: #d6a92c; stroke-width: .6; }
+.hy-c-ray-in { fill: #ecbf3e; }
+.hy-c-disc { fill: #d99e26; }
+.hy-c-budg { fill: #94b060; stroke: #6f8d42; stroke-width: .8; }
+.hy-c-budtip { fill: none; stroke: #e5bd45; stroke-width: 2.2; stroke-linecap: round; }
+
+.hy-c-leaf { fill: #a3bd73; stroke: #76924a; stroke-width: .9; stroke-linejoin: round; }
+.hy-c-leaf-vein { fill: none; stroke: #7f9b52; stroke-width: .8; }
+.hy-c-stem { fill: none; stroke: #7d9a4c; stroke-width: 2.6; stroke-linecap: round; }
+.hy-c-stem-thin { stroke-width: 1.8; }
+
+.hy-c-violet { fill: #9a7cc6; stroke: #7a5ca8; stroke-width: .8; }
+.hy-c-violet-lip { fill: #8466b5; stroke: #6c4f9c; stroke-width: .8; }
+.hy-c-violet-line { fill: none; stroke: #f3ecfa; stroke-width: .9; stroke-linecap: round; }
+.hy-c-violet-eye { fill: #f6efd2; }
+
+/* ===== ヘッダー（桜色の表紙） ===== */
+.hy-header {
+  position: relative;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, .55), transparent 60%),
+    var(--fiber), var(--mottle), var(--sakura);
+  border-bottom: 0;
+  overflow: hidden;
+}
+.hy-header > .hy-wrap { position: relative; z-index: 2; }
+.hy-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 0; flex-wrap: wrap; }
+.hy-logo { display: inline-flex; align-items: center; gap: 10px; color: var(--sumi); text-decoration: none; }
+.hy-logo:hover { color: var(--beni); }
+.hy-logo-mark { width: 34px; height: 34px; flex: none; filter: drop-shadow(0 1px 1px rgba(120, 60, 70, .25)); }
+.hy-logo-name { font-size: 19px; font-weight: 800; letter-spacing: .12em; }
+
+.hy-gnav ul { display: flex; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.hy-gnav a {
+  display: block; padding: 4px 14px; color: var(--sumi); text-decoration: none; font-size: 15px; letter-spacing: .12em;
+  border-bottom: 1px solid transparent;
+}
+.hy-gnav a:hover { color: var(--beni); border-bottom-color: var(--toki); }
+
+/* 表紙と題簽 */
+.hy-cover { position: relative; display: flex; justify-content: center; align-items: center; padding: 30px 0 70px; min-height: 360px; }
+.hy-plate {
+  position: relative; z-index: 2;
+  width: min(560px, 100%);
+  padding: 34px 40px 30px;
+  text-align: center;
+  background: var(--fiber), var(--label);
+  border: 1px solid #d9cfb8;
+  outline: 1px solid var(--moegi); outline-offset: -9px;
+  box-shadow: inset 0 0 0 11px var(--label), inset 0 0 0 12px var(--wakakusa), 0 2px 0 rgba(150, 120, 90, .12), 0 14px 30px -14px rgba(120, 70, 70, .35);
+}
+.hy-plate-kicker {
+  margin: 0 0 10px; font-family: var(--latin); font-size: 15px; letter-spacing: .38em; color: var(--moegi);
+  display: inline-flex; align-items: center; gap: 12px;
+}
+.hy-plate-kicker span { font-family: var(--mincho); font-size: 12px; letter-spacing: .2em; color: var(--beni); padding: 0 8px; border: 1px solid var(--usubeni); border-radius: 2px; }
+.hy-plate-title {
+  margin: 0; font-size: clamp(30px, 5.4vw, 50px); font-weight: 800; letter-spacing: .16em; line-height: 1.35; color: var(--sumi);
+}
+.hy-plate-lead { max-width: 30em; text-wrap: balance; margin: 14px auto 0; color: var(--sumi-soft); font-size: 15px; line-height: 1.9; }
+.hy-plate-lead::before { content: ""; display: block; width: 120px; height: 9px; margin: 0 auto 12px;
+  background: radial-gradient(circle, var(--toki) 0 2px, transparent 2.5px) center / 9px 9px no-repeat,
+    linear-gradient(var(--wakakusa), var(--wakakusa)) left center / 52px 1px no-repeat,
+    linear-gradient(var(--wakakusa), var(--wakakusa)) right center / 52px 1px no-repeat; }
+
+.hy-cover-fl { position: absolute; z-index: 1; width: 190px; height: 262px; filter: drop-shadow(0 2px 2px rgba(110, 80, 60, .22)) saturate(.9); }
+.hy-cover-l { left: max(0px, calc(50% - 520px)); bottom: 26px; transform: rotate(-12deg); }
+.hy-cover-r { right: max(0px, calc(50% - 500px)); bottom: 30px; transform: rotate(10deg); }
+.hy-cover-s { right: max(40px, calc(50% - 380px)); top: -20px; width: 130px; height: 180px; transform: rotate(-160deg); opacity: .9; }
+
+.hy-cover-sub { min-height: 0; padding: 14px 0 54px; }
+.hy-plate-sub { width: min(620px, 100%); padding: 24px 32px 20px; }
+.hy-plate-pt { margin: 0; font-size: clamp(21px, 3.6vw, 30px); font-weight: 800; letter-spacing: .1em; line-height: 1.5; }
+
+/* 散る花びら */
+.hy-petals { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.hy-petals b { position: absolute; width: 16px; height: 21px; background: var(--petal) center / contain no-repeat; opacity: .85; }
+.hy-petals b:nth-child(1) { left: 8%;  top: 22%; transform: rotate(40deg); }
+.hy-petals b:nth-child(2) { left: 30%; top: 12%; transform: rotate(-70deg) scale(.8); }
+.hy-petals b:nth-child(3) { left: 24%; top: 74%; transform: rotate(150deg) scale(.9); }
+.hy-petals b:nth-child(4) { left: 70%; top: 70%; transform: rotate(10deg) scale(.75); }
+.hy-petals b:nth-child(5) { left: 88%; top: 40%; transform: rotate(-120deg); }
+.hy-petals b:nth-child(6) { left: 56%; top: 8%;  transform: rotate(95deg) scale(.7); }
+.hy-petals b:nth-child(7) { left: 46%; top: 86%; transform: rotate(-30deg) scale(.85); }
+
+/* 紙の耳 */
+.hy-deckle { display: block; position: absolute; left: 0; bottom: -1px; z-index: 3; width: 100%; height: 18px; fill: var(--kinari); }
+
+/* ===== パンくず ===== */
+.hy-crumb { padding-top: 26px; font-size: 13px; color: var(--sumi-soft); }
+.hy-crumb ol { display: flex; flex-wrap: wrap; margin: 0 auto; list-style: none; }
+.hy-crumb li + li::before { content: "›"; margin: 0 .7em; color: var(--toki); }
+.hy-crumb a { color: var(--sumi-soft); }
+.hy-crumb [aria-current] { color: var(--sumi); }
+
+/* ===== 標本シート（記事） ===== */
+.hy-main { padding: 18px 0 64px; }
+.hy-sheet {
+  position: relative;
+  margin: 0 0 56px;
+  padding: 40px 48px 36px;
+  background: var(--fiber), var(--daishi);
+  border: 1px solid #e6dcc6;
+  box-shadow: 0 1px 0 #fff inset, 4px 5px 0 -1px #efe6d2, 4px 5px 0 0 #e2d7bf, 0 18px 30px -22px rgba(90, 70, 40, .45);
+}
+.hy-sheet::before, .hy-sheet::after { /* 台紙の綴じ穴 */
+  content: ""; position: absolute; left: 16px; top: 120px; width: 9px; height: 9px; border-radius: 50%;
+  background: var(--kinari); box-shadow: inset 0 1px 2px rgba(80, 60, 40, .4);
+}
+.hy-sheet::after { top: auto; bottom: 120px; }
+
+.hy-sheet-head { display: grid; grid-template-columns: 1fr 176px; gap: 20px; align-items: start; margin-bottom: 26px; padding-bottom: 22px; border-bottom: 1px solid var(--line); }
+.hy-sheet-headtext { min-width: 0; padding-top: 4px; }
+.hy-sheet-no { margin: 0 0 12px; font-family: var(--latin); font-size: 17px; letter-spacing: .14em; color: var(--sumi-soft); display: flex; align-items: center; gap: 10px; }
+.hy-new { font-family: var(--mincho); font-size: 12px; letter-spacing: .14em; color: #fff; background: var(--beni); padding: 1px 9px; border-radius: 2px; }
+.hy-k { display: inline-block; margin-right: .8em; font-size: 12px; letter-spacing: .2em; color: var(--moegi); border: 1px solid var(--wakakusa); padding: 0 6px; line-height: 1.7; vertical-align: .1em; }
+.hy-sheet-class { margin: 0; font-size: 14px; }
+.hy-sheet-class a { color: var(--matsuba); text-decoration: none; border-bottom: 1px dotted var(--moegi); }
+.hy-sheet-class a:hover { color: var(--beni); border-bottom-color: var(--beni); }
+.hy-sheet-title { margin: 12px 0 14px; font-size: clamp(23px, 3.6vw, 31px); font-weight: 800; letter-spacing: .06em; line-height: 1.5; }
+.hy-sheet-title a { color: var(--sumi); text-decoration: none; background: linear-gradient(transparent 68%, var(--sakura) 68%) no-repeat 0 0 / 0 100%; transition: background-size .35s; }
+.hy-sheet-title a:hover { background-size: 100% 100%; color: var(--sumi); }
+.hy-sheet-date { margin: 0; font-size: 14px; color: var(--sumi-soft); }
+
+/* 押し花（記事番号の末尾で絵が変わる） */
+.hy-specimen { position: relative; width: 176px; height: 250px; margin-right: -8px; }
+.hy-sp { display: none; position: absolute; inset: 0; }
+.hy-sp svg { display: block; width: 100%; height: 222px; filter: drop-shadow(0 1.5px 1px rgba(110, 80, 60, .28)) saturate(.88); }
+.hy-sp i { display: block; margin-top: 2px; font-family: var(--latin); font-size: 13px; letter-spacing: .02em; text-align: center; color: var(--sumi-soft); }
+.hy-sheet .hy-sp-sakura,
+[data-no$="2"] .hy-sp-tanpopo, [data-no$="5"] .hy-sp-tanpopo, [data-no$="8"] .hy-sp-tanpopo,
+[data-no$="3"] .hy-sp-sumire, [data-no$="6"] .hy-sp-sumire, [data-no$="9"] .hy-sp-sumire { display: block; }
+[data-no$="2"] .hy-sp-sakura, [data-no$="5"] .hy-sp-sakura, [data-no$="8"] .hy-sp-sakura,
+[data-no$="3"] .hy-sp-sakura, [data-no$="6"] .hy-sp-sakura, [data-no$="9"] .hy-sp-sakura { display: none; }
+/* 留めの紙テープ */
+.hy-tape { position: absolute; z-index: 2; height: 13px; background: rgba(251, 247, 234, .88); border: 1px solid rgba(200, 185, 150, .45); box-shadow: 0 1px 1.5px rgba(100, 80, 50, .2); }
+.hy-tape-1 { left: 44%; top: 79%; width: 48px; transform: rotate(-8deg); }
+.hy-tape-2 { left: 34%; top: 56%; width: 40px; transform: rotate(14deg); }
+
+/* 本文 */
+.hy-body { font-size: 17px; }
+.hy-body > :first-child { margin-top: 0; }
+.hy-body p { margin: 0 0 1.4em; }
+.hy-body h2 {
+  position: relative; margin: 2.2em 0 1em; padding: 0 0 8px 34px; font-size: 21px; font-weight: 800; letter-spacing: .06em; line-height: 1.55;
+  border-bottom: 1px solid var(--usubeni);
+}
+.hy-body h2::before { content: ""; position: absolute; left: 0; top: .05em; width: 24px; height: 30px; background: var(--petal) center / contain no-repeat; transform: rotate(-25deg); }
+.hy-body h3 { position: relative; margin: 1.8em 0 .8em; padding-left: 26px; font-size: 18px; font-weight: 800; letter-spacing: .05em; color: var(--matsuba); }
+.hy-body h3::before { /* 若葉 */
+  content: ""; position: absolute; left: 2px; top: .45em; width: 15px; height: 9px; background: var(--wakakusa); border: 1px solid var(--moegi);
+  border-radius: 0 100% 0 100%; transform: rotate(-18deg);
+}
+.hy-body ul, .hy-body ol { margin: 0 0 1.4em; padding-left: 1.6em; }
+.hy-body ul { list-style: none; padding-left: 1.4em; }
+.hy-body ul > li { position: relative; }
+.hy-body ul > li::before { content: ""; position: absolute; left: -1.05em; top: .78em; width: 7px; height: 7px; border-radius: 50%; background: var(--usubeni); box-shadow: 0 0 0 2px var(--sakura); }
+.hy-body ol > li::marker { color: var(--moegi); font-family: var(--latin); font-weight: 500; }
+.hy-body blockquote {
+  position: relative; margin: 1.6em 0; padding: 18px 24px 18px 28px; color: #5a5048;
+  background: repeating-linear-gradient(transparent 0 calc(1.95em - 1px), rgba(183, 207, 140, .4) calc(1.95em - 1px) 1.95em) 0 18px / 100% calc(100% - 36px) no-repeat, var(--wakaba);
+  border-left: 3px solid var(--moegi);
+}
+.hy-body blockquote > :last-child { margin-bottom: 0; }
+.hy-body strong { font-weight: 800; background: linear-gradient(transparent 62%, var(--sakura) 62%); }
+.hy-body hr { position: relative; height: 1px; margin: 2.6em 0; border: 0; background: linear-gradient(90deg, transparent, var(--wakakusa) 15%, var(--wakakusa) 42%, transparent 42% 58%, var(--wakakusa) 58%, var(--wakakusa) 85%, transparent); overflow: visible; }
+.hy-body hr::after { content: ""; position: absolute; left: 50%; top: -11px; width: 18px; height: 23px; margin-left: -9px; background: var(--petal) center / contain no-repeat; }
+.hy-body table { width: 100%; margin: 0 0 1.6em; border-collapse: collapse; font-size: 15px; background: var(--label); }
+.hy-body th, .hy-body td { padding: 8px 14px; border: 1px solid var(--line); text-align: left; }
+.hy-body th { background: var(--wakaba); color: var(--matsuba); font-weight: 600; letter-spacing: .06em; }
+.hy-body img { display: block; margin: 1.2em auto; padding: 8px; background: #fff; border: 1px solid var(--line); box-shadow: 0 6px 14px -10px rgba(90, 70, 40, .5); }
+.hy-body code { font-size: .9em; padding: 1px 6px; background: var(--wakaba); border-radius: 2px; }
+.hy-body pre { overflow-x: auto; padding: 14px 18px; background: var(--wakaba); font-size: 14px; line-height: 1.7; }
+.hy-body pre code { padding: 0; background: none; }
+.hy-body-more { margin-top: 2em; padding-top: 2em; border-top: 1px dashed var(--wakakusa); }
+
+.hy-more { margin: 1.6em 0 0; text-align: center; }
+.hy-btn {
+  display: inline-block; padding: 8px 26px; font: inherit; font-size: 15px; letter-spacing: .12em; color: var(--matsuba); text-decoration: none; cursor: pointer;
+  background: var(--label); border: 1px solid var(--moegi); border-radius: 999px; transition: background .2s, color .2s;
+}
+.hy-btn:hover { color: #fff; background: var(--moegi); }
+.hy-btn-fill { color: #fff; background: var(--moegi); }
+.hy-btn-fill:hover { background: var(--matsuba); border-color: var(--matsuba); }
+
+/* シートの下：タグと標本ラベル */
+.hy-sheet-foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-top: 34px; }
+.hy-sheet-foot-l { min-width: 0; flex: 1; }
+.hy-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; padding: 0; list-style: none; }
+.hy-tags a {
+  display: inline-block; padding: 1px 12px 1px 18px; font-size: 13px; color: var(--sumi-soft); text-decoration: none; position: relative;
+  background: var(--label); border: 1px solid var(--line); border-radius: 2px 12px 12px 2px;
+}
+.hy-tags a::before { content: ""; position: absolute; left: 7px; top: 50%; width: 5px; height: 5px; margin-top: -2.5px; border-radius: 50%; background: var(--usubeni); }
+.hy-tags a:hover { color: var(--beni); border-color: var(--usubeni); }
+.hy-sheet-links { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0; font-size: 13px; }
+.hy-sheet-links a { color: var(--sumi-soft); }
+.hy-sheet-links b { color: var(--beni); font-weight: 600; }
+
+.hy-label {
+  position: relative; flex: none; width: 270px; margin-right: -14px; margin-bottom: -10px; padding: 10px 14px 8px;
+  font-size: 12.5px; line-height: 1.6; background: var(--label);
+  border: 1px solid #cdbf9f; outline: 1px solid #cdbf9f; outline-offset: -4px;
+  transform: rotate(-1.2deg); box-shadow: 0 3px 8px -4px rgba(90, 70, 40, .4);
+}
+.hy-label::before { content: ""; position: absolute; left: -10px; top: -6px; width: 36px; height: 12px; background: rgba(251, 247, 234, .85); border: 1px solid rgba(200, 185, 150, .45); transform: rotate(-38deg); }
+.hy-label-head { display: flex; justify-content: space-between; margin: 0 0 4px; padding-bottom: 3px; border-bottom: 1px solid #cdbf9f; font-family: var(--latin); font-size: 13px; letter-spacing: .2em; color: var(--moegi); }
+.hy-label-head span:last-child { letter-spacing: .06em; color: var(--sumi); }
+.hy-label dl { margin: 0; }
+.hy-label dl > div { display: flex; gap: 10px; padding: 2px 0; border-bottom: 1px dotted #d8cdb4; }
+.hy-label dl > div:last-child { border-bottom: 0; }
+.hy-label dt { flex: none; width: 3.6em; color: var(--sumi-soft); letter-spacing: .1em; }
+.hy-label dd { margin: 0; min-width: 0; color: var(--sumi); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ===== ページ移動 ===== */
+.hy-pager { display: flex; justify-content: space-between; align-items: stretch; gap: 14px; margin: 0 0 56px; }
+.hy-pager-link {
+  flex: 1; max-width: 42%; padding: 12px 18px; font-size: 14px; line-height: 1.6; color: var(--sumi); text-decoration: none;
+  background: var(--daishi); border: 1px solid var(--line); box-shadow: 3px 3px 0 -1px #efe6d2, 3px 3px 0 0 #e2d7bf;
+}
+.hy-pager-link:hover { color: var(--beni); border-color: var(--usubeni); }
+.hy-pager-k { display: block; font-size: 12px; letter-spacing: .2em; color: var(--moegi); }
+.hy-prev::before { content: "← "; color: var(--toki); }
+.hy-next { margin-left: auto; text-align: right; }
+.hy-next::after { content: " →"; color: var(--toki); }
+.hy-prev .hy-pager-k, .hy-next .hy-pager-k { display: block; }
+.hy-pager-index { align-self: center; padding: 6px 16px; font-size: 14px; letter-spacing: .2em; color: var(--matsuba); text-decoration: none; border: 1px solid var(--wakakusa); border-radius: 999px; background: var(--label); }
+.hy-pager-index:hover { background: var(--wakaba); }
+
+/* ===== 見出し（目録・観察メモ・索引） ===== */
+.hy-sec-title { display: flex; align-items: center; gap: 16px; margin: 0 0 26px; font-size: 20px; font-weight: 800; letter-spacing: .3em; }
+.hy-sec-title::before, .hy-sec-title::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--wakakusa)); }
+.hy-sec-title::after { background: linear-gradient(90deg, var(--wakakusa), transparent); }
+.hy-sec-title span { position: relative; padding: 0 0 0 30px; }
+.hy-sec-title span::before { content: ""; position: absolute; left: 0; top: 50%; width: 20px; height: 26px; margin-top: -14px; background: var(--petal) center / contain no-repeat; transform: rotate(-20deg); }
+
+/* ===== 標本目録 ===== */
+.hy-list { padding: 34px 40px; background: var(--fiber), var(--daishi); border: 1px solid #e6dcc6; margin-bottom: 56px; }
+.hy-list ol { margin: 0; padding: 0; list-style: none; counter-reset: hy; }
+.hy-list li { counter-increment: hy; border-bottom: 1px dotted var(--line); }
+.hy-list a { display: grid; grid-template-columns: 3em 6.4em 8em 1fr; gap: 12px; align-items: baseline; padding: 10px 4px; color: var(--sumi); text-decoration: none; }
+.hy-list a::before { content: "No." counter(hy, decimal-leading-zero); font-family: var(--latin); font-size: 13px; color: var(--sumi-soft); }
+.hy-list a:hover { background: var(--sakura); }
+.hy-list time { font-family: var(--latin); font-size: 15px; color: var(--sumi-soft); }
+.hy-list-c { font-size: 12px; color: var(--moegi); border: 1px solid var(--wakakusa); padding: 0 6px; text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hy-list-t { min-width: 0; }
+
+/* ===== 観察メモ（コメント） ===== */
+.hy-comments { margin-bottom: 56px; }
+.hy-comment-list { display: grid; gap: 22px; margin-bottom: 30px; }
+.hy-comment {
+  position: relative; padding: 16px 22px 14px; background: var(--label);
+  border: 1px solid var(--line); border-top: 4px solid var(--usubeni);
+  box-shadow: 0 6px 14px -10px rgba(90, 70, 40, .45);
+  transform: rotate(-.4deg);
+}
+.hy-comment:nth-child(even) { transform: rotate(.4deg); border-top-color: var(--wakakusa); }
+.hy-comment-head { margin-bottom: 6px; }
+.hy-comment-title { margin: 0; font-size: 16px; font-weight: 800; letter-spacing: .04em; }
+.hy-comment-meta { margin: 0; font-size: 12.5px; color: var(--sumi-soft); }
+.hy-comment-name { color: var(--sumi); }
+.hy-comment-edit { margin-left: .8em; font-size: 12px; }
+.hy-comment-body { padding-top: 6px; font-size: 15px; line-height: 2; border-top: 1px dotted var(--usubeni); }
+.hy-comment-body p { margin: 0; }
+.hy-message:empty { display: none; }
+.hy-message { padding: 10px 16px; background: var(--sakura); border-left: 3px solid var(--toki); font-size: 14px; }
+
+.hy-form { padding: 28px 32px; background: var(--fiber), var(--daishi); border: 1px solid #e6dcc6; box-shadow: 4px 5px 0 -1px #efe6d2, 4px 5px 0 0 #e2d7bf; }
+.hy-form-title { margin: 0 0 4px; font-size: 18px; font-weight: 800; letter-spacing: .1em; color: var(--matsuba); }
+.hy-form-note { margin: 0 0 18px; font-size: 13px; color: var(--sumi-soft); }
+.hy-req { display: inline-block; padding: 0 6px; font-size: 11px; line-height: 1.7; color: #fff; background: var(--beni); border-radius: 2px; vertical-align: .1em; }
+.hy-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 22px; }
+.hy-form-grid p { margin: 0 0 10px; }
+.hy-form-wide { grid-column: 1 / -1; }
+.hy-form label { display: block; margin-bottom: 4px; font-size: 13px; letter-spacing: .08em; color: var(--sumi-soft); }
+.hy-form input[type="text"], .hy-form input[type="password"], .hy-form textarea {
+  width: 100%; padding: 9px 12px; font: inherit; font-size: 16px; color: var(--sumi);
+  background: var(--label); border: 1px solid var(--line); border-bottom: 1px solid var(--wakakusa); border-radius: 0;
+}
+.hy-form textarea { resize: vertical; line-height: 1.8; }
+.hy-form input:focus, .hy-form textarea:focus { outline: 2px solid var(--usubeni); outline-offset: 0; border-color: var(--toki); }
+.hy-form-check { align-self: end; }
+.hy-form .hy-check { display: inline-flex; align-items: center; gap: 8px; color: var(--sumi); }
+.hy-check input { width: 17px; height: 17px; accent-color: var(--moegi); }
+.hy-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 14px; }
+
+/* ===== 索引（プラグイン） ===== */
+.hy-side { padding: 56px 0 64px; background: linear-gradient(var(--wakaba), rgba(227, 236, 208, .35)); border-top: 1px solid #d6e0c0; }
+.hy-plugins { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 34px 28px; align-items: start; }
+.hy-plugin { position: relative; margin-top: 16px; background: var(--fiber), var(--label); border: 1px solid #ddd2b9; min-width: 0; box-shadow: 0 8px 16px -12px rgba(90, 70, 40, .45); }
+.hy-plugin-title { /* 見出しは索引のつまみ */
+  position: absolute; left: 14px; right: 14px; top: -17px; margin: 0; font-size: 14px; font-weight: 800; letter-spacing: .14em; line-height: 1;
+}
+.hy-plugin-title span { display: inline-block; padding: 7px 16px 8px; background: var(--sakura); border: 1px solid #e6c2ca; border-bottom: 0; border-radius: 6px 6px 0 0; }
+.hy-plugin:nth-child(3n+2) .hy-plugin-title span { background: var(--wakaba); border-color: #cbd9ae; }
+.hy-plugin:nth-child(3n) .hy-plugin-title span { background: #f3e8c8; border-color: #e0d2a6; }
+.hy-plugin-body { padding: 22px 20px 18px; font-size: 15px; line-height: 1.8; overflow-wrap: anywhere; }
+.hy-plugin-desc { font-size: 13px; color: var(--sumi-soft); margin-bottom: 8px; }
+.hy-plugin-desc + .hy-plugin-content, .hy-plugin-content + .hy-plugin-desc { margin-top: 8px; }
+.hy-plugin-content ul, .hy-plugin-content ol { margin: 0; padding: 0; list-style: none; }
+.hy-plugin-content li { padding: 6px 0 6px 1.2em; position: relative; border-bottom: 1px dotted var(--line); }
+.hy-plugin-content li:last-child { border-bottom: 0; }
+.hy-plugin-content li::before { content: ""; position: absolute; left: 1px; top: 1.05em; width: 8px; height: 5px; background: var(--wakakusa); border-radius: 0 100% 0 100%; transform: rotate(-18deg); }
+.hy-plugin-content li li { border-bottom: 0; padding-top: 2px; padding-bottom: 2px; }
+.hy-plugin-content a { color: var(--sumi); text-decoration: none; }
+.hy-plugin-content a:hover { color: var(--beni); text-decoration: underline; }
+.hy-plugin-content img { max-width: 100%; height: auto; }
+.hy-plugin-content input[type="text"], .hy-plugin-content input[type="search"], .hy-plugin-content select {
+  max-width: 100%; padding: 7px 10px; font: inherit; font-size: 15px; color: var(--sumi); background: #fff; border: 1px solid var(--line); border-bottom-color: var(--wakakusa); border-radius: 0;
+}
+.hy-plugin-content select { width: 100%; }
+.hy-plugin-content input[type="submit"], .hy-plugin-content button {
+  margin-top: 8px; padding: 6px 20px; font: inherit; font-size: 14px; letter-spacing: .1em; color: #fff; cursor: pointer;
+  background: var(--moegi); border: 1px solid var(--moegi); border-radius: 999px;
+}
+.hy-plugin-content input[type="submit"]:hover, .hy-plugin-content button:hover { background: var(--matsuba); border-color: var(--matsuba); }
+.hy-plugin-content table { width: 100%; border-collapse: collapse; font-size: 13px; text-align: center; }
+.hy-plugin-content th, .hy-plugin-content td { padding: 4px 0; }
+.hy-plugin-content th { color: var(--moegi); border-bottom: 1px solid var(--line); }
+.hy-plugin-content td a { display: inline-block; min-width: 1.9em; color: var(--sumi); background: var(--sakura); border-radius: 50%; text-decoration: none; }
+.hy-plugin-content td a:hover { color: #fff; background: var(--toki); }
+.hy-plugin-search .hy-plugin-content input[type="text"], .hy-plugin-search .hy-plugin-content input[type="search"] { width: 100%; }
+.hy-side-empty { margin: 0 auto; max-width: 34em; padding: 18px 22px; font-size: 14px; color: var(--sumi-soft); text-align: center; background: var(--label); border: 1px dashed var(--wakakusa); }
+
+/* ===== フッター（若草色のクロス装） ===== */
+.hy-footer {
+  position: relative; padding: 40px 0 34px; text-align: center; color: #34481c;
+  background: var(--cloth), linear-gradient(#a9c47c, #9ab86c);
+  box-shadow: inset 0 10px 0 -4px rgba(255, 255, 255, .0);
+}
+.hy-footer::before { /* 綴じ糸のステッチ */
+  content: ""; position: absolute; left: 0; right: 0; top: 10px; border-top: 2px dashed rgba(252, 249, 241, .7);
+}
+.hy-ads { margin-bottom: 16px; }
+.hy-ads:empty { display: none; }
+.hy-footer-name { display: inline-flex; align-items: center; gap: 10px; margin: 6px 0 10px; font-size: 19px; font-weight: 800; letter-spacing: .14em; }
+.hy-footer-mark { width: 28px; height: 28px; }
+.hy-footer-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 22px; margin: 0 0 14px; padding: 0; list-style: none; font-size: 14px; letter-spacing: .1em; }
+.hy-footer-nav a { color: #2e4116; text-decoration: none; }
+.hy-footer-nav a:hover { color: var(--beni); text-decoration: underline; }
+.hy-copy { margin: 0; font-family: var(--latin); font-size: 14px; letter-spacing: .1em; color: #3c5222; }
+
+.hy-totop {
+  position: fixed; right: 20px; bottom: 20px; z-index: 50; display: grid; place-items: center; width: 52px; height: 52px;
+  font-size: 13px; letter-spacing: .1em; color: var(--beni); text-decoration: none; border-radius: 50%;
+  background: var(--sakura); border: 1px solid var(--usubeni); box-shadow: 0 4px 10px -4px rgba(150, 80, 90, .5);
+}
+.hy-totop:hover { color: #fff; background: var(--toki); }
+
+/* ===== スマートフォン ===== */
+@media (max-width: 900px) {
+  .hy-cover-l { left: -40px; }
+  .hy-cover-r { right: -40px; }
+  .hy-cover-s { display: none; }
+}
+@media (max-width: 700px) {
+  body { font-size: 16px; }
+  .hy-wrap { padding: 0 16px; }
+  .hy-bar { padding: 12px 0; }
+  .hy-gnav { width: 100%; }
+  .hy-gnav ul { justify-content: space-between; }
+  .hy-gnav a { padding: 4px 6px; font-size: 14px; letter-spacing: .06em; }
+  .hy-cover { padding: 14px 0 58px; min-height: 0; }
+  .hy-cover-fl { width: 110px; height: 152px; opacity: .55; }
+  .hy-cover-l { left: -34px; bottom: 6px; }
+  .hy-cover-r { right: -30px; bottom: 6px; }
+  .hy-plate { padding: 26px 22px 22px; }
+  .hy-cover-sub { padding-bottom: 44px; }
+  .hy-sheet { padding: 26px 18px 24px 26px; margin-bottom: 40px; }
+  .hy-sheet::before, .hy-sheet::after { left: 8px; width: 7px; height: 7px; }
+  .hy-sheet-head { grid-template-columns: 1fr 96px; gap: 10px; }
+  .hy-specimen { width: 96px; height: 150px; margin-right: -4px; }
+  .hy-sp svg { height: 132px; }
+  .hy-sp i { font-size: 10.5px; line-height: 1.3; }
+  .hy-tape-1 { width: 30px; height: 10px; }
+  .hy-tape-2 { width: 26px; height: 10px; }
+  .hy-body { font-size: 16px; }
+  .hy-sheet-foot { flex-direction: column; align-items: stretch; }
+  .hy-label { width: auto; margin: 4px 0 0; }
+  .hy-pager { flex-wrap: wrap; }
+  .hy-pager-link { max-width: none; flex-basis: 100%; }
+  .hy-pager-index { order: 3; margin: 0 auto; }
+  .hy-list { padding: 22px 16px; }
+  .hy-list a { grid-template-columns: auto 1fr; gap: 2px 10px; }
+  .hy-list a::before { display: none; }
+  .hy-list-t { grid-column: 1 / -1; }
+  .hy-form { padding: 22px 18px; }
+  .hy-form-grid { grid-template-columns: 1fr; }
+  .hy-totop { width: 44px; height: 44px; font-size: 12px; right: 12px; bottom: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hy-sheet-title a { transition: none; }
+}
+@media print {
+  body, .hy-header, .hy-sheet, .hy-side, .hy-footer { background: #fff; box-shadow: none; }
+  .hy-deckle, .hy-gnav, .hy-totop, .hy-form, .hy-pager, .hy-petals, .hy-side { display: none; }
+}

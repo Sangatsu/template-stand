@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>花の標本帖</title>
+<meta name="description" content="道ばたで見つけた春の花を、一枚ずつ押し花にして綴じています。">
+<link rel="stylesheet" href="../style.css">
+<link rel="alternate" type="application/rss+xml" title="RSS" href="#">
+</head>
+<body id="page-top" class="hy">
+
+<!-- ===== 押し花の型（ページ内で使い回す絵） ===== -->
+<svg class="hy-defs" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- 桜の花びら（先が割れている） -->
+    <path id="hy-petal" d="M0-3C-10-8-13-22-6-30L0-25.5L6-30C13-22 10-8 0-3Z"/>
+    <g id="hy-blossom">
+      <g class="hy-c-petal">
+        <use href="#hy-petal"/><use href="#hy-petal" transform="rotate(72)"/><use href="#hy-petal" transform="rotate(144)"/><use href="#hy-petal" transform="rotate(216)"/><use href="#hy-petal" transform="rotate(288)"/>
+      </g>
+      <g class="hy-c-vein"><path d="M0-6V-20"/><path d="M0-6V-20" transform="rotate(72)"/><path d="M0-6V-20" transform="rotate(144)"/><path d="M0-6V-20" transform="rotate(216)"/><path d="M0-6V-20" transform="rotate(288)"/></g>
+      <circle r="5" class="hy-c-heart"/>
+      <g class="hy-c-stamen"><path d="M0 0L0-11M0 0L7-8M0 0L10 2M0 0L5 9M0 0L-5 9M0 0L-10 2M0 0L-7-8"/></g>
+      <g class="hy-c-anther"><circle cy="-11" r="1.3"/><circle cx="7" cy="-8" r="1.3"/><circle cx="10" cy="2" r="1.3"/><circle cx="5" cy="9" r="1.3"/><circle cx="-5" cy="9" r="1.3"/><circle cx="-10" cy="2" r="1.3"/><circle cx="-7" cy="-8" r="1.3"/></g>
+    </g>
+    <!-- たんぽぽの花 -->
+    <path id="hy-ray" d="M0-5L-2.4-27Q0-30.5 2.4-27Z"/>
+    <path id="hy-ray2" d="M0-3L-2-17Q0-19.5 2-17Z"/>
+    <g id="hy-dandelion">
+      <g class="hy-c-ray">
+        <use href="#hy-ray"/><use href="#hy-ray" transform="rotate(15)"/><use href="#hy-ray" transform="rotate(30)"/><use href="#hy-ray" transform="rotate(45)"/><use href="#hy-ray" transform="rotate(60)"/><use href="#hy-ray" transform="rotate(75)"/><use href="#hy-ray" transform="rotate(90)"/><use href="#hy-ray" transform="rotate(105)"/><use href="#hy-ray" transform="rotate(120)"/><use href="#hy-ray" transform="rotate(135)"/><use href="#hy-ray" transform="rotate(150)"/><use href="#hy-ray" transform="rotate(165)"/><use href="#hy-ray" transform="rotate(180)"/><use href="#hy-ray" transform="rotate(195)"/><use href="#hy-ray" transform="rotate(210)"/><use href="#hy-ray" transform="rotate(225)"/><use href="#hy-ray" transform="rotate(240)"/><use href="#hy-ray" transform="rotate(255)"/><use href="#hy-ray" transform="rotate(270)"/><use href="#hy-ray" transform="rotate(285)"/><use href="#hy-ray" transform="rotate(300)"/><use href="#hy-ray" transform="rotate(315)"/><use href="#hy-ray" transform="rotate(330)"/><use href="#hy-ray" transform="rotate(345)"/>
+      </g>
+      <g class="hy-c-ray hy-c-ray-in">
+        <use href="#hy-ray2" transform="rotate(7)"/><use href="#hy-ray2" transform="rotate(37)"/><use href="#hy-ray2" transform="rotate(67)"/><use href="#hy-ray2" transform="rotate(97)"/><use href="#hy-ray2" transform="rotate(127)"/><use href="#hy-ray2" transform="rotate(157)"/><use href="#hy-ray2" transform="rotate(187)"/><use href="#hy-ray2" transform="rotate(217)"/><use href="#hy-ray2" transform="rotate(247)"/><use href="#hy-ray2" transform="rotate(277)"/><use href="#hy-ray2" transform="rotate(307)"/><use href="#hy-ray2" transform="rotate(337)"/>
+      </g>
+      <circle r="5.5" class="hy-c-disc"/>
+    </g>
+    <!-- すみれの花 -->
+    <g id="hy-violet">
+      <g class="hy-c-violet">
+        <ellipse cx="-7" cy="-14" rx="7.5" ry="14" transform="rotate(-24 -7 -14)"/>
+        <ellipse cx="7" cy="-14" rx="7.5" ry="14" transform="rotate(24 7 -14)"/>
+        <ellipse cx="-13" cy="1" rx="6.5" ry="12" transform="rotate(-72 -13 1)"/>
+        <ellipse cx="13" cy="1" rx="6.5" ry="12" transform="rotate(72 13 1)"/>
+      </g>
+      <path class="hy-c-violet-lip" d="M0 0C-12 6-13 24 0 26C13 24 12 6 0 0Z"/>
+      <path class="hy-c-violet-line" d="M0 5V20M-3 6L-5 17M3 6L5 17"/>
+      <circle r="2.6" class="hy-c-violet-eye"/>
+    </g>
+
+    <!-- 標本：桜 -->
+    <symbol id="hy-sp-sakura" viewBox="0 0 160 220">
+      <path class="hy-c-twig" d="M86 218C84 190 80 160 76 128C73 104 72 80 66 52"/>
+      <path class="hy-c-twig hy-c-twig-thin" d="M77 136C90 124 100 112 108 96M74 96C64 88 56 78 52 70M70 72C78 60 88 50 98 42"/>
+      <path class="hy-c-calyx" d="M108 96L104 82M52 70L54 82M98 42L94 34"/>
+      <use href="#hy-blossom" transform="translate(110 96) scale(.95) rotate(12)"/>
+      <use href="#hy-blossom" transform="translate(50 66) scale(.85) rotate(-20)"/>
+      <use href="#hy-blossom" transform="translate(64 44) scale(.62) rotate(30)"/>
+      <ellipse class="hy-c-bud" cx="99" cy="38" rx="5" ry="8" transform="rotate(30 99 38)"/>
+      <use href="#hy-petal" class="hy-c-loose" transform="translate(118 160) rotate(140) scale(.7)"/>
+      <use href="#hy-petal" class="hy-c-loose" transform="translate(40 178) rotate(-60) scale(.6)"/>
+    </symbol>
+
+    <!-- 標本：たんぽぽ -->
+    <symbol id="hy-sp-tanpopo" viewBox="0 0 160 220">
+      <path class="hy-c-leaf" d="M80 214C66 206 52 196 42 182L52 183L36 168L48 169L32 150L45 154L34 132C50 142 62 160 70 180C74 192 78 204 80 214Z"/>
+      <path class="hy-c-leaf" d="M82 214C96 204 108 192 116 178L106 180L122 164L110 166L126 148L113 152L124 130C108 140 96 158 90 178C86 192 84 204 82 214Z"/>
+      <path class="hy-c-leaf-vein" d="M80 212C68 190 52 162 37 136M82 212C94 190 108 162 121 134"/>
+      <path class="hy-c-stem" d="M81 214C80 170 76 120 82 68"/>
+      <path class="hy-c-stem hy-c-stem-thin" d="M80 200C88 176 100 150 112 132"/>
+      <use href="#hy-dandelion" transform="translate(82 60) scale(1.05)"/>
+      <ellipse class="hy-c-budg" cx="113" cy="126" rx="5" ry="9" transform="rotate(34 113 126)"/>
+      <path class="hy-c-budtip" d="M116 119L119 112M113 118L114 111"/>
+    </symbol>
+
+    <!-- 標本：すみれ -->
+    <symbol id="hy-sp-sumire" viewBox="0 0 160 220">
+      <path class="hy-c-leaf" d="M76 214C66 190 54 168 44 150C40 140 44 132 52 138C62 150 72 180 76 214Z"/>
+      <path class="hy-c-leaf" d="M82 214C88 186 100 160 112 146C120 138 126 146 120 156C108 174 92 196 82 214Z"/>
+      <path class="hy-c-leaf" d="M79 214C76 184 74 160 76 136C78 126 86 128 86 138C86 162 82 190 79 214Z"/>
+      <path class="hy-c-leaf-vein" d="M76 212C66 186 56 162 48 144M82 212C94 186 106 166 118 150M79 212C79 180 80 156 81 134"/>
+      <path class="hy-c-stem" d="M80 214C84 160 92 110 96 76C97 66 102 62 108 64"/>
+      <path class="hy-c-stem hy-c-stem-thin" d="M78 208C70 170 58 136 52 108C50 100 46 96 40 98"/>
+      <use href="#hy-violet" transform="translate(106 62) rotate(14)"/>
+      <use href="#hy-violet" transform="translate(42 98) rotate(-20) scale(.78)"/>
+    </symbol>
+
+    <!-- 小さな花印（ロゴ・区切り） -->
+    <symbol id="hy-mark" viewBox="-32 -32 64 64">
+      <use href="#hy-blossom"/>
+    </symbol>
+  </defs>
+</svg>
+
+<a class="hy-skip" href="#main">本文へ</a>
+
+<!-- ===== ヘッダー（標本帖の表紙） ===== -->
+<header class="hy-header">
+  <div class="hy-wrap">
+    <div class="hy-bar">
+      <a class="hy-logo" href="index.html">
+        <svg class="hy-logo-mark" aria-hidden="true"><use href="#hy-mark"/></svg>
+        <span class="hy-logo-name">花の標本帖</span>
+      </a>
+      <nav class="hy-gnav" aria-label="案内">
+        <ul>
+          <li><a href="index.html">表紙</a></li>
+          <li><a href="archives.html">標本目録</a></li>
+          <li><a href="#hy-side">索引</a></li>
+          <li><a href="#">RSS</a></li>
+        </ul>
+      </nav>
+    </div>
+
+
+    <div class="hy-cover">
+      <svg class="hy-cover-fl hy-cover-l" aria-hidden="true"><use href="#hy-sp-tanpopo"/></svg>
+      <div class="hy-plate">
+        <p class="hy-plate-kicker">HERBARIUM<span>春の部</span></p>
+        <h1 class="hy-plate-title">花の標本帖</h1>
+        <p class="hy-plate-lead">道ばたで見つけた春の花を、一枚ずつ押し花にして綴じています。</p>
+      </div>
+      <svg class="hy-cover-fl hy-cover-r" aria-hidden="true"><use href="#hy-sp-sumire"/></svg>
+      <svg class="hy-cover-fl hy-cover-s" aria-hidden="true"><use href="#hy-sp-sakura"/></svg>
+    </div>
+
+
+  </div>
+  <i class="hy-petals" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i>
+  <!-- 紙の耳（手漉きの縁） -->
+  <svg class="hy-deckle" viewBox="0 0 1200 24" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 0H1200V10L1186 13 1171 9 1158 14 1140 10 1126 15 1110 11 1092 14 1080 9 1062 13 1046 10 1030 15 1012 11 996 13 980 8 962 12 948 10 930 15 914 11 898 14 880 9 866 12 850 10 832 15 816 11 800 14 784 9 768 13 752 10 736 14 718 9 702 13 688 10 670 15 654 11 640 13 622 9 606 12 590 10 574 15 558 11 540 14 526 9 508 13 494 10 476 14 460 9 444 13 428 10 410 15 394 11 380 13 362 9 346 12 330 10 314 15 298 11 280 14 266 9 248 13 234 10 216 14 200 9 184 13 168 10 150 15 136 11 120 13 102 9 88 12 70 10 54 15 38 11 20 14 0 10Z"/>
+  </svg>
+</header>
+
+<!-- ===== パンくず ===== -->
+<nav class="hy-crumb" aria-label="パンくずリスト">
+  <ol class="hy-wrap hy-narrow">
+    <li><a href="index.html">表紙</a></li>
+
+  </ol>
+</nav>
+
+<main id="main" class="hy-main">
+  <div class="hy-wrap hy-narrow">
+
+
+
+
+    <article class="hy-sheet" id="entry-44" data-no="44">
+      <header class="hy-sheet-head">
+        <div class="hy-sheet-headtext">
+          <p class="hy-sheet-no">No.44<span class="hy-new">新採集</span></p>
+          <p class="hy-sheet-class"><span class="hy-k">分類</span><a href="#">バラ科</a></p>
+          <h2 class="hy-sheet-title"><a href="permanent.html">川沿いのソメイヨシノ</a></h2>
+          <p class="hy-sheet-date"><span class="hy-k">採集日</span><time>2026年04月05日（日）</time></p>
+        </div>
+        <div class="hy-specimen" aria-hidden="true">
+          <span class="hy-sp hy-sp-sakura"><svg viewBox="0 0 160 220"><use href="#hy-sp-sakura"/></svg><i>Prunus × yedoensis</i></span>
+          <span class="hy-sp hy-sp-tanpopo"><svg viewBox="0 0 160 220"><use href="#hy-sp-tanpopo"/></svg><i>Taraxacum japonicum</i></span>
+          <span class="hy-sp hy-sp-sumire"><svg viewBox="0 0 160 220"><use href="#hy-sp-sumire"/></svg><i>Viola mandshurica</i></span>
+          <b class="hy-tape hy-tape-1"></b><b class="hy-tape hy-tape-2"></b>
+        </div>
+      </header>
+
+      <div class="hy-body"><p>川沿いの桜並木が満開になりました。風が吹くたびに花びらがふわりと舞って、足もとは薄紅の絨毯。落ちていた小枝をひとつ持ち帰り、<strong>新聞紙にはさんで重しをのせました</strong>。</p>
+<h2>押し花のつくりかた</h2>
+<p>特別な道具はいりません。家にあるもので十分です。</p>
+<ul><li>花は摘んだその日のうちにはさむ</li><li>新聞紙かキッチンペーパーで上下をはさむ</li><li>厚い本を重しにして、二日ごとに紙を替える</li></ul>
+<h3>色を残すこつ</h3>
+<p>桜は水分が多く、時間がかかると茶色くなりがち。はじめの二日は、こまめに紙を替えるのが大切です。</p>
+<table><tr><th>花</th><th>乾くまで</th><th>色の残り</th></tr><tr><td>桜</td><td>約1週間</td><td>やや褪せる</td></tr><tr><td>すみれ</td><td>約5日</td><td>よく残る</td></tr><tr><td>たんぽぽ</td><td>約10日</td><td>黄色が濃くなる</td></tr></table>
+<blockquote>花の命は短いけれど、押し花にすれば一年中、春をひらける。</blockquote>
+<hr>
+<p>一週間後、台紙に貼って標本ラベルを書き添えました。今年の春の一枚目です。</p></div>
+      <p class="hy-more"><a class="hy-btn" href="permanent.html#more">続きをひらく</a></p>
+      
+
+      <footer class="hy-sheet-foot">
+        <div class="hy-sheet-foot-l">
+          <ul class="hy-tags" aria-label="タグ"><li><a href="index.html?tag=x">押し花</a></li><li><a href="index.html?tag=y">春の野草</a></li></ul>
+          <p class="hy-sheet-links">
+            <a href="permanent.html">この標本のURL</a>
+            <a href="permanent.html#comments">観察メモ <b>2</b></a>
+          </p>
+        </div>
+        <div class="hy-label">
+          <p class="hy-label-head"><span>HERBARIUM</span><span>No.44</span></p>
+          <dl>
+            <div><dt>和名</dt><dd>川沿いのソメイヨシノ</dd></div>
+            <div><dt>分類</dt><dd>バラ科</dd></div>
+            <div><dt>採集日</dt><dd>2026.04.05 10:20</dd></div>
+            <div><dt>採集者</dt><dd>さくら</dd></div>
+          </dl>
+        </div>
+      </footer>
+    </article>
+
+    <article class="hy-sheet" id="entry-43" data-no="43">
+      <header class="hy-sheet-head">
+        <div class="hy-sheet-headtext">
+          <p class="hy-sheet-no">No.43</p>
+          <p class="hy-sheet-class"><span class="hy-k">分類</span><a href="#">スミレ科</a></p>
+          <h2 class="hy-sheet-title"><a href="permanent.html">石垣のすみれ</a></h2>
+          <p class="hy-sheet-date"><span class="hy-k">採集日</span><time>2026年03月29日（日）</time></p>
+        </div>
+        <div class="hy-specimen" aria-hidden="true">
+          <span class="hy-sp hy-sp-sakura"><svg viewBox="0 0 160 220"><use href="#hy-sp-sakura"/></svg><i>Prunus × yedoensis</i></span>
+          <span class="hy-sp hy-sp-tanpopo"><svg viewBox="0 0 160 220"><use href="#hy-sp-tanpopo"/></svg><i>Taraxacum japonicum</i></span>
+          <span class="hy-sp hy-sp-sumire"><svg viewBox="0 0 160 220"><use href="#hy-sp-sumire"/></svg><i>Viola mandshurica</i></span>
+          <b class="hy-tape hy-tape-1"></b><b class="hy-tape hy-tape-2"></b>
+        </div>
+      </header>
+
+      <div class="hy-body"><p>石垣のすき間に、濃い紫のすみれが咲いていました。小さな株を傷つけないよう、花をひとつだけ分けてもらいました。</p></div>
+      
+      
+
+      <footer class="hy-sheet-foot">
+        <div class="hy-sheet-foot-l">
+          <ul class="hy-tags" aria-label="タグ"><li><a href="index.html?tag=x">押し花</a></li><li><a href="index.html?tag=y">春の野草</a></li></ul>
+          <p class="hy-sheet-links">
+            <a href="permanent.html">この標本のURL</a>
+            <a href="permanent.html#comments">観察メモ <b>0</b></a>
+          </p>
+        </div>
+        <div class="hy-label">
+          <p class="hy-label-head"><span>HERBARIUM</span><span>No.43</span></p>
+          <dl>
+            <div><dt>和名</dt><dd>石垣のすみれ</dd></div>
+            <div><dt>分類</dt><dd>スミレ科</dd></div>
+            <div><dt>採集日</dt><dd>2026.03.29 14:05</dd></div>
+            <div><dt>採集者</dt><dd>さくら</dd></div>
+          </dl>
+        </div>
+      </footer>
+    </article>
+
+    <article class="hy-sheet" id="entry-42" data-no="42">
+      <header class="hy-sheet-head">
+        <div class="hy-sheet-headtext">
+          <p class="hy-sheet-no">No.42</p>
+          <p class="hy-sheet-class"><span class="hy-k">分類</span><a href="#">キク科</a></p>
+          <h2 class="hy-sheet-title"><a href="permanent.html">あぜ道のたんぽぽ</a></h2>
+          <p class="hy-sheet-date"><span class="hy-k">採集日</span><time>2026年03月21日（土）</time></p>
+        </div>
+        <div class="hy-specimen" aria-hidden="true">
+          <span class="hy-sp hy-sp-sakura"><svg viewBox="0 0 160 220"><use href="#hy-sp-sakura"/></svg><i>Prunus × yedoensis</i></span>
+          <span class="hy-sp hy-sp-tanpopo"><svg viewBox="0 0 160 220"><use href="#hy-sp-tanpopo"/></svg><i>Taraxacum japonicum</i></span>
+          <span class="hy-sp hy-sp-sumire"><svg viewBox="0 0 160 220"><use href="#hy-sp-sumire"/></svg><i>Viola mandshurica</i></span>
+          <b class="hy-tape hy-tape-1"></b><b class="hy-tape hy-tape-2"></b>
+        </div>
+      </header>
+
+      <div class="hy-body"><p>畑のあぜ道で、たんぽぽを見つけました。萼（がく）が反り返っていないので、たぶん在来のカントウタンポポ。綿毛になる前のつぼみも一緒に。</p></div>
+      
+      
+
+      <footer class="hy-sheet-foot">
+        <div class="hy-sheet-foot-l">
+          <ul class="hy-tags" aria-label="タグ"><li><a href="index.html?tag=x">押し花</a></li><li><a href="index.html?tag=y">春の野草</a></li></ul>
+          <p class="hy-sheet-links">
+            <a href="permanent.html">この標本のURL</a>
+            <a href="permanent.html#comments">観察メモ <b>1</b></a>
+          </p>
+        </div>
+        <div class="hy-label">
+          <p class="hy-label-head"><span>HERBARIUM</span><span>No.42</span></p>
+          <dl>
+            <div><dt>和名</dt><dd>あぜ道のたんぽぽ</dd></div>
+            <div><dt>分類</dt><dd>キク科</dd></div>
+            <div><dt>採集日</dt><dd>2026.03.21 09:40</dd></div>
+            <div><dt>採集者</dt><dd>さくら</dd></div>
+          </dl>
+        </div>
+      </footer>
+    </article>
+
+
+    <nav class="hy-pager" aria-label="ページ移動">
+    
+      
+      <a class="hy-pager-index" href="archives.html">目録</a>
+      <a class="hy-pager-link hy-next" href="#"><span class="hy-pager-k">次の頁</span>以前の標本</a>
+    
+    
+    </nav>
+
+
+
+
+
+
+
+
+  </div>
+</main>
+
+<!-- ===== 索引（プラグイン置き場） =====
+     検索・カテゴリ・月別アーカイブなどは、管理画面の
+     「プラグインの設定」から追加すると、ここに並びます。 -->
+<section class="hy-side" id="hy-side" aria-label="ブログ内の索引">
+  <div class="hy-wrap">
+    <h2 class="hy-sec-title"><span>索引</span></h2>
+
+    <div class="hy-plugins">
+    
+      <section class="hy-plugin hy-plugin-search" id="hy-plugin-1">
+        <h3 class="hy-plugin-title" style="text-align:left"><span>検索フォーム</span></h3>
+        <div class="hy-plugin-body">
+          
+          <div class="hy-plugin-content" style="text-align:left"><form onsubmit="alert('見本ページなので送信はできません。FC2上では送信されます。');return false" action="#" method="get"><p class="plugin-search"><input type="text" size="20" name="q" value="" maxlength="200"><br><input type="submit" value=" 検索 "></p></form></div>
+          
+        </div>
+      </section>
+    
+      <section class="hy-plugin hy-plugin-category" id="hy-plugin-2">
+        <h3 class="hy-plugin-title" style="text-align:left"><span>カテゴリ</span></h3>
+        <div class="hy-plugin-body">
+          
+          <div class="hy-plugin-content" style="text-align:left"><ul><li><a href="#">バラ科 (8)</a></li><li><a href="#">キク科 (11)</a></li><li><a href="#">スミレ科 (5)</a></li><li><a href="#">マメ科 (4)</a></li><li><a href="#">未分類 (1)</a></li></ul></div>
+          
+        </div>
+      </section>
+    
+      <section class="hy-plugin hy-plugin-archives" id="hy-plugin-3">
+        <h3 class="hy-plugin-title" style="text-align:left"><span>月別アーカイブ</span></h3>
+        <div class="hy-plugin-body">
+          
+          <div class="hy-plugin-content" style="text-align:left"><ul><li><a href="#">2026/04 (3)</a></li><li><a href="#">2026/03 (6)</a></li><li><a href="#">2026/02 (2)</a></li><li><a href="#">2026/01 (1)</a></li></ul></div>
+          
+        </div>
+      </section>
+    
+    
+    
+    </div>
+
+
+  </div>
+</section>
+
+<!-- ===== フッター（若草色のクロス装） ===== -->
+<footer class="hy-footer">
+  <div class="hy-wrap">
+    <div class="hy-ads"> </div>
+    <p class="hy-footer-name"><svg class="hy-footer-mark" aria-hidden="true"><use href="#hy-mark"/></svg>花の標本帖</p>
+    <ul class="hy-footer-nav">
+      <li><a href="index.html">表紙</a></li>
+      <li><a href="archives.html">標本目録</a></li>
+      <li><a href="#hy-side">索引</a></li>
+      <li><a href="#">RSS</a></li>
+    </ul>
+    <p class="hy-copy"><small>© 2026 花の標本帖</small></p>
+  </div>
+</footer>
+
+<a class="hy-totop" href="#page-top" aria-label="ページの先頭へ">上へ</a>
+</body>
+</html>
