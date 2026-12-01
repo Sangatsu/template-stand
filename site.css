@@ -282,6 +282,7 @@ img { max-width: 100%; height: auto; display: block; }
 .steps li { margin: 4px 0; }
 .steps code, .readme code { font-family: Consolas, "Courier New", monospace; font-size: .9em; background: var(--paper-2); padding: 1px 5px; border-radius: 3px; }
 .small { font-size: 13px; color: var(--muted); }
+.disclaimer { margin: 12px 0 0; padding: 8px 12px; border: 1px dashed var(--line); font-size: 13px; line-height: 1.7; color: var(--muted); }
 
 .readme { background: var(--paper); box-shadow: var(--shadow); padding: clamp(20px, 4vw, 40px); }
 .readme > :first-child { margin-top: 0; }
