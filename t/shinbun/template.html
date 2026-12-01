@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><%blog_name><!--not_index_area--> ｜ <%sub_title><!--/not_index_area--></title>
+<link rel="stylesheet" href="<%css_link>">
+<link rel="alternate" type="application/rss+xml" title="RSS" href="<%url>?xml">
+</head>
+<body id="page-top" class="np">
+
+<div class="np-sheet">
+
+<!-- ===== 欄外（版・号数） ===== -->
+<div class="np-folio">
+  <!--index_area--><span>通巻 <b><%total_num></b> 号</span><!--/index_area-->
+  <!--not_index_area--><span class="np-folio-extra">号外</span><!--/not_index_area-->
+  <span class="np-folio-mid"><%now_year>年 <%now_month>月 発行</span>
+  <span>第三種郵便物認可（たぶん）</span>
+</div>
+
+<!-- ===== 一面上段（題字・耳・きょうの紙面） ===== -->
+<header class="np-head">
+
+  <!-- 題字（右上・縦書き） -->
+  <div class="np-masthead">
+    <h1 class="np-daiji"><a href="<%url>"><%blog_name></a></h1>
+    <p class="np-daiji-sub">発行人<br><b><%author_name></b></p>
+  </div>
+
+  <!-- 耳：天気（飾り）・本紙のごあんない -->
+  <div class="np-ear">
+    <section class="np-weather" aria-label="本日の天気（飾り）">
+      <h2 class="np-ear-title">きょうの天気</h2>
+      <div class="np-weather-row" aria-hidden="true">
+        <svg viewBox="0 0 64 40" class="np-wicon"><circle cx="20" cy="18" r="9" fill="none" stroke="currentColor" stroke-width="3"/><path d="M20 2v4M20 30v4M4 18h4M32 18h4M8.7 6.7l2.8 2.8M28.5 26.5l2.8 2.8M31.3 6.7l-2.8 2.8M11.5 26.5l-2.8 2.8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M34 34h22a7 7 0 0 0-2-13.7 10 10 0 0 0-19 2.2A6 6 0 0 0 34 34z" fill="currentColor"/></svg>
+        <p><b>晴れ</b><small>ときどき 更新</small></p>
+      </div>
+      <dl class="np-weather-data">
+        <div><dt>更新確率</dt><dd>80%</dd></div>
+        <div><dt>読書指数</dt><dd>◎</dd></div>
+      </dl>
+    </section>
+    <section class="np-about">
+      <h2 class="np-ear-title">本紙について</h2>
+      <div class="np-about-body"><%introduction></div>
+    </section>
+  </div>
+
+  <!-- きょうの紙面（最近の記事） -->
+  <nav class="np-index" aria-label="最近の記事">
+    <h2 class="np-index-title"><span>きょうの紙面</span></h2>
+    <ol class="np-index-list">
+      <!--recent--><li><a href="<%recent_link>"><%recent_title></a><span><%recent_month>/<%recent_day></span></li><!--/recent-->
+    </ol>
+  </nav>
+</header>
+
+<!-- ===== 速報テロップ（最近のコメント） ===== -->
+<div class="np-ticker" aria-label="読者の声 速報">
+  <p class="np-ticker-label">速報</p>
+  <div class="np-ticker-view">
+    <p class="np-ticker-track">
+      <span>読者の声、ただいま受付中</span>
+      <!--rcomment--><span><a href="<%rcomment_link>#comment<%rcomment_no>"><b><%rcomment_name></b>さん「<%rcomment_title>」— <%rcomment_etitle></a></span><!--/rcomment-->
+    </p>
+  </div>
+</div>
+
+<!-- ===== 紙面本体 ===== -->
+<div class="np-layout">
+
+<main id="main" class="np-main">
+
+<!--not_edit_area-->
+<!--not_titlelist_area-->
+  <!--category_area--><p class="np-feature"><small>特集</small><%sub_title></p><!--/category_area-->
+  <!--date_area--><p class="np-feature"><small>縮刷版</small><%sub_title></p><!--/date_area-->
+  <!--search_area--><p class="np-feature"><small>記事検索</small>「<%search_word>」の記事</p><!--/search_area-->
+  <!--tag_area--><p class="np-feature"><small>タグ</small><%tag_word></p><!--/tag_area-->
+
+<!--topentry-->
+  <article class="np-article" id="entry-<%topentry_no>">
+
+    <!-- 見出し（右・縦書き） -->
+    <header class="np-headlines">
+      <h2 class="np-headline"><a href="<%topentry_link>"><%topentry_title></a></h2>
+      <p class="np-kicker"><a href="<%topentry_category_link>"><%topentry_category></a></p>
+    </header>
+
+    <div class="np-article-main">
+      <p class="np-dateline">【<%topentry_year>年<%topentry_month>月<%topentry_day>日（<%topentry_wayoubi>）<%topentry_hour>:<%topentry_minute>　記者・<%author_name>】</p>
+
+      <figure class="np-photo">
+        <img src="<%topentry_image_url>" alt="" loading="lazy" onerror="var f=this.parentNode;f.parentNode.removeChild(f)">
+        <figcaption>【写真】<%topentry_title></figcaption>
+      </figure>
+
+      <div class="np-body"><%topentry_body></div>
+      <!--more_link--><p class="np-more"><a href="<%topentry_link>#more">記事の続きを読む ▶</a></p><!--/more_link-->
+      <!--more--><div id="more" class="np-body np-body-more"><%topentry_more></div><!--/more-->
+
+      <footer class="np-article-foot">
+        <!--topentry_tag--><p class="np-tags"><span>関連</span><!--tag_list--><a href="<%url>?tag=<%topentry_tag_list_parsename>"><%topentry_tag_list_name></a><!--/tag_list--></p><!--/topentry_tag-->
+        <p class="np-links">
+          <a href="<%topentry_link>">この記事の個別面</a>
+          <!--allow_comment--><a href="<%topentry_link>#comments">読者の声 <b><%topentry_comment_num></b>件</a><!--/allow_comment-->
+        </p>
+      </footer>
+    </div>
+  </article>
+<!--/topentry-->
+
+  <nav class="np-pager" aria-label="ページ移動">
+  <!--not_permanent_area-->
+    <!--prevpage--><a class="np-turn np-turn-prev" href="<%prevpage_url>"><small>◀ 新しい号</small>前のページ</a><!--/prevpage-->
+    <!--nextpage--><a class="np-turn np-turn-next" href="<%nextpage_url>"><small>過去の号 ▶</small>次のページ</a><!--/nextpage-->
+  <!--/not_permanent_area-->
+  <!--permanent_area-->
+    <!--preventry--><a class="np-turn np-turn-prev" href="<%preventry_url>"><small>◀ 前の記事</small><%preventry_title></a><!--/preventry-->
+    <!--nextentry--><a class="np-turn np-turn-next" href="<%nextentry_url>"><small>次の記事 ▶</small><%nextentry_title></a><!--/nextentry-->
+  <!--/permanent_area-->
+  </nav>
+<!--/not_titlelist_area-->
+
+<!--titlelist_area-->
+  <section class="np-box np-toc">
+    <h2 class="np-box-title">記事索引</h2>
+    <ol class="np-toc-list">
+    <!--titlelist-->
+      <li><a href="<%titlelist_url>"><span class="np-toc-d"><%titlelist_year>.<%titlelist_month>.<%titlelist_day></span><span class="np-toc-t"><%titlelist_title></span><span class="np-toc-c"><%titlelist_category></span></a></li>
+    <!--/titlelist-->
+    </ol>
+  </section>
+<!--/titlelist_area-->
+
+<!--comment_area-->
+  <section class="np-letters" id="comments">
+    <h2 class="np-section-title"><span>読者の声</span><small>投書欄</small></h2>
+    <div class="np-letters-list">
+    <!--comment-->
+      <article class="np-letter" id="comment<%comment_no>">
+        <h3 class="np-letter-title"><%comment_title></h3>
+        <div class="np-letter-body"><%comment_body></div>
+        <p class="np-letter-by"><b><%comment_url+name></b>（<%comment_year>.<%comment_month>.<%comment_day> <%comment_hour>:<%comment_minute>）</p>
+        <!--comment_edit--><p class="np-letter-edit"><a href="<%comment_edit_link>">訂正する</a></p><!--/comment_edit-->
+      </article>
+    <!--/comment-->
+    </div>
+    <p class="np-message" role="status"><%edit_message></p>
+
+    <form action="./" method="post" name="comment_form" id="comment_form" class="np-form">
+      <h3 class="np-form-title">投書用紙 <small>ご意見・ご感想をお寄せください</small></h3>
+      <input type="hidden" name="mode" value="regist">
+      <input type="hidden" name="comment[no]" value="<%pno>">
+      <label>お名前<input type="text" name="comment[name]" autocomplete="name"></label>
+      <label>表題<input type="text" name="comment[title]"></label>
+      <label>メール<input type="text" inputmode="email" name="comment[mail]" autocomplete="email"></label>
+      <label>URL<input type="text" inputmode="url" name="comment[url]" autocomplete="url"></label>
+      <label class="np-wide">本文<textarea name="comment[body]" rows="7" required></textarea></label>
+      <label>パスワード<input type="password" name="comment[pass]" autocomplete="new-password"></label>
+      <!--accept_secret_comment--><label class="np-check"><input type="checkbox" name="comment[himitu]">非公開（編集部のみ閲覧）</label><!--/accept_secret_comment-->
+      <div class="np-wide np-actions"><button type="submit" class="np-btn">投函する</button></div>
+    </form>
+  </section>
+<!--/comment_area-->
+<!--/not_edit_area-->
+
+<!--edit_area-->
+  <section class="np-letters">
+    <h2 class="np-section-title"><span>投書の訂正</span><small>編集</small></h2>
+    <p class="np-message" role="status"><%edit_message></p>
+    <form action="./" method="post" class="np-form" id="comment_edit_form">
+      <input type="hidden" name="mode" value="edit">
+      <input type="hidden" name="mode2" value="edited">
+      <input type="hidden" name="edit[rno]" value="<%eno>">
+      <label>お名前<input type="text" name="edit[name]" value="<%edit_name>"></label>
+      <label>表題<input type="text" name="edit[title]" value="<%edit_title>"></label>
+      <label>メール<input type="text" name="edit[mail]" value="<%edit_mail>"></label>
+      <label>URL<input type="text" name="edit[url]" value="<%edit_url>"></label>
+      <label class="np-wide">本文<textarea name="edit[body]" rows="7"><%edit_body></textarea></label>
+      <label>パスワード<input type="password" name="edit[pass]" autocomplete="current-password"></label>
+      <label class="np-check"><input type="checkbox" name="edit[himitu]">非公開（編集部のみ閲覧）</label>
+      <div class="np-wide np-actions">
+        <button type="submit" class="np-btn">訂正する</button>
+        <button type="submit" name="edit[delete]" value="削除" formnovalidate class="np-btn np-btn-red">取り消す</button>
+      </div>
+    </form>
+  </section>
+<!--/edit_area-->
+</main>
+
+<!-- ===== 左段（案内・縮刷版・検索） ===== -->
+<aside class="np-side" aria-label="ブログ内ナビゲーション">
+
+  <section class="np-box">
+    <h2 class="np-box-title">記事検索</h2>
+    <form class="np-search" action="<%url>" method="get" role="search">
+      <input type="search" name="q" placeholder="キーワード" aria-label="ブログ内検索">
+      <button type="submit">検索</button>
+    </form>
+    <p class="np-home"><a href="<%url>">▶ 最新号（トップ）へ</a></p>
+  </section>
+
+  <section class="np-box">
+    <h2 class="np-box-title">各面のごあんない</h2>
+    <ul class="np-cats">
+      <!--category-->
+      <!--category_sub_begin--><li class="np-sub"><ul><!--/category_sub_begin-->
+      <li><a href="<%category_link>"><%category_name></a><span><%category_count></span></li>
+      <!--category_sub_end--></ul></li><!--/category_sub_end-->
+      <!--/category-->
+    </ul>
+  </section>
+
+  <section class="np-box np-box-arch">
+    <h2 class="np-box-title">縮刷版 <small>月別・記事数</small></h2>
+    <table class="np-market">
+      <tbody>
+        <!--archive--><tr><th><a href="<%archive_link>"><%archive_year>.<%archive_month></a></th><td><%archive_count></td><td class="np-up">▲</td></tr><!--/archive-->
+      </tbody>
+    </table>
+  </section>
+
+</aside>
+</div><!-- /np-layout -->
+
+<!-- ===== 下段（広告欄 = プラグイン） ===== -->
+<!--plugin-->
+<aside class="np-ads-area" aria-label="プラグイン">
+  <!--plugin_first-->
+  <section class="np-ad">
+    <h3 style="text-align:<%plugin_first_talign>"><%plugin_first_title></h3>
+    <!--plugin_first_description--><div style="text-align:<%plugin_first_ialign>"><%plugin_first_description></div><!--/plugin_first_description-->
+    <div style="text-align:<%plugin_first_align>"><%plugin_first_content></div>
+    <!--plugin_first_description2--><div style="text-align:<%plugin_first_ialign>"><%plugin_first_description2></div><!--/plugin_first_description2-->
+  </section>
+  <!--/plugin_first-->
+  <!--plugin_second-->
+  <section class="np-ad">
+    <h3 style="text-align:<%plugin_second_talign>"><%plugin_second_title></h3>
+    <!--plugin_second_description--><div style="text-align:<%plugin_second_ialign>"><%plugin_second_description></div><!--/plugin_second_description-->
+    <div style="text-align:<%plugin_second_align>"><%plugin_second_content></div>
+    <!--plugin_second_description2--><div style="text-align:<%plugin_second_ialign>"><%plugin_second_description2></div><!--/plugin_second_description2-->
+  </section>
+  <!--/plugin_second-->
+  <!--plugin_third-->
+  <section class="np-ad">
+    <h3 style="text-align:<%plugin_third_talign>"><%plugin_third_title></h3>
+    <!--plugin_third_description--><div style="text-align:<%plugin_third_ialign>"><%plugin_third_description></div><!--/plugin_third_description-->
+    <div style="text-align:<%plugin_third_align>"><%plugin_third_content></div>
+    <!--plugin_third_description2--><div style="text-align:<%plugin_third_ialign>"><%plugin_third_description2></div><!--/plugin_third_description2-->
+  </section>
+  <!--/plugin_third-->
+</aside>
+<!--/plugin-->
+
+<footer class="np-footer">
+  <div class="np-ads"><%ad> <%ad2></div>
+  <p class="np-colophon">
+    <span>発行所　<a href="<%url>"><%blog_name></a> 編集局</span>
+    <span>発行人　<%author_name></span>
+    <span><a href="#page-top">▲ 一面へ戻る</a></span>
+  </p>
+  <p class="np-credit">theme: 日刊ブログ新報</p>
+</footer>
+
+</div><!-- /np-sheet -->
+</body>
+</html>

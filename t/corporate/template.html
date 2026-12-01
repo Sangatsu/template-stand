@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><!--not_index_area--><%sub_title> ｜ <!--/not_index_area--><%blog_name></title>
+<meta name="description" content="<%introduction>">
+<link rel="stylesheet" href="<%css_link>">
+<link rel="alternate" type="application/rss+xml" title="RSS" href="<%url>?xml">
+</head>
+<body id="page-top" class="cp">
+
+<a class="cp-skip" href="#main">本文へスキップ</a>
+
+<!-- ===== ユーティリティバー ===== -->
+<div class="cp-util">
+  <div class="cp-wrap cp-util-in">
+    <p class="cp-util-intro"><%introduction></p>
+    <ul class="cp-util-links">
+      <li><a href="<%url>archives.html">記事一覧</a></li>
+      <li><a href="#cp-sitemap">サイトマップ</a></li>
+      <li><a href="<%url>?xml">RSS</a></li>
+    </ul>
+  </div>
+</div>
+
+<!-- ===== ヘッダー ===== -->
+<header class="cp-header">
+  <div class="cp-wrap cp-header-in">
+    <a class="cp-logo" href="<%url>">
+      <span class="cp-logo-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="cp-logo-text"><span class="cp-logo-name"><%blog_name></span><span class="cp-logo-sub">OFFICIAL BLOG</span></span>
+    </a>
+
+    <input type="checkbox" id="cp-menu-toggle" class="cp-menu-toggle" aria-hidden="true">
+    <label for="cp-menu-toggle" class="cp-burger" aria-label="メニュー"><span></span><span></span><span></span></label>
+
+    <nav class="cp-gnav" aria-label="グローバルナビゲーション">
+      <ul>
+        <li><a href="<%url>"><span class="cp-en">HOME</span>ホーム</a></li>
+        <li><a href="<%url>archives.html"><span class="cp-en">NEWS</span>記事一覧</a></li>
+        <li><a href="#cp-category"><span class="cp-en">CATEGORY</span>カテゴリ</a></li>
+        <li><a href="#cp-archive"><span class="cp-en">ARCHIVE</span>アーカイブ</a></li>
+        <li><a href="#cp-about"><span class="cp-en">ABOUT</span>運営者情報</a></li>
+      </ul>
+      <form class="cp-search" action="<%url>" method="get" role="search">
+        <input type="search" name="q" placeholder="サイト内検索" aria-label="サイト内検索">
+        <button type="submit" aria-label="検索"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      </form>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== ページタイトル（ヒーロー） ===== -->
+<section class="cp-hero">
+  <div class="cp-wrap cp-hero-in">
+<!--index_area-->
+    <p class="cp-hero-en">NEWS &amp; TOPICS</p>
+    <h1 class="cp-hero-title">お知らせ・ブログ</h1>
+    <p class="cp-hero-lead"><%introduction></p>
+<!--/index_area-->
+<!--not_index_area-->
+    <!--permanent_area--><p class="cp-hero-en">ARTICLE</p><p class="cp-hero-title">記事詳細</p><!--/permanent_area-->
+    <!--category_area--><p class="cp-hero-en">CATEGORY</p><h1 class="cp-hero-title"><%sub_title></h1><!--/category_area-->
+    <!--date_area--><p class="cp-hero-en">ARCHIVE</p><h1 class="cp-hero-title"><%sub_title></h1><!--/date_area-->
+    <!--search_area--><p class="cp-hero-en">SEARCH</p><h1 class="cp-hero-title">「<%search_word>」の検索結果</h1><!--/search_area-->
+    <!--tag_area--><p class="cp-hero-en">TAG</p><h1 class="cp-hero-title">#<%tag_word></h1><!--/tag_area-->
+    <!--titlelist_area--><p class="cp-hero-en">ALL ARTICLES</p><h1 class="cp-hero-title">記事一覧</h1><!--/titlelist_area-->
+    <!--edit_area--><p class="cp-hero-en">EDIT</p><h1 class="cp-hero-title">コメントの編集</h1><!--/edit_area-->
+<!--/not_index_area-->
+  </div>
+</section>
+
+<!-- ===== パンくず ===== -->
+<nav class="cp-crumb" aria-label="パンくずリスト">
+  <ol class="cp-wrap">
+    <li><a href="<%url>">HOME</a></li>
+<!--index_area--><li aria-current="page">お知らせ・ブログ</li><!--/index_area-->
+<!--not_index_area-->
+    <!--not_titlelist_area--><!--not_permanent_area--><li><a href="<%url>archives.html">記事一覧</a></li><!--/not_permanent_area--><!--/not_titlelist_area-->
+    <!--titlelist_area--><li aria-current="page">記事一覧</li><!--/titlelist_area-->
+    <!--not_titlelist_area--><li aria-current="page"><%sub_title></li><!--/not_titlelist_area-->
+<!--/not_index_area-->
+  </ol>
+</nav>
+
+<main id="main" class="cp-main">
+  <div class="cp-wrap cp-narrow">
+<!--not_edit_area-->
+<!--not_titlelist_area-->
+
+<!--topentry-->
+    <article class="cp-entry" id="entry-<%topentry_no>">
+      <header class="cp-entry-head">
+        <p class="cp-entry-meta">
+          <time class="cp-date"><%topentry_year>.<%topentry_month>.<%topentry_day></time>
+          <a class="cp-label" href="<%topentry_category_link>"><%topentry_category></a>
+          <!--topentry_isnew--><span class="cp-new">NEW</span><!--/topentry_isnew-->
+        </p>
+        <h2 class="cp-entry-title"><a href="<%topentry_link>"><%topentry_title></a></h2>
+        <p class="cp-entry-sub">投稿者：<%author_name>　<%topentry_hour>:<%topentry_minute></p>
+      </header>
+
+      <div class="cp-entry-body"><%topentry_body></div>
+      <!--more_link--><p class="cp-more"><a class="cp-btn-line" href="<%topentry_link>#more">続きを読む<span class="cp-arrow" aria-hidden="true"></span></a></p><!--/more_link-->
+      <!--more--><div id="more" class="cp-entry-body cp-entry-more"><%topentry_more></div><!--/more-->
+
+      <footer class="cp-entry-foot">
+        <!--topentry_tag--><ul class="cp-tags" aria-label="タグ"><!--tag_list--><li><a href="<%url>?tag=<%topentry_tag_list_parsename>">#<%topentry_tag_list_name></a></li><!--/tag_list--></ul><!--/topentry_tag-->
+        <p class="cp-entry-links">
+          <a href="<%topentry_link>">記事のURL</a>
+          <!--allow_comment--><a href="<%topentry_link>#comments">コメント（<%topentry_comment_num>）</a><!--/allow_comment-->
+        </p>
+      </footer>
+    </article>
+<!--/topentry-->
+
+    <nav class="cp-pager" aria-label="ページ移動">
+    <!--not_permanent_area-->
+      <!--prevpage--><a class="cp-pager-link cp-prev" href="<%prevpage_url>"><span class="cp-en">PREV</span>新しい記事</a><!--/prevpage-->
+      <a class="cp-pager-index" href="<%url>archives.html">記事一覧</a>
+      <!--nextpage--><a class="cp-pager-link cp-next" href="<%nextpage_url>"><span class="cp-en">NEXT</span>前の記事</a><!--/nextpage-->
+    <!--/not_permanent_area-->
+    <!--permanent_area-->
+      <!--preventry--><a class="cp-pager-link cp-prev" href="<%preventry_url>"><span class="cp-en">PREV</span><%preventry_title></a><!--/preventry-->
+      <a class="cp-pager-index" href="<%url>archives.html">記事一覧</a>
+      <!--nextentry--><a class="cp-pager-link cp-next" href="<%nextentry_url>"><span class="cp-en">NEXT</span><%nextentry_title></a><!--/nextentry-->
+    <!--/permanent_area-->
+    </nav>
+<!--/not_titlelist_area-->
+
+<!--titlelist_area-->
+    <section class="cp-newslist">
+      <h2 class="cp-sec-title"><span class="cp-en">ALL ARTICLES</span>記事一覧</h2>
+      <ul>
+      <!--titlelist-->
+        <li><a href="<%titlelist_url>"><time class="cp-date"><%titlelist_year>.<%titlelist_month>.<%titlelist_day></time><span class="cp-label"><%titlelist_category></span><span class="cp-newslist-t"><%titlelist_title></span></a></li>
+      <!--/titlelist-->
+      </ul>
+    </section>
+<!--/titlelist_area-->
+
+<!--comment_area-->
+    <section class="cp-comments" id="comments">
+      <h2 class="cp-sec-title"><span class="cp-en">COMMENTS</span>コメント</h2>
+      <div class="cp-comment-list">
+      <!--comment-->
+        <article class="cp-comment" id="comment<%comment_no>">
+          <header class="cp-comment-head">
+            <h3 class="cp-comment-title"><%comment_title></h3>
+            <p class="cp-comment-meta"><%comment_url+name>　<time><%comment_year>.<%comment_month>.<%comment_day> <%comment_hour>:<%comment_minute></time>
+            <!--comment_edit--><a class="cp-comment-edit" href="<%comment_edit_link>">編集</a><!--/comment_edit--></p>
+          </header>
+          <div class="cp-comment-body"><%comment_body></div>
+        </article>
+      <!--/comment-->
+      </div>
+      <p class="cp-message" role="status"><%edit_message></p>
+
+      <form action="./" method="post" name="comment_form" id="comment_form" class="cp-form">
+        <h3 class="cp-form-title">コメントを投稿する</h3>
+        <p class="cp-form-note"><span class="cp-req">必須</span> は入力必須項目です。</p>
+        <input type="hidden" name="mode" value="regist">
+        <input type="hidden" name="comment[no]" value="<%pno>">
+        <dl class="cp-form-table">
+          <dt><label for="cp-f-name">お名前</label></dt>
+          <dd><input type="text" id="cp-f-name" name="comment[name]" autocomplete="name"></dd>
+          <dt><label for="cp-f-title">件名</label></dt>
+          <dd><input type="text" id="cp-f-title" name="comment[title]"></dd>
+          <dt><label for="cp-f-mail">メールアドレス</label></dt>
+          <dd><input type="text" id="cp-f-mail" inputmode="email" name="comment[mail]" autocomplete="email"></dd>
+          <dt><label for="cp-f-url">URL</label></dt>
+          <dd><input type="text" id="cp-f-url" inputmode="url" name="comment[url]" autocomplete="url"></dd>
+          <dt><label for="cp-f-body">本文</label><span class="cp-req">必須</span></dt>
+          <dd><textarea id="cp-f-body" name="comment[body]" rows="7" required></textarea></dd>
+          <dt><label for="cp-f-pass">編集用パスワード</label></dt>
+          <dd><input type="password" id="cp-f-pass" name="comment[pass]" autocomplete="new-password"></dd>
+          <!--accept_secret_comment--><dt>公開設定</dt>
+          <dd><label class="cp-check"><input type="checkbox" name="comment[himitu]">管理者にだけ表示を許可する</label></dd><!--/accept_secret_comment-->
+        </dl>
+        <div class="cp-actions"><button type="submit" class="cp-btn">送信する<span class="cp-arrow" aria-hidden="true"></span></button></div>
+      </form>
+    </section>
+<!--/comment_area-->
+<!--/not_edit_area-->
+
+<!--edit_area-->
+    <section class="cp-comments">
+      <p class="cp-message" role="status"><%edit_message></p>
+      <form action="./" method="post" class="cp-form" id="comment_edit_form">
+        <h2 class="cp-form-title">コメントの編集</h2>
+        <input type="hidden" name="mode" value="edit">
+        <input type="hidden" name="mode2" value="edited">
+        <input type="hidden" name="edit[rno]" value="<%eno>">
+        <dl class="cp-form-table">
+          <dt><label for="cp-e-name">お名前</label></dt>
+          <dd><input type="text" id="cp-e-name" name="edit[name]" value="<%edit_name>"></dd>
+          <dt><label for="cp-e-title">件名</label></dt>
+          <dd><input type="text" id="cp-e-title" name="edit[title]" value="<%edit_title>"></dd>
+          <dt><label for="cp-e-mail">メールアドレス</label></dt>
+          <dd><input type="text" id="cp-e-mail" name="edit[mail]" value="<%edit_mail>"></dd>
+          <dt><label for="cp-e-url">URL</label></dt>
+          <dd><input type="text" id="cp-e-url" name="edit[url]" value="<%edit_url>"></dd>
+          <dt><label for="cp-e-body">本文</label></dt>
+          <dd><textarea id="cp-e-body" name="edit[body]" rows="7"><%edit_body></textarea></dd>
+          <dt><label for="cp-e-pass">パスワード</label></dt>
+          <dd><input type="password" id="cp-e-pass" name="edit[pass]" autocomplete="current-password"></dd>
+          <dt>公開設定</dt>
+          <dd><label class="cp-check"><input type="checkbox" name="edit[himitu]">管理者にだけ表示を許可する</label></dd>
+        </dl>
+        <div class="cp-actions">
+          <button type="submit" class="cp-btn">編集する<span class="cp-arrow" aria-hidden="true"></span></button>
+          <button type="submit" name="edit[delete]" value="削除" formnovalidate class="cp-btn cp-btn-ghost">削除する</button>
+        </div>
+      </form>
+    </section>
+<!--/edit_area-->
+  </div>
+</main>
+
+<!-- ===== 情報エリア（サイドバー相当） ===== -->
+<section class="cp-info" aria-label="ブログ内ナビゲーション">
+  <div class="cp-wrap cp-info-grid">
+
+    <section class="cp-panel cp-panel-recent">
+      <h2 class="cp-sec-title"><span class="cp-en">LATEST</span>最近の記事</h2>
+      <ul class="cp-recent">
+        <!--recent--><li><a href="<%recent_link>"><time class="cp-date"><%recent_year>.<%recent_month>.<%recent_day></time><span><%recent_title></span></a></li><!--/recent-->
+      </ul>
+    </section>
+
+    <section class="cp-panel" id="cp-category">
+      <h2 class="cp-sec-title"><span class="cp-en">CATEGORY</span>カテゴリ</h2>
+      <ul class="cp-cats">
+        <!--category-->
+        <!--category_sub_begin--><li class="cp-sub"><ul><!--/category_sub_begin-->
+        <li><a href="<%category_link>"><%category_name><span class="cp-count"><%category_count></span></a></li>
+        <!--category_sub_end--></ul></li><!--/category_sub_end-->
+        <!--/category-->
+      </ul>
+    </section>
+
+    <section class="cp-panel" id="cp-archive">
+      <h2 class="cp-sec-title"><span class="cp-en">ARCHIVE</span>月別アーカイブ</h2>
+      <ul class="cp-archives">
+        <!--archive--><li><a href="<%archive_link>"><%archive_year>年<%archive_month>月<span class="cp-count"><%archive_count></span></a></li><!--/archive-->
+      </ul>
+    </section>
+
+    <section class="cp-panel cp-panel-cal">
+      <h2 class="cp-sec-title"><span class="cp-en">CALENDAR</span>カレンダー</h2>
+      <div class="cp-cal">
+        <p class="cp-cal-head">
+          <a href="<%prev_month_link>" aria-label="前の月">‹</a>
+          <span><%now_year>.<%now_month></span>
+          <a href="<%next_month_link>" aria-label="次の月">›</a>
+        </p>
+        <table>
+          <thead><tr><th class="cp-sun">日</th><th>月</th><th>火</th><th>水</th><th>木</th><th>金</th><th class="cp-sat">土</th></tr></thead>
+          <tbody>
+          <!--calender--><tr><td class="cp-sun"><%calender_sun></td><td><%calender_mon></td><td><%calender_tue></td><td><%calender_wed></td><td><%calender_thu></td><td><%calender_fri></td><td class="cp-sat"><%calender_sat></td></tr><!--/calender-->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </div>
+
+<!--plugin-->
+  <div class="cp-wrap cp-info-grid cp-plugins">
+  <!--plugin_first-->
+  <section class="cp-panel">
+    <h2 class="cp-sec-title" style="text-align:<%plugin_first_talign>"><%plugin_first_title></h2>
+    <!--plugin_first_description--><div style="text-align:<%plugin_first_ialign>"><%plugin_first_description></div><!--/plugin_first_description-->
+    <div style="text-align:<%plugin_first_align>"><%plugin_first_content></div>
+    <!--plugin_first_description2--><div style="text-align:<%plugin_first_ialign>"><%plugin_first_description2></div><!--/plugin_first_description2-->
+  </section>
+  <!--/plugin_first-->
+  <!--plugin_second-->
+  <section class="cp-panel">
+    <h2 class="cp-sec-title" style="text-align:<%plugin_second_talign>"><%plugin_second_title></h2>
+    <!--plugin_second_description--><div style="text-align:<%plugin_second_ialign>"><%plugin_second_description></div><!--/plugin_second_description-->
+    <div style="text-align:<%plugin_second_align>"><%plugin_second_content></div>
+    <!--plugin_second_description2--><div style="text-align:<%plugin_second_ialign>"><%plugin_second_description2></div><!--/plugin_second_description2-->
+  </section>
+  <!--/plugin_second-->
+  <!--plugin_third-->
+  <section class="cp-panel">
+    <h2 class="cp-sec-title" style="text-align:<%plugin_third_talign>"><%plugin_third_title></h2>
+    <!--plugin_third_description--><div style="text-align:<%plugin_third_ialign>"><%plugin_third_description></div><!--/plugin_third_description-->
+    <div style="text-align:<%plugin_third_align>"><%plugin_third_content></div>
+    <!--plugin_third_description2--><div style="text-align:<%plugin_third_ialign>"><%plugin_third_description2></div><!--/plugin_third_description2-->
+  </section>
+  <!--/plugin_third-->
+  </div>
+<!--/plugin-->
+</section>
+
+<!-- ===== 運営者情報（CTA帯） ===== -->
+<section class="cp-about" id="cp-about">
+  <div class="cp-wrap cp-about-in">
+    <figure class="cp-about-photo">
+      <img src="<%image>" alt="" width="120" height="120" loading="lazy" onerror="this.parentNode.style.display='none'">
+    </figure>
+    <div class="cp-about-text">
+      <p class="cp-en">ABOUT</p>
+      <h2 class="cp-about-title"><%blog_name></h2>
+      <p><%introduction></p>
+      <dl class="cp-about-data">
+        <div><dt>運営者</dt><dd><%author_name></dd></div>
+        <div><dt>公開記事数</dt><dd><b><%total_num></b> 件</dd></div>
+      </dl>
+    </div>
+    <a class="cp-btn cp-btn-white" href="<%url>archives.html">記事一覧を見る<span class="cp-arrow" aria-hidden="true"></span></a>
+  </div>
+</section>
+
+<!-- ===== フッター ===== -->
+<footer class="cp-footer" id="cp-sitemap">
+  <div class="cp-wrap">
+    <div class="cp-ads"><%ad> <%ad2></div>
+    <div class="cp-footer-in">
+      <a class="cp-logo cp-logo-footer" href="<%url>">
+        <span class="cp-logo-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="cp-logo-text"><span class="cp-logo-name"><%blog_name></span><span class="cp-logo-sub">OFFICIAL BLOG</span></span>
+      </a>
+      <ul class="cp-footer-nav">
+        <li><a href="<%url>">ホーム</a></li>
+        <li><a href="<%url>archives.html">記事一覧</a></li>
+        <li><a href="#cp-category">カテゴリ</a></li>
+        <li><a href="#cp-archive">月別アーカイブ</a></li>
+        <li><a href="#cp-about">運営者情報</a></li>
+        <li><a href="<%url>?xml">RSS</a></li>
+      </ul>
+    </div>
+    <p class="cp-copy"><small>© <%now_year> <%blog_name>. All Rights Reserved.</small></p>
+  </div>
+</footer>
+
+<a class="cp-totop" href="#page-top" aria-label="ページの先頭へ"><span aria-hidden="true"></span></a>
+
+<script>
+(function(){
+  // グローバルナビのリンクを押したらスマホメニューを閉じる
+  var t = document.getElementById("cp-menu-toggle");
+  if (!t) return;
+  var links = document.querySelectorAll(".cp-gnav a");
+  for (var i = 0; i < links.length; i++) links[i].addEventListener("click", function(){ t.checked = false; });
+})();
+</script>
+</body>
+</html>

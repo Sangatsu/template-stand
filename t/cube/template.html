@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><!--not_index_area--><%sub_title> ｜ <!--/not_index_area--><%blog_name></title>
+<meta name="description" content="<%introduction>">
+<link rel="stylesheet" href="<%css_link>">
+<link rel="alternate" type="application/rss+xml" title="RSS" href="<%url>?xml">
+</head>
+<body id="page-top" class="cc">
+
+<!-- キューブの図柄（ページ内で使い回す） -->
+<svg class="cc-defs" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="cc-cube" viewBox="0 0 200 200">
+      <rect x="8" y="8" width="184" height="184" rx="26" class="cc-c-body"/>
+      <rect x="22" y="22" width="156" height="156" rx="14" class="cc-c-face"/>
+      <path d="M100 22V58M100 142V178M22 100H58M142 100H178" class="cc-c-groove"/>
+      <path d="M8 66V34A26 26 0 0 1 34 8H66V30H44A14 14 0 0 0 30 44V66Z" class="cc-c-corner"/>
+      <path d="M192 66V34A26 26 0 0 0 166 8H134V30H156A14 14 0 0 1 170 44V66Z" class="cc-c-corner"/>
+      <path d="M8 134V166A26 26 0 0 0 34 192H66V170H44A14 14 0 0 1 30 156V134Z" class="cc-c-corner"/>
+      <path d="M192 134V166A26 26 0 0 1 166 192H134V170H156A14 14 0 0 0 170 156V134Z" class="cc-c-corner"/>
+      <path d="M12 60V36M60 12H36M188 60V36M140 12H164M12 140V164M60 188H36M188 140V164M140 188H164" class="cc-c-stripe"/>
+      <circle cx="100" cy="100" r="44" class="cc-c-ring"/>
+      <circle cx="100" cy="100" r="34" class="cc-c-disc"/>
+      <path d="M100 124C84 112 76 104 76 94C76 86.5 81.5 81 88.5 81C93.5 81 97.5 84 100 88C102.5 84 106.5 81 111.5 81C118.5 81 124 86.5 124 94C124 104 116 112 100 124Z" class="cc-c-heart"/>
+    </symbol>
+    <symbol id="cc-heart" viewBox="0 0 24 24">
+      <path d="M12 21C6 16.5 2.5 13.2 2.5 9.2C2.5 6.1 4.8 3.8 7.8 3.8C9.6 3.8 11.1 4.8 12 6.3C12.9 4.8 14.4 3.8 16.2 3.8C19.2 3.8 21.5 6.1 21.5 9.2C21.5 13.2 18 16.5 12 21Z"/>
+    </symbol>
+  </defs>
+</svg>
+
+<a class="cc-skip" href="#main">本文へ</a>
+
+<!-- ===== ヘッダー（実験室の白いパネル壁） ===== -->
+<header class="cc-header">
+  <div class="cc-wrap">
+    <div class="cc-bar">
+      <a class="cc-logo" href="<%url>">
+        <svg class="cc-logo-cube" aria-hidden="true"><use href="#cc-cube"/></svg>
+        <span class="cc-logo-name"><%blog_name></span>
+      </a>
+      <nav class="cc-gnav" aria-label="メニュー">
+        <ul>
+          <li><a href="<%url>">ホーム</a></li>
+          <li><a href="<%url>archives.html">記事一覧</a></li>
+          <li><a href="#cc-side">案内</a></li>
+          <li><a href="<%url>?xml">RSS</a></li>
+        </ul>
+      </nav>
+    </div>
+
+<!--index_area-->
+    <div class="cc-hero">
+      <div class="cc-hero-text">
+        <p class="cc-kicker"><span class="cc-lamp" aria-hidden="true"></span>TEST CHAMBER LOG</p>
+        <h1 class="cc-hero-title"><%blog_name></h1>
+        <p class="cc-hero-lead"><%introduction></p>
+      </div>
+      <div class="cc-hero-art" aria-hidden="true">
+        <span class="cc-beam"></span>
+        <svg class="cc-hero-cube"><use href="#cc-cube"/></svg>
+        <span class="cc-button-pad"></span>
+      </div>
+    </div>
+<!--/index_area-->
+<!--not_index_area-->
+    <div class="cc-hero cc-hero-sub">
+      <div class="cc-hero-text">
+      <!--permanent_area--><p class="cc-kicker"><span class="cc-lamp" aria-hidden="true"></span>ENTRY</p><p class="cc-hero-pt"><%blog_name></p><!--/permanent_area-->
+      <!--category_area--><p class="cc-kicker"><span class="cc-lamp" aria-hidden="true"></span>CATEGORY</p><h1 class="cc-hero-pt"><%sub_title></h1><!--/category_area-->
+      <!--date_area--><p class="cc-kicker"><span class="cc-lamp" aria-hidden="true"></span>ARCHIVE</p><h1 class="cc-hero-pt"><%sub_title></h1><!--/date_area-->
+      <!--search_area--><p class="cc-kicker"><span class="cc-lamp" aria-hidden="true"></span>SEARCH</p><h1 class="cc-hero-pt">「<%search_word>」の検索結果</h1><!--/search_area-->
+      <!--tag_area--><p class="cc-kicker"><span class="cc-lamp" aria-hidden="true"></span>TAG</p><h1 class="cc-hero-pt">#<%tag_word></h1><!--/tag_area-->
+      <!--titlelist_area--><p class="cc-kicker"><span class="cc-lamp" aria-hidden="true"></span>INDEX</p><h1 class="cc-hero-pt">記事一覧</h1><!--/titlelist_area-->
+      <!--edit_area--><p class="cc-kicker"><span class="cc-lamp" aria-hidden="true"></span>COMMENT</p><h1 class="cc-hero-pt">コメントの編集</h1><!--/edit_area-->
+      </div>
+    </div>
+<!--/not_index_area-->
+  </div>
+  <div class="cc-hazard" aria-hidden="true"></div>
+</header>
+
+<!-- ===== パンくず ===== -->
+<nav class="cc-crumb" aria-label="パンくずリスト">
+  <ol class="cc-wrap cc-narrow">
+    <li><a href="<%url>">ホーム</a></li>
+<!--not_index_area-->
+    <!--not_titlelist_area--><!--not_permanent_area--><li><a href="<%url>archives.html">記事一覧</a></li><!--/not_permanent_area--><!--/not_titlelist_area-->
+    <!--titlelist_area--><li aria-current="page">記事一覧</li><!--/titlelist_area-->
+    <!--not_titlelist_area--><li aria-current="page"><%sub_title></li><!--/not_titlelist_area-->
+<!--/not_index_area-->
+  </ol>
+</nav>
+
+<main id="main" class="cc-main">
+  <div class="cc-wrap cc-narrow">
+<!--not_edit_area-->
+<!--not_titlelist_area-->
+
+<!--topentry-->
+    <article class="cc-entry" id="entry-<%topentry_no>">
+      <span class="cc-corner cc-corner-tl" aria-hidden="true"></span><span class="cc-corner cc-corner-tr" aria-hidden="true"></span><span class="cc-corner cc-corner-bl" aria-hidden="true"></span><span class="cc-corner cc-corner-br" aria-hidden="true"></span>
+      <header class="cc-entry-head">
+        <p class="cc-date" aria-label="<%topentry_year>年<%topentry_month>月<%topentry_day>日">
+          <span class="cc-date-y"><%topentry_year></span>
+          <span class="cc-date-md"><%topentry_month>.<%topentry_day></span>
+        </p>
+        <div class="cc-entry-headtext">
+          <p class="cc-entry-meta">
+            <a class="cc-label" href="<%topentry_category_link>"><%topentry_category></a>
+            <!--topentry_isnew--><span class="cc-new">NEW</span><!--/topentry_isnew-->
+          </p>
+          <h2 class="cc-entry-title"><a href="<%topentry_link>"><%topentry_title></a></h2>
+          <p class="cc-entry-sub"><%author_name>　<%topentry_hour>:<%topentry_minute></p>
+        </div>
+      </header>
+
+      <div class="cc-entry-body"><%topentry_body></div>
+      <!--more_link--><p class="cc-more"><a class="cc-btn" href="<%topentry_link>#more">続きを読む</a></p><!--/more_link-->
+      <!--more--><div id="more" class="cc-entry-body cc-entry-more"><%topentry_more></div><!--/more-->
+
+      <footer class="cc-entry-foot">
+        <!--topentry_tag--><ul class="cc-tags" aria-label="タグ"><!--tag_list--><li><a href="<%url>?tag=<%topentry_tag_list_parsename>"><%topentry_tag_list_name></a></li><!--/tag_list--></ul><!--/topentry_tag-->
+        <p class="cc-entry-links">
+          <a href="<%topentry_link>">この記事のURL</a>
+          <!--allow_comment--><a href="<%topentry_link>#comments">コメント <b><%topentry_comment_num></b></a><!--/allow_comment-->
+        </p>
+      </footer>
+    </article>
+<!--/topentry-->
+
+    <nav class="cc-pager" aria-label="ページ移動">
+    <!--not_permanent_area-->
+      <!--prevpage--><a class="cc-pager-link cc-prev" href="<%prevpage_url>"><span class="cc-pager-k">PREV</span>新しい記事</a><!--/prevpage-->
+      <a class="cc-pager-index" href="<%url>archives.html">一覧</a>
+      <!--nextpage--><a class="cc-pager-link cc-next" href="<%nextpage_url>"><span class="cc-pager-k">NEXT</span>以前の記事</a><!--/nextpage-->
+    <!--/not_permanent_area-->
+    <!--permanent_area-->
+      <!--preventry--><a class="cc-pager-link cc-prev" href="<%preventry_url>"><span class="cc-pager-k">PREV</span><%preventry_title></a><!--/preventry-->
+      <a class="cc-pager-index" href="<%url>archives.html">一覧</a>
+      <!--nextentry--><a class="cc-pager-link cc-next" href="<%nextentry_url>"><span class="cc-pager-k">NEXT</span><%nextentry_title></a><!--/nextentry-->
+    <!--/permanent_area-->
+    </nav>
+<!--/not_titlelist_area-->
+
+<!--titlelist_area-->
+    <section class="cc-list">
+      <h2 class="cc-sec-title"><svg aria-hidden="true"><use href="#cc-heart"/></svg>記事一覧</h2>
+      <ul>
+      <!--titlelist-->
+        <li><a href="<%titlelist_url>"><time><%titlelist_year>.<%titlelist_month>.<%titlelist_day></time><span class="cc-label"><%titlelist_category></span><span class="cc-list-t"><%titlelist_title></span></a></li>
+      <!--/titlelist-->
+      </ul>
+    </section>
+<!--/titlelist_area-->
+
+<!--comment_area-->
+    <section class="cc-comments" id="comments">
+      <h2 class="cc-sec-title"><svg aria-hidden="true"><use href="#cc-heart"/></svg>コメント</h2>
+      <div class="cc-comment-list">
+      <!--comment-->
+        <article class="cc-comment" id="comment<%comment_no>">
+          <header class="cc-comment-head">
+            <h3 class="cc-comment-title"><%comment_title></h3>
+            <p class="cc-comment-meta"><span class="cc-comment-name"><%comment_url+name></span>　<time><%comment_year>.<%comment_month>.<%comment_day> <%comment_hour>:<%comment_minute></time>
+            <!--comment_edit--><a class="cc-comment-edit" href="<%comment_edit_link>">編集</a><!--/comment_edit--></p>
+          </header>
+          <div class="cc-comment-body"><%comment_body></div>
+        </article>
+      <!--/comment-->
+      </div>
+      <p class="cc-message" role="status"><%edit_message></p>
+
+      <form action="./" method="post" name="comment_form" id="comment_form" class="cc-form">
+        <h3 class="cc-form-title">コメントを書く</h3>
+        <p class="cc-form-note"><span class="cc-req">必須</span> の項目はご記入ください。</p>
+        <input type="hidden" name="mode" value="regist">
+        <input type="hidden" name="comment[no]" value="<%pno>">
+        <div class="cc-form-grid">
+          <p><label for="cc-f-name">お名前</label><input type="text" id="cc-f-name" name="comment[name]" autocomplete="name"></p>
+          <p><label for="cc-f-title">題名</label><input type="text" id="cc-f-title" name="comment[title]"></p>
+          <p><label for="cc-f-mail">メールアドレス</label><input type="text" id="cc-f-mail" inputmode="email" name="comment[mail]" autocomplete="email"></p>
+          <p><label for="cc-f-url">URL</label><input type="text" id="cc-f-url" inputmode="url" name="comment[url]" autocomplete="url"></p>
+          <p class="cc-form-wide"><label for="cc-f-body">本文 <span class="cc-req">必須</span></label><textarea id="cc-f-body" name="comment[body]" rows="7" required></textarea></p>
+          <p><label for="cc-f-pass">編集用パスワード</label><input type="password" id="cc-f-pass" name="comment[pass]" autocomplete="new-password"></p>
+          <!--accept_secret_comment--><p class="cc-form-check"><label class="cc-check"><input type="checkbox" name="comment[himitu]">管理者にだけ表示を許可する</label></p><!--/accept_secret_comment-->
+        </div>
+        <div class="cc-actions"><button type="submit" class="cc-btn cc-btn-fill">送信する</button></div>
+      </form>
+    </section>
+<!--/comment_area-->
+<!--/not_edit_area-->
+
+<!--edit_area-->
+    <section class="cc-comments">
+      <p class="cc-message" role="status"><%edit_message></p>
+      <form action="./" method="post" class="cc-form" id="comment_edit_form">
+        <h2 class="cc-form-title">コメントの編集</h2>
+        <input type="hidden" name="mode" value="edit">
+        <input type="hidden" name="mode2" value="edited">
+        <input type="hidden" name="edit[rno]" value="<%eno>">
+        <div class="cc-form-grid">
+          <p><label for="cc-e-name">お名前</label><input type="text" id="cc-e-name" name="edit[name]" value="<%edit_name>"></p>
+          <p><label for="cc-e-title">題名</label><input type="text" id="cc-e-title" name="edit[title]" value="<%edit_title>"></p>
+          <p><label for="cc-e-mail">メールアドレス</label><input type="text" id="cc-e-mail" name="edit[mail]" value="<%edit_mail>"></p>
+          <p><label for="cc-e-url">URL</label><input type="text" id="cc-e-url" name="edit[url]" value="<%edit_url>"></p>
+          <p class="cc-form-wide"><label for="cc-e-body">本文</label><textarea id="cc-e-body" name="edit[body]" rows="7"><%edit_body></textarea></p>
+          <p><label for="cc-e-pass">パスワード</label><input type="password" id="cc-e-pass" name="edit[pass]" autocomplete="current-password"></p>
+          <p class="cc-form-check"><label class="cc-check"><input type="checkbox" name="edit[himitu]">管理者にだけ表示を許可する</label></p>
+        </div>
+        <div class="cc-actions">
+          <button type="submit" class="cc-btn cc-btn-fill">編集する</button>
+          <button type="submit" name="edit[delete]" value="削除" formnovalidate class="cc-btn">削除する</button>
+        </div>
+      </form>
+    </section>
+<!--/edit_area-->
+  </div>
+</main>
+
+<!-- ===== 案内（プラグイン置き場） =====
+     検索・カテゴリ・月別アーカイブなどは、管理画面の
+     「プラグインの設定」から追加すると、ここに並びます。 -->
+<section class="cc-side" id="cc-side" aria-label="ブログ内の案内">
+  <div class="cc-wrap">
+    <h2 class="cc-side-title"><svg aria-hidden="true"><use href="#cc-cube"/></svg>案内</h2>
+<!--plugin-->
+    <div class="cc-plugins">
+    <!--plugin_first-->
+      <section class="cc-plugin cc-plugin-<%plugin_first_tag>" id="cc-plugin-<%plugin_first_no>">
+        <h3 class="cc-plugin-title" style="text-align:<%plugin_first_talign>"><span><%plugin_first_title></span></h3>
+        <div class="cc-plugin-body">
+          <!--plugin_first_description--><div class="cc-plugin-desc" style="text-align:<%plugin_first_ialign>"><%plugin_first_description></div><!--/plugin_first_description-->
+          <div class="cc-plugin-content" style="text-align:<%plugin_first_align>"><%plugin_first_content></div>
+          <!--plugin_first_description2--><div class="cc-plugin-desc" style="text-align:<%plugin_first_ialign>"><%plugin_first_description2></div><!--/plugin_first_description2-->
+        </div>
+      </section>
+    <!--/plugin_first-->
+    <!--plugin_second-->
+      <section class="cc-plugin cc-plugin-<%plugin_second_tag>" id="cc-plugin-<%plugin_second_no>">
+        <h3 class="cc-plugin-title" style="text-align:<%plugin_second_talign>"><span><%plugin_second_title></span></h3>
+        <div class="cc-plugin-body">
+          <!--plugin_second_description--><div class="cc-plugin-desc" style="text-align:<%plugin_second_ialign>"><%plugin_second_description></div><!--/plugin_second_description-->
+          <div class="cc-plugin-content" style="text-align:<%plugin_second_align>"><%plugin_second_content></div>
+          <!--plugin_second_description2--><div class="cc-plugin-desc" style="text-align:<%plugin_second_ialign>"><%plugin_second_description2></div><!--/plugin_second_description2-->
+        </div>
+      </section>
+    <!--/plugin_second-->
+    <!--plugin_third-->
+      <section class="cc-plugin cc-plugin-<%plugin_third_tag>" id="cc-plugin-<%plugin_third_no>">
+        <h3 class="cc-plugin-title" style="text-align:<%plugin_third_talign>"><span><%plugin_third_title></span></h3>
+        <div class="cc-plugin-body">
+          <!--plugin_third_description--><div class="cc-plugin-desc" style="text-align:<%plugin_third_ialign>"><%plugin_third_description></div><!--/plugin_third_description-->
+          <div class="cc-plugin-content" style="text-align:<%plugin_third_align>"><%plugin_third_content></div>
+          <!--plugin_third_description2--><div class="cc-plugin-desc" style="text-align:<%plugin_third_ialign>"><%plugin_third_description2></div><!--/plugin_third_description2-->
+        </div>
+      </section>
+    <!--/plugin_third-->
+    </div>
+<!--/plugin-->
+<!--not_plugin-->
+    <p class="cc-side-empty">管理画面の「プラグインの設定」から、検索・カテゴリ・月別アーカイブなどを追加できます。</p>
+<!--/not_plugin-->
+  </div>
+</section>
+
+<!-- ===== フッター（実験室の暗い床パネル） ===== -->
+<footer class="cc-footer">
+  <div class="cc-wrap">
+    <div class="cc-ads"><%ad> <%ad2></div>
+    <p class="cc-footer-name"><svg aria-hidden="true"><use href="#cc-heart"/></svg><%blog_name></p>
+    <ul class="cc-footer-nav">
+      <li><a href="<%url>">ホーム</a></li>
+      <li><a href="<%url>archives.html">記事一覧</a></li>
+      <li><a href="#cc-side">案内</a></li>
+      <li><a href="<%url>?xml">RSS</a></li>
+    </ul>
+    <p class="cc-copy"><small>© <%now_year> <%blog_name></small></p>
+  </div>
+</footer>
+
+<a class="cc-totop" href="#page-top" aria-label="ページの先頭へ"><svg aria-hidden="true"><use href="#cc-cube"/></svg></a>
+</body>
+</html>

@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><!--not_index_area--><%sub_title> ｜ <!--/not_index_area--><%blog_name></title>
+<meta name="description" content="<%introduction>">
+<link rel="stylesheet" href="<%css_link>">
+<link rel="alternate" type="application/rss+xml" title="RSS" href="<%url>?xml">
+</head>
+<body id="page-top" class="wa">
+
+<a class="wa-skip" href="#main">本文へ</a>
+
+<!-- ===== 上部の細帯（市松） ===== -->
+<div class="wa-topband" aria-hidden="true"></div>
+
+<!-- ===== ヘッダー ===== -->
+<header class="wa-header">
+  <div class="wa-wrap wa-header-in">
+    <a class="wa-logo" href="<%url>">
+      <svg class="wa-mon" viewBox="-20 -20 40 40" aria-hidden="true">
+        <circle r="19" class="wa-mon-ring"/>
+        <g class="wa-mon-flower">
+          <path d="M0-3C-6-8-6-15-2.5-17.5L0-14.5 2.5-17.5C6-15 6-8 0-3Z"/>
+          <path transform="rotate(72)" d="M0-3C-6-8-6-15-2.5-17.5L0-14.5 2.5-17.5C6-15 6-8 0-3Z"/>
+          <path transform="rotate(144)" d="M0-3C-6-8-6-15-2.5-17.5L0-14.5 2.5-17.5C6-15 6-8 0-3Z"/>
+          <path transform="rotate(216)" d="M0-3C-6-8-6-15-2.5-17.5L0-14.5 2.5-17.5C6-15 6-8 0-3Z"/>
+          <path transform="rotate(288)" d="M0-3C-6-8-6-15-2.5-17.5L0-14.5 2.5-17.5C6-15 6-8 0-3Z"/>
+        </g>
+        <circle r="2.6" class="wa-mon-center"/>
+      </svg>
+      <span class="wa-logo-name"><%blog_name></span>
+    </a>
+
+    <input type="checkbox" id="wa-menu-toggle" class="wa-menu-toggle" aria-hidden="true">
+    <label for="wa-menu-toggle" class="wa-burger" aria-label="目次を開く"><span></span><span></span><span></span></label>
+
+    <nav class="wa-gnav" aria-label="目次">
+      <ul>
+        <li><a href="<%url>">表紙</a></li>
+        <li><a href="<%url>archives.html">記事一覧</a></li>
+        <li><a href="#wa-category">分類</a></li>
+        <li><a href="#wa-archive">暦</a></li>
+        <li><a href="#wa-about">筆者</a></li>
+      </ul>
+      <form class="wa-search" action="<%url>" method="get" role="search">
+        <input type="search" name="q" placeholder="記事を探す" aria-label="記事を探す">
+        <button type="submit">検索</button>
+      </form>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== 見出し（ヒーロー） ===== -->
+<section class="wa-hero">
+  <div class="wa-hero-sky" aria-hidden="true">
+    <span class="wa-sun"></span>
+    <svg class="wa-fuji" viewBox="0 0 600 200" preserveAspectRatio="xMidYMax meet">
+      <path class="wa-fuji-body" d="M0 200 L230 38 Q245 28 262 30 L300 34 L338 30 Q355 28 370 38 L600 200Z"/>
+      <path class="wa-fuji-snow" d="M230 38 Q245 28 262 30 L300 34 L338 30 Q355 28 370 38 L398 58 L372 70 L352 58 L330 76 L306 60 L284 78 L262 60 L242 72 L210 54Z"/>
+    </svg>
+    <i class="wa-petal"></i><i class="wa-petal"></i><i class="wa-petal"></i><i class="wa-petal"></i><i class="wa-petal"></i><i class="wa-petal"></i><i class="wa-petal"></i>
+  </div>
+  <div class="wa-wrap wa-hero-in">
+<!--index_area-->
+    <h1 class="wa-hero-title"><%blog_name></h1>
+    <p class="wa-hero-lead"><%introduction></p>
+<!--/index_area-->
+<!--not_index_area-->
+    <div class="wa-hero-page">
+    <!--permanent_area--><p class="wa-hero-kicker">記事</p><p class="wa-hero-pt">本日の一筆</p><!--/permanent_area-->
+    <!--category_area--><p class="wa-hero-kicker">分類</p><h1 class="wa-hero-pt"><%sub_title></h1><!--/category_area-->
+    <!--date_area--><p class="wa-hero-kicker">暦</p><h1 class="wa-hero-pt"><%sub_title></h1><!--/date_area-->
+    <!--search_area--><p class="wa-hero-kicker">検索</p><h1 class="wa-hero-pt">「<%search_word>」</h1><!--/search_area-->
+    <!--tag_area--><p class="wa-hero-kicker">札</p><h1 class="wa-hero-pt">#<%tag_word></h1><!--/tag_area-->
+    <!--titlelist_area--><p class="wa-hero-kicker">目録</p><h1 class="wa-hero-pt">記事一覧</h1><!--/titlelist_area-->
+    <!--edit_area--><p class="wa-hero-kicker">御意見</p><h1 class="wa-hero-pt">コメントの編集</h1><!--/edit_area-->
+    </div>
+<!--/not_index_area-->
+  </div>
+  <div class="wa-wave" aria-hidden="true"></div>
+</section>
+
+<!-- ===== 道しるべ（パンくず） ===== -->
+<nav class="wa-crumb" aria-label="パンくずリスト">
+  <ol class="wa-wrap">
+    <li><a href="<%url>">表紙</a></li>
+<!--not_index_area-->
+    <!--not_titlelist_area--><!--not_permanent_area--><li><a href="<%url>archives.html">記事一覧</a></li><!--/not_permanent_area--><!--/not_titlelist_area-->
+    <!--titlelist_area--><li aria-current="page">記事一覧</li><!--/titlelist_area-->
+    <!--not_titlelist_area--><li aria-current="page"><%sub_title></li><!--/not_titlelist_area-->
+<!--/not_index_area-->
+  </ol>
+</nav>
+
+<main id="main" class="wa-main">
+  <div class="wa-wrap wa-narrow">
+<!--not_edit_area-->
+<!--not_titlelist_area-->
+
+<!--topentry-->
+    <article class="wa-entry" id="entry-<%topentry_no>">
+      <header class="wa-entry-head">
+        <p class="wa-stamp" aria-label="<%topentry_year>年<%topentry_month>月<%topentry_day>日">
+          <span class="wa-stamp-y"><%topentry_year></span>
+          <span class="wa-stamp-md"><b><%topentry_month></b>月<b><%topentry_day></b>日</span>
+        </p>
+        <div class="wa-entry-headtext">
+          <p class="wa-entry-meta">
+            <a class="wa-label" href="<%topentry_category_link>"><%topentry_category></a>
+            <!--topentry_isnew--><span class="wa-new">新着</span><!--/topentry_isnew-->
+          </p>
+          <h2 class="wa-entry-title"><a href="<%topentry_link>"><%topentry_title></a></h2>
+          <p class="wa-entry-sub">筆：<%author_name>　<%topentry_hour>時<%topentry_minute>分</p>
+        </div>
+      </header>
+
+      <div class="wa-entry-body"><%topentry_body></div>
+      <!--more_link--><p class="wa-more"><a class="wa-btn" href="<%topentry_link>#more">続きを読む</a></p><!--/more_link-->
+      <!--more--><div id="more" class="wa-entry-body wa-entry-more"><%topentry_more></div><!--/more-->
+
+      <footer class="wa-entry-foot">
+        <!--topentry_tag--><ul class="wa-tags" aria-label="タグ"><!--tag_list--><li><a href="<%url>?tag=<%topentry_tag_list_parsename>"><%topentry_tag_list_name></a></li><!--/tag_list--></ul><!--/topentry_tag-->
+        <p class="wa-entry-links">
+          <a href="<%topentry_link>">この記事の場所</a>
+          <!--allow_comment--><a href="<%topentry_link>#comments">コメント <b><%topentry_comment_num></b> 件</a><!--/allow_comment-->
+        </p>
+      </footer>
+    </article>
+<!--/topentry-->
+
+    <nav class="wa-pager" aria-label="ページ移動">
+    <!--not_permanent_area-->
+      <!--prevpage--><a class="wa-pager-link wa-prev" href="<%prevpage_url>"><span class="wa-pager-k">前へ</span>新しい記事</a><!--/prevpage-->
+      <a class="wa-pager-index" href="<%url>archives.html">目録</a>
+      <!--nextpage--><a class="wa-pager-link wa-next" href="<%nextpage_url>"><span class="wa-pager-k">次へ</span>以前の記事</a><!--/nextpage-->
+    <!--/not_permanent_area-->
+    <!--permanent_area-->
+      <!--preventry--><a class="wa-pager-link wa-prev" href="<%preventry_url>"><span class="wa-pager-k">前へ</span><%preventry_title></a><!--/preventry-->
+      <a class="wa-pager-index" href="<%url>archives.html">目録</a>
+      <!--nextentry--><a class="wa-pager-link wa-next" href="<%nextentry_url>"><span class="wa-pager-k">次へ</span><%nextentry_title></a><!--/nextentry-->
+    <!--/permanent_area-->
+    </nav>
+<!--/not_titlelist_area-->
+
+<!--titlelist_area-->
+    <section class="wa-list">
+      <h2 class="wa-sec-title"><span>記事一覧</span></h2>
+      <ul>
+      <!--titlelist-->
+        <li><a href="<%titlelist_url>"><time><%titlelist_year>.<%titlelist_month>.<%titlelist_day></time><span class="wa-label"><%titlelist_category></span><span class="wa-list-t"><%titlelist_title></span></a></li>
+      <!--/titlelist-->
+      </ul>
+    </section>
+<!--/titlelist_area-->
+
+<!--comment_area-->
+    <section class="wa-comments" id="comments">
+      <h2 class="wa-sec-title"><span>コメント</span></h2>
+      <div class="wa-comment-list">
+      <!--comment-->
+        <article class="wa-comment" id="comment<%comment_no>">
+          <header class="wa-comment-head">
+            <h3 class="wa-comment-title"><%comment_title></h3>
+            <p class="wa-comment-meta"><span class="wa-comment-name"><%comment_url+name></span>　<time><%comment_year>.<%comment_month>.<%comment_day> <%comment_hour>:<%comment_minute></time>
+            <!--comment_edit--><a class="wa-comment-edit" href="<%comment_edit_link>">編集</a><!--/comment_edit--></p>
+          </header>
+          <div class="wa-comment-body"><%comment_body></div>
+        </article>
+      <!--/comment-->
+      </div>
+      <p class="wa-message" role="status"><%edit_message></p>
+
+      <form action="./" method="post" name="comment_form" id="comment_form" class="wa-form">
+        <h3 class="wa-form-title">一筆どうぞ</h3>
+        <p class="wa-form-note"><span class="wa-req">必須</span> の項目はご記入ください。</p>
+        <input type="hidden" name="mode" value="regist">
+        <input type="hidden" name="comment[no]" value="<%pno>">
+        <div class="wa-form-grid">
+          <p><label for="wa-f-name">お名前</label><input type="text" id="wa-f-name" name="comment[name]" autocomplete="name"></p>
+          <p><label for="wa-f-title">題名</label><input type="text" id="wa-f-title" name="comment[title]"></p>
+          <p><label for="wa-f-mail">メールアドレス</label><input type="text" id="wa-f-mail" inputmode="email" name="comment[mail]" autocomplete="email"></p>
+          <p><label for="wa-f-url">URL</label><input type="text" id="wa-f-url" inputmode="url" name="comment[url]" autocomplete="url"></p>
+          <p class="wa-form-wide"><label for="wa-f-body">本文 <span class="wa-req">必須</span></label><textarea id="wa-f-body" name="comment[body]" rows="7" required></textarea></p>
+          <p><label for="wa-f-pass">編集用パスワード</label><input type="password" id="wa-f-pass" name="comment[pass]" autocomplete="new-password"></p>
+          <!--accept_secret_comment--><p class="wa-form-check"><label class="wa-check"><input type="checkbox" name="comment[himitu]">管理者にだけ表示を許可する</label></p><!--/accept_secret_comment-->
+        </div>
+        <div class="wa-actions"><button type="submit" class="wa-btn wa-btn-fill">送信する</button></div>
+      </form>
+    </section>
+<!--/comment_area-->
+<!--/not_edit_area-->
+
+<!--edit_area-->
+    <section class="wa-comments">
+      <p class="wa-message" role="status"><%edit_message></p>
+      <form action="./" method="post" class="wa-form" id="comment_edit_form">
+        <h2 class="wa-form-title">コメントの編集</h2>
+        <input type="hidden" name="mode" value="edit">
+        <input type="hidden" name="mode2" value="edited">
+        <input type="hidden" name="edit[rno]" value="<%eno>">
+        <div class="wa-form-grid">
+          <p><label for="wa-e-name">お名前</label><input type="text" id="wa-e-name" name="edit[name]" value="<%edit_name>"></p>
+          <p><label for="wa-e-title">題名</label><input type="text" id="wa-e-title" name="edit[title]" value="<%edit_title>"></p>
+          <p><label for="wa-e-mail">メールアドレス</label><input type="text" id="wa-e-mail" name="edit[mail]" value="<%edit_mail>"></p>
+          <p><label for="wa-e-url">URL</label><input type="text" id="wa-e-url" name="edit[url]" value="<%edit_url>"></p>
+          <p class="wa-form-wide"><label for="wa-e-body">本文</label><textarea id="wa-e-body" name="edit[body]" rows="7"><%edit_body></textarea></p>
+          <p><label for="wa-e-pass">パスワード</label><input type="password" id="wa-e-pass" name="edit[pass]" autocomplete="current-password"></p>
+          <p class="wa-form-check"><label class="wa-check"><input type="checkbox" name="edit[himitu]">管理者にだけ表示を許可する</label></p>
+        </div>
+        <div class="wa-actions">
+          <button type="submit" class="wa-btn wa-btn-fill">編集する</button>
+          <button type="submit" name="edit[delete]" value="削除" formnovalidate class="wa-btn">削除する</button>
+        </div>
+      </form>
+    </section>
+<!--/edit_area-->
+  </div>
+</main>
+
+<!-- ===== 情報エリア（サイドバー相当） ===== -->
+<section class="wa-info" aria-label="ブログ内の案内">
+  <div class="wa-wrap wa-info-grid">
+
+    <section class="wa-panel">
+      <h2 class="wa-panel-title">最近の記事</h2>
+      <ul class="wa-recent">
+        <!--recent--><li><a href="<%recent_link>"><time><%recent_year>.<%recent_month>.<%recent_day></time><span><%recent_title></span></a></li><!--/recent-->
+      </ul>
+    </section>
+
+    <section class="wa-panel" id="wa-category">
+      <h2 class="wa-panel-title">分類</h2>
+      <ul class="wa-cats">
+        <!--category-->
+        <!--category_sub_begin--><li class="wa-sub"><ul><!--/category_sub_begin-->
+        <li><a href="<%category_link>"><%category_name><span class="wa-count"><%category_count></span></a></li>
+        <!--category_sub_end--></ul></li><!--/category_sub_end-->
+        <!--/category-->
+      </ul>
+    </section>
+
+    <section class="wa-panel" id="wa-archive">
+      <h2 class="wa-panel-title">暦（月別）</h2>
+      <ul class="wa-archives">
+        <!--archive--><li><a href="<%archive_link>"><%archive_year>年<%archive_month>月<span class="wa-count"><%archive_count></span></a></li><!--/archive-->
+      </ul>
+    </section>
+
+    <section class="wa-panel">
+      <h2 class="wa-panel-title">日めくり</h2>
+      <div class="wa-cal">
+        <p class="wa-cal-head">
+          <a href="<%prev_month_link>" aria-label="前の月">‹</a>
+          <span><%now_year>年 <b><%now_month></b>月</span>
+          <a href="<%next_month_link>" aria-label="次の月">›</a>
+        </p>
+        <table>
+          <thead><tr><th class="wa-sun-d">日</th><th>月</th><th>火</th><th>水</th><th>木</th><th>金</th><th class="wa-sat-d">土</th></tr></thead>
+          <tbody>
+          <!--calender--><tr><td class="wa-sun-d"><%calender_sun></td><td><%calender_mon></td><td><%calender_tue></td><td><%calender_wed></td><td><%calender_thu></td><td><%calender_fri></td><td class="wa-sat-d"><%calender_sat></td></tr><!--/calender-->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </div>
+
+<!--plugin-->
+  <div class="wa-wrap wa-info-grid wa-plugins">
+  <!--plugin_first-->
+  <section class="wa-panel">
+    <h2 class="wa-panel-title" style="text-align:<%plugin_first_talign>"><%plugin_first_title></h2>
+    <!--plugin_first_description--><div style="text-align:<%plugin_first_ialign>"><%plugin_first_description></div><!--/plugin_first_description-->
+    <div style="text-align:<%plugin_first_align>"><%plugin_first_content></div>
+    <!--plugin_first_description2--><div style="text-align:<%plugin_first_ialign>"><%plugin_first_description2></div><!--/plugin_first_description2-->
+  </section>
+  <!--/plugin_first-->
+  <!--plugin_second-->
+  <section class="wa-panel">
+    <h2 class="wa-panel-title" style="text-align:<%plugin_second_talign>"><%plugin_second_title></h2>
+    <!--plugin_second_description--><div style="text-align:<%plugin_second_ialign>"><%plugin_second_description></div><!--/plugin_second_description-->
+    <div style="text-align:<%plugin_second_align>"><%plugin_second_content></div>
+    <!--plugin_second_description2--><div style="text-align:<%plugin_second_ialign>"><%plugin_second_description2></div><!--/plugin_second_description2-->
+  </section>
+  <!--/plugin_second-->
+  <!--plugin_third-->
+  <section class="wa-panel">
+    <h2 class="wa-panel-title" style="text-align:<%plugin_third_talign>"><%plugin_third_title></h2>
+    <!--plugin_third_description--><div style="text-align:<%plugin_third_ialign>"><%plugin_third_description></div><!--/plugin_third_description-->
+    <div style="text-align:<%plugin_third_align>"><%plugin_third_content></div>
+    <!--plugin_third_description2--><div style="text-align:<%plugin_third_ialign>"><%plugin_third_description2></div><!--/plugin_third_description2-->
+  </section>
+  <!--/plugin_third-->
+  </div>
+<!--/plugin-->
+</section>
+
+<!-- ===== 筆者紹介 ===== -->
+<section class="wa-about" id="wa-about">
+  <div class="wa-wrap wa-about-in">
+    <figure class="wa-about-photo">
+      <img src="<%image>" alt="" width="120" height="120" loading="lazy" onerror="this.parentNode.style.display='none'">
+    </figure>
+    <div class="wa-about-text">
+      <h2 class="wa-about-title"><span class="wa-about-k">筆者</span><%author_name></h2>
+      <p><%introduction></p>
+      <!--index_area--><p class="wa-about-num">これまでに綴った記事　<b><%total_num></b> 篇</p><!--/index_area-->
+    </div>
+    <a class="wa-btn wa-btn-fill" href="<%url>archives.html">記事一覧へ</a>
+  </div>
+</section>
+
+<!-- ===== フッター ===== -->
+<footer class="wa-footer">
+  <div class="wa-footer-wave" aria-hidden="true"></div>
+  <div class="wa-wrap">
+    <div class="wa-ads"><%ad> <%ad2></div>
+    <p class="wa-footer-name"><%blog_name></p>
+    <ul class="wa-footer-nav">
+      <li><a href="<%url>">表紙</a></li>
+      <li><a href="<%url>archives.html">記事一覧</a></li>
+      <li><a href="#wa-category">分類</a></li>
+      <li><a href="#wa-archive">暦</a></li>
+      <li><a href="#wa-about">筆者</a></li>
+      <li><a href="<%url>?xml">RSS</a></li>
+    </ul>
+    <p class="wa-copy"><small>© <%now_year> <%blog_name></small></p>
+  </div>
+</footer>
+
+<a class="wa-totop" href="#page-top" aria-label="ページの先頭へ">上へ</a>
+
+<script>
+(function(){
+  // 目次のリンクを押したらスマホメニューを閉じる
+  var t = document.getElementById("wa-menu-toggle");
+  if (!t) return;
+  var links = document.querySelectorAll(".wa-gnav a");
+  for (var i = 0; i < links.length; i++) links[i].addEventListener("click", function(){ t.checked = false; });
+})();
+</script>
+</body>
+</html>

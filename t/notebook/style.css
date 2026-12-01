@@ -1,0 +1,610 @@
+@charset "utf-8";
+/* =========================================================
+   らくがきノート — FC2ブログ用テンプレート
+   デザイン優先・可読性は二の次（笑）
+   ========================================================= */
+@import url("https://fonts.googleapis.com/css2?family=Yomogi&family=Zen+Kurenaido&family=Caveat:wght@500;700&family=Kaisei+Decol:wght@700&display=swap");
+
+:root {
+  --line: 32px;                 /* 罫線の間隔 = 行の高さ */
+  --paper: #fffdf4;
+  --rule: rgba(84, 145, 210, .38);
+  --margin-red: rgba(232, 74, 95, .55);
+  --ink: #2b3a67;               /* 青インク */
+  --pencil: #555;
+  --red-pen: #e0404f;
+  --marker: rgba(255, 236, 61, .75);
+  --marker-pink: rgba(255, 140, 190, .55);
+  --cover: #2f6f8f;
+  --kraft: #c9a274;
+  --hand: "Yomogi", "Zen Kurenaido", cursive;
+  --hand2: "Zen Kurenaido", "Yomogi", cursive;
+  --en: "Caveat", "Yomogi", cursive;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body.nb-desk {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  font-family: var(--hand);
+  font-size: 17px;
+  line-height: var(--line);
+  overflow-x: hidden;
+  /* 机：木目っぽいコルク */
+  background-color: var(--kraft);
+  background-image:
+    radial-gradient(rgba(90, 55, 20, .18) 1px, transparent 1.5px),
+    radial-gradient(rgba(255, 240, 210, .25) 1px, transparent 1.5px),
+    repeating-linear-gradient(92deg, rgba(120, 75, 30, .07) 0 3px, transparent 3px 11px),
+    linear-gradient(160deg, #d8b386, #b88a58);
+  background-size: 7px 7px, 11px 11px, auto, auto;
+  background-position: 0 0, 3px 5px, 0 0, 0 0;
+}
+
+a { color: inherit; }
+img { max-width: 100%; height: auto; }
+
+.nb-wrap {
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 48px 24px 24px;
+}
+
+/* ---------- 机の上の小物 ---------- */
+.nb-props { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+.nb-pencil {
+  position: absolute; top: 120px; right: -40px;
+  width: 340px; height: 22px;
+  transform: rotate(-28deg);
+  background:
+    linear-gradient(90deg, transparent 0 30px, #f4d7a6 30px 58px, #f6c443 58px 300px, #c0c0c8 300px 312px, #f08aa0 312px 340px);
+  clip-path: polygon(0 50%, 30px 0, 100% 0, 100% 100%, 30px 100%);
+  box-shadow: 0 6px 6px rgba(0,0,0,.18);
+  filter: drop-shadow(4px 8px 4px rgba(0,0,0,.25));
+}
+.nb-pencil::before { /* 芯 */
+  content: ""; position: absolute; left: 0; top: 0; width: 12px; height: 22px;
+  background: #333; clip-path: polygon(0 50%, 100% 22%, 100% 78%);
+}
+.nb-pencil::after { /* 面のハイライト */
+  content: ""; position: absolute; left: 58px; right: 40px; top: 7px; height: 4px;
+  background: rgba(255,255,255,.45); border-radius: 2px;
+}
+.nb-eraser {
+  position: absolute; top: 640px; right: 30px;
+  width: 90px; height: 40px;
+  transform: rotate(14deg);
+  background: linear-gradient(90deg, #fff 0 28%, #3c63b0 28% 72%, #fff 72%);
+  border-radius: 4px;
+  box-shadow: 3px 6px 8px rgba(0,0,0,.25);
+  color: #fff; font: 700 13px/40px var(--en); text-align: center; letter-spacing: .1em;
+}
+.nb-clip {
+  position: absolute; top: 1200px; left: 10px;
+  width: 26px; height: 72px;
+  border: 3px solid #9aa2ad; border-radius: 13px;
+  transform: rotate(-35deg);
+  box-shadow: 2px 3px 2px rgba(0,0,0,.2);
+}
+.nb-clip::before {
+  content: ""; position: absolute; inset: 8px 4px 14px; border: 3px solid #9aa2ad; border-radius: 10px;
+}
+.nb-crumbs {
+  position: absolute; top: 700px; right: 140px; width: 60px; height: 30px;
+  background:
+    radial-gradient(circle at 10% 30%, #e8c3c9 2px, transparent 3px),
+    radial-gradient(circle at 40% 70%, #e8c3c9 1.5px, transparent 2.5px),
+    radial-gradient(circle at 70% 20%, #d9b2b8 2px, transparent 3px),
+    radial-gradient(circle at 90% 80%, #e8c3c9 1px, transparent 2px);
+}
+
+/* ---------- 表紙ヘッダー ---------- */
+.nb-cover {
+  position: relative; z-index: 1;
+  margin: 0 0 56px;
+  padding: 40px 48px 36px 96px;
+  color: #fff;
+  border-radius: 6px 18px 18px 6px;
+  background:
+    repeating-linear-gradient(45deg, rgba(255,255,255,.03) 0 2px, transparent 2px 6px),
+    linear-gradient(135deg, #3a86a8, var(--cover) 60%, #255a75);
+  box-shadow:
+    inset 14px 0 0 rgba(0,0,0,.18),
+    inset 16px 0 0 rgba(255,255,255,.12),
+    0 4px 0 #e9e2cf, 0 7px 0 #d8d0bb, 0 10px 0 #e9e2cf,
+    0 22px 30px rgba(40,20,0,.35);
+  transform: rotate(-1deg);
+}
+.nb-cover-band { /* 背表紙のクロス */
+  position: absolute; left: 0; top: 0; bottom: 0; width: 56px;
+  border-radius: 6px 0 0 6px;
+  background:
+    repeating-linear-gradient(0deg, rgba(0,0,0,.08) 0 1px, transparent 1px 3px),
+    #1b3e52;
+}
+.nb-label {
+  position: relative;
+  display: inline-block;
+  min-width: min(560px, 100%);
+  padding: 14px 28px 18px;
+  color: var(--ink);
+  background: #fff;
+  border: 2px solid #1b3e52;
+  border-radius: 4px;
+  box-shadow: 4px 4px 0 rgba(0,0,0,.15);
+}
+.nb-label::before { /* ラベルの罫線 */
+  content: ""; position: absolute; left: 20px; right: 20px; top: 44px; bottom: 50px;
+  border-top: 1px solid #1b3e52; border-bottom: 1px dashed #1b3e52;
+}
+.nb-label-no, .nb-label-name {
+  margin: 0; font: 600 22px/1.3 var(--en); color: #1b3e52;
+}
+.nb-label-no span, .nb-label-name span { font-family: var(--hand); font-size: 18px; color: var(--ink); padding-left: .4em; }
+.nb-label-name { text-align: right; }
+.nb-blog-title {
+  margin: 10px 0 8px;
+  font: 400 clamp(30px, 5vw, 52px)/1.2 "Kaisei Decol", var(--hand2);
+  letter-spacing: .04em;
+  transform: rotate(-1.5deg);
+}
+.nb-blog-title a { text-decoration: none; background: linear-gradient(transparent 62%, var(--marker) 62% 92%, transparent 92%); }
+.nb-cover-intro {
+  max-width: 640px; margin: 22px 0 0;
+  font: 17px/1.8 var(--hand2); opacity: .92;
+}
+.nb-cover-spec {
+  margin: 26px 0 0; font: 500 18px/1 var(--en); letter-spacing: .12em; opacity: .55;
+}
+.nb-sticker {
+  position: absolute; right: 40px; top: -18px;
+  width: 104px; height: 104px;
+  display: grid; place-items: center;
+  font: 700 22px/1 "Kaisei Decol", var(--hand2);
+  color: #fff;
+  background: radial-gradient(circle at 35% 30%, #ff8da4, #e9445f);
+  border-radius: 50%;
+  border: 4px dashed rgba(255,255,255,.7);
+  transform: rotate(14deg);
+  box-shadow: 0 6px 10px rgba(0,0,0,.25);
+}
+
+/* ---------- 見開き（ノート＋付箋） ---------- */
+.nb-spread {
+  position: relative; z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 290px;
+  gap: 56px;
+  align-items: start;
+}
+
+/* ---------- ノート本体 ---------- */
+.nb-book {
+  position: relative;
+  padding: 0 0 0 34px;
+}
+.nb-rings { /* リング（スパイラル） */
+  position: absolute; left: 0; top: 10px; bottom: 10px; width: 64px; z-index: 3;
+  background:
+    radial-gradient(ellipse 18px 6px at 32px 50%, #8d96a3 60%, transparent 66%) 0 0 / 64px 34px,
+    linear-gradient(90deg, transparent 6px, #c9ced6 6px 10px, #f4f6f9 10px 13px, #8d96a3 13px 17px, transparent 17px) 0 0 / 64px 34px;
+  background-repeat: repeat-y;
+  -webkit-mask: repeating-linear-gradient(transparent 0 8px, #000 8px 26px, transparent 26px 34px);
+          mask: repeating-linear-gradient(transparent 0 8px, #000 8px 26px, transparent 26px 34px);
+  filter: drop-shadow(2px 2px 1px rgba(0,0,0,.3));
+}
+
+.nb-index-tab {
+  position: relative; z-index: 2;
+  display: inline-block;
+  margin: 0 0 -6px 90px;
+  padding: 4px 22px 10px;
+  font: 400 18px/1.4 var(--hand2);
+  color: #fff;
+  background: var(--red-pen);
+  border-radius: 10px 10px 0 0;
+  box-shadow: 0 -2px 4px rgba(0,0,0,.15);
+}
+
+.nb-page {
+  position: relative;
+  margin: 0 0 64px;
+  padding: calc(var(--line) * 1.5) 48px var(--line) 104px;
+  background-color: var(--paper);
+  /* 罫線 ＋ 赤いマージン線 ＋ パンチ穴 */
+  background-image:
+    radial-gradient(circle at 34px 17px, var(--kraft) 0 7px, rgba(0,0,0,.25) 7.5px, transparent 8.5px),
+    repeating-linear-gradient(to bottom, transparent 0 calc(var(--line) - 1px), var(--rule) calc(var(--line) - 1px) var(--line));
+  background-size: 100% 34px, 100% 100%;
+  background-repeat: repeat-y, repeat;
+  background-position: 0 0, 0 calc(var(--line) * .5 + 6px);
+  border-radius: 2px 6px 6px 2px;
+  box-shadow:
+    1px 1px 0 #e9e4d3,
+    3px 3px 0 #fffdf4, 4px 4px 0 #ded8c4,
+    6px 6px 0 #fffdf4, 7px 7px 0 #d3ccb5,
+    12px 18px 26px rgba(60, 30, 0, .32);
+}
+.nb-page:nth-of-type(odd)  { transform: rotate(-.6deg); }
+.nb-page:nth-of-type(even) { transform: rotate(.5deg); }
+
+/* 赤いマージン線（二重） */
+.nb-page::before {
+  content: ""; position: absolute; top: 0; bottom: 0; left: 83px; width: 6px;
+  border-left: 2px solid var(--margin-red); border-right: 2px solid var(--margin-red);
+  pointer-events: none;
+}
+
+/* 右下の折れ */
+.nb-page::after {
+  content: "";
+  position: absolute; right: 0; bottom: 0;
+  width: 46px; height: 46px;
+  background: linear-gradient(315deg, var(--kraft) 0 50%, #e8e1cb 50%, #fffaf0 80%);
+  box-shadow: -3px -3px 5px rgba(0,0,0,.12);
+  border-radius: 0 0 6px 0;
+}
+
+/* マスキングテープ */
+.nb-tape {
+  position: absolute; z-index: 4;
+  top: -16px; left: 46%;
+  width: 150px; height: 34px;
+  background:
+    repeating-linear-gradient(-45deg, rgba(255,255,255,.35) 0 6px, transparent 6px 12px),
+    rgba(126, 206, 196, .78);
+  transform: rotate(-4deg);
+  -webkit-mask: linear-gradient(90deg, transparent 0 2px, #000 2px calc(100% - 2px), transparent calc(100% - 2px)),
+                repeating-linear-gradient(transparent 0 3px, #000 3px 6px);
+  box-shadow: 0 1px 2px rgba(0,0,0,.1);
+}
+.nb-page:nth-of-type(3n+2) .nb-tape { left: auto; right: 22px; transform: rotate(38deg); background-color: rgba(255, 186, 120, .8); }
+.nb-page:nth-of-type(3n)   .nb-tape { left: 120px; transform: rotate(-9deg); background-color: rgba(190, 160, 240, .75); }
+.nb-tape-pink { background-color: rgba(255, 150, 185, .78) !important; }
+
+/* コーヒーのしみ */
+.nb-stain {
+  position: absolute; right: 70px; bottom: 90px;
+  width: 150px; height: 140px; pointer-events: none;
+  border-radius: 48% 52% 45% 55%;
+  background: radial-gradient(ellipse at center, transparent 58%, rgba(150, 95, 40, .16) 63%, rgba(150, 95, 40, .05) 68%, transparent 72%);
+  transform: rotate(20deg);
+}
+.nb-page:nth-of-type(2n) .nb-stain { display: none; }
+
+/* No. / Date 欄 */
+.nb-page-head {
+  display: flex; justify-content: flex-end; gap: 24px;
+  margin: calc(var(--line) * -1) 0 0;
+  height: var(--line);
+  font: 500 19px/var(--line) var(--en);
+  color: #6d87a8;
+}
+.nb-page-head p { margin: 0; }
+.nb-page-head span {
+  display: inline-block; min-width: 2.2em; text-align: center;
+  font-family: var(--hand); font-size: 16px; color: var(--ink);
+  border-bottom: 1px solid #6d87a8; line-height: 26px;
+}
+.nb-page-head small { font-family: var(--hand); color: var(--red-pen); }
+
+.nb-title {
+  margin: var(--line) 0 0;
+  font: 400 30px/calc(var(--line) * 2) "Kaisei Decol", var(--hand2);
+  letter-spacing: .03em;
+}
+.nb-title a { text-decoration: none; }
+.nb-title a, .nb-comments .nb-title, .nb-toc .nb-title {
+  padding: 0 .2em;
+  background: linear-gradient(100deg, transparent 0 1%, var(--marker) 2% 97%, transparent 98%) 0 72% / 100% 46% no-repeat;
+}
+.nb-page:nth-of-type(even) .nb-title a { background-image: linear-gradient(100deg, transparent 0 1%, var(--marker-pink) 2% 97%, transparent 98%); }
+.nb-comments .nb-title, .nb-toc .nb-title { width: fit-content; }
+.nb-title small { font: 500 20px var(--en); color: var(--pencil); margin-left: .5em; }
+
+.nb-cat {
+  margin: 0; height: var(--line);
+  font-size: 15px; color: var(--pencil);
+}
+.nb-cat a {
+  display: inline-block; padding: 0 .6em; line-height: 24px;
+  border: 1.5px solid var(--red-pen); color: var(--red-pen);
+  border-radius: 50% 40% 55% 45% / 60% 50% 50% 40%;
+  text-decoration: none; transform: rotate(-2deg);
+}
+.nb-time { margin-left: 1em; font-family: var(--en); font-size: 18px; }
+
+/* 本文：罫線に沿う */
+.nb-body {
+  margin-top: var(--line);
+  line-height: var(--line);
+  word-break: break-word;
+}
+.nb-body p { margin: 0 0 var(--line); }
+.nb-body h2, .nb-body h3, .nb-body h4 {
+  margin: var(--line) 0 0; line-height: var(--line);
+  font: 400 21px/var(--line) var(--hand2);
+  color: var(--red-pen);
+}
+.nb-body h2::before, .nb-body h3::before { content: "★ "; color: #f2b705; }
+.nb-body strong, .nb-body b { background: linear-gradient(transparent 55%, var(--marker) 55%); font-weight: 400; }
+.nb-body em { font-style: normal; border-bottom: 2px wavy var(--red-pen); text-decoration: underline wavy var(--red-pen); text-underline-offset: 4px; border: 0; }
+.nb-body a { color: #2b6fd8; text-decoration-style: dashed; }
+.nb-body ul, .nb-body ol { margin: 0 0 var(--line); padding-left: 1.6em; }
+.nb-body li::marker { color: var(--red-pen); }
+.nb-body blockquote {
+  margin: 0 0 var(--line); padding: 0 1em;
+  border-left: 4px double var(--pencil); color: var(--pencil);
+}
+.nb-body img {
+  display: inline-block;
+  padding: 8px 8px 30px; background: #fff;
+  box-shadow: 2px 4px 10px rgba(0,0,0,.25);
+  transform: rotate(-2deg);
+  margin: 8px 0 var(--line);
+}
+.nb-body pre, .nb-body table { max-width: 100%; overflow-x: auto; display: block; }
+.nb-body pre { font-family: var(--hand); background: rgba(84,145,210,.08); padding: 0 1em; margin: 0 0 var(--line); }
+.nb-body table { border-collapse: collapse; margin-bottom: var(--line); }
+.nb-body td, .nb-body th { border: 1px solid var(--pencil); padding: 0 .6em; }
+.nb-body-more { border-top: 2px dashed var(--margin-red); padding-top: calc(var(--line) - 2px); }
+
+.nb-more { margin: 0; text-align: right; height: var(--line); }
+.nb-more a {
+  position: relative; display: inline-block;
+  font: 400 19px/var(--line) var(--hand2); color: var(--red-pen); text-decoration: none;
+  padding: 0 .8em;
+}
+.nb-more a::before { /* 手書きの丸囲み */
+  content: ""; position: absolute; inset: -4px -6px;
+  border: 2px solid var(--red-pen);
+  border-radius: 55% 45% 50% 50% / 50% 60% 40% 50%;
+  transform: rotate(-3deg);
+}
+.nb-more a:hover { transform: rotate(-2deg) scale(1.05); }
+
+.nb-page-foot {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 22px;
+  margin-top: var(--line);
+  height: auto; min-height: var(--line);
+  font-size: 15px; color: var(--pencil);
+}
+.nb-page-foot a { text-decoration: none; border-bottom: 1px dotted; }
+.nb-page-foot b {
+  display: inline-grid; place-items: center; width: 24px; height: 24px; margin-left: 4px;
+  font: 700 15px var(--en); color: #fff; background: var(--red-pen); border-radius: 50%;
+}
+.nb-doodle { margin-left: auto; font-size: 20px; color: #8fb3d9; transform: rotate(-8deg); }
+
+.nb-empty {
+  display: none;
+}
+.nb-book > .nb-page ~ .nb-empty { display: none; }
+.nb-book > .nb-rings + .nb-empty,
+.nb-book > .nb-index-tab + .nb-empty {
+  display: block;
+  padding: 120px 40px 120px 104px; margin: 0 0 40px;
+  background: var(--paper); font-size: 22px; color: #aab;
+  box-shadow: 10px 14px 24px rgba(60,30,0,.3);
+}
+
+/* ---------- ページ送り ---------- */
+.nb-pager {
+  display: flex; justify-content: space-between; gap: 18px;
+  margin: -20px 0 40px 70px;
+}
+.nb-pager:empty { display: none; }
+.nb-flip {
+  position: relative; display: block; max-width: 48%;
+  padding: 10px 24px;
+  font: 400 17px/1.5 var(--hand2); text-decoration: none; color: var(--ink);
+  background: #fffbe0;
+  clip-path: polygon(0 6%, 4% 0, 12% 5%, 22% 0, 33% 4%, 45% 0, 58% 5%, 70% 1%, 83% 5%, 94% 0, 100% 4%, 100% 100%, 0 100%);
+  box-shadow: 0 6px 12px rgba(0,0,0,.2);
+  transition: transform .2s;
+}
+.nb-flip small { display: block; font: 600 18px/1 var(--en); color: var(--red-pen); }
+.nb-flip-prev { transform: rotate(-2deg); }
+.nb-flip-next { margin-left: auto; text-align: right; transform: rotate(2deg); background: #e6f5ff; }
+.nb-flip:hover { transform: rotate(0) translateY(-4px); }
+
+/* ---------- もくじ ---------- */
+.nb-toc-list { margin: var(--line) 0 0; padding: 0; list-style: none; counter-reset: toc; }
+.nb-toc-list li { counter-increment: toc; height: var(--line); overflow: hidden; }
+.nb-toc-list a { display: flex; align-items: baseline; gap: 8px; text-decoration: none; }
+.nb-toc-list a::before { content: counter(toc) "."; font: 600 18px var(--en); color: var(--red-pen); min-width: 2em; }
+.nb-toc-t { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 70%; }
+.nb-toc-dots { flex: 1; border-bottom: 2px dotted #9fb3c8; transform: translateY(-6px); }
+.nb-toc-d { font: 500 18px var(--en); color: var(--pencil); }
+
+/* ---------- コメント（付箋ボード） ---------- */
+.nb-memo-board {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 30px 26px; margin: var(--line) 0;
+}
+.nb-memo {
+  position: relative;
+  padding: 26px 18px 16px;
+  font: 15px/1.7 var(--hand);
+  color: #3b3b3b;
+  background: linear-gradient(180deg, #fff59a 0 22px, #fff176 22px);
+  box-shadow: 0 10px 12px -6px rgba(0,0,0,.3), inset 0 -18px 18px -14px rgba(0,0,0,.08);
+  transform: rotate(-2.5deg);
+  transition: transform .2s;
+}
+.nb-memo:nth-child(2n) { background: linear-gradient(180deg, #ffd1e3 0 22px, #ffc0d8 22px); transform: rotate(2deg); }
+.nb-memo:nth-child(3n) { background: linear-gradient(180deg, #c9ecff 0 22px, #b6e3fb 22px); transform: rotate(-1deg) translateY(8px); }
+.nb-memo:nth-child(5n) { background: linear-gradient(180deg, #d5f5c8 0 22px, #c4efb2 22px); transform: rotate(3deg); }
+.nb-memo:hover { transform: rotate(0) scale(1.06); z-index: 2; }
+.nb-memo::before { /* 画びょう */
+  content: ""; position: absolute; top: -8px; left: 50%; margin-left: -9px;
+  width: 18px; height: 18px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ff9aa8, #d42c47 60%, #8c1428);
+  box-shadow: 2px 3px 3px rgba(0,0,0,.35);
+}
+.nb-memo h3 { margin: 0 0 6px; font: 400 17px/1.4 var(--hand2); color: var(--red-pen); }
+.nb-memo-body { word-break: break-word; }
+.nb-memo-sign { margin: 10px 0 0; text-align: right; font-size: 14px; }
+.nb-memo-sign small { display: block; font: 500 15px var(--en); color: #777; }
+.nb-memo-edit { position: absolute; left: 10px; bottom: 8px; font-size: 12px; color: #888; }
+
+.nb-message:empty { display: none; }
+.nb-message { color: var(--red-pen); }
+
+/* ---------- フォーム ---------- */
+.nb-form {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px;
+  margin-top: var(--line);
+}
+.nb-form-title { grid-column: 1 / -1; margin: 0; font: 400 21px/var(--line) var(--hand2); color: var(--red-pen); }
+.nb-form label { display: block; font-size: 15px; color: var(--pencil); line-height: var(--line); }
+.nb-form .nb-wide, .nb-form fieldset { grid-column: 1 / -1; }
+.nb-form input[type="text"], .nb-form input[type="password"], .nb-form textarea {
+  display: block; width: 100%;
+  font: 17px/var(--line) var(--hand); color: var(--ink);
+  background: transparent; border: 0; border-radius: 0;
+  border-bottom: 2px solid rgba(84, 145, 210, .6);
+  padding: 0 4px; height: var(--line); margin-bottom: var(--line);
+}
+.nb-form textarea {
+  height: auto; resize: vertical; border: 0;
+  background: repeating-linear-gradient(transparent 0 calc(var(--line) - 2px), rgba(84,145,210,.6) calc(var(--line) - 2px) var(--line));
+  background-attachment: local;
+}
+.nb-form input:focus, .nb-form textarea:focus { outline: 2px dashed var(--red-pen); outline-offset: 2px; background-color: rgba(255,236,61,.25); }
+.nb-form fieldset { border: 2px dashed var(--rule); margin: 0 0 var(--line); padding: 0 16px; }
+.nb-form legend { color: var(--red-pen); font-size: 15px; }
+.nb-check { display: flex !important; align-items: center; gap: 8px; }
+.nb-actions { display: flex; gap: 22px; }
+.nb-stamp { /* はんこ風ボタン */
+  justify-self: start;
+  width: 88px; height: 88px;
+  margin-top: 8px;
+  font: 700 22px/1 "Kaisei Decol", var(--hand2);
+  color: var(--red-pen);
+  background: transparent;
+  border: 4px double var(--red-pen);
+  border-radius: 50%;
+  transform: rotate(-12deg);
+  cursor: pointer;
+  transition: transform .15s, background .15s;
+}
+.nb-stamp:hover { transform: rotate(-12deg) scale(1.08); background: rgba(224,64,79,.08); }
+.nb-stamp:active { transform: rotate(-14deg) scale(.92); background: rgba(224,64,79,.2); }
+.nb-stamp-red { color: #fff; background: var(--red-pen); border-color: #fff; box-shadow: 0 0 0 3px var(--red-pen); transform: rotate(9deg); }
+
+/* ---------- 付箋サイドバー ---------- */
+.nb-side { display: flex; flex-direction: column; gap: 44px; padding-top: 30px; }
+.nb-note {
+  position: relative;
+  padding: 34px 22px 22px;
+  font-size: 15px; line-height: 1.75;
+  color: #333;
+  box-shadow: 0 16px 14px -10px rgba(0,0,0,.4), inset 0 -24px 24px -20px rgba(0,0,0,.1);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 12% 100%, 0 calc(100% - 14px));
+}
+.nb-note::before { /* 上のテープ */
+  content: ""; position: absolute; top: -2px; left: 50%; width: 110px; height: 26px; margin-left: -55px;
+  background: repeating-linear-gradient(90deg, rgba(255,255,255,.55) 0 5px, rgba(255,255,255,.3) 5px 10px);
+  transform: rotate(-3deg);
+}
+.nb-note:nth-child(odd)  { transform: rotate(2.4deg) translateX(-6px); }
+.nb-note:nth-child(even) { transform: rotate(-2deg) translateX(10px); }
+.nb-note:nth-child(3n)   { transform: rotate(4deg); }
+.nb-note-yellow { background: #fff27a; }
+.nb-note-pink   { background: #ffb8d1; }
+.nb-note-blue   { background: #a9dcff; }
+.nb-note-green  { background: #b9eea2; }
+.nb-note-orange { background: #ffc98a; }
+.nb-note h2 {
+  margin: 0 0 10px;
+  font: 400 22px/1.3 "Kaisei Decol", var(--hand2);
+  color: #222;
+  text-decoration: underline wavy rgba(0,0,0,.35);
+  text-underline-offset: 6px;
+}
+.nb-note ul { margin: 0; padding: 0; list-style: none; }
+.nb-note li { padding-left: 1.2em; position: relative; }
+.nb-note li::before { content: "✓"; position: absolute; left: 0; color: var(--red-pen); }
+.nb-note li.nb-sub::before { content: none; }
+.nb-note li.nb-sub ul { padding-left: .6em; }
+.nb-note li.nb-sub li::before { content: "└"; color: #666; }
+.nb-note a { text-decoration: none; }
+.nb-note a:hover { background: rgba(255,255,255,.6); }
+.nb-note small { font: 500 15px var(--en); color: #666; }
+.nb-archives { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px; align-content: start; }
+/* 長いリストは付箋の中でスクロール（下をふわっと消す） */
+.nb-note .nb-archives, .nb-note .nb-cats {
+  max-height: 230px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-right: 6px;
+  padding-bottom: 28px;
+  margin-bottom: -18px;
+  -webkit-mask: linear-gradient(#000 calc(100% - 28px), transparent);
+          mask: linear-gradient(#000 calc(100% - 28px), transparent);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0,0,0,.35) transparent;
+}
+.nb-archives::-webkit-scrollbar, .nb-cats::-webkit-scrollbar { width: 6px; }
+.nb-archives::-webkit-scrollbar-thumb, .nb-cats::-webkit-scrollbar-thumb { background: rgba(0,0,0,.3); border-radius: 3px; }
+.nb-note-green h2::after {
+  content: "↕ scroll"; margin-left: .6em;
+  font: 500 15px var(--en); color: #555; text-decoration: none; display: inline-block;
+}
+.nb-search { display: flex; gap: 6px; }
+.nb-search input {
+  flex: 1; min-width: 0;
+  font: 16px var(--hand); background: transparent;
+  border: 0; border-bottom: 2px solid #333; padding: 4px 2px;
+}
+.nb-search input:focus { outline: none; background: rgba(255,255,255,.5); }
+.nb-search button { border: 0; background: transparent; font-size: 22px; cursor: pointer; transform: rotate(-10deg); }
+
+/* ---------- フッター ---------- */
+.nb-footer {
+  position: relative; z-index: 1;
+  margin-top: 40px; padding: 24px;
+  text-align: center;
+  font: 15px/1.8 var(--hand2);
+  color: #5a3c1c;
+}
+.nb-footer p { margin: 0; }
+.nb-footer a { color: inherit; }
+.nb-credit { font-family: var(--en); font-size: 18px; opacity: .7; }
+
+::selection { background: var(--marker); color: var(--ink); }
+
+/* ---------- スマホ ---------- */
+@media (max-width: 900px) {
+  .nb-spread { grid-template-columns: 1fr; gap: 24px; }
+  .nb-side { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 34px 22px; }
+  .nb-pencil { display: none; }
+}
+@media (max-width: 600px) {
+  :root { --line: 30px; }
+  body.nb-desk { font-size: 16px; }
+  .nb-wrap { padding: 28px 12px 16px; }
+  .nb-cover { padding: 28px 18px 26px 52px; }
+  .nb-cover-band { width: 34px; }
+  .nb-label { padding: 12px 16px 14px; min-width: 0; width: 100%; }
+  .nb-sticker { width: 74px; height: 74px; font-size: 16px; right: 8px; top: -26px; }
+  .nb-book { padding-left: 18px; }
+  .nb-rings { width: 40px; left: -6px; }
+  .nb-page { padding: calc(var(--line) * 1.5) 18px var(--line) 58px; }
+  .nb-page { background-image:
+    radial-gradient(circle at 22px 17px, var(--kraft) 0 6px, rgba(0,0,0,.25) 6.5px, transparent 7.5px),
+    repeating-linear-gradient(to bottom, transparent 0 calc(var(--line) - 1px), var(--rule) calc(var(--line) - 1px) var(--line)); }
+  .nb-title { font-size: 23px; line-height: var(--line); margin-bottom: var(--line); }
+  .nb-page-head { gap: 10px; font-size: 16px; }
+  .nb-no { display: none; }
+  .nb-page::before { left: 44px; width: 0; border-right: 0; }
+  .nb-form { grid-template-columns: 1fr; }
+  .nb-pager { margin-left: 0; }
+  .nb-index-tab { margin-left: 40px; }
+}

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desk｜テンプレ無人販売所</title>
+<meta name="description" content="机の上のモニタの、そのまた中のブラウザにブログが映っている。">
+<meta property="og:title" content="Desk｜テンプレ無人販売所">
+<meta property="og:description" content="机の上のモニタの、そのまた中のブラウザにブログが映っている。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='9' width='26' height='18' rx='2' fill='%23b07b4c'/%3E%3Crect x='11' y='13' width='10' height='3' rx='1.5' fill='%235e3d24'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../site.css">
+</head>
+<body>
+<div class="awning" aria-hidden="true"></div>
+<header class="sign-area wrap">
+  <div class="sign"><div class="sign-title"><a href="../../index.html">テンプレ無人販売所</a></div><p><span class="nb">FC2ブログ用テンプレート</span>　<span class="nb">ご自由にお持ちください</span></p></div>
+</header>
+<main class="wrap">
+  <p class="crumb"><a href="../../index.html">← 棚にもどる</a></p>
+  <div class="detail">
+    <div>
+      <div class="bag">
+        <a class="thumb" href="preview/index.html" target="_blank" rel="noopener"><img src="../../thumbs/desk.png" alt="Desk の見本" width="640" height="400"></a>
+        <span class="price" aria-label="無料">0円<small>ご自由に</small></span>
+      </div>
+    </div>
+    <div>
+      <h1>Desk<code>desk</code></h1>
+      <p class="catch">机の上のモニタの、そのまた中のブラウザにブログが映っている。</p>
+      <p class="bag note" style="box-shadow:none">アドレスバーが検索欄。特別な日は机の上が少し変わる。</p>
+      <p class="small">入荷 2026.11.29　<span class="tag new">NEW</span></p>
+
+      <div class="panel">
+        <h2>見本を見る</h2>
+        <div class="btns"><a class="btn" href="preview/index.html" target="_blank" rel="noopener">トップ</a><a class="btn" href="preview/permanent.html" target="_blank" rel="noopener">個別記事</a></div>
+        <p class="small" style="margin:8px 0 0">ダミーの記事を入れた見本です。別のタブで開きます。</p>
+      </div>
+
+      <div class="panel">
+        <h2>持ち帰る</h2>
+        <div class="btns">
+          <a class="btn primary" href="desk.zip" download>まとめてダウンロード（zip）</a>
+        </div>
+        <div class="btns" style="margin-top:10px">
+          <button class="btn" type="button" data-copy="template.html">template.html をコピー</button>
+          <button class="btn" type="button" data-copy="style.css">style.css をコピー</button>
+        </div>
+        <p class="small" style="margin:8px 0 0">コピーがうまくいかないときは <a href="template.html" target="_blank" rel="noopener">template.html</a>・<a href="style.css" target="_blank" rel="noopener">style.css</a> を直接開いてください。</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="section" aria-labelledby="howto">
+    <div class="section-head"><h2 id="howto">持ち帰りかた</h2><span>FC2ブログの場合</span></div>
+    <div class="panel" style="margin:0">
+      <ol class="steps">
+        <li>FC2ブログの管理画面で、PC用テンプレートを新しく1つ作る（共有テンプレートから適当なものを選べばOK）</li>
+        <li>「HTML編集」に <code>template.html</code> の中身を全部貼り付ける</li>
+        <li>「スタイルシート編集」に <code>style.css</code> の中身を全部貼り付ける</li>
+        <li>保存して、適用する</li>
+      </ol>
+      <p class="small" style="margin:10px 0 0">細かいことは下の説明書に書いてあります。書いていないことは、店主も知りません。</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="readme">
+    <div class="section-head"><h2 id="readme">説明書</h2><span>README.md そのまま</span></div>
+    <article class="readme">
+<h2>Desk — FC2ブログ用テンプレート</h2>
+<p>PCデスクがモチーフ。1カラム・1ページ1記事（共通仕様書 v1.0 準拠）。机の上のモニタに付箋が貼ってあり、画面の中のブラウザにブログが映っている、という見た目のデザインです。</p>
+<h3>ファイル</h3>
+<ul><li><code>template.html</code> … FC2「HTML編集」に全文を貼り付け</li><li><code>style.css</code> … FC2「スタイルシート編集」に全文を貼り付け（Zen Kaku Gothic New / Klee One を @import。読めなくても代替フォントで表示）</li><li><code>preview/</code> … ダミーデータ入りの見本（<code>make_preview.py</code> で再生成）</li></ul>
+<h3>デザイン</h3>
+<ul><li><strong>付箋（モニタ上辺に貼りつけ）</strong>：黄＝ブログ名・<code>&lt;%introduction&gt;</code>・<code>by &lt;%author_name&gt;</code>／ピンク＝メニュー（ホーム・記事一覧・デスクを見る・RSS）／緑＝記事数 <code>&lt;%total_num&gt;</code>。左端にプロフィール画像 <code>&lt;%image&gt;</code> のポラロイド（画像未設定なら自動で非表示、幅960px以下でも非表示）</li><li><strong>モニタ</strong>：黒いベゼル＋カメラ、ティールの壁紙、下辺に電源ランプ</li><li><strong>ブラウザ</strong>：タブ（ブログ名）、アドレスバー＝<strong>ブログ内検索</strong>（URLが薄く表示されている欄に入力すると検索）、ブックマークバー＝ナビ</li><li><strong>ブラウザ内のページ</strong>：ブログのヘッダー、白いカードの記事、チャット風のコメント、投稿フォーム、広告 <code>&lt;%ad&gt;</code> <code>&lt;%ad2&gt;</code></li><li><strong>タスクバー</strong>：画面下に時計（JavaScriptで閲覧者の現在時刻。JSが無効なら <code>&lt;%now_year&gt;/&lt;%now_month&gt;</code>）</li><li><strong>デスク（ページ下）</strong>：モニタスタンドの下に木の天板<ul><li>卓上カレンダー … <code>&lt;!--calender--&gt;</code> の本物のカレンダー。前月・次月リンク付き。記事のある日は丸</li><li>黄色いリーガルパッド … 最近の記事</li><li>インデックス付きバインダー … カテゴリ</li><li>ファイルフォルダ … 月別アーカイブ（2列、多いときはスクロール）</li><li>情報カード … プラグイン1〜3</li><li>小物（キーボード・マウス・マグカップ・観葉植物）は飾り</li></ul></li></ul>
+<h3>特別な日のギミック</h3>
+<p><code>template.html</code> 末尾のスクリプトが <strong>見ている人のPCの日付</strong> を見て、机とモニタの様子を変えます。</p>
+<div class="table"><table><thead><tr><th>日</th><th>付箋</th><th>机の小物</th><th>その他</th></tr></thead><tbody><tr><td>誕生日（12/28）</td><td>おめ！🎉</td><td>マグカップ → ケーキ（ロウソクの火がゆれる）</td><td>万国旗</td></tr><tr><td>開設記念日（4/4）</td><td>祝 開設◯周年！</td><td>—</td><td>万国旗</td></tr><tr><td>正月（1/1〜1/3）</td><td>あけおめ！</td><td>観葉植物 → 鏡餅</td><td></td></tr><tr><td>バレンタイン（2/14）</td><td>Happy Valentine ♡</td><td>観葉植物 → ハートのチョコ</td><td></td></tr><tr><td>七夕（7/7）</td><td>七夕</td><td>観葉植物 → 笹と短冊</td><td></td></tr><tr><td>ハロウィン（10/31）</td><td>Trick or Treat!</td><td>観葉植物 → かぼちゃ</td><td></td></tr><tr><td>クリスマス（12/24〜25）</td><td>Merry Christmas</td><td>観葉植物 → ツリー</td><td></td></tr><tr><td>大晦日（12/31）</td><td>よいお年を</td><td>マグカップ → 年越しそば</td><td></td></tr><tr><td>祝日・振替休日・国民の休日</td><td>今日は ◯◯</td><td>—</td><td></td></tr></tbody></table></div>
+<ul><li><strong>卓上カレンダー</strong>：祝日は赤字（マウスを乗せると祝日名）、誕生日に🎂、今日の日付にオレンジの枠</li><li><strong>祝日は計算で出している</strong>ので毎年の更新は不要（現行の祝日法、春分・秋分は2099年まで有効）。内閣府の <code>syukujitsu.csv</code> と2022〜2027年の全108日が一致することを確認済み。祝日法が変わったら <code>holidays()</code> を直す</li><li>誕生日・開設日はスクリプト先頭の <code>DK_BIRTHDAY</code> / <code>DK_OPENED</code> で変更。行事は <code>EVENTS</code> の配列に足し引きできる</li><li><strong>確認方法</strong>：URLの末尾に <code>?dk-date=2026-12-28</code> のように付けると、その日付として表示される（タスクバーの日付もその日になる）</li><li>スマホでは普段は観葉植物・マグカップを隠しているが、特別な日の小物だけはキーボードの上の段に表示する</li></ul>
+<h3>カスタマイズ（style.css の <code>:root</code>）</h3>
+<ul><li><code>--wallpaper-1</code> / <code>--wallpaper-2</code> … デスクトップの壁紙の色</li><li><code>--accent</code> / <code>--accent-deep</code> … リンク・ボタン・カレンダーの丸</li><li><code>--wood</code> / <code>--wood-dark</code> / <code>--wood-light</code> … 机の色（白い机にしたいときはここ）</li><li><code>--wall</code> … 背景の壁</li><li><code>--note-yellow</code> / <code>--note-pink</code> / <code>--note-mint</code> … 付箋の色</li><li>付箋「memo」の中身（「☑ 今日も更新する」）は <code>template.html</code> の <code>.dk-note-todo</code> で自由に書き換え可</li></ul>
+<h3>仕様メモ・注意</h3>
+<ul><li>コメント投稿フォームは <code>action="./"</code>（実地確認済みルール）。編集フォームも <code>./</code> にしているが、編集側は未検証</li><li>広告 <code>&lt;%ad&gt;</code> <code>&lt;%ad2&gt;</code> はブラウザ内フッターに設置済み（削除しないこと）</li><li>カレンダーの日付リンク（記事のある日）はFC2が <code>&lt;a&gt;</code> で出力する想定で丸く表示している。実際の出力形式はFC2上で未確認</li></ul>
+<h3>動作確認</h3>
+<div class="table"><table><thead><tr><th>項目</th><th>状況</th></tr></thead><tbody><tr><td>トップ／個別記事（ダミーデータ）</td><td>ローカル見本で表示確認済み</td></tr><tr><td>PC・スマートフォン幅（375px）表示</td><td>ローカル見本で確認済み（横スクロールなし）</td></tr><tr><td>カレンダー（FC2の実出力）</td><td>FC2上で表示確認済み（記事のある日の丸）</td></tr><tr><td>特別な日のギミック（全種）</td><td>ローカル見本で <code>?dk-date=</code> を使い表示確認済み（PC・1024px・375px）</td></tr><tr><td>カレンダーの祝日の赤字（FC2の実出力）</td><td>未検証（FC2上）</td></tr><tr><td>カテゴリ・月別・検索・タグページ、記事一覧、前後移動</td><td>未検証（FC2上）</td></tr><tr><td>コメント表示・投稿・編集・非公開</td><td>未検証（FC2上）</td></tr></tbody></table></div>
+    </article>
+  </section>
+</main>
+<script>
+document.querySelectorAll("[data-copy]").forEach(function (b) {
+  b.addEventListener("click", function () {
+    fetch(b.dataset.copy).then(function (r) { if (!r.ok) throw 0; return r.text(); })
+      .then(function (txt) { return navigator.clipboard.writeText(txt); })
+      .then(function () { b.setAttribute("data-done", ""); b.textContent = b.dataset.copy + " をコピーしました"; })
+      .catch(function () { window.open(b.dataset.copy, "_blank"); });
+  });
+});
+</script>
+<footer class="foot wrap">
+  <p>テンプレ無人販売所　／　店主不在　／　サポートなし・改変自由・使用報告不要</p>
+  <p>作るのが楽しいので作っています。使う人がいるかどうかは知りません。</p>
+</footer>
+</body>
+</html>

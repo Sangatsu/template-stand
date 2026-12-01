@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><!--not_index_area--><%sub_title> ｜ <!--/not_index_area--><%blog_name></title>
+<meta name="description" content="<%introduction>">
+<link rel="stylesheet" href="<%css_link>">
+<link rel="alternate" type="application/rss+xml" title="RSS" href="<%url>?xml">
+</head>
+<body id="page-top" class="ai">
+
+<a class="ai-skip" href="#main">本文へ</a>
+
+<!-- ===== ヘッダー（雪花絞りの藍布） ===== -->
+<header class="ai-header">
+  <div class="ai-cloth" aria-hidden="true"></div>
+  <div class="ai-wrap ai-header-in">
+    <div class="ai-bar">
+      <a class="ai-logo" href="<%url>">
+        <svg class="ai-mon" viewBox="-20 -20 40 40" aria-hidden="true">
+          <circle r="18.5" class="ai-mon-ring"/>
+          <g class="ai-mon-leaf">
+            <path d="M0 0L0-15M0 0L13-7.5M0 0L13 7.5M0 0L0 15M0 0L-13 7.5M0 0L-13-7.5"/>
+            <path d="M0-15L13-7.5L13 7.5L0 15L-13 7.5L-13-7.5Z"/>
+            <path d="M0-15L6.5 0L0 15M13-7.5L-6.5 3.75M13 7.5L-6.5-3.75M-13-7.5L6.5 3.75M-13 7.5L6.5-3.75M0-15L-6.5 0L0 15" class="ai-mon-thin"/>
+          </g>
+        </svg>
+        <span class="ai-logo-name"><%blog_name></span>
+      </a>
+      <nav class="ai-gnav" aria-label="案内">
+        <ul>
+          <li><a href="<%url>">表紙</a></li>
+          <li><a href="<%url>archives.html">記事一覧</a></li>
+          <li><a href="#ai-side">案内</a></li>
+          <li><a href="<%url>?xml">RSS</a></li>
+        </ul>
+      </nav>
+    </div>
+
+<!--index_area-->
+    <div class="ai-hero">
+      <p class="ai-hero-kicker">AIZOME DIARY</p>
+      <h1 class="ai-hero-title"><%blog_name></h1>
+      <p class="ai-hero-lead"><%introduction></p>
+    </div>
+<!--/index_area-->
+<!--not_index_area-->
+    <div class="ai-hero ai-hero-sub">
+    <!--permanent_area--><p class="ai-hero-kicker">記事</p><p class="ai-hero-pt"><%blog_name></p><!--/permanent_area-->
+    <!--category_area--><p class="ai-hero-kicker">カテゴリ</p><h1 class="ai-hero-pt"><%sub_title></h1><!--/category_area-->
+    <!--date_area--><p class="ai-hero-kicker">アーカイブ</p><h1 class="ai-hero-pt"><%sub_title></h1><!--/date_area-->
+    <!--search_area--><p class="ai-hero-kicker">検索結果</p><h1 class="ai-hero-pt">「<%search_word>」</h1><!--/search_area-->
+    <!--tag_area--><p class="ai-hero-kicker">タグ</p><h1 class="ai-hero-pt">#<%tag_word></h1><!--/tag_area-->
+    <!--titlelist_area--><p class="ai-hero-kicker">目録</p><h1 class="ai-hero-pt">記事一覧</h1><!--/titlelist_area-->
+    <!--edit_area--><p class="ai-hero-kicker">コメント</p><h1 class="ai-hero-pt">コメントの編集</h1><!--/edit_area-->
+    </div>
+<!--/not_index_area-->
+  </div>
+  <!-- 布の裾（にじみ） -->
+  <svg class="ai-hem" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 0H1200V18C1130 30 1080 14 1010 22S880 36 800 24 660 12 590 24 450 38 380 26 250 12 180 22 60 34 0 22Z"/>
+  </svg>
+</header>
+
+<!-- ===== パンくず ===== -->
+<nav class="ai-crumb" aria-label="パンくずリスト">
+  <ol class="ai-wrap ai-narrow">
+    <li><a href="<%url>">表紙</a></li>
+<!--not_index_area-->
+    <!--not_titlelist_area--><!--not_permanent_area--><li><a href="<%url>archives.html">記事一覧</a></li><!--/not_permanent_area--><!--/not_titlelist_area-->
+    <!--titlelist_area--><li aria-current="page">記事一覧</li><!--/titlelist_area-->
+    <!--not_titlelist_area--><li aria-current="page"><%sub_title></li><!--/not_titlelist_area-->
+<!--/not_index_area-->
+  </ol>
+</nav>
+
+<main id="main" class="ai-main">
+  <div class="ai-wrap ai-narrow">
+<!--not_edit_area-->
+<!--not_titlelist_area-->
+
+<!--topentry-->
+    <article class="ai-entry" id="entry-<%topentry_no>">
+      <header class="ai-entry-head">
+        <p class="ai-date" aria-label="<%topentry_year>年<%topentry_month>月<%topentry_day>日">
+          <span class="ai-date-y"><%topentry_year></span>
+          <span class="ai-date-md"><%topentry_month>.<%topentry_day></span>
+        </p>
+        <div class="ai-entry-headtext">
+          <p class="ai-entry-meta">
+            <a class="ai-label" href="<%topentry_category_link>"><%topentry_category></a>
+            <!--topentry_isnew--><span class="ai-new">新着</span><!--/topentry_isnew-->
+          </p>
+          <h2 class="ai-entry-title"><a href="<%topentry_link>"><%topentry_title></a></h2>
+          <p class="ai-entry-sub"><%author_name>　<%topentry_hour>:<%topentry_minute></p>
+        </div>
+      </header>
+
+      <div class="ai-entry-body"><%topentry_body></div>
+      <!--more_link--><p class="ai-more"><a class="ai-btn" href="<%topentry_link>#more">続きを読む</a></p><!--/more_link-->
+      <!--more--><div id="more" class="ai-entry-body ai-entry-more"><%topentry_more></div><!--/more-->
+
+      <footer class="ai-entry-foot">
+        <!--topentry_tag--><ul class="ai-tags" aria-label="タグ"><!--tag_list--><li><a href="<%url>?tag=<%topentry_tag_list_parsename>"><%topentry_tag_list_name></a></li><!--/tag_list--></ul><!--/topentry_tag-->
+        <p class="ai-entry-links">
+          <a href="<%topentry_link>">この記事のURL</a>
+          <!--allow_comment--><a href="<%topentry_link>#comments">コメント <b><%topentry_comment_num></b></a><!--/allow_comment-->
+        </p>
+      </footer>
+    </article>
+<!--/topentry-->
+
+    <nav class="ai-pager" aria-label="ページ移動">
+    <!--not_permanent_area-->
+      <!--prevpage--><a class="ai-pager-link ai-prev" href="<%prevpage_url>"><span class="ai-pager-k">前へ</span>新しい記事</a><!--/prevpage-->
+      <a class="ai-pager-index" href="<%url>archives.html">一覧</a>
+      <!--nextpage--><a class="ai-pager-link ai-next" href="<%nextpage_url>"><span class="ai-pager-k">次へ</span>以前の記事</a><!--/nextpage-->
+    <!--/not_permanent_area-->
+    <!--permanent_area-->
+      <!--preventry--><a class="ai-pager-link ai-prev" href="<%preventry_url>"><span class="ai-pager-k">前へ</span><%preventry_title></a><!--/preventry-->
+      <a class="ai-pager-index" href="<%url>archives.html">一覧</a>
+      <!--nextentry--><a class="ai-pager-link ai-next" href="<%nextentry_url>"><span class="ai-pager-k">次へ</span><%nextentry_title></a><!--/nextentry-->
+    <!--/permanent_area-->
+    </nav>
+<!--/not_titlelist_area-->
+
+<!--titlelist_area-->
+    <section class="ai-list">
+      <h2 class="ai-sec-title"><span>記事一覧</span></h2>
+      <ul>
+      <!--titlelist-->
+        <li><a href="<%titlelist_url>"><time><%titlelist_year>.<%titlelist_month>.<%titlelist_day></time><span class="ai-label"><%titlelist_category></span><span class="ai-list-t"><%titlelist_title></span></a></li>
+      <!--/titlelist-->
+      </ul>
+    </section>
+<!--/titlelist_area-->
+
+<!--comment_area-->
+    <section class="ai-comments" id="comments">
+      <h2 class="ai-sec-title"><span>コメント</span></h2>
+      <div class="ai-comment-list">
+      <!--comment-->
+        <article class="ai-comment" id="comment<%comment_no>">
+          <header class="ai-comment-head">
+            <h3 class="ai-comment-title"><%comment_title></h3>
+            <p class="ai-comment-meta"><span class="ai-comment-name"><%comment_url+name></span>　<time><%comment_year>.<%comment_month>.<%comment_day> <%comment_hour>:<%comment_minute></time>
+            <!--comment_edit--><a class="ai-comment-edit" href="<%comment_edit_link>">編集</a><!--/comment_edit--></p>
+          </header>
+          <div class="ai-comment-body"><%comment_body></div>
+        </article>
+      <!--/comment-->
+      </div>
+      <p class="ai-message" role="status"><%edit_message></p>
+
+      <form action="./" method="post" name="comment_form" id="comment_form" class="ai-form">
+        <h3 class="ai-form-title">コメントを書く</h3>
+        <p class="ai-form-note"><span class="ai-req">必須</span> の項目はご記入ください。</p>
+        <input type="hidden" name="mode" value="regist">
+        <input type="hidden" name="comment[no]" value="<%pno>">
+        <div class="ai-form-grid">
+          <p><label for="ai-f-name">お名前</label><input type="text" id="ai-f-name" name="comment[name]" autocomplete="name"></p>
+          <p><label for="ai-f-title">題名</label><input type="text" id="ai-f-title" name="comment[title]"></p>
+          <p><label for="ai-f-mail">メールアドレス</label><input type="text" id="ai-f-mail" inputmode="email" name="comment[mail]" autocomplete="email"></p>
+          <p><label for="ai-f-url">URL</label><input type="text" id="ai-f-url" inputmode="url" name="comment[url]" autocomplete="url"></p>
+          <p class="ai-form-wide"><label for="ai-f-body">本文 <span class="ai-req">必須</span></label><textarea id="ai-f-body" name="comment[body]" rows="7" required></textarea></p>
+          <p><label for="ai-f-pass">編集用パスワード</label><input type="password" id="ai-f-pass" name="comment[pass]" autocomplete="new-password"></p>
+          <!--accept_secret_comment--><p class="ai-form-check"><label class="ai-check"><input type="checkbox" name="comment[himitu]">管理者にだけ表示を許可する</label></p><!--/accept_secret_comment-->
+        </div>
+        <div class="ai-actions"><button type="submit" class="ai-btn ai-btn-fill">送信する</button></div>
+      </form>
+    </section>
+<!--/comment_area-->
+<!--/not_edit_area-->
+
+<!--edit_area-->
+    <section class="ai-comments">
+      <p class="ai-message" role="status"><%edit_message></p>
+      <form action="./" method="post" class="ai-form" id="comment_edit_form">
+        <h2 class="ai-form-title">コメントの編集</h2>
+        <input type="hidden" name="mode" value="edit">
+        <input type="hidden" name="mode2" value="edited">
+        <input type="hidden" name="edit[rno]" value="<%eno>">
+        <div class="ai-form-grid">
+          <p><label for="ai-e-name">お名前</label><input type="text" id="ai-e-name" name="edit[name]" value="<%edit_name>"></p>
+          <p><label for="ai-e-title">題名</label><input type="text" id="ai-e-title" name="edit[title]" value="<%edit_title>"></p>
+          <p><label for="ai-e-mail">メールアドレス</label><input type="text" id="ai-e-mail" name="edit[mail]" value="<%edit_mail>"></p>
+          <p><label for="ai-e-url">URL</label><input type="text" id="ai-e-url" name="edit[url]" value="<%edit_url>"></p>
+          <p class="ai-form-wide"><label for="ai-e-body">本文</label><textarea id="ai-e-body" name="edit[body]" rows="7"><%edit_body></textarea></p>
+          <p><label for="ai-e-pass">パスワード</label><input type="password" id="ai-e-pass" name="edit[pass]" autocomplete="current-password"></p>
+          <p class="ai-form-check"><label class="ai-check"><input type="checkbox" name="edit[himitu]">管理者にだけ表示を許可する</label></p>
+        </div>
+        <div class="ai-actions">
+          <button type="submit" class="ai-btn ai-btn-fill">編集する</button>
+          <button type="submit" name="edit[delete]" value="削除" formnovalidate class="ai-btn">削除する</button>
+        </div>
+      </form>
+    </section>
+<!--/edit_area-->
+  </div>
+</main>
+
+<!-- ===== 案内（プラグイン置き場） =====
+     検索・カテゴリ・月別アーカイブなどは、管理画面の
+     「プラグインの設定」から追加すると、ここに並びます。 -->
+<section class="ai-side" id="ai-side" aria-label="ブログ内の案内">
+  <div class="ai-wrap">
+    <h2 class="ai-side-title"><span>案内</span></h2>
+<!--plugin-->
+    <div class="ai-plugins">
+    <!--plugin_first-->
+      <section class="ai-plugin ai-plugin-<%plugin_first_tag>" id="ai-plugin-<%plugin_first_no>">
+        <h3 class="ai-plugin-title" style="text-align:<%plugin_first_talign>"><span><%plugin_first_title></span></h3>
+        <div class="ai-plugin-body">
+          <!--plugin_first_description--><div class="ai-plugin-desc" style="text-align:<%plugin_first_ialign>"><%plugin_first_description></div><!--/plugin_first_description-->
+          <div class="ai-plugin-content" style="text-align:<%plugin_first_align>"><%plugin_first_content></div>
+          <!--plugin_first_description2--><div class="ai-plugin-desc" style="text-align:<%plugin_first_ialign>"><%plugin_first_description2></div><!--/plugin_first_description2-->
+        </div>
+      </section>
+    <!--/plugin_first-->
+    <!--plugin_second-->
+      <section class="ai-plugin ai-plugin-<%plugin_second_tag>" id="ai-plugin-<%plugin_second_no>">
+        <h3 class="ai-plugin-title" style="text-align:<%plugin_second_talign>"><span><%plugin_second_title></span></h3>
+        <div class="ai-plugin-body">
+          <!--plugin_second_description--><div class="ai-plugin-desc" style="text-align:<%plugin_second_ialign>"><%plugin_second_description></div><!--/plugin_second_description-->
+          <div class="ai-plugin-content" style="text-align:<%plugin_second_align>"><%plugin_second_content></div>
+          <!--plugin_second_description2--><div class="ai-plugin-desc" style="text-align:<%plugin_second_ialign>"><%plugin_second_description2></div><!--/plugin_second_description2-->
+        </div>
+      </section>
+    <!--/plugin_second-->
+    <!--plugin_third-->
+      <section class="ai-plugin ai-plugin-<%plugin_third_tag>" id="ai-plugin-<%plugin_third_no>">
+        <h3 class="ai-plugin-title" style="text-align:<%plugin_third_talign>"><span><%plugin_third_title></span></h3>
+        <div class="ai-plugin-body">
+          <!--plugin_third_description--><div class="ai-plugin-desc" style="text-align:<%plugin_third_ialign>"><%plugin_third_description></div><!--/plugin_third_description-->
+          <div class="ai-plugin-content" style="text-align:<%plugin_third_align>"><%plugin_third_content></div>
+          <!--plugin_third_description2--><div class="ai-plugin-desc" style="text-align:<%plugin_third_ialign>"><%plugin_third_description2></div><!--/plugin_third_description2-->
+        </div>
+      </section>
+    <!--/plugin_third-->
+    </div>
+<!--/plugin-->
+<!--not_plugin-->
+    <p class="ai-side-empty">管理画面の「プラグインの設定」から、検索・カテゴリ・月別アーカイブなどを追加できます。</p>
+<!--/not_plugin-->
+  </div>
+</section>
+
+<!-- ===== フッター（麻の葉の藍布） ===== -->
+<footer class="ai-footer">
+  <div class="ai-wrap">
+    <div class="ai-ads"><%ad> <%ad2></div>
+    <p class="ai-footer-name"><%blog_name></p>
+    <ul class="ai-footer-nav">
+      <li><a href="<%url>">表紙</a></li>
+      <li><a href="<%url>archives.html">記事一覧</a></li>
+      <li><a href="#ai-side">案内</a></li>
+      <li><a href="<%url>?xml">RSS</a></li>
+    </ul>
+    <p class="ai-copy"><small>© <%now_year> <%blog_name></small></p>
+  </div>
+</footer>
+
+<a class="ai-totop" href="#page-top" aria-label="ページの先頭へ">上へ</a>
+</body>
+</html>

@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><%blog_name><!--not_index_area--> ♡ <%sub_title><!--/not_index_area--></title>
+<link rel="stylesheet" href="<%css_link>">
+<link rel="alternate" type="application/rss+xml" title="RSS" href="<%url>?xml">
+</head>
+<body id="page-top" class="ll-desk">
+
+<!-- 机に散らばった花びら（飾り） -->
+<div class="ll-petals" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+<div class="ll-wrap">
+
+<!-- ===== 封筒（ヘッダー） ===== -->
+<header class="ll-envelope">
+  <div class="ll-env-flap" aria-hidden="true"></div>
+  <span class="ll-seal ll-seal-env" aria-hidden="true">♥</span>
+  <div class="ll-stamp" aria-hidden="true"><span>♥</span><small>LOVE<br>POST</small></div>
+  <div class="ll-postmark" aria-hidden="true"><span>AIR MAIL</span><b>with love</b><span>PAR AVION</span></div>
+  <div class="ll-address">
+    <p class="ll-to">To. <span>my dearest reader</span></p>
+    <h1 class="ll-blog-title"><a href="<%url>"><%blog_name></a></h1>
+    <div class="ll-intro"><%introduction></div>
+    <p class="ll-from">From. <span><%author_name></span></p>
+  </div>
+  <div class="ll-airmail" aria-hidden="true"></div>
+</header>
+
+<main id="main" class="ll-main">
+
+<!--not_edit_area-->
+<!--not_titlelist_area-->
+  <!--category_area--><p class="ll-ribbon">― <%sub_title> の手紙 ―</p><!--/category_area-->
+  <!--date_area--><p class="ll-ribbon">― <%sub_title> に書いた手紙 ―</p><!--/date_area-->
+  <!--search_area--><p class="ll-ribbon">― 「<%search_word>」が書かれた手紙 ―</p><!--/search_area-->
+  <!--tag_area--><p class="ll-ribbon">― #<%tag_word> ―</p><!--/tag_area-->
+
+<!--topentry-->
+  <article class="ll-letter" id="entry-<%topentry_no>">
+    <div class="ll-sheet">
+      <span class="ll-flower" aria-hidden="true"></span>
+      <p class="ll-dateline"><span><%topentry_year></span>年<span><%topentry_month></span>月<span><%topentry_day></span>日（<%topentry_wayoubi>） <small><%topentry_hour>:<%topentry_minute></small></p>
+      <p class="ll-dear" aria-hidden="true">Dear,</p>
+      <h2 class="ll-title"><a href="<%topentry_link>"><%topentry_title></a></h2>
+      <div class="ll-body"><%topentry_body></div>
+      <!--more_link--><p class="ll-more"><a href="<%topentry_link>#more">追伸があります <span aria-hidden="true">✉</span></a></p><!--/more_link-->
+      <!--more--><div id="more" class="ll-ps"><p class="ll-ps-mark" aria-hidden="true">P.S.</p><div class="ll-body"><%topentry_more></div></div><!--/more-->
+      <p class="ll-sign"><span class="ll-sign-en" aria-hidden="true">with love,</span><span class="ll-sign-name"><%author_name></span></p>
+      <footer class="ll-letter-foot">
+        <a class="ll-label" href="<%topentry_category_link>">✿ <%topentry_category></a>
+        <!--topentry_tag--><span class="ll-tags"><!--tag_list--><a href="<%url>?tag=<%topentry_tag_list_parsename>">#<%topentry_tag_list_name></a><!--/tag_list--></span><!--/topentry_tag-->
+        <a class="ll-permalink" href="<%topentry_link>">この手紙 ↗</a>
+        <!--allow_comment--><a class="ll-count" href="<%topentry_link>#comments">お返事 <b><%topentry_comment_num></b> 通</a><!--/allow_comment-->
+      </footer>
+    </div>
+    <span class="ll-seal ll-seal-letter" aria-hidden="true">♥</span>
+  </article>
+<!--/topentry-->
+
+  <nav class="ll-pager" aria-label="ページ移動">
+  <!--not_permanent_area-->
+    <!--prevpage--><a class="ll-flip ll-flip-prev" href="<%prevpage_url>"><small>← newer</small>新しい手紙</a><!--/prevpage-->
+    <!--nextpage--><a class="ll-flip ll-flip-next" href="<%nextpage_url>"><small>older →</small>古い手紙</a><!--/nextpage-->
+  <!--/not_permanent_area-->
+  <!--permanent_area-->
+    <!--preventry--><a class="ll-flip ll-flip-prev" href="<%preventry_url>"><small>← 前の手紙</small><%preventry_title></a><!--/preventry-->
+    <!--nextentry--><a class="ll-flip ll-flip-next" href="<%nextentry_url>"><small>次の手紙 →</small><%nextentry_title></a><!--/nextentry-->
+  <!--/permanent_area-->
+  </nav>
+<!--/not_titlelist_area-->
+
+<!--titlelist_area-->
+  <section class="ll-letter ll-bundle">
+    <div class="ll-sheet">
+      <p class="ll-dear" aria-hidden="true">All my letters</p>
+      <h2 class="ll-title">手紙の束</h2>
+      <ol class="ll-bundle-list">
+      <!--titlelist-->
+        <li><a href="<%titlelist_url>"><span class="ll-bundle-t"><%titlelist_title></span><span class="ll-bundle-d"><%titlelist_year>.<%titlelist_month>.<%titlelist_day></span></a></li>
+      <!--/titlelist-->
+      </ol>
+    </div>
+  </section>
+<!--/titlelist_area-->
+
+<!--comment_area-->
+  <section class="ll-replies" id="comments">
+    <h2 class="ll-replies-title"><span aria-hidden="true">✉</span> いただいたお返事</h2>
+    <div class="ll-postcards">
+    <!--comment-->
+      <article class="ll-postcard" id="comment<%comment_no>">
+        <div class="ll-pc-stamp" aria-hidden="true">♥</div>
+        <p class="ll-pc-mark" aria-hidden="true"><%comment_month>.<%comment_day></p>
+        <h3 class="ll-pc-title"><%comment_title></h3>
+        <div class="ll-pc-body"><%comment_body></div>
+        <p class="ll-pc-from">from <%comment_url+name> <small><%comment_year>/<%comment_month>/<%comment_day> <%comment_hour>:<%comment_minute></small></p>
+        <!--comment_edit--><a class="ll-pc-edit" href="<%comment_edit_link>">書きなおす</a><!--/comment_edit-->
+      </article>
+    <!--/comment-->
+    </div>
+    <p class="ll-message" role="status"><%edit_message></p>
+
+    <form action="./" method="post" name="comment_form" id="comment_form" class="ll-form">
+      <h3 class="ll-form-title">お返事を書く <span aria-hidden="true">✎</span></h3>
+      <input type="hidden" name="mode" value="regist">
+      <input type="hidden" name="comment[no]" value="<%pno>">
+      <label>お名前<input type="text" name="comment[name]" autocomplete="name"></label>
+      <label>件名<input type="text" name="comment[title]"></label>
+      <label>メール<input type="text" inputmode="email" name="comment[mail]" autocomplete="email"></label>
+      <label>URL<input type="text" inputmode="url" name="comment[url]" autocomplete="url"></label>
+      <label class="ll-wide">本文<textarea name="comment[body]" rows="7" required></textarea></label>
+      <label>パスワード<input type="password" name="comment[pass]" autocomplete="new-password"></label>
+      <!--accept_secret_comment--><label class="ll-check"><input type="checkbox" name="comment[himitu]">ふたりだけの秘密（管理者にだけ表示）</label><!--/accept_secret_comment-->
+      <div class="ll-wide ll-actions">
+        <button type="submit" class="ll-wax">封をして<br>送る</button>
+      </div>
+    </form>
+  </section>
+<!--/comment_area-->
+<!--/not_edit_area-->
+
+<!--edit_area-->
+  <section class="ll-replies">
+    <h2 class="ll-replies-title"><span aria-hidden="true">✉</span> お返事を書きなおす</h2>
+    <p class="ll-message" role="status"><%edit_message></p>
+    <form action="<%url>" method="post" class="ll-form">
+      <input type="hidden" name="mode" value="edit">
+      <input type="hidden" name="mode2" value="edited">
+      <input type="hidden" name="edit[rno]" value="<%eno>">
+      <label>お名前<input type="text" name="edit[name]" value="<%edit_name>"></label>
+      <label>件名<input type="text" name="edit[title]" value="<%edit_title>"></label>
+      <label>メール<input type="text" name="edit[mail]" value="<%edit_mail>"></label>
+      <label>URL<input type="text" name="edit[url]" value="<%edit_url>"></label>
+      <label class="ll-wide">本文<textarea name="edit[body]" rows="7"><%edit_body></textarea></label>
+      <label>パスワード<input type="password" name="edit[pass]" autocomplete="current-password"></label>
+      <fieldset class="ll-wide"><legend>公開設定（毎回選んでください）</legend>
+        <label class="ll-check"><input type="radio" name="edit[himitu]" value="0" required>みんなに見せる</label>
+        <label class="ll-check"><input type="radio" name="edit[himitu]" value="1" required>ふたりだけの秘密</label>
+      </fieldset>
+      <div class="ll-wide ll-actions">
+        <button type="submit" class="ll-wax">封をし<br>なおす</button>
+        <button type="submit" name="edit[delete]" value="削除" formnovalidate class="ll-wax ll-wax-dark">破り<br>捨てる</button>
+      </div>
+    </form>
+  </section>
+<!--/edit_area-->
+</main>
+
+<!-- ===== 同封物（フッター：プラグイン） ===== -->
+<aside class="ll-enclosures" aria-label="同封物">
+  <p class="ll-enc-head" aria-hidden="true">― enclosed ―</p>
+
+  <section class="ll-card ll-card-search">
+    <h2>手紙をさがす</h2>
+    <form class="ll-search" action="<%url>" method="get" role="search">
+      <input type="search" name="q" placeholder="ことばを入れて" aria-label="ブログ内検索">
+      <button type="submit">さがす</button>
+    </form>
+  </section>
+
+  <!--plugin-->
+  <!--plugin_first-->
+  <section class="ll-card">
+    <h2 style="text-align:<%plugin_first_talign>"><%plugin_first_title></h2>
+    <!--plugin_first_description--><div style="text-align:<%plugin_first_ialign>"><%plugin_first_description></div><!--/plugin_first_description-->
+    <div class="ll-card-body" style="text-align:<%plugin_first_align>"><%plugin_first_content></div>
+    <!--plugin_first_description2--><div style="text-align:<%plugin_first_ialign>"><%plugin_first_description2></div><!--/plugin_first_description2-->
+  </section>
+  <!--/plugin_first-->
+  <!--plugin_second-->
+  <section class="ll-card">
+    <h2 style="text-align:<%plugin_second_talign>"><%plugin_second_title></h2>
+    <!--plugin_second_description--><div style="text-align:<%plugin_second_ialign>"><%plugin_second_description></div><!--/plugin_second_description-->
+    <div class="ll-card-body" style="text-align:<%plugin_second_align>"><%plugin_second_content></div>
+    <!--plugin_second_description2--><div style="text-align:<%plugin_second_ialign>"><%plugin_second_description2></div><!--/plugin_second_description2-->
+  </section>
+  <!--/plugin_second-->
+  <!--plugin_third-->
+  <section class="ll-card">
+    <h2 style="text-align:<%plugin_third_talign>"><%plugin_third_title></h2>
+    <!--plugin_third_description--><div style="text-align:<%plugin_third_ialign>"><%plugin_third_description></div><!--/plugin_third_description-->
+    <div class="ll-card-body" style="text-align:<%plugin_third_align>"><%plugin_third_content></div>
+    <!--plugin_third_description2--><div style="text-align:<%plugin_third_ialign>"><%plugin_third_description2></div><!--/plugin_third_description2-->
+  </section>
+  <!--/plugin_third-->
+  <!--/plugin-->
+</aside>
+
+<footer class="ll-footer">
+  <p class="ll-ads"><%ad> <%ad2></p>
+  <p>© <a href="<%url>"><%blog_name></a> ・ <a href="#page-top">↑ 封筒にもどる</a></p>
+  <p class="ll-credit">theme: こいぶみ便箋</p>
+</footer>
+
+</div><!-- /ll-wrap -->
+</body>
+</html>
