@@ -187,6 +187,7 @@ img { max-width: 100%; height: auto; display: block; }
 }
 .tag.new { color: var(--accent); }
 .tag.using { color: var(--green); }
+.tag.upd { color: var(--ink); background: var(--tape); border-color: transparent; }
 
 /* ---------- 入荷のお知らせ ---------- */
 .log { list-style: none; margin: 0; padding: 18px 22px; background: var(--paper); box-shadow: var(--shadow); font-family: var(--hand); }

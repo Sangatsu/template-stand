@@ -149,6 +149,8 @@ img { max-width: 100%; height: auto; }
   object-fit: contain;
   background: #fff;
 }
+/* 本文に画像がある記事では、同じ写真が2回出ないよう「え」はクレヨンの絵にする */
+.ek-page:has(.ek-body img) .ek-picture-img { display: none; }
 
 /* だい */
 .ek-title {
