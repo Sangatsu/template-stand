@@ -147,7 +147,7 @@
       <div><dt>不具合を見つけました</dt><dd>そうですか。直してもらえると、あなたのブログがよくなります。</dd></div>
       <div><dt>改変していいですか</dt><dd>どうぞ。色を変えても、全部書き直しても大丈夫です。</dd></div>
       <div><dt>クレジット表記は必要ですか</dt><dd>いりません。報告もいりません。</dd></div>
-      <div><dt>リクエストできますか</dt><dd>窓口がありません。店主が面白いと思えば、そのうち棚に並ぶかもしれません。</dd></div>
+      <div><dt>リクエストできますか</dt><dd>書き置き帳に書いておくことはできます。店主が面白いと思えば、そのうち棚に並ぶかもしれません。</dd></div>
       <div><dt>次の入荷はいつですか</dt><dd>店主にもわかりません。</dd></div>
     </dl>
   </section>
@@ -168,13 +168,21 @@
     </ul>
   </section>
 
-  <div class="cashbox" aria-label="料金箱">
-    <div class="box"><del>料金箱</del></div>
-    <p>お代はいりません。入れられても困ります。</p>
+  <div class="storefront">
+    <div class="cashbox" aria-label="料金箱">
+      <div class="box"><del>料金箱</del></div>
+      <p>お代はいりません。入れられても困ります。</p>
+    </div>
+    <section class="memo" id="contact" aria-labelledby="contact-h">
+      <h2 id="contact-h">店主への連絡</h2>
+      <p>店主はたいてい不在です。<br>どうしても御用のある方は、GitHubのIssueに書き置きをお願いします。</p>
+      <p class="memo-small">お返事があるとは限りません。</p>
+      <a class="btn" href="https://github.com/Sangatsu/template-stand/issues" rel="noopener">書き置きする（GitHub Issues）</a>
+    </section>
   </div>
 </main>
 <footer class="foot wrap">
-  <p>テンプレ無人販売所　／　店主不在　／　サポートなし・改変自由・使用報告不要</p>
+  <p>テンプレ無人販売所　／　店主不在　／　サポートなし・改変自由・使用報告不要　／　<a href="index.html#contact">店主への連絡</a></p>
   <p>作るのが楽しいので作っています。使う人がいるかどうかは知りません。</p>
 </footer>
 </body>

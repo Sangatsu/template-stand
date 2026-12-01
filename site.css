@@ -203,8 +203,39 @@ img { max-width: 100%; height: auto; display: block; }
 .faq dd { margin: 6px 0 0; font-size: 14px; color: var(--muted); }
 .faq dd::before { content: "A. "; font-weight: 700; color: var(--green); }
 
+/* ---------- 店先（料金箱＋書き置き帳） ---------- */
+.storefront {
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start;
+  gap: 40px 56px; margin: 70px auto 30px;
+}
+.cashbox { text-align: center; flex: 0 1 260px; padding-top: 30px; }
+
+.memo {
+  position: relative; flex: 0 1 380px;
+  margin-top: 26px; padding: 30px 24px 22px;
+  background: var(--paper) repeating-linear-gradient(transparent 0 29px, var(--line) 29px 30px) 0 78px / 100% calc(100% - 100px) no-repeat;
+  box-shadow: var(--shadow);
+  border-top: 14px solid var(--green);
+  font-family: var(--hand);
+  transform: rotate(-1.2deg);
+}
+.memo::before { /* 吊るしひも */
+  content: ""; position: absolute; left: 50%; top: -44px; width: 70px; height: 34px; margin-left: -35px;
+  border: 2px solid var(--muted); border-bottom: 0; border-radius: 35px 35px 0 0;
+}
+.memo::after { /* 吊り金具 */
+  content: ""; position: absolute; left: 50%; top: -52px; width: 10px; height: 10px; margin-left: -5px;
+  border-radius: 50%; background: radial-gradient(circle at 35% 35%, #ddd, #777);
+}
+.memo h2 { margin: 0 0 8px; font-size: 20px; letter-spacing: .08em; }
+.memo p { margin: 0; line-height: 30px; }
+.memo .memo-small { color: var(--muted); font-size: 14px; }
+.memo .btn { margin-top: 14px; font-family: var(--sans); }
+@media (max-width: 640px) {
+  .memo p br { display: none; }
+}
+
 /* ---------- 料金箱 ---------- */
-.cashbox { text-align: center; margin: 70px auto 30px; }
 .box {
   display: inline-block; position: relative;
   width: 170px; padding: 28px 10px 14px;
