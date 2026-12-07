@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><!--not_index_area--><%sub_title> ｜ <!--/not_index_area--><%blog_name></title>
+<meta name="description" content="<%introduction>">
+<link rel="stylesheet" href="<%css_link>">
+<link rel="alternate" type="application/rss+xml" title="RSS" href="<%url>?xml">
+</head>
+<body id="page-top" class="nr">
+
+<!-- ===== 絵の型（ページ内で使い回す） ===== -->
+<svg class="nr-defs" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- 十二角の星（12の部族） -->
+    <path id="nr-star" d="M0.00 -10.00L1.40 -5.22L5.00 -8.66L3.82 -3.82L8.66 -5.00L5.22 -1.40L10.00 0.00L5.22 1.40L8.66 5.00L3.82 3.82L5.00 8.66L1.40 5.22L0.00 10.00L-1.40 5.22L-5.00 8.66L-3.82 3.82L-8.66 5.00L-5.22 1.40L-10.00 0.00L-5.22 -1.40L-8.66 -5.00L-3.82 -3.82L-5.00 -8.66L-1.40 -5.22Z"/>
+    <!-- 島の輪郭 -->
+    <path id="nr-coast" d="M100.0 32.8L112.6 31.9L124.8 35.4L137.0 39.1L147.9 45.7L155.3 56.0L162.5 65.7L171.9 75.1L172.6 87.8L173.7 100.0L176.3 112.8L170.2 124.3L166.1 136.2L156.8 145.3L148.0 154.3L135.9 159.0L125.2 165.8L112.9 169.6L100.0 168.5L87.4 168.0L75.4 164.1L65.8 156.2L54.1 151.9L46.3 142.8L40.8 132.5L37.2 121.7L30.2 111.7L31.1 100.0L30.9 88.4L33.2 76.9L39.0 66.5L45.0 56.2L55.3 49.4L64.0 40.8L75.8 36.9L87.2 31.1Z"/>
+    <!-- グンカンドリ -->
+    <path id="nr-bird" d="M0 2C-4-1-9-5-16-6C-22-6.5-27-4-31 0C-26-2-21-2.5-16-1C-10 1-5 4-1 7L0 12L1 7C5 4 10 1 16-1C21-2.5 26-2 31 0C27-4 22-6.5 16-6C9-5 4-1 0 2Z"/>
+
+    <!-- 島の地図（上空から） -->
+    <symbol id="nr-island" viewBox="0 0 200 200">
+      <use href="#nr-coast" class="nr-m-reef"/>
+      <use href="#nr-coast" class="nr-m-sand"/>
+      <ellipse class="nr-m-belt" cx="102" cy="100" rx="64" ry="61"/>
+      <ellipse class="nr-m-road" cx="100" cy="100" rx="58" ry="58"/>
+      <ellipse class="nr-m-top" cx="102" cy="97" rx="49" ry="47"/>
+      <g class="nr-m-pinn">
+        <circle cx="96" cy="66" r="1.6"/><circle cx="110" cy="62" r="1.3"/><circle cx="124" cy="72" r="1.7"/><circle cx="135" cy="88" r="1.3"/>
+        <circle cx="118" cy="86" r="1.5"/><circle cx="102" cy="80" r="1.2"/><circle cx="86" cy="78" r="1.6"/><circle cx="74" cy="92" r="1.3"/>
+        <circle cx="90" cy="96" r="1.4"/><circle cx="108" cy="100" r="1.6"/><circle cx="126" cy="104" r="1.3"/><circle cx="138" cy="112" r="1.6"/>
+        <circle cx="120" cy="120" r="1.4"/><circle cx="104" cy="118" r="1.2"/><circle cx="114" cy="134" r="1.5"/><circle cx="130" cy="128" r="1.2"/>
+        <circle cx="68" cy="108" r="1.5"/><circle cx="80" cy="70" r="1.2"/><circle cx="142" cy="96" r="1.4"/><circle cx="98" cy="136" r="1.3"/>
+      </g>
+      <ellipse class="nr-m-green" cx="82" cy="123" rx="13" ry="10"/>
+      <ellipse class="nr-m-lagoon" cx="82" cy="123" rx="7.5" ry="5.5"/>
+      <rect class="nr-m-runway" x="62" y="153" width="50" height="5" rx="1" transform="rotate(14 87 160)"/>
+    </symbol>
+
+    <!-- 小さな星印（ロゴ・区切り） -->
+    <symbol id="nr-mark" viewBox="-11 -11 22 22">
+      <use href="#nr-star"/>
+    </symbol>
+  </defs>
+</svg>
+
+<a class="nr-skip" href="#main">本文へ</a>
+
+<!-- ===== ヘッダー（紺の海と赤道線） ===== -->
+<header class="nr-header">
+  <div class="nr-wrap">
+    <div class="nr-bar">
+      <a class="nr-logo" href="<%url>">
+        <svg class="nr-logo-mark" aria-hidden="true"><use href="#nr-mark"/></svg>
+        <span class="nr-logo-name"><%blog_name></span>
+      </a>
+      <nav class="nr-gnav" aria-label="案内">
+        <ul>
+          <li><a href="<%url>">ホーム</a></li>
+          <li><a href="<%url>archives.html">記事一覧</a></li>
+          <li><a href="#nr-side">案内所</a></li>
+          <li><a href="<%url>?xml">RSS</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <!-- 赤道 -->
+  <div class="nr-equator" aria-hidden="true"><span>EQUATOR　0°00′</span></div>
+
+<!--index_area-->
+  <div class="nr-wrap nr-hero">
+    <div class="nr-hero-text">
+      <svg class="nr-hero-star" aria-hidden="true" viewBox="-11 -11 22 22"><use href="#nr-star"/></svg>
+      <p class="nr-kicker">REPUBLIC OF NAURU<span>0°32′S　166°55′E</span></p>
+      <h1 class="nr-hero-title"><%blog_name></h1>
+      <p class="nr-hero-lead"><%introduction></p>
+    </div>
+    <div class="nr-hero-map" aria-hidden="true">
+      <svg class="nr-hero-island" viewBox="0 0 200 200"><use href="#nr-island"/></svg>
+      <span class="nr-hero-n">N</span>
+      <span class="nr-hero-scale">一周 約19km</span>
+      <svg class="nr-fly nr-fly-1" viewBox="-32 -8 64 22"><use href="#nr-bird"/></svg>
+      <svg class="nr-fly nr-fly-2" viewBox="-32 -8 64 22"><use href="#nr-bird"/></svg>
+      <svg class="nr-fly nr-fly-3" viewBox="-32 -8 64 22"><use href="#nr-bird"/></svg>
+    </div>
+  </div>
+<!--/index_area-->
+<!--not_index_area-->
+  <div class="nr-wrap nr-hero nr-hero-sub">
+    <div class="nr-hero-text">
+      <svg class="nr-hero-star" aria-hidden="true" viewBox="-11 -11 22 22"><use href="#nr-star"/></svg>
+    <!--permanent_area--><p class="nr-kicker">記事</p><p class="nr-hero-pt"><%blog_name></p><!--/permanent_area-->
+    <!--category_area--><p class="nr-kicker">カテゴリ</p><h1 class="nr-hero-pt"><%sub_title></h1><!--/category_area-->
+    <!--date_area--><p class="nr-kicker">月別</p><h1 class="nr-hero-pt"><%sub_title></h1><!--/date_area-->
+    <!--search_area--><p class="nr-kicker">検索</p><h1 class="nr-hero-pt">「<%search_word>」</h1><!--/search_area-->
+    <!--tag_area--><p class="nr-kicker">タグ</p><h1 class="nr-hero-pt">#<%tag_word></h1><!--/tag_area-->
+    <!--titlelist_area--><p class="nr-kicker">一覧</p><h1 class="nr-hero-pt">記事一覧</h1><!--/titlelist_area-->
+    <!--edit_area--><p class="nr-kicker">グンカンドリ便</p><h1 class="nr-hero-pt">便りの書き直し</h1><!--/edit_area-->
+    </div>
+    <svg class="nr-sub-island" aria-hidden="true" viewBox="0 0 200 200"><use href="#nr-island"/></svg>
+  </div>
+<!--/not_index_area-->
+
+  <!-- 波打ち際 -->
+  <svg class="nr-surf" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true">
+    <path class="nr-surf-1" d="M0 18C100 6 200 30 300 18S500 6 600 18 800 30 900 18 1100 6 1200 18V40H0Z"/>
+    <path class="nr-surf-2" d="M0 26C100 16 200 36 300 26S500 16 600 26 800 36 900 26 1100 16 1200 26V40H0Z"/>
+  </svg>
+</header>
+
+<!-- ===== パンくず ===== -->
+<nav class="nr-crumb" aria-label="パンくずリスト">
+  <ol class="nr-wrap nr-narrow">
+    <li><a href="<%url>">ホーム</a></li>
+<!--not_index_area-->
+    <!--not_titlelist_area--><!--not_permanent_area--><li><a href="<%url>archives.html">記事一覧</a></li><!--/not_permanent_area--><!--/not_titlelist_area-->
+    <!--titlelist_area--><li aria-current="page">記事一覧</li><!--/titlelist_area-->
+    <!--not_titlelist_area--><li aria-current="page"><%sub_title></li><!--/not_titlelist_area-->
+<!--/not_index_area-->
+  </ol>
+</nav>
+
+<main id="main" class="nr-main">
+  <div class="nr-wrap nr-narrow">
+<!--not_edit_area-->
+<!--not_titlelist_area-->
+
+<!--topentry-->
+    <article class="nr-post" id="entry-<%topentry_no>" data-no="<%topentry_no>">
+      <header class="nr-post-head">
+        <div class="nr-post-headtext">
+          <p class="nr-post-stop">
+            <span class="nr-stopno">STOP <b class="nr-d nr-d1">01</b><b class="nr-d nr-d2">02</b><b class="nr-d nr-d3">03</b><b class="nr-d nr-d4">04</b><b class="nr-d nr-d5">05</b><b class="nr-d nr-d6">06</b><b class="nr-d nr-d7">07</b><b class="nr-d nr-d8">08</b><b class="nr-d nr-d9">09</b><b class="nr-d nr-d0">10</b></span>
+            <span class="nr-district"><b class="nr-d nr-d1">ヤレン地区</b><b class="nr-d nr-d2">ボエ地区</b><b class="nr-d nr-d3">アイウォ地区</b><b class="nr-d nr-d4">デニゴモドゥ地区</b><b class="nr-d nr-d5">エワ地区</b><b class="nr-d nr-d6">アネタン地区</b><b class="nr-d nr-d7">アナバル地区</b><b class="nr-d nr-d8">イジュウ地区</b><b class="nr-d nr-d9">アニバレ地区</b><b class="nr-d nr-d0">メネン地区</b></span>
+            <!--topentry_isnew--><span class="nr-new">NEW</span><!--/topentry_isnew-->
+          </p>
+          <h2 class="nr-post-title"><a href="<%topentry_link>"><%topentry_title></a></h2>
+          <p class="nr-post-meta">
+            <time><%topentry_year>.<%topentry_month>.<%topentry_day>（<%topentry_wayoubi>）</time>
+            <a class="nr-cat" href="<%topentry_category_link>"><%topentry_category></a>
+          </p>
+        </div>
+        <div class="nr-post-map" aria-hidden="true">
+          <svg viewBox="0 0 200 200">
+            <use href="#nr-island"/>
+            <g class="nr-pin nr-pin-1" transform="translate(100 158)"><circle class="nr-pin-ring" r="9"/><circle r="5.5"/></g>
+            <g class="nr-pin nr-pin-2" transform="translate(66.7 147.5)"><circle class="nr-pin-ring" r="9"/><circle r="5.5"/></g>
+            <g class="nr-pin nr-pin-3" transform="translate(42.9 110.1)"><circle class="nr-pin-ring" r="9"/><circle r="5.5"/></g>
+            <g class="nr-pin nr-pin-4" transform="translate(47.4 75.5)"><circle class="nr-pin-ring" r="9"/><circle r="5.5"/></g>
+            <g class="nr-pin nr-pin-5" transform="translate(71 49.8)"><circle class="nr-pin-ring" r="9"/><circle r="5.5"/></g>
+            <g class="nr-pin nr-pin-6" transform="translate(110.1 42.9)"><circle class="nr-pin-ring" r="9"/><circle r="5.5"/></g>
+            <g class="nr-pin nr-pin-7" transform="translate(141 59)"><circle class="nr-pin-ring" r="9"/><circle r="5.5"/></g>
+            <g class="nr-pin nr-pin-8" transform="translate(154.5 80.2)"><circle class="nr-pin-ring" r="9"/><circle r="5.5"/></g>
+            <g class="nr-pin nr-pin-9" transform="translate(157.1 110.1)"><circle class="nr-pin-ring" r="9"/><circle r="5.5"/></g>
+            <g class="nr-pin nr-pin-0" transform="translate(137.3 144.4)"><circle class="nr-pin-ring" r="9"/><circle r="5.5"/></g>
+          </svg>
+        </div>
+      </header>
+
+      <div class="nr-body"><%topentry_body></div>
+      <!--more_link--><p class="nr-more"><a class="nr-btn" href="<%topentry_link>#more">続きを読む</a></p><!--/more_link-->
+      <!--more--><div id="more" class="nr-body nr-body-more"><%topentry_more></div><!--/more-->
+
+      <footer class="nr-post-foot">
+        <div class="nr-post-foot-l">
+          <!--topentry_tag--><ul class="nr-tags" aria-label="タグ"><!--tag_list--><li><a href="<%url>?tag=<%topentry_tag_list_parsename>"><%topentry_tag_list_name></a></li><!--/tag_list--></ul><!--/topentry_tag-->
+          <p class="nr-post-links">
+            <a href="<%topentry_link>">この記事のURL</a>
+            <!--allow_comment--><a href="<%topentry_link>#comments">グンカンドリ便 <b><%topentry_comment_num></b></a><!--/allow_comment-->
+          </p>
+        </div>
+        <div class="nr-stamp" aria-hidden="true">
+          <span class="nr-stamp-top">NAURU ★ ARRIVED</span>
+          <span class="nr-stamp-mid"><b class="nr-d nr-d1">YAREN</b><b class="nr-d nr-d2">BOE</b><b class="nr-d nr-d3">AIWO</b><b class="nr-d nr-d4">DENIGOMODU</b><b class="nr-d nr-d5">EWA</b><b class="nr-d nr-d6">ANETAN</b><b class="nr-d nr-d7">ANABAR</b><b class="nr-d nr-d8">IJUW</b><b class="nr-d nr-d9">ANIBARE</b><b class="nr-d nr-d0">MENENG</b></span>
+          <span class="nr-stamp-date"><%topentry_year>.<%topentry_month>.<%topentry_day></span>
+        </div>
+      </footer>
+    </article>
+<!--/topentry-->
+
+    <nav class="nr-pager" aria-label="ページ移動">
+    <!--not_permanent_area-->
+      <!--prevpage--><a class="nr-pager-link nr-prev" href="<%prevpage_url>"><span class="nr-pager-k">PREV</span>新しい記事</a><!--/prevpage-->
+      <a class="nr-pager-index" href="<%url>archives.html">一覧</a>
+      <!--nextpage--><a class="nr-pager-link nr-next" href="<%nextpage_url>"><span class="nr-pager-k">NEXT</span>以前の記事</a><!--/nextpage-->
+    <!--/not_permanent_area-->
+    <!--permanent_area-->
+      <!--preventry--><a class="nr-pager-link nr-prev" href="<%preventry_url>"><span class="nr-pager-k">PREV</span><%preventry_title></a><!--/preventry-->
+      <a class="nr-pager-index" href="<%url>archives.html">一覧</a>
+      <!--nextentry--><a class="nr-pager-link nr-next" href="<%nextentry_url>"><span class="nr-pager-k">NEXT</span><%nextentry_title></a><!--/nextentry-->
+    <!--/permanent_area-->
+    </nav>
+<!--/not_titlelist_area-->
+
+<!--titlelist_area-->
+    <section class="nr-list">
+      <h2 class="nr-sec-title"><span>記事一覧</span></h2>
+      <ol>
+      <!--titlelist-->
+        <li><a href="<%titlelist_url>"><time><%titlelist_year>.<%titlelist_month>.<%titlelist_day></time><span class="nr-list-c"><%titlelist_category></span><span class="nr-list-t"><%titlelist_title></span></a></li>
+      <!--/titlelist-->
+      </ol>
+    </section>
+<!--/titlelist_area-->
+
+<!--comment_area-->
+    <section class="nr-comments" id="comments">
+      <h2 class="nr-sec-title"><span>グンカンドリ便</span></h2>
+      <div class="nr-comment-list">
+      <!--comment-->
+        <article class="nr-comment" id="comment<%comment_no>">
+          <header class="nr-comment-head">
+            <h3 class="nr-comment-title"><%comment_title></h3>
+            <p class="nr-comment-meta"><span class="nr-comment-name"><%comment_url+name></span>　<time><%comment_year>.<%comment_month>.<%comment_day> <%comment_hour>:<%comment_minute></time>
+            <!--comment_edit--><a class="nr-comment-edit" href="<%comment_edit_link>">書き直す</a><!--/comment_edit--></p>
+          </header>
+          <div class="nr-comment-body"><%comment_body></div>
+        </article>
+      <!--/comment-->
+      </div>
+      <p class="nr-message" role="status"><%edit_message></p>
+
+      <form action="./" method="post" name="comment_form" id="comment_form" class="nr-form">
+        <h3 class="nr-form-title"><svg class="nr-form-bird" aria-hidden="true" viewBox="-32 -8 64 22"><use href="#nr-bird"/></svg>便りを託す</h3>
+        <p class="nr-form-note"><span class="nr-req">必須</span> の項目はご記入ください。</p>
+        <input type="hidden" name="mode" value="regist">
+        <input type="hidden" name="comment[no]" value="<%pno>">
+        <div class="nr-form-grid">
+          <p><label for="nr-f-name">お名前</label><input type="text" id="nr-f-name" name="comment[name]" autocomplete="name"></p>
+          <p><label for="nr-f-title">題名</label><input type="text" id="nr-f-title" name="comment[title]"></p>
+          <p><label for="nr-f-mail">メールアドレス</label><input type="text" id="nr-f-mail" inputmode="email" name="comment[mail]" autocomplete="email"></p>
+          <p><label for="nr-f-url">URL</label><input type="text" id="nr-f-url" inputmode="url" name="comment[url]" autocomplete="url"></p>
+          <p class="nr-form-wide"><label for="nr-f-body">本文 <span class="nr-req">必須</span></label><textarea id="nr-f-body" name="comment[body]" rows="7" required></textarea></p>
+          <p><label for="nr-f-pass">編集用パスワード</label><input type="password" id="nr-f-pass" name="comment[pass]" autocomplete="new-password"></p>
+          <!--accept_secret_comment--><p class="nr-form-check"><label class="nr-check"><input type="checkbox" name="comment[himitu]">管理者にだけ表示を許可する</label></p><!--/accept_secret_comment-->
+        </div>
+        <div class="nr-actions"><button type="submit" class="nr-btn nr-btn-fill">グンカンドリに託す</button></div>
+      </form>
+    </section>
+<!--/comment_area-->
+<!--/not_edit_area-->
+
+<!--edit_area-->
+    <section class="nr-comments">
+      <p class="nr-message" role="status"><%edit_message></p>
+      <form action="./" method="post" class="nr-form" id="comment_edit_form">
+        <h2 class="nr-form-title">便りの書き直し</h2>
+        <input type="hidden" name="mode" value="edit">
+        <input type="hidden" name="mode2" value="edited">
+        <input type="hidden" name="edit[rno]" value="<%eno>">
+        <div class="nr-form-grid">
+          <p><label for="nr-e-name">お名前</label><input type="text" id="nr-e-name" name="edit[name]" value="<%edit_name>"></p>
+          <p><label for="nr-e-title">題名</label><input type="text" id="nr-e-title" name="edit[title]" value="<%edit_title>"></p>
+          <p><label for="nr-e-mail">メールアドレス</label><input type="text" id="nr-e-mail" name="edit[mail]" value="<%edit_mail>"></p>
+          <p><label for="nr-e-url">URL</label><input type="text" id="nr-e-url" name="edit[url]" value="<%edit_url>"></p>
+          <p class="nr-form-wide"><label for="nr-e-body">本文</label><textarea id="nr-e-body" name="edit[body]" rows="7"><%edit_body></textarea></p>
+          <p><label for="nr-e-pass">パスワード</label><input type="password" id="nr-e-pass" name="edit[pass]" autocomplete="current-password"></p>
+          <p class="nr-form-check"><label class="nr-check"><input type="checkbox" name="edit[himitu]">管理者にだけ表示を許可する</label></p>
+        </div>
+        <div class="nr-actions">
+          <button type="submit" class="nr-btn nr-btn-fill">書き直す</button>
+          <button type="submit" name="edit[delete]" value="削除" formnovalidate class="nr-btn">削除する</button>
+        </div>
+      </form>
+    </section>
+<!--/edit_area-->
+  </div>
+</main>
+
+<!-- ===== 案内所（プラグイン置き場） =====
+     検索・カテゴリ・月別アーカイブなどは、管理画面の
+     「プラグインの設定」から追加すると、ここに並びます。 -->
+<section class="nr-side" id="nr-side" aria-label="ブログ内の案内所">
+  <div class="nr-wrap">
+    <h2 class="nr-sec-title"><span>島の案内所</span></h2>
+<!--plugin-->
+    <div class="nr-plugins">
+    <!--plugin_first-->
+      <section class="nr-plugin nr-plugin-<%plugin_first_tag>" id="nr-plugin-<%plugin_first_no>">
+        <h3 class="nr-plugin-title" style="text-align:<%plugin_first_talign>"><span><%plugin_first_title></span></h3>
+        <div class="nr-plugin-body">
+          <!--plugin_first_description--><div class="nr-plugin-desc" style="text-align:<%plugin_first_ialign>"><%plugin_first_description></div><!--/plugin_first_description-->
+          <div class="nr-plugin-content" style="text-align:<%plugin_first_align>"><%plugin_first_content></div>
+          <!--plugin_first_description2--><div class="nr-plugin-desc" style="text-align:<%plugin_first_ialign>"><%plugin_first_description2></div><!--/plugin_first_description2-->
+        </div>
+      </section>
+    <!--/plugin_first-->
+    <!--plugin_second-->
+      <section class="nr-plugin nr-plugin-<%plugin_second_tag>" id="nr-plugin-<%plugin_second_no>">
+        <h3 class="nr-plugin-title" style="text-align:<%plugin_second_talign>"><span><%plugin_second_title></span></h3>
+        <div class="nr-plugin-body">
+          <!--plugin_second_description--><div class="nr-plugin-desc" style="text-align:<%plugin_second_ialign>"><%plugin_second_description></div><!--/plugin_second_description-->
+          <div class="nr-plugin-content" style="text-align:<%plugin_second_align>"><%plugin_second_content></div>
+          <!--plugin_second_description2--><div class="nr-plugin-desc" style="text-align:<%plugin_second_ialign>"><%plugin_second_description2></div><!--/plugin_second_description2-->
+        </div>
+      </section>
+    <!--/plugin_second-->
+    <!--plugin_third-->
+      <section class="nr-plugin nr-plugin-<%plugin_third_tag>" id="nr-plugin-<%plugin_third_no>">
+        <h3 class="nr-plugin-title" style="text-align:<%plugin_third_talign>"><span><%plugin_third_title></span></h3>
+        <div class="nr-plugin-body">
+          <!--plugin_third_description--><div class="nr-plugin-desc" style="text-align:<%plugin_third_ialign>"><%plugin_third_description></div><!--/plugin_third_description-->
+          <div class="nr-plugin-content" style="text-align:<%plugin_third_align>"><%plugin_third_content></div>
+          <!--plugin_third_description2--><div class="nr-plugin-desc" style="text-align:<%plugin_third_ialign>"><%plugin_third_description2></div><!--/plugin_third_description2-->
+        </div>
+      </section>
+    <!--/plugin_third-->
+    </div>
+<!--/plugin-->
+<!--not_plugin-->
+    <p class="nr-side-empty">管理画面の「プラグインの設定」から、検索・カテゴリ・月別アーカイブなどを追加できます。</p>
+<!--/not_plugin-->
+  </div>
+</section>
+
+<!-- ===== フッター（夜の海） ===== -->
+<footer class="nr-footer">
+  <div class="nr-wrap">
+    <div class="nr-ads"><%ad> <%ad2></div>
+    <ul class="nr-facts" aria-label="島のこと">
+      <li><b>21</b><span>km²</span><small>面積</small></li>
+      <li><b>19</b><span>km</span><small>島を一周する道路</small></li>
+      <li><b>0</b><span>か所</span><small>公式の首都</small></li>
+      <li><b>12</b><span>本</span><small>星の角（12の部族）</small></li>
+    </ul>
+    <p class="nr-footer-name"><svg class="nr-footer-mark" aria-hidden="true"><use href="#nr-mark"/></svg><%blog_name></p>
+    <ul class="nr-footer-nav">
+      <li><a href="<%url>">ホーム</a></li>
+      <li><a href="<%url>archives.html">記事一覧</a></li>
+      <li><a href="#nr-side">案内所</a></li>
+      <li><a href="<%url>?xml">RSS</a></li>
+    </ul>
+    <p class="nr-copy"><small>© <%now_year> <%blog_name></small></p>
+  </div>
+</footer>
+
+<a class="nr-totop" href="#page-top" aria-label="ページの先頭へ"><svg aria-hidden="true" viewBox="-11 -11 22 22"><use href="#nr-star"/></svg></a>
+</body>
+</html>

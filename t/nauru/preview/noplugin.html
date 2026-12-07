@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>赤道のすこし南</title>
+<meta name="description" content="周囲19kmの小さな島の、毎日のこと。一周道路を今日も時計回りに。">
+<link rel="stylesheet" href="../style.css">
+<link rel="alternate" type="application/rss+xml" title="RSS" href="#">
+</head>
+<body id="page-top" class="nr">
+
+<!-- ===== 絵の型（ページ内で使い回す） ===== -->
+<svg class="nr-defs" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- 十二角の星（12の部族） -->
+    <path id="nr-star" d="M0.00 -10.00L1.40 -5.22L5.00 -8.66L3.82 -3.82L8.66 -5.00L5.22 -1.40L10.00 0.00L5.22 1.40L8.66 5.00L3.82 3.82L5.00 8.66L1.40 5.22L0.00 10.00L-1.40 5.22L-5.00 8.66L-3.82 3.82L-8.66 5.00L-5.22 1.40L-10.00 0.00L-5.22 -1.40L-8.66 -5.00L-3.82 -3.82L-5.00 -8.66L-1.40 -5.22Z"/>
+    <!-- 島の輪郭 -->
+    <path id="nr-coast" d="M100.0 32.8L112.6 31.9L124.8 35.4L137.0 39.1L147.9 45.7L155.3 56.0L162.5 65.7L171.9 75.1L172.6 87.8L173.7 100.0L176.3 112.8L170.2 124.3L166.1 136.2L156.8 145.3L148.0 154.3L135.9 159.0L125.2 165.8L112.9 169.6L100.0 168.5L87.4 168.0L75.4 164.1L65.8 156.2L54.1 151.9L46.3 142.8L40.8 132.5L37.2 121.7L30.2 111.7L31.1 100.0L30.9 88.4L33.2 76.9L39.0 66.5L45.0 56.2L55.3 49.4L64.0 40.8L75.8 36.9L87.2 31.1Z"/>
+    <!-- グンカンドリ -->
+    <path id="nr-bird" d="M0 2C-4-1-9-5-16-6C-22-6.5-27-4-31 0C-26-2-21-2.5-16-1C-10 1-5 4-1 7L0 12L1 7C5 4 10 1 16-1C21-2.5 26-2 31 0C27-4 22-6.5 16-6C9-5 4-1 0 2Z"/>
+
+    <!-- 島の地図（上空から） -->
+    <symbol id="nr-island" viewBox="0 0 200 200">
+      <use href="#nr-coast" class="nr-m-reef"/>
+      <use href="#nr-coast" class="nr-m-sand"/>
+      <ellipse class="nr-m-belt" cx="102" cy="100" rx="64" ry="61"/>
+      <ellipse class="nr-m-road" cx="100" cy="100" rx="58" ry="58"/>
+      <ellipse class="nr-m-top" cx="102" cy="97" rx="49" ry="47"/>
+      <g class="nr-m-pinn">
+        <circle cx="96" cy="66" r="1.6"/><circle cx="110" cy="62" r="1.3"/><circle cx="124" cy="72" r="1.7"/><circle cx="135" cy="88" r="1.3"/>
+        <circle cx="118" cy="86" r="1.5"/><circle cx="102" cy="80" r="1.2"/><circle cx="86" cy="78" r="1.6"/><circle cx="74" cy="92" r="1.3"/>
+        <circle cx="90" cy="96" r="1.4"/><circle cx="108" cy="100" r="1.6"/><circle cx="126" cy="104" r="1.3"/><circle cx="138" cy="112" r="1.6"/>
+        <circle cx="120" cy="120" r="1.4"/><circle cx="104" cy="118" r="1.2"/><circle cx="114" cy="134" r="1.5"/><circle cx="130" cy="128" r="1.2"/>
+        <circle cx="68" cy="108" r="1.5"/><circle cx="80" cy="70" r="1.2"/><circle cx="142" cy="96" r="1.4"/><circle cx="98" cy="136" r="1.3"/>
+      </g>
+      <ellipse class="nr-m-green" cx="82" cy="123" rx="13" ry="10"/>
+      <ellipse class="nr-m-lagoon" cx="82" cy="123" rx="7.5" ry="5.5"/>
+      <rect class="nr-m-runway" x="62" y="153" width="50" height="5" rx="1" transform="rotate(14 87 160)"/>
+    </symbol>
+
+    <!-- 小さな星印（ロゴ・区切り） -->
+    <symbol id="nr-mark" viewBox="-11 -11 22 22">
+      <use href="#nr-star"/>
+    </symbol>
+  </defs>
+</svg>
+
+<a class="nr-skip" href="#main">本文へ</a>
+
+<!-- ===== ヘッダー（紺の海と赤道線） ===== -->
+<header class="nr-header">
+  <div class="nr-wrap">
+    <div class="nr-bar">
+      <a class="nr-logo" href="index.html">
+        <svg class="nr-logo-mark" aria-hidden="true"><use href="#nr-mark"/></svg>
+        <span class="nr-logo-name">赤道のすこし南</span>
+      </a>
+      <nav class="nr-gnav" aria-label="案内">
+        <ul>
+          <li><a href="index.html">ホーム</a></li>
+          <li><a href="archives.html">記事一覧</a></li>
+          <li><a href="#nr-side">案内所</a></li>
+          <li><a href="#">RSS</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <!-- 赤道 -->
+  <div class="nr-equator" aria-hidden="true"><span>EQUATOR　0°00′</span></div>
+
+
+  <div class="nr-wrap nr-hero">
+    <div class="nr-hero-text">
+      <svg class="nr-hero-star" aria-hidden="true" viewBox="-11 -11 22 22"><use href="#nr-star"/></svg>
+      <p class="nr-kicker">REPUBLIC OF NAURU<span>0°32′S　166°55′E</span></p>
+      <h1 class="nr-hero-title">赤道のすこし南</h1>
+      <p class="nr-hero-lead">周囲19kmの小さな島の、毎日のこと。一周道路を今日も時計回りに。</p>
+    </div>
+    <div class="nr-hero-map" aria-hidden="true">
+      <svg class="nr-hero-island" viewBox="0 0 200 200"><use href="#nr-island"/></svg>
+      <span class="nr-hero-n">N</span>
+      <span class="nr-hero-scale">一周 約19km</span>
+      <svg class="nr-fly nr-fly-1" viewBox="-32 -8 64 22"><use href="#nr-bird"/></svg>
+      <svg class="nr-fly nr-fly-2" viewBox="-32 -8 64 22"><use href="#nr-bird"/></svg>
+      <svg class="nr-fly nr-fly-3" viewBox="-32 -8 64 22"><use href="#nr-bird"/></svg>
+    </div>
+  </div>
+
+
+
+  <!-- 波打ち際 -->
+  <svg class="nr-surf" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true">
+    <path class="nr-surf-1" d="M0 18C100 6 200 30 300 18S500 6 600 18 800 30 900 18 1100 6 1200 18V40H0Z"/>
+    <path class="nr-surf-2" d="M0 26C100 16 200 36 300 26S500 16 600 26 800 36 900 26 1100 16 1200 26V40H0Z"/>
+  </svg>
+</header>
+
+<!-- ===== パンくず ===== -->
+<nav class="nr-crumb" aria-label="パンくずリスト">
+  <ol class="nr-wrap nr-narrow">
+    <li><a href="index.html">ホーム</a></li>
+
+  </ol>
+</nav>
+
+<main id="main" class="nr-main">
+  <div class="nr-wrap nr-narrow">
+
+
+
+
+    <article class="nr-post" id="entry-44" data-no="44">
+      <header class="nr-post-head">
+        <div class="nr-post-headtext">
+          <p class="nr-post-stop">
+            <span class="nr-stopno">STOP <b class="nr-d nr-d1">01</b><b class="nr-d nr-d2">02</b><b class="nr-d nr-d3">03</b><b class="nr-d nr-d4">04</b><b class="nr-d nr-d5">05</b><b class="nr-d nr-d6">06</b><b class="nr-d nr-d7">07</b><b class="nr-d nr-d8">08</b><b class="nr-d nr-d9">09</b><b class="nr-d nr-d0">10</b></span>
+            <span class="nr-district"><b class="nr-d nr-d1">ヤレン地区</b><b class="nr-d nr-d2">ボエ地区</b><b class="nr-d nr-d3">アイウォ地区</b><b class="nr-d nr-d4">デニゴモドゥ地区</b><b class="nr-d nr-d5">エワ地区</b><b class="nr-d nr-d6">アネタン地区</b><b class="nr-d nr-d7">アナバル地区</b><b class="nr-d nr-d8">イジュウ地区</b><b class="nr-d nr-d9">アニバレ地区</b><b class="nr-d nr-d0">メネン地区</b></span>
+            <span class="nr-new">NEW</span>
+          </p>
+          <h2 class="nr-post-title"><a href="permanent.html">一周道路を自転車で</a></h2>
+          <p class="nr-post-meta">
+            <time>2026.07.12（日）</time>
+            <a class="nr-cat" href="#">島めぐり</a>
+          </p>
+        </div>
+        <div class="nr-post-map" aria-hidden="true">
+          <svg viewBox="0 0 200 200">
+            <use href="#nr-island"/>
+            <g class="nr-pin nr-pin-1" transform="translate(100 158)"><circle class="nr-pin-ring" r="9"/><circle r="5.5"/></g>
+            <g class="nr-pin nr-pin-2" transform="translate(66.7 147.5)"><circle class="nr-pin-ring" r="9"/><circle r="5.5"/></g>
+            <g class="nr-pin nr-pin-3" transform="translate(42.9 110.1)"><circle class="nr-pin-ring" r="9"/><circle r="5.5"/></g>
+            <g class="nr-pin nr-pin-4" transform="translate(47.4 75.5)"><circle class="nr-pin-ring" r="9"/><circle r="5.5"/></g>
+            <g class="nr-pin nr-pin-5" transform="translate(71 49.8)"><circle class="nr-pin-ring" r="9"/><circle r="5.5"/></g>
+            <g class="nr-pin nr-pin-6" transform="translate(110.1 42.9)"><circle class="nr-pin-ring" r="9"/><circle r="5.5"/></g>
+            <g class="nr-pin nr-pin-7" transform="translate(141 59)"><circle class="nr-pin-ring" r="9"/><circle r="5.5"/></g>
+            <g class="nr-pin nr-pin-8" transform="translate(154.5 80.2)"><circle class="nr-pin-ring" r="9"/><circle r="5.5"/></g>
+            <g class="nr-pin nr-pin-9" transform="translate(157.1 110.1)"><circle class="nr-pin-ring" r="9"/><circle r="5.5"/></g>
+            <g class="nr-pin nr-pin-0" transform="translate(137.3 144.4)"><circle class="nr-pin-ring" r="9"/><circle r="5.5"/></g>
+          </svg>
+        </div>
+      </header>
+
+      <div class="nr-body"><p>島の西側、デニゴモドゥのあたりで自転車を止めて、しばらく海を眺めていました。島をぐるりと回る道路は<strong>一周およそ19km</strong>。のんびり漕いでも、半日あれば戻ってこられます。</p>
+<h2>一周道路の走りかた</h2>
+<p>信号はほとんどありません。そのかわり、道ばたで昼寝している犬には気をつけて。</p>
+<ul><li>日差しが強いので、出るなら朝か夕方</li><li>水は多めに。お店は点々としかない</li><li>時計回りでも反時計回りでも、同じ場所に帰ってくる</li></ul>
+<h3>島のまんなか「トップサイド」</h3>
+<p>海岸から坂をのぼると、灰色の石灰岩の柱が林のように立ち並ぶ台地に出ます。リン鉱石を掘ったあとの、少し不思議な風景です。</p>
+<table><tr><th>場所</th><th>見どころ</th><th>おすすめの時間</th></tr><tr><td>アニバレ湾</td><td>白い砂浜</td><td>朝</td></tr><tr><td>ブアダ・ラグーン</td><td>島の内側の池</td><td>昼</td></tr><tr><td>トップサイド</td><td>石灰岩の柱</td><td>夕方</td></tr></table>
+<blockquote>小さな島では、どこへ行っても最後は海に出る。</blockquote>
+<hr>
+<p>帰り道、空港の滑走路のわきを通ると、ちょうど週に数便の飛行機が降りてくるところでした。</p></div>
+      <p class="nr-more"><a class="nr-btn" href="permanent.html#more">続きを読む</a></p>
+      
+
+      <footer class="nr-post-foot">
+        <div class="nr-post-foot-l">
+          <ul class="nr-tags" aria-label="タグ"><li><a href="index.html?tag=x">自転車</a></li><li><a href="index.html?tag=y">一周道路</a></li></ul>
+          <p class="nr-post-links">
+            <a href="permanent.html">この記事のURL</a>
+            <a href="permanent.html#comments">グンカンドリ便 <b>2</b></a>
+          </p>
+        </div>
+        <div class="nr-stamp" aria-hidden="true">
+          <span class="nr-stamp-top">NAURU ★ ARRIVED</span>
+          <span class="nr-stamp-mid"><b class="nr-d nr-d1">YAREN</b><b class="nr-d nr-d2">BOE</b><b class="nr-d nr-d3">AIWO</b><b class="nr-d nr-d4">DENIGOMODU</b><b class="nr-d nr-d5">EWA</b><b class="nr-d nr-d6">ANETAN</b><b class="nr-d nr-d7">ANABAR</b><b class="nr-d nr-d8">IJUW</b><b class="nr-d nr-d9">ANIBARE</b><b class="nr-d nr-d0">MENENG</b></span>
+          <span class="nr-stamp-date">2026.07.12</span>
+        </div>
+      </footer>
+    </article>
+
+    <article class="nr-post" id="entry-43" data-no="43">
+      <header class="nr-post-head">
+        <div class="nr-post-headtext">
+          <p class="nr-post-stop">
+            <span class="nr-stopno">STOP <b class="nr-d nr-d1">01</b><b class="nr-d nr-d2">02</b><b class="nr-d nr-d3">03</b><b class="nr-d nr-d4">04</b><b class="nr-d nr-d5">05</b><b class="nr-d nr-d6">06</b><b class="nr-d nr-d7">07</b><b class="nr-d nr-d8">08</b><b class="nr-d nr-d9">09</b><b class="nr-d nr-d0">10</b></span>
+            <span class="nr-district"><b class="nr-d nr-d1">ヤレン地区</b><b class="nr-d nr-d2">ボエ地区</b><b class="nr-d nr-d3">アイウォ地区</b><b class="nr-d nr-d4">デニゴモドゥ地区</b><b class="nr-d nr-d5">エワ地区</b><b class="nr-d nr-d6">アネタン地区</b><b class="nr-d nr-d7">アナバル地区</b><b class="nr-d nr-d8">イジュウ地区</b><b class="nr-d nr-d9">アニバレ地区</b><b class="nr-d nr-d0">メネン地区</b></span>
+            
+          </p>
+          <h2 class="nr-post-title"><a href="permanent.html">港の夕焼けは十分間</a></h2>
+          <p class="nr-post-meta">
+            <time>2026.07.05（日）</time>
+            <a class="nr-cat" href="#">海と空</a>
+          </p>
+        </div>
+        <div class="nr-post-map" aria-hidden="true">
+          <svg viewBox="0 0 200 200">
+            <use href="#nr-island"/>
+            <g class="nr-pin nr-pin-1" transform="translate(100 158)"><circle class="nr-pin-ring" r="9"/><circle r="5.5"/></g>
+            <g class="nr-pin nr-pin-2" transform="translate(66.7 147.5)"><circle class="nr-pin-ring" r="9"/><circle r="5.5"/></g>
+            <g class="nr-pin nr-pin-3" transform="translate(42.9 110.1)"><circle class="nr-pin-ring" r="9"/><circle r="5.5"/></g>
+            <g class="nr-pin nr-pin-4" transform="translate(47.4 75.5)"><circle class="nr-pin-ring" r="9"/><circle r="5.5"/></g>
+            <g class="nr-pin nr-pin-5" transform="translate(71 49.8)"><circle class="nr-pin-ring" r="9"/><circle r="5.5"/></g>
+            <g class="nr-pin nr-pin-6" transform="translate(110.1 42.9)"><circle class="nr-pin-ring" r="9"/><circle r="5.5"/></g>
+            <g class="nr-pin nr-pin-7" transform="translate(141 59)"><circle class="nr-pin-ring" r="9"/><circle r="5.5"/></g>
+            <g class="nr-pin nr-pin-8" transform="translate(154.5 80.2)"><circle class="nr-pin-ring" r="9"/><circle r="5.5"/></g>
+            <g class="nr-pin nr-pin-9" transform="translate(157.1 110.1)"><circle class="nr-pin-ring" r="9"/><circle r="5.5"/></g>
+            <g class="nr-pin nr-pin-0" transform="translate(137.3 144.4)"><circle class="nr-pin-ring" r="9"/><circle r="5.5"/></g>
+          </svg>
+        </div>
+      </header>
+
+      <div class="nr-body"><p>アイウォの港で、夕方の釣りを見学。赤道のすぐ南なので、日が沈むのはあっという間です。空が群青から紺に変わるまで、十分もかかりません。</p></div>
+      
+      
+
+      <footer class="nr-post-foot">
+        <div class="nr-post-foot-l">
+          <ul class="nr-tags" aria-label="タグ"><li><a href="index.html?tag=x">自転車</a></li><li><a href="index.html?tag=y">一周道路</a></li></ul>
+          <p class="nr-post-links">
+            <a href="permanent.html">この記事のURL</a>
+            <a href="permanent.html#comments">グンカンドリ便 <b>0</b></a>
+          </p>
+        </div>
+        <div class="nr-stamp" aria-hidden="true">
+          <span class="nr-stamp-top">NAURU ★ ARRIVED</span>
+          <span class="nr-stamp-mid"><b class="nr-d nr-d1">YAREN</b><b class="nr-d nr-d2">BOE</b><b class="nr-d nr-d3">AIWO</b><b class="nr-d nr-d4">DENIGOMODU</b><b class="nr-d nr-d5">EWA</b><b class="nr-d nr-d6">ANETAN</b><b class="nr-d nr-d7">ANABAR</b><b class="nr-d nr-d8">IJUW</b><b class="nr-d nr-d9">ANIBARE</b><b class="nr-d nr-d0">MENENG</b></span>
+          <span class="nr-stamp-date">2026.07.05</span>
+        </div>
+      </footer>
+    </article>
+
+    <article class="nr-post" id="entry-42" data-no="42">
+      <header class="nr-post-head">
+        <div class="nr-post-headtext">
+          <p class="nr-post-stop">
+            <span class="nr-stopno">STOP <b class="nr-d nr-d1">01</b><b class="nr-d nr-d2">02</b><b class="nr-d nr-d3">03</b><b class="nr-d nr-d4">04</b><b class="nr-d nr-d5">05</b><b class="nr-d nr-d6">06</b><b class="nr-d nr-d7">07</b><b class="nr-d nr-d8">08</b><b class="nr-d nr-d9">09</b><b class="nr-d nr-d0">10</b></span>
+            <span class="nr-district"><b class="nr-d nr-d1">ヤレン地区</b><b class="nr-d nr-d2">ボエ地区</b><b class="nr-d nr-d3">アイウォ地区</b><b class="nr-d nr-d4">デニゴモドゥ地区</b><b class="nr-d nr-d5">エワ地区</b><b class="nr-d nr-d6">アネタン地区</b><b class="nr-d nr-d7">アナバル地区</b><b class="nr-d nr-d8">イジュウ地区</b><b class="nr-d nr-d9">アニバレ地区</b><b class="nr-d nr-d0">メネン地区</b></span>
+            
+          </p>
+          <h2 class="nr-post-title"><a href="permanent.html">止まって見えるグンカンドリ</a></h2>
+          <p class="nr-post-meta">
+            <time>2026.06.28（日）</time>
+            <a class="nr-cat" href="#">生きもの</a>
+          </p>
+        </div>
+        <div class="nr-post-map" aria-hidden="true">
+          <svg viewBox="0 0 200 200">
+            <use href="#nr-island"/>
+            <g class="nr-pin nr-pin-1" transform="translate(100 158)"><circle class="nr-pin-ring" r="9"/><circle r="5.5"/></g>
+            <g class="nr-pin nr-pin-2" transform="translate(66.7 147.5)"><circle class="nr-pin-ring" r="9"/><circle r="5.5"/></g>
+            <g class="nr-pin nr-pin-3" transform="translate(42.9 110.1)"><circle class="nr-pin-ring" r="9"/><circle r="5.5"/></g>
+            <g class="nr-pin nr-pin-4" transform="translate(47.4 75.5)"><circle class="nr-pin-ring" r="9"/><circle r="5.5"/></g>
+            <g class="nr-pin nr-pin-5" transform="translate(71 49.8)"><circle class="nr-pin-ring" r="9"/><circle r="5.5"/></g>
+            <g class="nr-pin nr-pin-6" transform="translate(110.1 42.9)"><circle class="nr-pin-ring" r="9"/><circle r="5.5"/></g>
+            <g class="nr-pin nr-pin-7" transform="translate(141 59)"><circle class="nr-pin-ring" r="9"/><circle r="5.5"/></g>
+            <g class="nr-pin nr-pin-8" transform="translate(154.5 80.2)"><circle class="nr-pin-ring" r="9"/><circle r="5.5"/></g>
+            <g class="nr-pin nr-pin-9" transform="translate(157.1 110.1)"><circle class="nr-pin-ring" r="9"/><circle r="5.5"/></g>
+            <g class="nr-pin nr-pin-0" transform="translate(137.3 144.4)"><circle class="nr-pin-ring" r="9"/><circle r="5.5"/></g>
+          </svg>
+        </div>
+      </header>
+
+      <div class="nr-body"><p>ボエの海岸沿いで、グンカンドリが風に乗って止まったように浮かんでいました。羽ばたかずに、ずっと同じ場所に。</p></div>
+      
+      
+
+      <footer class="nr-post-foot">
+        <div class="nr-post-foot-l">
+          <ul class="nr-tags" aria-label="タグ"><li><a href="index.html?tag=x">自転車</a></li><li><a href="index.html?tag=y">一周道路</a></li></ul>
+          <p class="nr-post-links">
+            <a href="permanent.html">この記事のURL</a>
+            <a href="permanent.html#comments">グンカンドリ便 <b>1</b></a>
+          </p>
+        </div>
+        <div class="nr-stamp" aria-hidden="true">
+          <span class="nr-stamp-top">NAURU ★ ARRIVED</span>
+          <span class="nr-stamp-mid"><b class="nr-d nr-d1">YAREN</b><b class="nr-d nr-d2">BOE</b><b class="nr-d nr-d3">AIWO</b><b class="nr-d nr-d4">DENIGOMODU</b><b class="nr-d nr-d5">EWA</b><b class="nr-d nr-d6">ANETAN</b><b class="nr-d nr-d7">ANABAR</b><b class="nr-d nr-d8">IJUW</b><b class="nr-d nr-d9">ANIBARE</b><b class="nr-d nr-d0">MENENG</b></span>
+          <span class="nr-stamp-date">2026.06.28</span>
+        </div>
+      </footer>
+    </article>
+
+
+    <nav class="nr-pager" aria-label="ページ移動">
+    
+      
+      <a class="nr-pager-index" href="archives.html">一覧</a>
+      <a class="nr-pager-link nr-next" href="#"><span class="nr-pager-k">NEXT</span>以前の記事</a>
+    
+    
+    </nav>
+
+
+
+
+
+
+
+
+  </div>
+</main>
+
+<!-- ===== 案内所（プラグイン置き場） =====
+     検索・カテゴリ・月別アーカイブなどは、管理画面の
+     「プラグインの設定」から追加すると、ここに並びます。 -->
+<section class="nr-side" id="nr-side" aria-label="ブログ内の案内所">
+  <div class="nr-wrap">
+    <h2 class="nr-sec-title"><span>島の案内所</span></h2>
+
+
+    <p class="nr-side-empty">管理画面の「プラグインの設定」から、検索・カテゴリ・月別アーカイブなどを追加できます。</p>
+
+  </div>
+</section>
+
+<!-- ===== フッター（夜の海） ===== -->
+<footer class="nr-footer">
+  <div class="nr-wrap">
+    <div class="nr-ads"> </div>
+    <ul class="nr-facts" aria-label="島のこと">
+      <li><b>21</b><span>km²</span><small>面積</small></li>
+      <li><b>19</b><span>km</span><small>島を一周する道路</small></li>
+      <li><b>0</b><span>か所</span><small>公式の首都</small></li>
+      <li><b>12</b><span>本</span><small>星の角（12の部族）</small></li>
+    </ul>
+    <p class="nr-footer-name"><svg class="nr-footer-mark" aria-hidden="true"><use href="#nr-mark"/></svg>赤道のすこし南</p>
+    <ul class="nr-footer-nav">
+      <li><a href="index.html">ホーム</a></li>
+      <li><a href="archives.html">記事一覧</a></li>
+      <li><a href="#nr-side">案内所</a></li>
+      <li><a href="#">RSS</a></li>
+    </ul>
+    <p class="nr-copy"><small>© 2026 赤道のすこし南</small></p>
+  </div>
+</footer>
+
+<a class="nr-totop" href="#page-top" aria-label="ページの先頭へ"><svg aria-hidden="true" viewBox="-11 -11 22 22"><use href="#nr-star"/></svg></a>
+</body>
+</html>
