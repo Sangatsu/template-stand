@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>丑三つ時の記録帳</title>
+<meta name="description" content="夜にだけ起きること、見えるもの、聞こえる音。確かめたことだけを、ここに記録します。">
+<link rel="stylesheet" href="../style.css">
+<link rel="alternate" type="application/rss+xml" title="RSS" href="#">
+</head>
+<body id="page-top" class="sr">
+
+<a class="sr-skip" href="#main">本文へ</a>
+
+<!-- ===== ヘッダー（深夜の街灯とビデオの画面） ===== -->
+<header class="sr-header">
+  <!-- 風景：電柱と電線、またたく街灯、その下に立つ人影 -->
+  <svg class="sr-scene" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sr-sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#040506"/>
+        <stop offset=".62" stop-color="#0c0e12"/>
+        <stop offset=".8" stop-color="#1a0d0f"/>
+        <stop offset="1" stop-color="#070707"/>
+      </linearGradient>
+      <radialGradient id="sr-moon" cx=".5" cy=".5" r=".5">
+        <stop offset="0" stop-color="#b9564e" stop-opacity=".55"/>
+        <stop offset=".35" stop-color="#7a2a27" stop-opacity=".22"/>
+        <stop offset="1" stop-color="#7a2a27" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="sr-cone" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#d8e4c8" stop-opacity=".42"/>
+        <stop offset="1" stop-color="#d8e4c8" stop-opacity=".02"/>
+      </linearGradient>
+      <radialGradient id="sr-pool" cx=".5" cy=".5" r=".5">
+        <stop offset="0" stop-color="#cfdcbf" stop-opacity=".32"/>
+        <stop offset="1" stop-color="#cfdcbf" stop-opacity="0"/>
+      </radialGradient>
+      <!-- 人影（長い髪、白い服） -->
+      <g id="sr-figure">
+        <path d="M-7 -96C-15 -96 -16 -86 -15 -74L-17 -52L-12 -56L-11 -40L-15 0H15L11 -40L12 -56L17 -52L15 -74C16 -86 15 -96 7 -96C4 -99 -4 -99 -7 -96Z" fill="#b9bcb2" fill-opacity=".55"/>
+        <path d="M-9 -98C-17 -96 -18 -80 -16 -58L-12 -44C-12 -60 -8 -74 0 -80C8 -74 12 -60 12 -44L16 -58C18 -80 17 -96 9 -98C4 -101 -4 -101 -9 -98Z" fill="#020203"/>
+        <path d="M-15 0L-13 6H-4L-5 0ZM4 0L5 6H13L15 0Z" fill="#020203"/>
+      </g>
+    </defs>
+    <rect width="1200" height="520" fill="url(#sr-sky)"/>
+    <circle cx="1010" cy="120" r="150" fill="url(#sr-moon)"/>
+    <circle cx="1010" cy="120" r="26" fill="#8f3b36" fill-opacity=".55"/>
+    <!-- 遠くの家並みと木立 -->
+    <path d="M0 400V372L40 366L60 350L84 362H130V344L156 330L182 344V362L240 360L262 340L290 352L320 338L350 356H420V346L446 334L470 346V362L540 366L600 358L640 368H1200V400Z" fill="#08090b"/>
+    <rect x="452" y="348" width="6" height="6" fill="#c9a24a" fill-opacity=".35"/>
+    <!-- 地面・道 -->
+    <path d="M0 400H1200V520H0Z" fill="#060607"/>
+    <path d="M520 400H700L900 520H260Z" fill="#0b0c0e"/>
+    <path d="M608 404H612L620 430H604ZM600 446H612L622 486H592Z" fill="#2a2a26" fill-opacity=".5"/>
+    <!-- 電柱と電線 -->
+    <g fill="#010102">
+      <rect x="150" y="40" width="16" height="400"/>
+      <rect x="112" y="78" width="92" height="7"/>
+      <rect x="122" y="108" width="72" height="6"/>
+      <rect x="1056" y="150" width="8" height="250"/>
+      <rect x="1036" y="168" width="48" height="4"/>
+    </g>
+    <g fill="none" stroke="#010102" stroke-width="2">
+      <path d="M116 82C420 170 760 190 1040 170"/>
+      <path d="M200 82C480 160 800 186 1080 170"/>
+      <path d="M126 111C460 200 820 210 1060 172"/>
+    </g>
+    <!-- 街灯 -->
+    <g class="sr-lamp">
+      <path d="M840 206L760 470H960L880 206Z" fill="url(#sr-cone)"/>
+      <ellipse cx="860" cy="472" rx="130" ry="20" fill="url(#sr-pool)"/>
+      <rect x="840" y="200" width="40" height="8" rx="3" fill="#e8f0da"/>
+      <rect x="826" y="198" width="68" height="40" fill="#e8f0da" fill-opacity=".07"/>
+    </g>
+    <path d="M896 470V206H884V198H850V204H898V470Z" fill="#010102"/>
+    <!-- 人影：街灯がまたたくたびに近づいてくる -->
+    <use href="#sr-figure" class="sr-fig sr-fig-1" transform="translate(860 470) scale(.5)"/>
+    <use href="#sr-figure" class="sr-fig sr-fig-2" transform="translate(780 486) scale(.9)"/>
+    <use href="#sr-figure" class="sr-fig sr-fig-3" transform="translate(690 520) scale(1.6)"/>
+  </svg>
+  <div class="sr-noise" aria-hidden="true"></div>
+
+  <div class="sr-wrap sr-header-in">
+    <div class="sr-bar">
+      <a class="sr-logo" href="index.html">
+        <span class="sr-logo-rec" aria-hidden="true">●</span>
+        <span class="sr-logo-name">丑三つ時の記録帳</span>
+      </a>
+      <nav class="sr-gnav" aria-label="案内">
+        <ul>
+          <li><a href="index.html">入口</a></li>
+          <li><a href="archives.html">記録一覧</a></li>
+          <li><a href="#sr-side">資料室</a></li>
+          <li><a href="#">RSS</a></li>
+        </ul>
+      </nav>
+    </div>
+
+
+    <div class="sr-hero">
+      <p class="sr-osd sr-osd-tl" aria-hidden="true"><span class="sr-blink">●</span> REC</p>
+      <p class="sr-osd sr-osd-tr" aria-hidden="true">SP ▮▮▮▯</p>
+      <p class="sr-hero-kicker">― 閲覧注意 ―</p>
+      <h1 class="sr-hero-title" data-text="丑三つ時の記録帳">丑三つ時の記録帳</h1>
+      <p class="sr-hero-lead">夜にだけ起きること、見えるもの、聞こえる音。確かめたことだけを、ここに記録します。</p>
+      <p class="sr-osd sr-osd-bl" aria-hidden="true">▶ PLAY</p>
+      <p class="sr-osd sr-osd-br" aria-hidden="true">AM 2:13 2026</p>
+    </div>
+
+
+  </div>
+  <!-- 裾から垂れる血 -->
+  <svg class="sr-drip" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 0H1200V8C1180 8 1176 22 1170 22S1162 8 1140 8H1020C1006 8 1004 34 996 34S986 8 972 8H820C806 8 806 16 800 16S794 8 780 8H560C546 8 544 44 536 44S526 8 512 8H330C318 8 318 20 312 20S304 8 292 8H140C128 8 126 30 118 30S108 8 96 8H0Z"/>
+  </svg>
+  <span class="sr-drop" aria-hidden="true"></span>
+</header>
+
+<!-- ===== パンくず ===== -->
+<nav class="sr-crumb" aria-label="パンくずリスト">
+  <ol class="sr-wrap sr-narrow">
+    <li><a href="index.html">入口</a></li>
+
+  </ol>
+</nav>
+
+<main id="main" class="sr-main">
+  <div class="sr-wrap sr-narrow">
+
+
+
+
+    <article class="sr-entry" id="entry-42">
+      <span class="sr-ofuda" aria-hidden="true"></span>
+      <header class="sr-entry-head">
+        <p class="sr-entry-osd">
+          <span class="sr-entry-no">記録 No.42</span>
+          <time class="sr-entry-time">▶ 2026.12.07　02:13</time>
+        </p>
+        <h2 class="sr-entry-title"><a href="permanent.html">旧道のトンネルを歩いた夜のこと</a></h2>
+        <p class="sr-entry-meta">
+          <a class="sr-label" href="#">現地記録</a>
+          <span class="sr-new"><span class="sr-blink">●</span> 新着</span>
+          <span class="sr-author">記録者：記録係</span>
+        </p>
+      </header>
+
+      <div class="sr-entry-body"><p>地元で「出る」と言われている旧道のトンネルへ、友人と二人で行ってきました。時刻は午前二時すぎ。車を手前の待避所に停めて、懐中電灯だけで歩いて入ります。<strong>入る前に一礼すること</strong>――案内してくれた友人が、それだけは譲りませんでした。</p>
+<h2>トンネルの中で起きたこと</h2>
+<p>中は思ったよりも静かで、天井から落ちる水の音だけが響いていました。半分ほど進んだところで、録画していたビデオカメラの画面が乱れはじめます。</p>
+<ul><li>入口から約120mで、画面に横線のノイズ</li><li>出口付近で、うしろから足音（二人とも立ち止まっていた）</li><li>帰りの車で見返すと、音声に知らない声が一言だけ</li></ul>
+<h3>録音を聞き返してみると</h3>
+<p>友人の「もう帰ろう」という声の直後、ほんの0.5秒ほど、低い声が重なっていました。何と言っているのかは、何度聞いてもわかりません。</p>
+<table><tr><th>経過時間</th><th>記録</th></tr><tr><td>02:13</td><td>入口で一礼</td></tr><tr><td>02:21</td><td>画面にノイズ</td></tr><tr><td>02:26</td><td>足音（三人分）</td></tr></table>
+<blockquote>あそこは、通り抜けるための場所じゃない。帰ってくるための場所なんだよ。</blockquote>
+<hr>
+<p>あの夜の映像は、いまも消せずに残っています。</p></div>
+      <p class="sr-more"><a class="sr-btn" href="permanent.html#more">続きを再生する ▶</a></p>
+      
+
+      <footer class="sr-entry-foot">
+        <ul class="sr-tags" aria-label="タグ"><li><a href="index.html?tag=x">心霊スポット</a></li><li><a href="index.html?tag=y">録音</a></li></ul>
+        <p class="sr-entry-links">
+          <a href="permanent.html">この記録のURL</a>
+          <a href="permanent.html#comments">目撃証言 <b>2</b></a>
+        </p>
+      </footer>
+    </article>
+
+    <article class="sr-entry" id="entry-41">
+      <span class="sr-ofuda" aria-hidden="true"></span>
+      <header class="sr-entry-head">
+        <p class="sr-entry-osd">
+          <span class="sr-entry-no">記録 No.41</span>
+          <time class="sr-entry-time">▶ 2026.11.28　23:44</time>
+        </p>
+        <h2 class="sr-entry-title"><a href="permanent.html">留守電に残っていた踏切の音</a></h2>
+        <p class="sr-entry-meta">
+          <a class="sr-label" href="#">投稿された話</a>
+          
+          <span class="sr-author">記録者：記録係</span>
+        </p>
+      </header>
+
+      <div class="sr-entry-body"><p>実家の留守番電話に、誰からかわからない無言のメッセージが三件。最後の一件だけ、遠くで踏切の音が鳴っていました。近所に踏切はありません。</p></div>
+      
+      
+
+      <footer class="sr-entry-foot">
+        <ul class="sr-tags" aria-label="タグ"><li><a href="index.html?tag=x">心霊スポット</a></li><li><a href="index.html?tag=y">録音</a></li></ul>
+        <p class="sr-entry-links">
+          <a href="permanent.html">この記録のURL</a>
+          <a href="permanent.html#comments">目撃証言 <b>0</b></a>
+        </p>
+      </footer>
+    </article>
+
+    <article class="sr-entry" id="entry-40">
+      <span class="sr-ofuda" aria-hidden="true"></span>
+      <header class="sr-entry-head">
+        <p class="sr-entry-osd">
+          <span class="sr-entry-no">記録 No.40</span>
+          <time class="sr-entry-time">▶ 2026.11.19　01:06</time>
+        </p>
+        <h2 class="sr-entry-title"><a href="permanent.html">押し入れの奥のお札</a></h2>
+        <p class="sr-entry-meta">
+          <a class="sr-label" href="#">身のまわり</a>
+          
+          <span class="sr-author">記録者：記録係</span>
+        </p>
+      </header>
+
+      <div class="sr-entry-body"><p>引っ越した部屋の押し入れの奥に、古いお札が一枚貼られていました。剥がすべきか迷って、そのままにしています。</p></div>
+      
+      
+
+      <footer class="sr-entry-foot">
+        <ul class="sr-tags" aria-label="タグ"><li><a href="index.html?tag=x">心霊スポット</a></li><li><a href="index.html?tag=y">録音</a></li></ul>
+        <p class="sr-entry-links">
+          <a href="permanent.html">この記録のURL</a>
+          <a href="permanent.html#comments">目撃証言 <b>1</b></a>
+        </p>
+      </footer>
+    </article>
+
+
+    <nav class="sr-pager" aria-label="ページ移動">
+    
+      
+      <a class="sr-pager-index" href="archives.html">■ 一覧</a>
+      <a class="sr-pager-link sr-next" href="#"><span class="sr-pager-k">早送り ▶▶</span>古い記録</a>
+    
+    
+    </nav>
+
+
+
+
+
+
+
+
+  </div>
+</main>
+
+<!-- ===== 資料室（プラグイン置き場） =====
+     検索・カテゴリ・月別アーカイブなどは、管理画面の
+     「プラグインの設定」から追加すると、ここに並びます。 -->
+<section class="sr-side" id="sr-side" aria-label="ブログ内の案内">
+  <div class="sr-wrap">
+    <h2 class="sr-side-title"><span>資料室</span></h2>
+
+    <div class="sr-plugins">
+    
+      <section class="sr-plugin sr-plugin-search" id="sr-plugin-1">
+        <h3 class="sr-plugin-title" style="text-align:left"><span>検索フォーム</span></h3>
+        <div class="sr-plugin-body">
+          
+          <div class="sr-plugin-content" style="text-align:left"><form onsubmit="alert('見本ページなので送信はできません。FC2上では送信されます。');return false" action="#" method="get"><p class="plugin-search"><input type="text" size="20" name="q" value="" maxlength="200"><br><input type="submit" value=" 検索 "></p></form></div>
+          
+        </div>
+      </section>
+    
+      <section class="sr-plugin sr-plugin-category" id="sr-plugin-2">
+        <h3 class="sr-plugin-title" style="text-align:left"><span>カテゴリ</span></h3>
+        <div class="sr-plugin-body">
+          
+          <div class="sr-plugin-content" style="text-align:left"><ul><li><a href="#">現地記録 (13)</a></li><li><a href="#">投稿された話 (21)</a></li><li><a href="#">身のまわり (8)</a></li><li><a href="#">未分類 (4)</a></li></ul></div>
+          
+        </div>
+      </section>
+    
+      <section class="sr-plugin sr-plugin-archives" id="sr-plugin-3">
+        <h3 class="sr-plugin-title" style="text-align:left"><span>月別アーカイブ</span></h3>
+        <div class="sr-plugin-body">
+          
+          <div class="sr-plugin-content" style="text-align:left"><ul><li><a href="#">2026/12 (1)</a></li><li><a href="#">2026/11 (6)</a></li><li><a href="#">2026/10 (4)</a></li><li><a href="#">2026/09 (4)</a></li><li><a href="#">2026/08 (9)</a></li></ul></div>
+          
+        </div>
+      </section>
+    
+    
+    
+    </div>
+
+
+  </div>
+</section>
+
+<!-- ===== フッター ===== -->
+<footer class="sr-footer">
+  <div class="sr-wrap">
+    <div class="sr-ads"> </div>
+    <p class="sr-footer-name">丑三つ時の記録帳</p>
+    <ul class="sr-footer-nav">
+      <li><a href="index.html">入口</a></li>
+      <li><a href="archives.html">記録一覧</a></li>
+      <li><a href="#sr-side">資料室</a></li>
+      <li><a href="#">RSS</a></li>
+    </ul>
+    <p class="sr-warning">※ このページを閉じたあと、しばらくはうしろを振り返らないでください。</p>
+    <p class="sr-copy"><small>© 2026 丑三つ時の記録帳</small></p>
+  </div>
+</footer>
+
+<a class="sr-totop" href="#page-top" aria-label="ページの先頭へ"><span>上へ</span></a>
+</body>
+</html>

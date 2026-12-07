@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><!--not_index_area--><%sub_title> ｜ <!--/not_index_area--><%blog_name></title>
+<meta name="description" content="<%introduction>">
+<link rel="stylesheet" href="<%css_link>">
+<link rel="alternate" type="application/rss+xml" title="RSS" href="<%url>?xml">
+</head>
+<body id="page-top" class="sr">
+
+<a class="sr-skip" href="#main">本文へ</a>
+
+<!-- ===== ヘッダー（深夜の街灯とビデオの画面） ===== -->
+<header class="sr-header">
+  <!-- 風景：電柱と電線、またたく街灯、その下に立つ人影 -->
+  <svg class="sr-scene" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sr-sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#040506"/>
+        <stop offset=".62" stop-color="#0c0e12"/>
+        <stop offset=".8" stop-color="#1a0d0f"/>
+        <stop offset="1" stop-color="#070707"/>
+      </linearGradient>
+      <radialGradient id="sr-moon" cx=".5" cy=".5" r=".5">
+        <stop offset="0" stop-color="#b9564e" stop-opacity=".55"/>
+        <stop offset=".35" stop-color="#7a2a27" stop-opacity=".22"/>
+        <stop offset="1" stop-color="#7a2a27" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="sr-cone" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#d8e4c8" stop-opacity=".42"/>
+        <stop offset="1" stop-color="#d8e4c8" stop-opacity=".02"/>
+      </linearGradient>
+      <radialGradient id="sr-pool" cx=".5" cy=".5" r=".5">
+        <stop offset="0" stop-color="#cfdcbf" stop-opacity=".32"/>
+        <stop offset="1" stop-color="#cfdcbf" stop-opacity="0"/>
+      </radialGradient>
+      <!-- 人影（長い髪、白い服） -->
+      <g id="sr-figure">
+        <path d="M-7 -96C-15 -96 -16 -86 -15 -74L-17 -52L-12 -56L-11 -40L-15 0H15L11 -40L12 -56L17 -52L15 -74C16 -86 15 -96 7 -96C4 -99 -4 -99 -7 -96Z" fill="#b9bcb2" fill-opacity=".55"/>
+        <path d="M-9 -98C-17 -96 -18 -80 -16 -58L-12 -44C-12 -60 -8 -74 0 -80C8 -74 12 -60 12 -44L16 -58C18 -80 17 -96 9 -98C4 -101 -4 -101 -9 -98Z" fill="#020203"/>
+        <path d="M-15 0L-13 6H-4L-5 0ZM4 0L5 6H13L15 0Z" fill="#020203"/>
+      </g>
+    </defs>
+    <rect width="1200" height="520" fill="url(#sr-sky)"/>
+    <circle cx="1010" cy="120" r="150" fill="url(#sr-moon)"/>
+    <circle cx="1010" cy="120" r="26" fill="#8f3b36" fill-opacity=".55"/>
+    <!-- 遠くの家並みと木立 -->
+    <path d="M0 400V372L40 366L60 350L84 362H130V344L156 330L182 344V362L240 360L262 340L290 352L320 338L350 356H420V346L446 334L470 346V362L540 366L600 358L640 368H1200V400Z" fill="#08090b"/>
+    <rect x="452" y="348" width="6" height="6" fill="#c9a24a" fill-opacity=".35"/>
+    <!-- 地面・道 -->
+    <path d="M0 400H1200V520H0Z" fill="#060607"/>
+    <path d="M520 400H700L900 520H260Z" fill="#0b0c0e"/>
+    <path d="M608 404H612L620 430H604ZM600 446H612L622 486H592Z" fill="#2a2a26" fill-opacity=".5"/>
+    <!-- 電柱と電線 -->
+    <g fill="#010102">
+      <rect x="150" y="40" width="16" height="400"/>
+      <rect x="112" y="78" width="92" height="7"/>
+      <rect x="122" y="108" width="72" height="6"/>
+      <rect x="1056" y="150" width="8" height="250"/>
+      <rect x="1036" y="168" width="48" height="4"/>
+    </g>
+    <g fill="none" stroke="#010102" stroke-width="2">
+      <path d="M116 82C420 170 760 190 1040 170"/>
+      <path d="M200 82C480 160 800 186 1080 170"/>
+      <path d="M126 111C460 200 820 210 1060 172"/>
+    </g>
+    <!-- 街灯 -->
+    <g class="sr-lamp">
+      <path d="M840 206L760 470H960L880 206Z" fill="url(#sr-cone)"/>
+      <ellipse cx="860" cy="472" rx="130" ry="20" fill="url(#sr-pool)"/>
+      <rect x="840" y="200" width="40" height="8" rx="3" fill="#e8f0da"/>
+      <rect x="826" y="198" width="68" height="40" fill="#e8f0da" fill-opacity=".07"/>
+    </g>
+    <path d="M896 470V206H884V198H850V204H898V470Z" fill="#010102"/>
+    <!-- 人影：街灯がまたたくたびに近づいてくる -->
+    <use href="#sr-figure" class="sr-fig sr-fig-1" transform="translate(860 470) scale(.5)"/>
+    <use href="#sr-figure" class="sr-fig sr-fig-2" transform="translate(780 486) scale(.9)"/>
+    <use href="#sr-figure" class="sr-fig sr-fig-3" transform="translate(690 520) scale(1.6)"/>
+  </svg>
+  <div class="sr-noise" aria-hidden="true"></div>
+
+  <div class="sr-wrap sr-header-in">
+    <div class="sr-bar">
+      <a class="sr-logo" href="<%url>">
+        <span class="sr-logo-rec" aria-hidden="true">●</span>
+        <span class="sr-logo-name"><%blog_name></span>
+      </a>
+      <nav class="sr-gnav" aria-label="案内">
+        <ul>
+          <li><a href="<%url>">入口</a></li>
+          <li><a href="<%url>archives.html">記録一覧</a></li>
+          <li><a href="#sr-side">資料室</a></li>
+          <li><a href="<%url>?xml">RSS</a></li>
+        </ul>
+      </nav>
+    </div>
+
+<!--index_area-->
+    <div class="sr-hero">
+      <p class="sr-osd sr-osd-tl" aria-hidden="true"><span class="sr-blink">●</span> REC</p>
+      <p class="sr-osd sr-osd-tr" aria-hidden="true">SP ▮▮▮▯</p>
+      <p class="sr-hero-kicker">― 閲覧注意 ―</p>
+      <h1 class="sr-hero-title" data-text="<%blog_name>"><%blog_name></h1>
+      <p class="sr-hero-lead"><%introduction></p>
+      <p class="sr-osd sr-osd-bl" aria-hidden="true">▶ PLAY</p>
+      <p class="sr-osd sr-osd-br" aria-hidden="true">AM 2:13 <%now_year></p>
+    </div>
+<!--/index_area-->
+<!--not_index_area-->
+    <div class="sr-hero sr-hero-sub">
+      <p class="sr-osd sr-osd-tl" aria-hidden="true"><span class="sr-blink">●</span> REC</p>
+    <!--permanent_area--><p class="sr-hero-kicker">記録</p><p class="sr-hero-pt"><%blog_name></p><!--/permanent_area-->
+    <!--category_area--><p class="sr-hero-kicker">分類</p><h1 class="sr-hero-pt"><%sub_title></h1><!--/category_area-->
+    <!--date_area--><p class="sr-hero-kicker">保管庫</p><h1 class="sr-hero-pt"><%sub_title></h1><!--/date_area-->
+    <!--search_area--><p class="sr-hero-kicker">捜索結果</p><h1 class="sr-hero-pt">「<%search_word>」</h1><!--/search_area-->
+    <!--tag_area--><p class="sr-hero-kicker">タグ</p><h1 class="sr-hero-pt">#<%tag_word></h1><!--/tag_area-->
+    <!--titlelist_area--><p class="sr-hero-kicker">目録</p><h1 class="sr-hero-pt">記録一覧</h1><!--/titlelist_area-->
+    <!--edit_area--><p class="sr-hero-kicker">証言</p><h1 class="sr-hero-pt">証言の訂正</h1><!--/edit_area-->
+    </div>
+<!--/not_index_area-->
+  </div>
+  <!-- 裾から垂れる血 -->
+  <svg class="sr-drip" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 0H1200V8C1180 8 1176 22 1170 22S1162 8 1140 8H1020C1006 8 1004 34 996 34S986 8 972 8H820C806 8 806 16 800 16S794 8 780 8H560C546 8 544 44 536 44S526 8 512 8H330C318 8 318 20 312 20S304 8 292 8H140C128 8 126 30 118 30S108 8 96 8H0Z"/>
+  </svg>
+  <span class="sr-drop" aria-hidden="true"></span>
+</header>
+
+<!-- ===== パンくず ===== -->
+<nav class="sr-crumb" aria-label="パンくずリスト">
+  <ol class="sr-wrap sr-narrow">
+    <li><a href="<%url>">入口</a></li>
+<!--not_index_area-->
+    <!--not_titlelist_area--><!--not_permanent_area--><li><a href="<%url>archives.html">記録一覧</a></li><!--/not_permanent_area--><!--/not_titlelist_area-->
+    <!--titlelist_area--><li aria-current="page">記録一覧</li><!--/titlelist_area-->
+    <!--not_titlelist_area--><li aria-current="page"><%sub_title></li><!--/not_titlelist_area-->
+<!--/not_index_area-->
+  </ol>
+</nav>
+
+<main id="main" class="sr-main">
+  <div class="sr-wrap sr-narrow">
+<!--not_edit_area-->
+<!--not_titlelist_area-->
+
+<!--topentry-->
+    <article class="sr-entry" id="entry-<%topentry_no>">
+      <span class="sr-ofuda" aria-hidden="true"></span>
+      <header class="sr-entry-head">
+        <p class="sr-entry-osd">
+          <span class="sr-entry-no">記録 No.<%topentry_no></span>
+          <time class="sr-entry-time">▶ <%topentry_year>.<%topentry_month>.<%topentry_day>　<%topentry_hour>:<%topentry_minute></time>
+        </p>
+        <h2 class="sr-entry-title"><a href="<%topentry_link>"><%topentry_title></a></h2>
+        <p class="sr-entry-meta">
+          <a class="sr-label" href="<%topentry_category_link>"><%topentry_category></a>
+          <!--topentry_isnew--><span class="sr-new"><span class="sr-blink">●</span> 新着</span><!--/topentry_isnew-->
+          <span class="sr-author">記録者：<%author_name></span>
+        </p>
+      </header>
+
+      <div class="sr-entry-body"><%topentry_body></div>
+      <!--more_link--><p class="sr-more"><a class="sr-btn" href="<%topentry_link>#more">続きを再生する ▶</a></p><!--/more_link-->
+      <!--more--><div id="more" class="sr-entry-body sr-entry-more"><%topentry_more></div><!--/more-->
+
+      <footer class="sr-entry-foot">
+        <!--topentry_tag--><ul class="sr-tags" aria-label="タグ"><!--tag_list--><li><a href="<%url>?tag=<%topentry_tag_list_parsename>"><%topentry_tag_list_name></a></li><!--/tag_list--></ul><!--/topentry_tag-->
+        <p class="sr-entry-links">
+          <a href="<%topentry_link>">この記録のURL</a>
+          <!--allow_comment--><a href="<%topentry_link>#comments">目撃証言 <b><%topentry_comment_num></b></a><!--/allow_comment-->
+        </p>
+      </footer>
+    </article>
+<!--/topentry-->
+
+    <nav class="sr-pager" aria-label="ページ移動">
+    <!--not_permanent_area-->
+      <!--prevpage--><a class="sr-pager-link sr-prev" href="<%prevpage_url>"><span class="sr-pager-k">◀◀ 巻き戻す</span>新しい記録</a><!--/prevpage-->
+      <a class="sr-pager-index" href="<%url>archives.html">■ 一覧</a>
+      <!--nextpage--><a class="sr-pager-link sr-next" href="<%nextpage_url>"><span class="sr-pager-k">早送り ▶▶</span>古い記録</a><!--/nextpage-->
+    <!--/not_permanent_area-->
+    <!--permanent_area-->
+      <!--preventry--><a class="sr-pager-link sr-prev" href="<%preventry_url>"><span class="sr-pager-k">◀◀ 巻き戻す</span><%preventry_title></a><!--/preventry-->
+      <a class="sr-pager-index" href="<%url>archives.html">■ 一覧</a>
+      <!--nextentry--><a class="sr-pager-link sr-next" href="<%nextentry_url>"><span class="sr-pager-k">早送り ▶▶</span><%nextentry_title></a><!--/nextentry-->
+    <!--/permanent_area-->
+    </nav>
+<!--/not_titlelist_area-->
+
+<!--titlelist_area-->
+    <section class="sr-list">
+      <h2 class="sr-sec-title"><span>記録一覧</span></h2>
+      <ul>
+      <!--titlelist-->
+        <li><a href="<%titlelist_url>"><time><%titlelist_year>.<%titlelist_month>.<%titlelist_day></time><span class="sr-label"><%titlelist_category></span><span class="sr-list-t"><%titlelist_title></span></a></li>
+      <!--/titlelist-->
+      </ul>
+    </section>
+<!--/titlelist_area-->
+
+<!--comment_area-->
+    <section class="sr-comments" id="comments">
+      <h2 class="sr-sec-title"><span>目撃証言</span></h2>
+      <div class="sr-comment-list">
+      <!--comment-->
+        <article class="sr-comment" id="comment<%comment_no>">
+          <header class="sr-comment-head">
+            <h3 class="sr-comment-title"><%comment_title></h3>
+            <p class="sr-comment-meta"><span class="sr-comment-name"><%comment_url+name></span>　<time><%comment_year>.<%comment_month>.<%comment_day> <%comment_hour>:<%comment_minute></time>
+            <!--comment_edit--><a class="sr-comment-edit" href="<%comment_edit_link>">訂正</a><!--/comment_edit--></p>
+          </header>
+          <div class="sr-comment-body"><%comment_body></div>
+        </article>
+      <!--/comment-->
+      </div>
+      <p class="sr-message" role="status"><%edit_message></p>
+
+      <form action="./" method="post" name="comment_form" id="comment_form" class="sr-form">
+        <h3 class="sr-form-title">証言を書き残す</h3>
+        <p class="sr-form-note"><span class="sr-req">必須</span> の項目はご記入ください。</p>
+        <input type="hidden" name="mode" value="regist">
+        <input type="hidden" name="comment[no]" value="<%pno>">
+        <div class="sr-form-grid">
+          <p><label for="sr-f-name">お名前</label><input type="text" id="sr-f-name" name="comment[name]" autocomplete="name"></p>
+          <p><label for="sr-f-title">題名</label><input type="text" id="sr-f-title" name="comment[title]"></p>
+          <p><label for="sr-f-mail">メールアドレス</label><input type="text" id="sr-f-mail" inputmode="email" name="comment[mail]" autocomplete="email"></p>
+          <p><label for="sr-f-url">URL</label><input type="text" id="sr-f-url" inputmode="url" name="comment[url]" autocomplete="url"></p>
+          <p class="sr-form-wide"><label for="sr-f-body">本文 <span class="sr-req">必須</span></label><textarea id="sr-f-body" name="comment[body]" rows="7" required></textarea></p>
+          <p><label for="sr-f-pass">編集用パスワード</label><input type="password" id="sr-f-pass" name="comment[pass]" autocomplete="new-password"></p>
+          <!--accept_secret_comment--><p class="sr-form-check"><label class="sr-check"><input type="checkbox" name="comment[himitu]">管理者にだけ表示を許可する</label></p><!--/accept_secret_comment-->
+        </div>
+        <div class="sr-actions"><button type="submit" class="sr-btn sr-btn-fill">書き残す</button></div>
+      </form>
+    </section>
+<!--/comment_area-->
+<!--/not_edit_area-->
+
+<!--edit_area-->
+    <section class="sr-comments">
+      <p class="sr-message" role="status"><%edit_message></p>
+      <form action="./" method="post" class="sr-form" id="comment_edit_form">
+        <h2 class="sr-form-title">証言の訂正</h2>
+        <input type="hidden" name="mode" value="edit">
+        <input type="hidden" name="mode2" value="edited">
+        <input type="hidden" name="edit[rno]" value="<%eno>">
+        <div class="sr-form-grid">
+          <p><label for="sr-e-name">お名前</label><input type="text" id="sr-e-name" name="edit[name]" value="<%edit_name>"></p>
+          <p><label for="sr-e-title">題名</label><input type="text" id="sr-e-title" name="edit[title]" value="<%edit_title>"></p>
+          <p><label for="sr-e-mail">メールアドレス</label><input type="text" id="sr-e-mail" name="edit[mail]" value="<%edit_mail>"></p>
+          <p><label for="sr-e-url">URL</label><input type="text" id="sr-e-url" name="edit[url]" value="<%edit_url>"></p>
+          <p class="sr-form-wide"><label for="sr-e-body">本文</label><textarea id="sr-e-body" name="edit[body]" rows="7"><%edit_body></textarea></p>
+          <p><label for="sr-e-pass">パスワード</label><input type="password" id="sr-e-pass" name="edit[pass]" autocomplete="current-password"></p>
+          <p class="sr-form-check"><label class="sr-check"><input type="checkbox" name="edit[himitu]">管理者にだけ表示を許可する</label></p>
+        </div>
+        <div class="sr-actions">
+          <button type="submit" class="sr-btn sr-btn-fill">訂正する</button>
+          <button type="submit" name="edit[delete]" value="削除" formnovalidate class="sr-btn">消去する</button>
+        </div>
+      </form>
+    </section>
+<!--/edit_area-->
+  </div>
+</main>
+
+<!-- ===== 資料室（プラグイン置き場） =====
+     検索・カテゴリ・月別アーカイブなどは、管理画面の
+     「プラグインの設定」から追加すると、ここに並びます。 -->
+<section class="sr-side" id="sr-side" aria-label="ブログ内の案内">
+  <div class="sr-wrap">
+    <h2 class="sr-side-title"><span>資料室</span></h2>
+<!--plugin-->
+    <div class="sr-plugins">
+    <!--plugin_first-->
+      <section class="sr-plugin sr-plugin-<%plugin_first_tag>" id="sr-plugin-<%plugin_first_no>">
+        <h3 class="sr-plugin-title" style="text-align:<%plugin_first_talign>"><span><%plugin_first_title></span></h3>
+        <div class="sr-plugin-body">
+          <!--plugin_first_description--><div class="sr-plugin-desc" style="text-align:<%plugin_first_ialign>"><%plugin_first_description></div><!--/plugin_first_description-->
+          <div class="sr-plugin-content" style="text-align:<%plugin_first_align>"><%plugin_first_content></div>
+          <!--plugin_first_description2--><div class="sr-plugin-desc" style="text-align:<%plugin_first_ialign>"><%plugin_first_description2></div><!--/plugin_first_description2-->
+        </div>
+      </section>
+    <!--/plugin_first-->
+    <!--plugin_second-->
+      <section class="sr-plugin sr-plugin-<%plugin_second_tag>" id="sr-plugin-<%plugin_second_no>">
+        <h3 class="sr-plugin-title" style="text-align:<%plugin_second_talign>"><span><%plugin_second_title></span></h3>
+        <div class="sr-plugin-body">
+          <!--plugin_second_description--><div class="sr-plugin-desc" style="text-align:<%plugin_second_ialign>"><%plugin_second_description></div><!--/plugin_second_description-->
+          <div class="sr-plugin-content" style="text-align:<%plugin_second_align>"><%plugin_second_content></div>
+          <!--plugin_second_description2--><div class="sr-plugin-desc" style="text-align:<%plugin_second_ialign>"><%plugin_second_description2></div><!--/plugin_second_description2-->
+        </div>
+      </section>
+    <!--/plugin_second-->
+    <!--plugin_third-->
+      <section class="sr-plugin sr-plugin-<%plugin_third_tag>" id="sr-plugin-<%plugin_third_no>">
+        <h3 class="sr-plugin-title" style="text-align:<%plugin_third_talign>"><span><%plugin_third_title></span></h3>
+        <div class="sr-plugin-body">
+          <!--plugin_third_description--><div class="sr-plugin-desc" style="text-align:<%plugin_third_ialign>"><%plugin_third_description></div><!--/plugin_third_description-->
+          <div class="sr-plugin-content" style="text-align:<%plugin_third_align>"><%plugin_third_content></div>
+          <!--plugin_third_description2--><div class="sr-plugin-desc" style="text-align:<%plugin_third_ialign>"><%plugin_third_description2></div><!--/plugin_third_description2-->
+        </div>
+      </section>
+    <!--/plugin_third-->
+    </div>
+<!--/plugin-->
+<!--not_plugin-->
+    <p class="sr-side-empty">管理画面の「プラグインの設定」から、検索・カテゴリ・月別アーカイブなどを追加できます。</p>
+<!--/not_plugin-->
+  </div>
+</section>
+
+<!-- ===== フッター ===== -->
+<footer class="sr-footer">
+  <div class="sr-wrap">
+    <div class="sr-ads"><%ad> <%ad2></div>
+    <p class="sr-footer-name"><%blog_name></p>
+    <ul class="sr-footer-nav">
+      <li><a href="<%url>">入口</a></li>
+      <li><a href="<%url>archives.html">記録一覧</a></li>
+      <li><a href="#sr-side">資料室</a></li>
+      <li><a href="<%url>?xml">RSS</a></li>
+    </ul>
+    <p class="sr-warning">※ このページを閉じたあと、しばらくはうしろを振り返らないでください。</p>
+    <p class="sr-copy"><small>© <%now_year> <%blog_name></small></p>
+  </div>
+</footer>
+
+<a class="sr-totop" href="#page-top" aria-label="ページの先頭へ"><span>上へ</span></a>
+</body>
+</html>
