@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><!--not_index_area--><%sub_title> ｜ <!--/not_index_area--><%blog_name></title>
+<meta name="description" content="<%introduction>">
+<link rel="stylesheet" href="<%css_link>">
+<link rel="alternate" type="application/rss+xml" title="RSS" href="<%url>?xml">
+<script>
+/* 色のモード（ライト／ダーク）を、描画の前に決めておく */
+(function () { try { var t = localStorage.getItem('ai-theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {} })();
+</script>
+</head>
+<body id="page-top" class="ai">
+
+<a class="ai-skip" href="#main">本文へ</a>
+
+<div class="ai-app">
+
+  <!-- ===== 左：チャットの一覧（サイドバー） ===== -->
+  <aside class="ai-side" id="ai-side" aria-label="サイドバー">
+    <div class="ai-side-head">
+      <a class="ai-brand" href="<%url>"><span class="ai-mark" aria-hidden="true"></span><span class="ai-brand-name"><%blog_name></span></a>
+      <button type="button" class="ai-iconbtn ai-side-close" data-ai-side="close" aria-label="サイドバーを閉じる"><span class="ai-i ai-i-panel" aria-hidden="true"></span></button>
+    </div>
+
+    <a class="ai-newchat" href="<%url>"><span class="ai-i ai-i-new" aria-hidden="true"></span>新しいチャット</a>
+
+    <div class="ai-side-scroll">
+      <nav class="ai-side-sec" aria-label="メニュー">
+        <ul class="ai-hist">
+          <li><a href="<%url>"><span class="ai-i ai-i-home" aria-hidden="true"></span>トップ</a></li>
+          <li><a href="<%url>archives.html"><span class="ai-i ai-i-list" aria-hidden="true"></span>すべてのチャット <span class="ai-count"><%total_num></span></a></li>
+          <li><a href="<%url>?xml"><span class="ai-i ai-i-rss" aria-hidden="true"></span>RSS</a></li>
+        </ul>
+      </nav>
+
+      <!-- ===== プラグイン置き場（サイドバーの区切りとして並ぶ） ===== -->
+<!--plugin-->
+      <div class="ai-plugins">
+      <!--plugin_first-->
+        <section class="ai-side-sec ai-plugin ai-plugin-<%plugin_first_tag>" id="ai-plugin-<%plugin_first_no>">
+          <h2 class="ai-side-title" style="text-align:<%plugin_first_talign>"><%plugin_first_title></h2>
+          <!--plugin_first_description--><div class="ai-plugin-desc" style="text-align:<%plugin_first_ialign>"><%plugin_first_description></div><!--/plugin_first_description-->
+          <div class="ai-plugin-content" style="text-align:<%plugin_first_align>"><%plugin_first_content></div>
+          <!--plugin_first_description2--><div class="ai-plugin-desc" style="text-align:<%plugin_first_ialign>"><%plugin_first_description2></div><!--/plugin_first_description2-->
+        </section>
+      <!--/plugin_first-->
+      <!--plugin_second-->
+        <section class="ai-side-sec ai-plugin ai-plugin-<%plugin_second_tag>" id="ai-plugin-<%plugin_second_no>">
+          <h2 class="ai-side-title" style="text-align:<%plugin_second_talign>"><%plugin_second_title></h2>
+          <!--plugin_second_description--><div class="ai-plugin-desc" style="text-align:<%plugin_second_ialign>"><%plugin_second_description></div><!--/plugin_second_description-->
+          <div class="ai-plugin-content" style="text-align:<%plugin_second_align>"><%plugin_second_content></div>
+          <!--plugin_second_description2--><div class="ai-plugin-desc" style="text-align:<%plugin_second_ialign>"><%plugin_second_description2></div><!--/plugin_second_description2-->
+        </section>
+      <!--/plugin_second-->
+      <!--plugin_third-->
+        <section class="ai-side-sec ai-plugin ai-plugin-<%plugin_third_tag>" id="ai-plugin-<%plugin_third_no>">
+          <h2 class="ai-side-title" style="text-align:<%plugin_third_talign>"><%plugin_third_title></h2>
+          <!--plugin_third_description--><div class="ai-plugin-desc" style="text-align:<%plugin_third_ialign>"><%plugin_third_description></div><!--/plugin_third_description-->
+          <div class="ai-plugin-content" style="text-align:<%plugin_third_align>"><%plugin_third_content></div>
+          <!--plugin_third_description2--><div class="ai-plugin-desc" style="text-align:<%plugin_third_ialign>"><%plugin_third_description2></div><!--/plugin_third_description2-->
+        </section>
+      <!--/plugin_third-->
+      </div>
+<!--/plugin-->
+<!--not_plugin-->
+      <section class="ai-side-sec">
+        <h2 class="ai-side-title">履歴はまだありません</h2>
+        <p class="ai-side-empty">管理画面の「プラグインの設定」から、検索・カテゴリ・最新記事・月別アーカイブなどを追加すると、ここに並びます。</p>
+      </section>
+<!--/not_plugin-->
+    </div>
+
+    <!-- 自分（ブログの持ち主） -->
+    <div class="ai-me">
+      <span class="ai-avatar">
+        <!--myimage--><img src="<%image>" alt="" width="32" height="32" loading="lazy" onerror="this.style.display='none'"><!--/myimage-->
+      </span>
+      <span class="ai-me-text"><b><%author_name></b><small>無料プラン</small></span>
+      <button type="button" class="ai-iconbtn" data-ai-theme aria-label="ライト／ダークを切り替える" title="ライト／ダーク"><span class="ai-i ai-i-moon" aria-hidden="true"></span></button>
+    </div>
+  </aside>
+  <div class="ai-scrim" data-ai-side="close" aria-hidden="true"></div>
+
+  <!-- ===== 右：会話 ===== -->
+  <div class="ai-main">
+
+    <header class="ai-top">
+      <button type="button" class="ai-iconbtn ai-side-open" data-ai-side="open" aria-label="サイドバーを開く" aria-controls="ai-side"><span class="ai-i ai-i-panel" aria-hidden="true"></span></button>
+
+      <!-- モデル選択（中身はふつうのメニュー） -->
+      <details class="ai-model">
+        <summary><span class="ai-model-name"><!--index_area-->ブログ<!--/index_area--><!--not_index_area--><%sub_title><!--/not_index_area--></span> <span class="ai-model-ver">4.5</span><span class="ai-i ai-i-down" aria-hidden="true"></span></summary>
+        <div class="ai-model-menu">
+          <p class="ai-model-head">モデルを選ぶ</p>
+          <a href="<%url>"><b>ブログ 4.5</b><small>いちばん新しい記事から。ふだん使いに</small></a>
+          <a href="<%url>archives.html"><b>ブログ 4.5 じっくり</b><small>すべての記事を一覧で考える</small></a>
+          <a href="<%url>?xml"><b>ブログ 4.5 フィード</b><small>更新を RSS で受け取る</small></a>
+          <p class="ai-model-foot">どのモデルも、書いているのは <%author_name> です。</p>
+        </div>
+      </details>
+
+      <div class="ai-top-right">
+        <button type="button" class="ai-pill" data-ai-share><span class="ai-i ai-i-share" aria-hidden="true"></span>共有</button>
+      </div>
+    </header>
+
+    <main id="main" class="ai-thread">
+
+<!--not_index_area-->
+      <div class="ai-pagehead">
+      <!--permanent_area--><p class="ai-crumb"><a href="<%url>">トップ</a> / <a href="<%url>archives.html">すべてのチャット</a> / この会話</p><!--/permanent_area-->
+      <!--category_area--><p class="ai-crumb"><a href="<%url>">トップ</a> / カテゴリ</p><h1 class="ai-pagehead-t">「<%sub_title>」のチャット</h1><!--/category_area-->
+      <!--date_area--><p class="ai-crumb"><a href="<%url>">トップ</a> / 過去のチャット</p><h1 class="ai-pagehead-t"><%sub_title> のチャット</h1><!--/date_area-->
+      <!--search_area--><p class="ai-crumb"><a href="<%url>">トップ</a> / 検索</p><h1 class="ai-pagehead-t">「<%search_word>」を含むチャット</h1><!--/search_area-->
+      <!--tag_area--><p class="ai-crumb"><a href="<%url>">トップ</a> / タグ</p><h1 class="ai-pagehead-t">タグ「<%tag_word>」のチャット</h1><!--/tag_area-->
+      <!--titlelist_area--><p class="ai-crumb"><a href="<%url>">トップ</a> / すべてのチャット</p><!--/titlelist_area-->
+      <!--edit_area--><p class="ai-crumb"><a href="<%url>">トップ</a> / コメントの編集</p><!--/edit_area-->
+      </div>
+<!--/not_index_area-->
+
+<!--not_edit_area-->
+<!--not_titlelist_area-->
+<!--index_area-->
+      <!-- 最初のあいさつ -->
+      <section class="ai-hello">
+        <span class="ai-mark ai-mark-lg" aria-hidden="true"></span>
+        <h1 class="ai-hello-t"><%blog_name></h1>
+        <div class="ai-hello-intro"><%introduction></div>
+      </section>
+<!--/index_area-->
+
+<!--topentry-->
+      <article class="ai-turn" id="entry-<%topentry_no>">
+        <!-- 記事タイトル＝質問の吹き出し -->
+        <header class="ai-ask">
+          <h2 class="ai-ask-bubble"><a href="<%topentry_link>"><%topentry_title></a></h2>
+          <p class="ai-ask-meta"><time datetime="<%topentry_year>-<%topentry_month>-<%topentry_day>T<%topentry_hour>:<%topentry_minute>"><%topentry_year>/<%topentry_month>/<%topentry_day> (<%topentry_wayoubi>) <%topentry_hour>:<%topentry_minute></time><!--topentry_isnew--> <span class="ai-new">NEW</span><!--/topentry_isnew--></p>
+        </header>
+
+        <!-- 本文＝答え -->
+        <div class="ai-answer">
+          <span class="ai-mark ai-answer-mark" aria-hidden="true"></span>
+          <div class="ai-answer-main">
+            <div class="ai-body"><%topentry_body></div>
+            <!--more_link--><p class="ai-more"><a href="<%topentry_link>#more"><span class="ai-i ai-i-redo" aria-hidden="true"></span>続きを生成する</a></p><!--/more_link-->
+            <!--more--><div id="more" class="ai-body ai-body-more"><%topentry_more></div><!--/more-->
+
+            <div class="ai-chips">
+              <a class="ai-chip" href="<%topentry_category_link>"><span class="ai-i ai-i-folder" aria-hidden="true"></span><%topentry_category></a>
+              <!--topentry_tag--><!--tag_list--><a class="ai-chip ai-chip-tag" href="<%url>?tag=<%topentry_tag_list_parsename>">#<%topentry_tag_list_name></a><!--/tag_list--><!--/topentry_tag-->
+            </div>
+
+            <div class="ai-actions">
+              <button type="button" class="ai-iconbtn" data-ai-copy="<%topentry_link>" aria-label="この記事のURLをコピー" title="URLをコピー"><span class="ai-i ai-i-copy" aria-hidden="true"></span></button>
+              <button type="button" class="ai-iconbtn" data-ai-vote="good" aria-pressed="false" aria-label="よい回答" title="よい回答"><span class="ai-i ai-i-good" aria-hidden="true"></span></button>
+              <button type="button" class="ai-iconbtn" data-ai-vote="bad" aria-pressed="false" aria-label="よくない回答" title="よくない回答"><span class="ai-i ai-i-bad" aria-hidden="true"></span></button>
+              <button type="button" class="ai-iconbtn" data-ai-regen aria-label="もう一度表示する" title="再生成"><span class="ai-i ai-i-redo" aria-hidden="true"></span></button>
+              <!--allow_comment--><a class="ai-pill ai-pill-sm" href="<%topentry_link>#comments"><span class="ai-i ai-i-bubble" aria-hidden="true"></span>コメント <%topentry_comment_num></a><!--/allow_comment-->
+            </div>
+          </div>
+        </div>
+      </article>
+<!--/topentry-->
+
+      <nav class="ai-pager" aria-label="ページ移動">
+      <!--not_permanent_area-->
+        <!--prevpage--><a class="ai-pill" href="<%prevpage_url>">← 新しいチャット</a><!--/prevpage-->
+        <!--nextpage--><a class="ai-pill" href="<%nextpage_url>">前のチャット →</a><!--/nextpage-->
+      <!--/not_permanent_area-->
+      <!--permanent_area-->
+        <!--preventry--><a class="ai-pill" href="<%preventry_url>">← <%preventry_title></a><!--/preventry-->
+        <!--nextentry--><a class="ai-pill" href="<%nextentry_url>"><%nextentry_title> →</a><!--/nextentry-->
+      <!--/permanent_area-->
+      </nav>
+<!--/not_titlelist_area-->
+
+<!--titlelist_area-->
+      <section class="ai-allchats">
+        <h1 class="ai-pagehead-t">すべてのチャット</h1>
+        <p class="ai-allchats-n">これまでのチャットは <%total_num> 件です。</p>
+        <ul class="ai-allchats-list">
+        <!--titlelist-->
+          <li><a href="<%titlelist_url>"><span class="ai-allchats-title"><%titlelist_title></span><span class="ai-allchats-meta"><%titlelist_category> ・ <%titlelist_year>/<%titlelist_month>/<%titlelist_day></span></a></li>
+        <!--/titlelist-->
+        </ul>
+      </section>
+<!--/titlelist_area-->
+
+<!--comment_area-->
+      <section class="ai-comments" id="comments" aria-label="コメント">
+        <p class="ai-sep"><span>この会話に加わった人たち</span></p>
+      <!--comment-->
+        <article class="ai-ask ai-comment" id="comment<%comment_no>">
+          <p class="ai-comment-who"><span class="ai-initial" aria-hidden="true"></span><span class="ai-comment-name"><%comment_url+name></span><time><%comment_year>/<%comment_month>/<%comment_day> <%comment_hour>:<%comment_minute></time><!--comment_edit--><a class="ai-comment-edit" href="<%comment_edit_link>">編集</a><!--/comment_edit--></p>
+          <div class="ai-ask-bubble ai-comment-bubble">
+            <h3 class="ai-comment-title"><%comment_title></h3>
+            <div class="ai-comment-body"><%comment_body></div>
+          </div>
+        </article>
+      <!--/comment-->
+        <p class="ai-message" role="status"><%edit_message></p>
+      </section>
+<!--/comment_area-->
+<!--/not_edit_area-->
+
+<!--edit_area-->
+      <section class="ai-comments">
+        <h1 class="ai-pagehead-t">コメントの編集</h1>
+        <p class="ai-message" role="status"><%edit_message></p>
+        <form action="./" method="post" class="ai-composer ai-composer-edit" id="comment_edit_form">
+          <input type="hidden" name="mode" value="edit">
+          <input type="hidden" name="mode2" value="edited">
+          <input type="hidden" name="edit[rno]" value="<%eno>">
+          <textarea name="edit[body]" rows="5" aria-label="コメント本文"><%edit_body></textarea>
+          <div class="ai-fields">
+            <label>名前<input type="text" name="edit[name]" value="<%edit_name>"></label>
+            <label>件名<input type="text" name="edit[title]" value="<%edit_title>"></label>
+            <label>メール<input type="text" name="edit[mail]" value="<%edit_mail>"></label>
+            <label>URL<input type="text" name="edit[url]" value="<%edit_url>"></label>
+            <label>パスワード<input type="password" name="edit[pass]" autocomplete="current-password"></label>
+            <label class="ai-check"><input type="checkbox" name="edit[himitu]">管理者にだけ表示</label>
+          </div>
+          <div class="ai-composer-row">
+            <button type="submit" name="edit[delete]" value="削除" formnovalidate class="ai-pill">削除</button>
+            <button type="submit" class="ai-send ai-send-text">編集する</button>
+          </div>
+        </form>
+      </section>
+<!--/edit_area-->
+
+    </main>
+
+    <!-- ===== 下の入力欄 ===== -->
+    <div class="ai-dock">
+<!--comment_area-->
+      <!-- 個別記事：コメント投稿フォーム -->
+      <form action="./" method="post" name="comment_form" id="comment_form" class="ai-composer">
+        <input type="hidden" name="mode" value="regist">
+        <input type="hidden" name="comment[no]" value="<%pno>">
+        <textarea name="comment[body]" rows="1" required aria-label="コメント本文" placeholder="<%author_name> にコメントを送る…"></textarea>
+        <details class="ai-more-fields">
+          <summary><span class="ai-i ai-i-plus" aria-hidden="true"></span><span>名前・件名など</span></summary>
+          <div class="ai-fields">
+            <label>名前<input type="text" name="comment[name]" autocomplete="name"></label>
+            <label>件名<input type="text" name="comment[title]"></label>
+            <label>メール<input type="text" inputmode="email" name="comment[mail]" autocomplete="email"></label>
+            <label>URL<input type="text" inputmode="url" name="comment[url]" autocomplete="url"></label>
+            <label>パスワード<input type="password" name="comment[pass]" autocomplete="new-password"></label>
+            <!--accept_secret_comment--><label class="ai-check"><input type="checkbox" name="comment[himitu]">管理者にだけ表示</label><!--/accept_secret_comment-->
+          </div>
+        </details>
+        <button type="submit" class="ai-send" aria-label="コメントを送信"><span class="ai-i ai-i-up" aria-hidden="true"></span></button>
+      </form>
+<!--/comment_area-->
+<!--not_permanent_area-->
+      <!-- それ以外のページ：ブログ内検索 -->
+      <form action="<%url>" method="get" class="ai-composer ai-composer-search" role="search">
+        <input type="hidden" name="charset" value="utf-8">
+        <input type="text" name="q" value="<%search_word>" aria-label="ブログ内を検索" placeholder="<%blog_name> に聞いてみる（ブログ内検索）">
+        <button type="submit" class="ai-send" aria-label="検索"><span class="ai-i ai-i-up" aria-hidden="true"></span></button>
+      </form>
+<!--/not_permanent_area-->
+      <p class="ai-disclaimer"><%blog_name> は間違えることがあります。大事なことは自分で確かめてください。</p>
+    </div>
+
+    <footer class="ai-foot">
+      <div class="ai-ads"><%ad> <%ad2></div>
+      <p class="ai-copy"><small>&copy; <%now_year> <%author_name> ・ <a href="<%url>"><%blog_name></a> ・ <a href="#page-top">上へ</a></small></p>
+    </footer>
+  </div>
+</div>
+
+<p class="ai-toast" id="ai-toast" role="status" aria-live="polite"></p>
+
+<script>
+(function () {
+  var root = document.documentElement, body = document.body;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function toast(msg) {
+    var t = document.getElementById('ai-toast'); if (!t) return;
+    t.textContent = msg; t.classList.add('is-on');
+    clearTimeout(toast.t); toast.t = setTimeout(function () { t.classList.remove('is-on'); }, 1800);
+  }
+  function copy(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { toast('URLをコピーしました'); }, function () { toast(text); });
+    } else { toast(text); }
+  }
+
+  /* サイドバーの開け閉め（スマホ幅） */
+  document.addEventListener('click', function (e) {
+    var s = e.target.closest('[data-ai-side]');
+    if (s) body.classList.toggle('is-side', s.getAttribute('data-ai-side') === 'open');
+  });
+
+  /* ライト／ダーク */
+  var tb = document.querySelector('[data-ai-theme]');
+  if (tb) tb.addEventListener('click', function () {
+    var cur = root.getAttribute('data-theme') ||
+      (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    var next = cur === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('ai-theme', next); } catch (e) {}
+  });
+
+  /* 共有・URLのコピー */
+  var sh = document.querySelector('[data-ai-share]');
+  if (sh) sh.addEventListener('click', function () {
+    if (navigator.share) navigator.share({ title: document.title, url: location.href }).catch(function () {});
+    else copy(location.href);
+  });
+  document.addEventListener('click', function (e) {
+    var c = e.target.closest('[data-ai-copy]'); if (c) copy(c.getAttribute('data-ai-copy'));
+  });
+
+  /* よい／よくない（見ている人の画面だけで切り替わる） */
+  document.addEventListener('click', function (e) {
+    var v = e.target.closest('[data-ai-vote]'); if (!v) return;
+    var on = v.getAttribute('aria-pressed') !== 'true';
+    var box = v.parentNode.querySelectorAll('[data-ai-vote]');
+    for (var i = 0; i < box.length; i++) box[i].setAttribute('aria-pressed', 'false');
+    v.setAttribute('aria-pressed', on ? 'true' : 'false');
+    if (on) toast(v.getAttribute('data-ai-vote') === 'good' ? 'フィードバックありがとうございます' : 'ご意見は書いた人の心に届きました');
+  });
+
+  /* 答えが少しずつ出てくる演出（トップの最初の記事と、「再生成」を押した記事） */
+  function stream(turn) {
+    var main = turn.querySelector('.ai-answer-main'); if (!main || reduce) return;
+    var parts = [];
+    var bodies = main.querySelectorAll('.ai-body');
+    for (var i = 0; i < bodies.length; i++)
+      for (var j = 0; j < bodies[i].children.length; j++) parts.push(bodies[i].children[j]);
+    var rest = main.querySelectorAll('.ai-more, .ai-chips, .ai-actions');
+    for (i = 0; i < rest.length; i++) parts.push(rest[i]);
+    if (!parts.length) return;
+    turn.classList.add('is-thinking');
+    for (i = 0; i < parts.length; i++) parts[i].classList.add('ai-hide');
+    var k = 0;
+    setTimeout(function step() {
+      turn.classList.remove('is-thinking');
+      if (k < parts.length) {
+        parts[k].classList.remove('ai-hide'); parts[k].classList.add('ai-in');
+        k++; setTimeout(step, 130);
+      }
+    }, 700);
+  }
+  document.addEventListener('click', function (e) {
+    var r = e.target.closest('[data-ai-regen]'); if (r) stream(r.closest('.ai-turn'));
+  });
+  if (document.querySelector('.ai-hello')) {
+    var first = document.querySelector('.ai-turn'); if (first) stream(first);
+  }
+
+  /* コメントの名前の頭文字を丸に入れる */
+  var who = document.querySelectorAll('.ai-comment');
+  for (var n = 0; n < who.length; n++) {
+    var nm = who[n].querySelector('.ai-comment-name'), ini = who[n].querySelector('.ai-initial');
+    if (nm && ini) ini.textContent = (nm.textContent.replace(/^\s+/, '').charAt(0) || '?');
+  }
+
+  /* 入力欄の高さを中身に合わせる */
+  var ta = document.querySelector('#comment_form textarea');
+  if (ta) ta.addEventListener('input', function () { ta.style.height = 'auto'; ta.style.height = Math.min(ta.scrollHeight, 220) + 'px'; });
+})();
+</script>
+</body>
+</html>

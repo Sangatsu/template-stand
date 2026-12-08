@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>すべてのチャット ｜ なな日和</title>
+<meta name="description" content="料理とベランダ菜園と、ときどき日記。なんでも聞いてください。">
+<link rel="stylesheet" href="../style.css">
+<link rel="alternate" type="application/rss+xml" title="RSS" href="#">
+<script>
+/* 色のモード（ライト／ダーク）を、描画の前に決めておく */
+(function () { try { var t = localStorage.getItem('ai-theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {} })();
+</script>
+</head>
+<body id="page-top" class="ai">
+
+<a class="ai-skip" href="#main">本文へ</a>
+
+<div class="ai-app">
+
+  <!-- ===== 左：チャットの一覧（サイドバー） ===== -->
+  <aside class="ai-side" id="ai-side" aria-label="サイドバー">
+    <div class="ai-side-head">
+      <a class="ai-brand" href="index.html"><span class="ai-mark" aria-hidden="true"></span><span class="ai-brand-name">なな日和</span></a>
+      <button type="button" class="ai-iconbtn ai-side-close" data-ai-side="close" aria-label="サイドバーを閉じる"><span class="ai-i ai-i-panel" aria-hidden="true"></span></button>
+    </div>
+
+    <a class="ai-newchat" href="index.html"><span class="ai-i ai-i-new" aria-hidden="true"></span>新しいチャット</a>
+
+    <div class="ai-side-scroll">
+      <nav class="ai-side-sec" aria-label="メニュー">
+        <ul class="ai-hist">
+          <li><a href="index.html"><span class="ai-i ai-i-home" aria-hidden="true"></span>トップ</a></li>
+          <li><a href="archives.html"><span class="ai-i ai-i-list" aria-hidden="true"></span>すべてのチャット <span class="ai-count">42</span></a></li>
+          <li><a href="#"><span class="ai-i ai-i-rss" aria-hidden="true"></span>RSS</a></li>
+        </ul>
+      </nav>
+
+      <!-- ===== プラグイン置き場（サイドバーの区切りとして並ぶ） ===== -->
+
+      <div class="ai-plugins">
+      
+        <section class="ai-side-sec ai-plugin ai-plugin-search" id="ai-plugin-1">
+          <h2 class="ai-side-title" style="text-align:left">検索フォーム</h2>
+          
+          <div class="ai-plugin-content" style="text-align:left"><form onsubmit="alert('見本ページなので送信はできません。FC2上では送信されます。');return false" action="#" method="get"><p class="plugin-search"><input type="text" size="20" name="q" value="" maxlength="200"><br><input type="submit" value=" 検索 "></p></form></div>
+          
+        </section>
+      
+        <section class="ai-side-sec ai-plugin ai-plugin-category" id="ai-plugin-2">
+          <h2 class="ai-side-title" style="text-align:left">カテゴリ</h2>
+          
+          <div class="ai-plugin-content" style="text-align:left"><ul><li><a href="#">料理 (18)</a></li><li><a href="#">ベランダ (11)</a></li><li><a href="#">日記 (9)</a></li><li><a href="#">おしらせ (4)</a></li></ul></div>
+          
+        </section>
+      
+        <section class="ai-side-sec ai-plugin ai-plugin-archives" id="ai-plugin-3">
+          <h2 class="ai-side-title" style="text-align:left">月別アーカイブ</h2>
+          
+          <div class="ai-plugin-content" style="text-align:left"><ul><li><a href="#">2026/12 (1)</a></li><li><a href="#">2026/11 (6)</a></li><li><a href="#">2026/10 (4)</a></li><li><a href="#">2026/09 (4)</a></li><li><a href="#">2026/08 (9)</a></li></ul></div>
+          
+        </section>
+      
+      
+      
+      </div>
+
+
+    </div>
+
+    <!-- 自分（ブログの持ち主） -->
+    <div class="ai-me">
+      <span class="ai-avatar">
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' fill='%23ffd9b8'/%3E%3Ccircle cx='40' cy='34' r='14' fill='%23fff'/%3E%3Cpath d='M14 80c2-18 13-26 26-26s24 8 26 26z' fill='%23fff'/%3E%3C/svg%3E" alt="" width="32" height="32" loading="lazy" onerror="this.style.display='none'">
+      </span>
+      <span class="ai-me-text"><b>なな</b><small>無料プラン</small></span>
+      <button type="button" class="ai-iconbtn" data-ai-theme aria-label="ライト／ダークを切り替える" title="ライト／ダーク"><span class="ai-i ai-i-moon" aria-hidden="true"></span></button>
+    </div>
+  </aside>
+  <div class="ai-scrim" data-ai-side="close" aria-hidden="true"></div>
+
+  <!-- ===== 右：会話 ===== -->
+  <div class="ai-main">
+
+    <header class="ai-top">
+      <button type="button" class="ai-iconbtn ai-side-open" data-ai-side="open" aria-label="サイドバーを開く" aria-controls="ai-side"><span class="ai-i ai-i-panel" aria-hidden="true"></span></button>
+
+      <!-- モデル選択（中身はふつうのメニュー） -->
+      <details class="ai-model">
+        <summary><span class="ai-model-name">すべてのチャット</span> <span class="ai-model-ver">4.5</span><span class="ai-i ai-i-down" aria-hidden="true"></span></summary>
+        <div class="ai-model-menu">
+          <p class="ai-model-head">モデルを選ぶ</p>
+          <a href="index.html"><b>ブログ 4.5</b><small>いちばん新しい記事から。ふだん使いに</small></a>
+          <a href="archives.html"><b>ブログ 4.5 じっくり</b><small>すべての記事を一覧で考える</small></a>
+          <a href="#"><b>ブログ 4.5 フィード</b><small>更新を RSS で受け取る</small></a>
+          <p class="ai-model-foot">どのモデルも、書いているのは なな です。</p>
+        </div>
+      </details>
+
+      <div class="ai-top-right">
+        <button type="button" class="ai-pill" data-ai-share><span class="ai-i ai-i-share" aria-hidden="true"></span>共有</button>
+      </div>
+    </header>
+
+    <main id="main" class="ai-thread">
+
+
+      <div class="ai-pagehead">
+      
+      
+      
+      
+      
+      <p class="ai-crumb"><a href="index.html">トップ</a> / すべてのチャット</p>
+      
+      </div>
+
+
+
+
+
+
+      <section class="ai-allchats">
+        <h1 class="ai-pagehead-t">すべてのチャット</h1>
+        <p class="ai-allchats-n">これまでのチャットは 42 件です。</p>
+        <ul class="ai-allchats-list">
+        
+          <li><a href="permanent.html"><span class="ai-allchats-title">おでんの具、何から入れるのが正解？</span><span class="ai-allchats-meta">料理 ・ 2026/12/08</span></a></li>
+        
+          <li><a href="permanent.html"><span class="ai-allchats-title">冬でもパセリは育つ？</span><span class="ai-allchats-meta">ベランダ ・ 2026/12/03</span></a></li>
+        
+          <li><a href="permanent.html"><span class="ai-allchats-title">雨の日曜日の過ごし方</span><span class="ai-allchats-meta">日記 ・ 2026/11/29</span></a></li>
+        
+          <li><a href="permanent.html"><span class="ai-allchats-title">土鍋ごはんは何分蒸らす？</span><span class="ai-allchats-meta">料理 ・ 2026/11/20</span></a></li>
+        
+          <li><a href="permanent.html"><span class="ai-allchats-title">ブログ開設1周年</span><span class="ai-allchats-meta">おしらせ ・ 2026/11/01</span></a></li>
+        
+          <li><a href="permanent.html"><span class="ai-allchats-title">ミニトマトの最後の収穫</span><span class="ai-allchats-meta">ベランダ ・ 2026/10/24</span></a></li>
+        
+        </ul>
+      </section>
+
+
+
+
+
+
+
+    </main>
+
+    <!-- ===== 下の入力欄 ===== -->
+    <div class="ai-dock">
+
+
+      <!-- それ以外のページ：ブログ内検索 -->
+      <form onsubmit="alert('見本ページなので送信はできません。FC2上では送信されます。');return false" action="index.html" method="get" class="ai-composer ai-composer-search" role="search">
+        <input type="hidden" name="charset" value="utf-8">
+        <input type="text" name="q" value="" aria-label="ブログ内を検索" placeholder="なな日和 に聞いてみる（ブログ内検索）">
+        <button type="submit" class="ai-send" aria-label="検索"><span class="ai-i ai-i-up" aria-hidden="true"></span></button>
+      </form>
+
+      <p class="ai-disclaimer">なな日和 は間違えることがあります。大事なことは自分で確かめてください。</p>
+    </div>
+
+    <footer class="ai-foot">
+      <div class="ai-ads"> </div>
+      <p class="ai-copy"><small>&copy; 2026 なな ・ <a href="index.html">なな日和</a> ・ <a href="#page-top">上へ</a></small></p>
+    </footer>
+  </div>
+</div>
+
+<p class="ai-toast" id="ai-toast" role="status" aria-live="polite"></p>
+
+<script>
+(function () {
+  var root = document.documentElement, body = document.body;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function toast(msg) {
+    var t = document.getElementById('ai-toast'); if (!t) return;
+    t.textContent = msg; t.classList.add('is-on');
+    clearTimeout(toast.t); toast.t = setTimeout(function () { t.classList.remove('is-on'); }, 1800);
+  }
+  function copy(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { toast('URLをコピーしました'); }, function () { toast(text); });
+    } else { toast(text); }
+  }
+
+  /* サイドバーの開け閉め（スマホ幅） */
+  document.addEventListener('click', function (e) {
+    var s = e.target.closest('[data-ai-side]');
+    if (s) body.classList.toggle('is-side', s.getAttribute('data-ai-side') === 'open');
+  });
+
+  /* ライト／ダーク */
+  var tb = document.querySelector('[data-ai-theme]');
+  if (tb) tb.addEventListener('click', function () {
+    var cur = root.getAttribute('data-theme') ||
+      (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    var next = cur === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('ai-theme', next); } catch (e) {}
+  });
+
+  /* 共有・URLのコピー */
+  var sh = document.querySelector('[data-ai-share]');
+  if (sh) sh.addEventListener('click', function () {
+    if (navigator.share) navigator.share({ title: document.title, url: location.href }).catch(function () {});
+    else copy(location.href);
+  });
+  document.addEventListener('click', function (e) {
+    var c = e.target.closest('[data-ai-copy]'); if (c) copy(c.getAttribute('data-ai-copy'));
+  });
+
+  /* よい／よくない（見ている人の画面だけで切り替わる） */
+  document.addEventListener('click', function (e) {
+    var v = e.target.closest('[data-ai-vote]'); if (!v) return;
+    var on = v.getAttribute('aria-pressed') !== 'true';
+    var box = v.parentNode.querySelectorAll('[data-ai-vote]');
+    for (var i = 0; i < box.length; i++) box[i].setAttribute('aria-pressed', 'false');
+    v.setAttribute('aria-pressed', on ? 'true' : 'false');
+    if (on) toast(v.getAttribute('data-ai-vote') === 'good' ? 'フィードバックありがとうございます' : 'ご意見は書いた人の心に届きました');
+  });
+
+  /* 答えが少しずつ出てくる演出（トップの最初の記事と、「再生成」を押した記事） */
+  function stream(turn) {
+    var main = turn.querySelector('.ai-answer-main'); if (!main || reduce) return;
+    var parts = [];
+    var bodies = main.querySelectorAll('.ai-body');
+    for (var i = 0; i < bodies.length; i++)
+      for (var j = 0; j < bodies[i].children.length; j++) parts.push(bodies[i].children[j]);
+    var rest = main.querySelectorAll('.ai-more, .ai-chips, .ai-actions');
+    for (i = 0; i < rest.length; i++) parts.push(rest[i]);
+    if (!parts.length) return;
+    turn.classList.add('is-thinking');
+    for (i = 0; i < parts.length; i++) parts[i].classList.add('ai-hide');
+    var k = 0;
+    setTimeout(function step() {
+      turn.classList.remove('is-thinking');
+      if (k < parts.length) {
+        parts[k].classList.remove('ai-hide'); parts[k].classList.add('ai-in');
+        k++; setTimeout(step, 130);
+      }
+    }, 700);
+  }
+  document.addEventListener('click', function (e) {
+    var r = e.target.closest('[data-ai-regen]'); if (r) stream(r.closest('.ai-turn'));
+  });
+  if (document.querySelector('.ai-hello')) {
+    var first = document.querySelector('.ai-turn'); if (first) stream(first);
+  }
+
+  /* コメントの名前の頭文字を丸に入れる */
+  var who = document.querySelectorAll('.ai-comment');
+  for (var n = 0; n < who.length; n++) {
+    var nm = who[n].querySelector('.ai-comment-name'), ini = who[n].querySelector('.ai-initial');
+    if (nm && ini) ini.textContent = (nm.textContent.replace(/^\s+/, '').charAt(0) || '?');
+  }
+
+  /* 入力欄の高さを中身に合わせる */
+  var ta = document.querySelector('#comment_form textarea');
+  if (ta) ta.addEventListener('input', function () { ta.style.height = 'auto'; ta.style.height = Math.min(ta.scrollHeight, 220) + 'px'; });
+})();
+</script>
+</body>
+</html>
