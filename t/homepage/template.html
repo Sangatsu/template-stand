@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><!--not_index_area--><%sub_title> ｜ <!--/not_index_area--><%blog_name></title>
+<meta name="description" content="<%introduction>">
+<link rel="stylesheet" href="<%css_link>">
+<link rel="alternate" type="application/rss+xml" title="RSS" href="<%url>?xml">
+</head>
+<body id="page-top" class="hp">
+
+<a class="hp-skip" href="#main">本文へ</a>
+
+<!-- ===== ページ全体＝真ん中寄せの「表」（幅は800×600向け） ===== -->
+<div class="hp-page">
+
+  <!-- ===== ヘッダー ===== -->
+  <header class="hp-header">
+    <p class="hp-welcome" aria-hidden="true">☆★☆ Welcome to my HomePage ☆★☆</p>
+<!--index_area-->
+    <h1 class="hp-title"><a href="<%url>"><%blog_name></a></h1>
+<!--/index_area-->
+<!--not_index_area-->
+    <p class="hp-title"><a href="<%url>"><%blog_name></a></p>
+<!--/not_index_area-->
+    <div class="hp-marquee" aria-hidden="true"><span>ようこそ「<%blog_name>」へ！！ ゆっくりしていってね♪ 　◆　日記は毎日（できるだけ）更新中です　◆　キリ番を踏んだ人は掲示板に報告してね！　◆　荒らしは帰ってください m(_ _)m</span></div>
+  </header>
+
+  <div class="hp-cols">
+
+    <!-- ===== 左のメニュー（フレームのつもり） ===== -->
+    <aside class="hp-menu" id="hp-menu">
+      <section class="hp-box hp-box-menu">
+        <h2 class="hp-box-title">ＭＥＮＵ</h2>
+        <nav aria-label="メニュー">
+          <ul class="hp-nav">
+            <li><a href="<%url>">ＴＯＰ</a></li>
+            <li><a href="<%url>archives.html">日記一覧</a></li>
+            <li><a href="#hp-profile">プロフィール</a></li>
+            <li><a href="#hp-links">リンク集</a></li>
+            <li><a href="<%url>?xml">ＲＳＳ</a></li>
+          </ul>
+        </nav>
+      </section>
+
+      <section class="hp-box hp-box-counter" aria-label="アクセスカウンター（飾り）">
+        <p class="hp-counter-cap">あなたは</p>
+        <p class="hp-counter" aria-hidden="true"><i>0</i><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i></p>
+        <p class="hp-counter-cap">人目のお客様です</p>
+        <p class="hp-kiriban">キリ番ゲッターは<br>掲示板に報告してね！</p>
+      </section>
+
+      <section class="hp-box hp-box-profile" id="hp-profile">
+        <h2 class="hp-box-title">プロフィール</h2>
+        <!--myimage--><p class="hp-avatar"><img src="<%image>" alt="" width="80" height="80" loading="lazy" onerror="this.parentNode.style.display='none'"></p><!--/myimage-->
+        <p class="hp-prof-name">管理人：<b><%author_name></b></p>
+        <div class="hp-prof-intro"><%introduction></div>
+        <p class="hp-prof-num">日記の数：<b><%total_num></b> 件</p>
+      </section>
+
+      <!-- ===== プラグイン置き場（左メニューの下に並ぶ） ===== -->
+<!--plugin-->
+      <div class="hp-plugins" id="hp-side">
+      <!--plugin_first-->
+        <section class="hp-box hp-plugin hp-plugin-<%plugin_first_tag>" id="hp-plugin-<%plugin_first_no>">
+          <h2 class="hp-box-title" style="text-align:<%plugin_first_talign>"><%plugin_first_title></h2>
+          <!--plugin_first_description--><div class="hp-plugin-desc" style="text-align:<%plugin_first_ialign>"><%plugin_first_description></div><!--/plugin_first_description-->
+          <div class="hp-plugin-content" style="text-align:<%plugin_first_align>"><%plugin_first_content></div>
+          <!--plugin_first_description2--><div class="hp-plugin-desc" style="text-align:<%plugin_first_ialign>"><%plugin_first_description2></div><!--/plugin_first_description2-->
+        </section>
+      <!--/plugin_first-->
+      <!--plugin_second-->
+        <section class="hp-box hp-plugin hp-plugin-<%plugin_second_tag>" id="hp-plugin-<%plugin_second_no>">
+          <h2 class="hp-box-title" style="text-align:<%plugin_second_talign>"><%plugin_second_title></h2>
+          <!--plugin_second_description--><div class="hp-plugin-desc" style="text-align:<%plugin_second_ialign>"><%plugin_second_description></div><!--/plugin_second_description-->
+          <div class="hp-plugin-content" style="text-align:<%plugin_second_align>"><%plugin_second_content></div>
+          <!--plugin_second_description2--><div class="hp-plugin-desc" style="text-align:<%plugin_second_ialign>"><%plugin_second_description2></div><!--/plugin_second_description2-->
+        </section>
+      <!--/plugin_second-->
+      <!--plugin_third-->
+        <section class="hp-box hp-plugin hp-plugin-<%plugin_third_tag>" id="hp-plugin-<%plugin_third_no>">
+          <h2 class="hp-box-title" style="text-align:<%plugin_third_talign>"><%plugin_third_title></h2>
+          <!--plugin_third_description--><div class="hp-plugin-desc" style="text-align:<%plugin_third_ialign>"><%plugin_third_description></div><!--/plugin_third_description-->
+          <div class="hp-plugin-content" style="text-align:<%plugin_third_align>"><%plugin_third_content></div>
+          <!--plugin_third_description2--><div class="hp-plugin-desc" style="text-align:<%plugin_third_ialign>"><%plugin_third_description2></div><!--/plugin_third_description2-->
+        </section>
+      <!--/plugin_third-->
+      </div>
+<!--/plugin-->
+<!--not_plugin-->
+      <section class="hp-box" id="hp-side">
+        <h2 class="hp-box-title">お知らせ</h2>
+        <p class="hp-side-empty">管理画面の「プラグインの設定」から、検索・カテゴリ・月別アーカイブなどを追加すると、ここに並びます。</p>
+      </section>
+<!--/not_plugin-->
+
+      <section class="hp-box hp-box-links" id="hp-links">
+        <h2 class="hp-box-title">リンク</h2>
+        <p class="hp-banner-cap">当サイトのバナーです。<br>リンクフリー！報告不要です。</p>
+        <p class="hp-banner-wrap"><a class="hp-banner" href="<%url>"><span><%blog_name></span></a></p>
+        <p class="hp-sougo">★ 相互リンク募集中 ★</p>
+      </section>
+    </aside>
+
+    <!-- ===== 本文 ===== -->
+    <main id="main" class="hp-main">
+
+<!--index_area-->
+      <section class="hp-news" aria-label="更新情報">
+        <h2 class="hp-bar">更新履歴</h2>
+        <ul class="hp-news-list">
+          <li><span class="hp-blink">NEW!</span> 日記を更新しました（全 <%total_num> 件）</li>
+          <li>掲示板の代わりに、日記にコメントが書けるようになりました</li>
+          <li>サイトをリニューアルしました！ <span class="hp-under">工事中</span>のページもあります</li>
+        </ul>
+        <p class="hp-best">※ このページは IE5.5 / 800×600 / 文字サイズ「中」で見ると、たぶんきれいです。</p>
+      </section>
+<!--/index_area-->
+<!--not_index_area-->
+      <div class="hp-pagehead">
+      <!--permanent_area--><p class="hp-crumb"><a href="<%url>">ＴＯＰ</a> ＞ <a href="<%url>archives.html">日記一覧</a> ＞ この日記</p><!--/permanent_area-->
+      <!--category_area--><p class="hp-crumb"><a href="<%url>">ＴＯＰ</a> ＞ カテゴリ</p><h1 class="hp-pagehead-t">◆ <%sub_title> ◆</h1><!--/category_area-->
+      <!--date_area--><p class="hp-crumb"><a href="<%url>">ＴＯＰ</a> ＞ 過去ログ</p><h1 class="hp-pagehead-t">◆ <%sub_title> ◆</h1><!--/date_area-->
+      <!--search_area--><p class="hp-crumb"><a href="<%url>">ＴＯＰ</a> ＞ 検索結果</p><h1 class="hp-pagehead-t">◆「<%search_word>」の検索結果 ◆</h1><!--/search_area-->
+      <!--tag_area--><p class="hp-crumb"><a href="<%url>">ＴＯＰ</a> ＞ タグ</p><h1 class="hp-pagehead-t">◆ タグ：<%tag_word> ◆</h1><!--/tag_area-->
+      <!--titlelist_area--><p class="hp-crumb"><a href="<%url>">ＴＯＰ</a> ＞ 日記一覧</p><!--/titlelist_area-->
+      <!--edit_area--><p class="hp-crumb"><a href="<%url>">ＴＯＰ</a> ＞ 書き込みの編集</p><!--/edit_area-->
+      </div>
+<!--/not_index_area-->
+
+<!--not_edit_area-->
+<!--not_titlelist_area-->
+
+<!--topentry-->
+      <article class="hp-entry" id="entry-<%topentry_no>">
+        <header class="hp-entry-head">
+          <p class="hp-entry-date"><%topentry_year>年<%topentry_month>月<%topentry_day>日 <%topentry_hour>:<%topentry_minute><!--topentry_isnew--> <span class="hp-blink">NEW!</span><!--/topentry_isnew--></p>
+          <h2 class="hp-entry-title"><a href="<%topentry_link>"><%topentry_title></a></h2>
+        </header>
+
+        <div class="hp-entry-body"><%topentry_body></div>
+        <!--more_link--><p class="hp-more"><a href="<%topentry_link>#more">▼ 続きを読む ▼</a></p><!--/more_link-->
+        <!--more--><div id="more" class="hp-entry-body hp-entry-more"><%topentry_more></div><!--/more-->
+
+        <footer class="hp-entry-foot">
+          <!--topentry_tag--><p class="hp-tags">タグ：<!--tag_list--><a href="<%url>?tag=<%topentry_tag_list_parsename>">[<%topentry_tag_list_name>]</a> <!--/tag_list--></p><!--/topentry_tag-->
+          <p class="hp-entry-links">
+            カテゴリ：<a href="<%topentry_category_link>"><%topentry_category></a>
+            ｜ <a href="<%topentry_link>">この日記のURL</a>
+            <!--allow_comment-->｜ <a href="<%topentry_link>#comments">コメント(<%topentry_comment_num>)</a><!--/allow_comment-->
+          </p>
+        </footer>
+      </article>
+<!--/topentry-->
+
+      <nav class="hp-pager" aria-label="ページ移動">
+      <!--not_permanent_area-->
+        <!--prevpage--><a class="hp-pager-prev" href="<%prevpage_url>">&lt;&lt; 新しい日記へ</a><!--/prevpage-->
+        <a class="hp-pager-top" href="<%url>">ＴＯＰへ戻る</a>
+        <!--nextpage--><a class="hp-pager-next" href="<%nextpage_url>">前の日記へ &gt;&gt;</a><!--/nextpage-->
+      <!--/not_permanent_area-->
+      <!--permanent_area-->
+        <!--preventry--><a class="hp-pager-prev" href="<%preventry_url>">&lt;&lt; <%preventry_title></a><!--/preventry-->
+        <a class="hp-pager-top" href="<%url>">ＴＯＰへ戻る</a>
+        <!--nextentry--><a class="hp-pager-next" href="<%nextentry_url>"><%nextentry_title> &gt;&gt;</a><!--/nextentry-->
+      <!--/permanent_area-->
+      </nav>
+<!--/not_titlelist_area-->
+
+<!--titlelist_area-->
+      <section class="hp-list">
+        <h1 class="hp-bar">日記一覧</h1>
+        <table class="hp-list-table">
+          <thead><tr><th scope="col">日付</th><th scope="col">タイトル</th><th scope="col">カテゴリ</th></tr></thead>
+          <tbody>
+          <!--titlelist-->
+            <tr><td class="hp-list-date"><%titlelist_year>/<%titlelist_month>/<%titlelist_day></td><td><a href="<%titlelist_url>"><%titlelist_title></a></td><td class="hp-list-cat"><%titlelist_category></td></tr>
+          <!--/titlelist-->
+          </tbody>
+        </table>
+      </section>
+<!--/titlelist_area-->
+
+<!--comment_area-->
+      <section class="hp-comments" id="comments">
+        <h2 class="hp-bar">ゲストブック</h2>
+        <div class="hp-comment-list">
+        <!--comment-->
+          <article class="hp-comment" id="comment<%comment_no>">
+            <header class="hp-comment-head">
+              <h3 class="hp-comment-title">[<%comment_no>] <%comment_title></h3>
+              <p class="hp-comment-meta">投稿者：<span class="hp-comment-name"><%comment_url+name></span>　投稿日：<time><%comment_year>/<%comment_month>/<%comment_day> <%comment_hour>:<%comment_minute></time>
+              <!--comment_edit--><a class="hp-comment-edit" href="<%comment_edit_link>">[編集]</a><!--/comment_edit--></p>
+            </header>
+            <div class="hp-comment-body"><%comment_body></div>
+          </article>
+        <!--/comment-->
+        </div>
+        <p class="hp-message" role="status"><%edit_message></p>
+
+        <form action="./" method="post" name="comment_form" id="comment_form" class="hp-form">
+          <h3 class="hp-form-title">書き込む</h3>
+          <p class="hp-form-note">お気軽にどうぞ♪（<span class="hp-req">*</span> は必須です）</p>
+          <input type="hidden" name="mode" value="regist">
+          <input type="hidden" name="comment[no]" value="<%pno>">
+          <table class="hp-form-table">
+            <tr><th><label for="hp-f-name">おなまえ</label></th><td><input type="text" id="hp-f-name" name="comment[name]" autocomplete="name"></td></tr>
+            <tr><th><label for="hp-f-title">タイトル</label></th><td><input type="text" id="hp-f-title" name="comment[title]"></td></tr>
+            <tr><th><label for="hp-f-mail">E-mail</label></th><td><input type="text" id="hp-f-mail" inputmode="email" name="comment[mail]" autocomplete="email"></td></tr>
+            <tr><th><label for="hp-f-url">ＵＲＬ</label></th><td><input type="text" id="hp-f-url" inputmode="url" name="comment[url]" autocomplete="url" placeholder="http://"></td></tr>
+            <tr><th><label for="hp-f-body">メッセージ<span class="hp-req">*</span></label></th><td><textarea id="hp-f-body" name="comment[body]" rows="6" required></textarea></td></tr>
+            <tr><th><label for="hp-f-pass">削除キー</label></th><td><input type="password" id="hp-f-pass" name="comment[pass]" autocomplete="new-password"></td></tr>
+            <!--accept_secret_comment--><tr><th></th><td><label class="hp-check"><input type="checkbox" name="comment[himitu]">管理人にだけ見せる</label></td></tr><!--/accept_secret_comment-->
+          </table>
+          <p class="hp-actions"><button type="submit" class="hp-btn">書き込む</button> <button type="reset" class="hp-btn">リセット</button></p>
+        </form>
+      </section>
+<!--/comment_area-->
+<!--/not_edit_area-->
+
+<!--edit_area-->
+      <section class="hp-comments">
+        <h1 class="hp-bar">書き込みの編集</h1>
+        <p class="hp-message" role="status"><%edit_message></p>
+        <form action="./" method="post" class="hp-form" id="comment_edit_form">
+          <input type="hidden" name="mode" value="edit">
+          <input type="hidden" name="mode2" value="edited">
+          <input type="hidden" name="edit[rno]" value="<%eno>">
+          <table class="hp-form-table">
+            <tr><th><label for="hp-e-name">おなまえ</label></th><td><input type="text" id="hp-e-name" name="edit[name]" value="<%edit_name>"></td></tr>
+            <tr><th><label for="hp-e-title">タイトル</label></th><td><input type="text" id="hp-e-title" name="edit[title]" value="<%edit_title>"></td></tr>
+            <tr><th><label for="hp-e-mail">E-mail</label></th><td><input type="text" id="hp-e-mail" name="edit[mail]" value="<%edit_mail>"></td></tr>
+            <tr><th><label for="hp-e-url">ＵＲＬ</label></th><td><input type="text" id="hp-e-url" name="edit[url]" value="<%edit_url>"></td></tr>
+            <tr><th><label for="hp-e-body">メッセージ</label></th><td><textarea id="hp-e-body" name="edit[body]" rows="6"><%edit_body></textarea></td></tr>
+            <tr><th><label for="hp-e-pass">削除キー</label></th><td><input type="password" id="hp-e-pass" name="edit[pass]" autocomplete="current-password"></td></tr>
+            <tr><th></th><td><label class="hp-check"><input type="checkbox" name="edit[himitu]">管理人にだけ見せる</label></td></tr>
+          </table>
+          <p class="hp-actions">
+            <button type="submit" class="hp-btn">編集する</button>
+            <button type="submit" name="edit[delete]" value="削除" formnovalidate class="hp-btn">削除する</button>
+          </p>
+        </form>
+      </section>
+<!--/edit_area-->
+
+      <p class="hp-back"><a href="#page-top">▲ ページの一番上へ</a></p>
+    </main>
+  </div>
+
+  <!-- ===== フッター ===== -->
+  <footer class="hp-footer">
+    <div class="hp-ads"><%ad> <%ad2></div>
+    <hr class="hp-rainbow">
+    <p class="hp-footer-nav">[ <a href="<%url>">ＴＯＰ</a> | <a href="<%url>archives.html">日記一覧</a> | <a href="#hp-links">リンク</a> | <a href="<%url>?xml">ＲＳＳ</a> ]</p>
+    <p class="hp-notice">当サイトの文章・画像の無断転載はご遠慮ください。</p>
+    <p class="hp-copy"><small>Copyright &copy; <%now_year> <%author_name> All Rights Reserved.</small></p>
+  </footer>
+</div>
+
+</body>
+</html>
