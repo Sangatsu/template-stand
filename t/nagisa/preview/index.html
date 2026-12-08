@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="ja" data-tod="day">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>汐見日記</title>
+<meta name="description" content="海まで歩いて五分の町に住んでいます。拾った貝殻と、その日の波のことを、ゆっくり書いています。">
+<meta name="theme-color" content="#7fc6c8" id="ng-theme-color">
+<link rel="stylesheet" href="../style.css">
+<link rel="alternate" type="application/rss+xml" title="RSS" href="#">
+<script>if(/HeadlessChrome/.test(navigator.userAgent))try{localStorage.setItem("ng-nagisa",'{"tod":"day"}')}catch(e){}</script>
+<script>
+/* 描画前に、時間帯（朝・昼・夕方・夜）と「動きを止める」を決める（ちらつき防止）
+   NG_W(時) … 朝・昼・夕方・夜の重み [朝,昼,夕,夜]（合計1）。シェーダーの todW() と同じ式 */
+(function(){
+  function ss(a,b,x){x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)}
+  window.NG_W=function(h){var m=ss(4.5,6.5,h)-ss(8.5,10.5,h),d=ss(8.5,10.5,h)-ss(15.5,17,h),e=ss(15.5,17,h)-ss(18.5,20,h);return[m,d,e,1-m-d-e]};
+  window.NG_HOURS={morning:7,day:12.5,evening:17.5,night:22.5};
+  window.NG_NAMES=["morning","day","evening","night"];
+  window.NG_TOD=function(h){var w=NG_W(h),i=0;for(var j=1;j<4;j++)if(w[j]>w[i])i=j;return NG_NAMES[i]};
+  try{var s=JSON.parse(localStorage.getItem("ng-nagisa")||"{}"),r=document.documentElement,n=new Date();
+    var h=s.tod&&NG_HOURS[s.tod]!=null?NG_HOURS[s.tod]:n.getHours()+n.getMinutes()/60;
+    r.setAttribute("data-tod",NG_TOD(h));
+    if(s.still)r.classList.add("ng-still");}catch(e){}
+})();
+</script>
+<!-- Speculation Rules：ホバーしたブログ内リンクを先読みする（対応ブラウザだけ） -->
+<script type="speculationrules">
+{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*\\?*"}},{"not":{"selector_matches":"[rel~=nofollow]"}}]},"eagerness":"moderate"}]}
+</script>
+</head>
+<body id="page-top" class="ng">
+
+<a class="ng-skip" href="#main">本文へ</a>
+
+<!-- ===== 背景：WebGL で描く浜辺（非対応なら CSS のグラデーション） ===== -->
+<div class="ng-fallback" aria-hidden="true"></div>
+<canvas class="ng-canvas" id="ng-canvas" aria-hidden="true"></canvas>
+<div class="ng-progress" aria-hidden="true"></div>
+
+<!-- ===== 上のバー ===== -->
+<header class="ng-bar">
+  <a class="ng-mark" href="index.html" aria-label="汐見日記 トップへ">
+    <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path d="M3 19c3.5 0 4.5-4 8-4s4.5 4 8 4 4.5-4 8-4M3 25c3.5 0 4.5-4 8-4s4.5 4 8 4 4.5-4 8-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="23" cy="8" r="3.2" fill="currentColor"/></svg>
+  </a>
+  <p class="ng-bar-name"><a href="index.html">汐見日記</a></p>
+  <nav class="ng-nav" aria-label="メニュー">
+    <a href="index.html">ホーム</a>
+    <a href="archives.html">記事一覧</a>
+    <a href="#">RSS</a>
+  </nav>
+  <button type="button" class="ng-icon ng-sound" id="ng-sound" aria-pressed="false" aria-label="波の音を鳴らす" title="波の音">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path class="ng-sound-on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="ng-sound-off" d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+  </button>
+  <button type="button" class="ng-icon ng-gear" popovertarget="ng-panel" aria-label="表示の設定" title="表示の設定">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+  </button>
+</header>
+
+<!-- ===== ヒーロー ===== -->
+<section class="ng-hero">
+  <div class="ng-hero-card ng-glass">
+    <p class="ng-now" aria-live="off"><span class="ng-now-tod" data-ng="tod">昼</span><span data-ng="clock">--:--</span><span>潮 <b data-ng="tide">0</b>%</span></p>
+
+    <h1 class="ng-title"><a href="index.html">汐見日記</a></h1>
+
+
+    <p class="ng-lead">海まで歩いて五分の町に住んでいます。拾った貝殻と、その日の波のことを、ゆっくり書いています。</p>
+  </div>
+  <p class="ng-scrollhint" aria-hidden="true">スクロールすると潮が満ちます<span></span></p>
+</section>
+
+<div class="ng-wrap">
+
+  <!-- ===== 本文 ===== -->
+  <main id="main" class="ng-main">
+
+
+
+
+
+
+
+    <article class="ng-entry ng-glass" id="entry-128">
+      <div class="ng-entry-grid">
+        <p class="ng-date" style="view-transition-name:ng-d128">
+          <b>09</b>
+          <span>2026.12</span>
+          <i>水 06:12</i>
+        </p>
+        <div class="ng-entry-main">
+          <p class="ng-entry-meta"><a class="ng-chip" href="#">浜歩き</a> <span class="ng-new">new</span></p>
+          <h2 class="ng-entry-title" style="view-transition-name:ng-t128"><a href="permanent.html">朝の浜で桜貝をひろった</a></h2>
+
+          <div class="ng-body"><p>朝五時半、まだ誰もいない浜に出ました。引いていく波のあとの砂は、<strong>ほんの数秒だけ鏡のように空を映して</strong>、すぐに乾いて元の色に戻ります。その数秒を見るのが好きです。</p>
+<h2>きょう拾ったもの</h2>
+<p>波打ち際を東へ十分ほど歩いて、ポケットに入れたもの。</p>
+<ul><li>桜貝　二枚（片方は少し欠けている）</li><li>角の取れた緑色のガラス</li><li>名前のわからない、渦を巻いた小さな巻貝</li></ul>
+<h3>今朝の潮</h3>
+<table><tr><th>時刻</th><th>潮</th><th>メモ</th></tr><tr><td>05:42</td><td>干潮</td><td>砂紋がいちばんきれい</td></tr><tr><td>11:58</td><td>満潮</td><td>堤防の下まで水が来る</td></tr><tr><td>18:10</td><td>干潮</td><td>夕日が水たまりに映る</td></tr></table>
+<blockquote>寄せては返す、というけれど、返すときのほうがずっと長い。</blockquote>
+<hr>
+<p>波はだいたい七秒半ごとに来ます。数えていると、ときどき大きいのが混ざっていて、靴を濡らしました。</p></div>
+          <p class="ng-more"><a class="ng-btn" href="permanent.html#more">続きを読む</a></p>
+          
+
+          <footer class="ng-entry-foot">
+            <p class="ng-tags"><a class="ng-tag" href="index.html?tag=x">#貝殻</a><a class="ng-tag" href="index.html?tag=y">#朝の浜</a></p>
+            <p class="ng-entry-links">
+              <a href="permanent.html">この記事</a>
+              <a href="permanent.html#comments">コメント <b>2</b></a>
+              <button type="button" class="ng-share" data-url="permanent.html">共有</button>
+            </p>
+          </footer>
+        </div>
+      </div>
+    </article>
+
+    <article class="ng-entry ng-glass" id="entry-127">
+      <div class="ng-entry-grid">
+        <p class="ng-date" style="view-transition-name:ng-d127">
+          <b>06</b>
+          <span>2026.12</span>
+          <i>日 17:24</i>
+        </p>
+        <div class="ng-entry-main">
+          <p class="ng-entry-meta"><a class="ng-chip" href="#">海の色</a></p>
+          <h2 class="ng-entry-title" style="view-transition-name:ng-t127"><a href="permanent.html">夕方の砂は、少しだけオレンジ色</a></h2>
+
+          <div class="ng-body"><p>夕方の浜は、砂までオレンジ色になります。波が引いたあとの濡れた砂に、金色の光が一本の道みたいに伸びていました。右上の歯車から時間帯を「夕方」にすると、この色になります。</p></div>
+          
+          
+
+          <footer class="ng-entry-foot">
+            <p class="ng-tags"><a class="ng-tag" href="index.html?tag=x">#貝殻</a><a class="ng-tag" href="index.html?tag=y">#朝の浜</a></p>
+            <p class="ng-entry-links">
+              <a href="permanent.html">この記事</a>
+              <a href="permanent.html#comments">コメント <b>0</b></a>
+              <button type="button" class="ng-share" data-url="permanent.html">共有</button>
+            </p>
+          </footer>
+        </div>
+      </div>
+    </article>
+
+    <article class="ng-entry ng-glass" id="entry-126">
+      <div class="ng-entry-grid">
+        <p class="ng-date" style="view-transition-name:ng-d126">
+          <b>01</b>
+          <span>2026.12</span>
+          <i>火 22:48</i>
+        </p>
+        <div class="ng-entry-main">
+          <p class="ng-entry-meta"><a class="ng-chip" href="#">音</a></p>
+          <h2 class="ng-entry-title" style="view-transition-name:ng-t126"><a href="permanent.html">夜の波の音を録りに行った</a></h2>
+
+          <div class="ng-body"><p>夜の波の音を録りに行きました。暗くて見えないぶん、音がよく聞こえます。<strong>ざざーん、と来て、しゅわーっと引いていく。</strong> 上のスピーカーのボタンを押すと、似た音が鳴ります（録音ではなく、その場で作っている音です）。</p></div>
+          
+          
+
+          <footer class="ng-entry-foot">
+            <p class="ng-tags"><a class="ng-tag" href="index.html?tag=x">#貝殻</a><a class="ng-tag" href="index.html?tag=y">#朝の浜</a></p>
+            <p class="ng-entry-links">
+              <a href="permanent.html">この記事</a>
+              <a href="permanent.html#comments">コメント <b>1</b></a>
+              <button type="button" class="ng-share" data-url="permanent.html">共有</button>
+            </p>
+          </footer>
+        </div>
+      </div>
+    </article>
+
+
+    <nav class="ng-pager" aria-label="ページ移動">
+    
+      
+      <a class="ng-btn ng-btn-ghost" href="index.html">ホーム</a>
+      <a class="ng-btn" href="#">前の日記 &rarr;</a>
+    
+    
+    </nav>
+
+
+
+
+
+
+
+
+  </main>
+
+  <!-- ===== サイドバー ===== -->
+  <aside class="ng-side" id="ng-side">
+    <section class="ng-card ng-glass ng-profile">
+      <p class="ng-avatar"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' fill='%23cfe8ea'/%3E%3Crect y='46' width='80' height='34' fill='%23efe2c8'/%3E%3Cpath d='M0 46c10 0 10-5 20-5s10 5 20 5 10-5 20-5 10 5 20 5' fill='%23fff'/%3E%3Ccircle cx='56' cy='22' r='8' fill='%23f6c97a'/%3E%3C/svg%3E" alt="" width="64" height="64" loading="lazy" onerror="this.parentNode.style.display='none'"></p>
+      <div>
+        <p class="ng-prof-name">うみねこ</p>
+        <p class="ng-prof-stat">日記 <b>128</b> 篇</p>
+      </div>
+    </section>
+
+    <section class="ng-card ng-glass ng-shore">
+      <h2 class="ng-card-title">いまの渚</h2>
+      <dl class="ng-shore-list">
+        <div><dt>時間帯</dt><dd><span data-ng="tod">昼</span>（<span data-ng="mode">時刻どおり</span>）</dd></div>
+        <div><dt>時刻</dt><dd data-ng="clock">--:--</dd></div>
+        <div><dt>潮位</dt><dd><meter class="ng-meter" data-ng="tidemeter" min="0" max="100" value="0"></meter></dd></div>
+        <div><dt>今日の波</dt><dd><b data-ng="waves">0</b> 回目</dd></div>
+      </dl>
+    </section>
+
+
+  
+    <details class="ng-card ng-glass ng-plugin ng-plugin-search" id="ng-plugin-1" open>
+      <summary class="ng-card-title" style="text-align:left">検索フォーム</summary>
+      
+      <div class="ng-plugin-content" style="text-align:left"><form onsubmit="alert('見本ページなので送信はできません。FC2上では送信されます。');return false" action="#" method="get"><p class="plugin-search"><input type="text" size="20" name="q" value="" maxlength="200"><br><input type="submit" value=" 検索 "></p></form></div>
+      
+    </details>
+  
+    <details class="ng-card ng-glass ng-plugin ng-plugin-category" id="ng-plugin-2" open>
+      <summary class="ng-card-title" style="text-align:left">カテゴリ</summary>
+      
+      <div class="ng-plugin-content" style="text-align:left"><ul><li><a href="#">浜歩き (52)</a></li><li><a href="#">海の色 (31)</a></li><li><a href="#">音 (9)</a></li><li><a href="#">拾いもの (36)</a></li></ul></div>
+      
+    </details>
+  
+    <details class="ng-card ng-glass ng-plugin ng-plugin-archives" id="ng-plugin-3" open>
+      <summary class="ng-card-title" style="text-align:left">月別アーカイブ</summary>
+      
+      <div class="ng-plugin-content" style="text-align:left"><ul><li><a href="#">2026/12 (3)</a></li><li><a href="#">2026/11 (12)</a></li><li><a href="#">2026/10 (10)</a></li><li><a href="#">2026/09 (14)</a></li><li><a href="#">2026/08 (21)</a></li></ul></div>
+      
+    </details>
+  
+  
+  
+
+
+  </aside>
+</div>
+
+<!-- ===== フッター ===== -->
+<footer class="ng-footer">
+  <div class="ng-ads"> </div>
+  <p class="ng-copy"><small>&copy; 2026 <a href="index.html">汐見日記</a> / うみねこ</small></p>
+  <p class="ng-totop"><a class="ng-btn ng-btn-ghost" href="#page-top">&uarr; 上へ</a></p>
+</footer>
+
+<!-- ===== 設定パネル（Popover API ＋ Anchor Positioning。設定はブラウザに保存） ===== -->
+<div class="ng-panel" id="ng-panel" popover>
+  <p class="ng-panel-title">渚の時間帯</p>
+  <fieldset class="ng-seg">
+    <legend>時間帯</legend>
+    <label class="ng-seg-auto"><input type="radio" name="ng-tod" value="auto">自動（時刻どおり）</label>
+    <label><input type="radio" name="ng-tod" value="morning">朝</label>
+    <label><input type="radio" name="ng-tod" value="day">昼</label>
+    <label><input type="radio" name="ng-tod" value="evening">夕方</label>
+    <label><input type="radio" name="ng-tod" value="night">夜</label>
+  </fieldset>
+  <p class="ng-switch"><label><input type="checkbox" id="ng-still" role="switch">動きを止める</label></p>
+  <p class="ng-panel-note">波の音は、上のスピーカーのボタンを押したときだけ鳴ります。</p>
+  <p class="ng-panel-reset"><button type="button" class="ng-btn ng-btn-ghost" id="ng-reset">はじめの設定に戻す</button></p>
+</div>
+
+<!-- ===== シェーダー（GLSL）：真上から見た浜辺 ===== -->
+<script type="x-shader/x-fragment" id="ng-frag">
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+uniform vec2 u_res;
+uniform float u_time;    /* 秒（時計の時刻から。ページをまたいでも続く） */
+uniform float u_tide;    /* 0〜1：スクロールすると満ちる */
+uniform float u_hour;    /* 0〜24：見ている人の端末の時刻（または選んだ時間帯） */
+uniform vec3 u_rip[8];   /* マウスの波紋：x, y, 始まった時刻 */
+
+#define PI 3.14159265
+#define PERIOD 7.5
+
+float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float noise(vec2 p){vec2 i=floor(p),f=fract(p);vec2 u=f*f*(3.0-2.0*f);
+  return mix(mix(hash(i),hash(i+vec2(1.0,0.0)),u.x),mix(hash(i+vec2(0.0,1.0)),hash(i+vec2(1.0,1.0)),u.x),u.y);}
+float fbm(vec2 p){float v=0.0,a=0.5;mat2 m=mat2(1.6,1.2,-1.2,1.6);
+  for(int i=0;i<4;i++){v+=a*noise(p);p=m*p;a*=0.5;}return v;}
+
+/* 波の押し引き：いびつな sin。位相を ph^0.42 でゆがめて、上がりは速く（約2割）、引きはゆっくり（約8割） */
+float swash(float ph){return sin(PI*pow(ph,0.42));}
+/* 引き波が高さ c（0〜1）を下回る位相（swash の下り側の逆関数）＝その場所から水が引いた瞬間 */
+float leaveAt(float c){return pow(1.0-asin(clamp(c,0.0,1.0))/PI,2.381);}
+/* 波ごとに届く高さを変える（黄金角で散らす。音の JS と同じ式） */
+float reach(float k){return 0.27+0.08*sin(k*2.39996);}
+/* 波打ち際の横方向のでこぼこ（波ごとに形が変わる） */
+float wob(float x,float k){return (noise(vec2(x*2.3,k*1.7))-0.5)*0.09+sin(x*4.0+k*1.3)*0.015;}
+
+/* 時刻 → 朝・昼・夕方・夜の重み（合計1）。JS の NG_W と同じ式 */
+vec4 todW(float h){
+  float m=smoothstep(4.5,6.5,h)-smoothstep(8.5,10.5,h);
+  float d=smoothstep(8.5,10.5,h)-smoothstep(15.5,17.0,h);
+  float e=smoothstep(15.5,17.0,h)-smoothstep(18.5,20.0,h);
+  return vec4(m,d,e,1.0-m-d-e);
+}
+vec3 pal(vec4 w,vec3 a,vec3 b,vec3 c,vec3 d){return a*w.x+b*w.y+c*w.z+d*w.w;}
+
+/* マウスの波紋：広がる輪 */
+float rip(vec2 p){
+  float h=0.0;
+  for(int i=0;i<8;i++){
+    vec3 r=u_rip[i];
+    float age=u_time-r.z;
+    if(age>0.0&&age<3.5){
+      float f=length(p-r.xy)-age*0.16;
+      h+=sin(f*120.0)*exp(-f*f*380.0)*exp(-age*0.9);
+    }
+  }
+  return h;
+}
+/* 水面の高さ（法線用）：向きの違うさざ波を重ねる＋波紋 */
+float wh(vec2 p){
+  float t=u_time;
+  vec2 w=vec2(noise(p*6.0+t*0.2),noise(p*6.0+9.0-t*0.2))*0.12;
+  p+=w;
+  return sin(dot(p,vec2(0.28,0.96))*40.0+t*2.2)*0.30
+        +sin(dot(p,vec2(-0.62,0.78))*57.0+t*2.7)*0.20
+        +sin(dot(p,vec2(0.80,0.60))*76.0-t*3.0)*0.12
+        +sin(dot(p,vec2(-0.20,0.98))*105.0+t*3.6)*0.07
+        +rip(p)*0.8;
+}
+vec2 hash2(vec2 p){return fract(sin(vec2(dot(p,vec2(127.1,311.7)),dot(p,vec2(269.5,183.3))))*43758.5453);}
+/* 水底の光の揺らめき（コースティクス）：ゆれる点のボロノイの境目を光らせる */
+float caustic(vec2 p,float t){
+  p*=7.0;
+  p+=vec2(noise(p*0.3+t*0.15),noise(p*0.3+7.0-t*0.15))*1.3;
+  vec2 i=floor(p),f=fract(p);
+  float d1=8.0,d2=8.0;
+  for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){
+    vec2 g=vec2(float(x),float(y));
+    vec2 o=0.5+0.42*sin(t*0.7+6.2831*hash2(i+g));
+    float d=length(g+o-f);
+    if(d<d1){d2=d1;d1=d;}else if(d<d2){d2=d;}
+  }
+  return pow(1.0-smoothstep(0.0,0.32,d2-d1),3.0);
+}
+
+void main(){
+  vec2 uv=gl_FragCoord.xy/u_res;
+  vec2 p=(gl_FragCoord.xy-0.5*u_res)/u_res.y;     /* 縦が -0.5〜0.5。上が海、下が砂浜 */
+  float asp=u_res.x/u_res.y;
+  float t=u_time;
+  vec4 W=todW(u_hour);
+
+  /* ---- 時間帯ごとの色（朝・昼・夕方・夜） ---- */
+  vec3 sandC =pal(W,vec3(.90,.89,.85),vec3(.96,.91,.80),vec3(.97,.70,.47),vec3(.38,.40,.50));
+  vec3 wetC  =pal(W,vec3(.63,.64,.63),vec3(.74,.66,.53),vec3(.66,.38,.28),vec3(.15,.17,.25));
+  vec3 shalC =pal(W,vec3(.64,.86,.91),vec3(.33,.82,.80),vec3(.95,.72,.40),vec3(.10,.19,.32));
+  vec3 deepC =pal(W,vec3(.40,.64,.78),vec3(.03,.43,.57),vec3(.36,.27,.40),vec3(.02,.05,.14));
+  vec3 foamC =pal(W,vec3(.98,.99,1.0),vec3(1.0,1.0,.98),vec3(1.0,.91,.77),vec3(.72,.78,.90));
+  vec3 liteC =pal(W,vec3(1.0,.97,.93),vec3(1.0,1.0,.95),vec3(1.0,.80,.42),vec3(.86,.90,1.0));
+  float sunK =dot(W,vec4(.75,1.0,.7,.22));          /* コースティクスの強さ */
+  float bandK=dot(W,vec4(.25,.12,1.0,1.0));         /* 光の帯（夕日・月）の強さ */
+  float bandW=dot(W,vec4(.20,.30,.20,.11));        /* 光の帯の太さ */
+
+  /* ---- 波打ち際の位置 ---- */
+  float base=0.13-0.17*u_tide;                       /* 平均の水際。潮が満ちると下がる（＝砂浜の奥まで来る） */
+  float k=floor(t/PERIOD), ph=fract(t/PERIOD);
+  float sw=swash(ph);
+  float Rk=reach(k)-wob(p.x,k);
+  float edge=base-Rk*sw;
+  float dw=p.y-edge;                                 /* 正なら水の下（値は水の厚み） */
+  float inW=smoothstep(-0.0015,0.0025,dw);
+
+  /* ---- 濡れた砂：水が引いてからの秒数で乾いていく ---- */
+  float wet=0.0;
+  float c=(base-p.y)/Rk;
+  if(c>0.0&&c<1.0){float la=leaveAt(c);if(ph>la)wet=exp(-(ph-la)*PERIOD/3.0);}
+  float Rp=reach(k-1.0)-wob(p.x,k-1.0);
+  float cp=(base-p.y)/Rp;
+  if(cp>0.0&&cp<1.0)wet=max(wet,exp(-(ph+1.0-leaveAt(cp))*PERIOD/3.0));
+  wet=max(wet,smoothstep(base-0.10,base,p.y)*0.75);
+
+  /* ---- 水面の法線（さざ波＋マウスの波紋） ---- */
+  float e=0.0025;
+  float h0=wh(p);
+  vec2 g=vec2(wh(p+vec2(e,0.0))-h0,wh(p+vec2(0.0,e))-h0)/e;
+  vec3 n=normalize(vec3(-g*0.007,1.0));
+  float r0=rip(p);
+
+  /* ---- 砂 ---- */
+  float film=clamp(dw*5.0,0.0,1.0)*inW;
+  vec2 q=p+n.xy*0.05*film;                           /* 水越しの砂は屈折でゆがむ */
+  float lf=fbm(q*5.0);
+  float marks=sin(q.y*70.0+q.x*9.0+fbm(q*3.0)*9.0)*0.5+0.5;  /* 砂紋 */
+  float grain=hash(floor(q*420.0));
+  vec3 sand=sandC*(0.90+0.13*lf)*(0.965+0.05*marks)*(0.955+0.07*grain);
+  vec2 sc=floor(q*60.0), sf=fract(q*60.0)-hash2(sc)*0.6-0.2;
+  sand*=1.0-0.22*step(0.93,hash(sc+3.0))*(1.0-smoothstep(0.05,0.12,length(sf)));   /* 小石・貝のかけら */
+  vec3 wetS=wetC*(0.90+0.14*lf)*(0.97+0.04*marks);
+  vec3 ground=mix(sand,wetS,wet);
+  ground+=liteC*0.05*smoothstep(0.55,1.0,wet)*(0.5+0.5*noise(q*40.0));   /* 濡れた砂のつや */
+
+  /* ---- 水 ---- */
+  float depth=max(dw,0.0);
+  float sea=smoothstep(0.0,0.42,p.y-base);           /* 沖ほど深い */
+  float a=1.0-exp(-depth*3.2);                       /* 浅いところは透ける */
+  vec3 under=wetS*mix(vec3(1.0),shalC,0.45);
+  under*=1.0+caustic(q,t)*sunK*0.75*(1.0-sea*0.9);
+  vec3 water=mix(under,shalC,a*0.85);
+  water=mix(water,deepC,sea);
+  water*=1.0+0.05*sin(p.y*38.0+t*1.1+fbm(p*2.0)*4.0)*smoothstep(0.0,0.12,p.y-base);   /* 寄せてくるうねり */
+
+  /* 次の波：沖から崩れながら寄ってくる白い筋 */
+  float s=smoothstep(0.5,1.0,ph);
+  float yc=mix(base+0.45,base,s)+wob(p.x,k+1.0)*0.4*s;
+  float cd=p.y-yc;
+  float crest=(exp(-abs(cd)/0.007)*0.9+exp(-max(cd,0.0)/0.06)*step(0.0,cd)*0.35)*s*smoothstep(0.5,0.62,ph);
+  water*=1.0-0.09*s*smoothstep(0.5,0.62,ph)*exp(-abs(cd+0.018)/0.016);                /* 波の手前の影 */
+
+  /* 光：細かいきらめき＋夕日・月の光の帯 */
+  vec3 L=normalize(vec3(-0.16,0.26,1.0));
+  vec3 H=normalize(L+vec3(0.0,0.0,1.0));
+  float spec=pow(max(dot(n,H),0.0),600.0);
+  float bx=asp*0.14;
+  float bxd=(p.x-bx+(p.y-0.5)*0.08)/(bandW*(0.6+p.y-base));
+  float band=exp(-bxd*bxd)*smoothstep(base-0.03,base+0.12,p.y);
+  float sh=noise(vec2(p.x*18.0,p.y*90.0-t*1.2)+n.xy*8.0);                          /* 横に切れた光のかけら */
+  float shimmer=0.45+3.0*sh*sh*sh;
+  water+=liteC*spec*(0.45+band*6.0*bandK);
+  water+=liteC*band*bandK*shimmer*0.55*(0.35+sea);
+  water+=liteC*max(r0,0.0)*0.20;                                                  /* 波紋のハイライト */
+
+  /* ---- 泡 ---- */
+  float adv=1.0-smoothstep(0.10,0.32,ph);             /* 駆け上がり中ほど泡が多い */
+  vec2 fp=p+vec2(0.0,-t*0.004);
+  float nz=noise(fp*vec2(100.0,135.0)+vec2(0.0,t*0.7))*0.55+noise(fp*vec2(38.0,52.0)-t*0.3)*0.45;
+  float F=exp(-depth/(0.006+0.02*adv))*(0.78+0.22*adv)*inW;
+  float foam=smoothstep(1.0-F,1.0-F+0.07,nz);
+  foam=max(foam,inW*(1.0-smoothstep(0.0015,0.005+0.006*adv,depth))*0.95);   /* 波の先の白い縁 */
+  /* 引き波に残るレースのような泡 */
+  float lacen=noise(p*vec2(16.0,22.0)+vec2(fbm(p*6.0+k)*2.0,ph*0.6));
+  float lace=smoothstep(0.90,0.98,1.0-abs(lacen*2.0-1.0))*film*step(p.y,base+0.03)*(1.0-ph*0.7)*(1.0-adv*0.5);
+  foam=max(foam,lace*0.7);
+  foam=max(foam,smoothstep(1.0-crest,1.0-crest+0.08,nz)*inW);
+
+  /* ---- 合成 ---- */
+  vec3 col=mix(ground,water,inW);
+  col*=1.0-0.12*smoothstep(0.0,0.01,-dw)*exp(min(dw,0.0)/0.006)*adv;                        /* 泡の縁の影 */
+  col=mix(col,foamC*(0.93+0.07*noise(p*60.0)),clamp(foam,0.0,1.0)*0.94);
+  vec2 v=uv-0.5;
+  col*=1.0-dot(v,v)*0.30;
+  col+=(hash(gl_FragCoord.xy+fract(t))-0.5)*(2.5/255.0);
+  gl_FragColor=vec4(col,1.0);
+}
+</script>
+
+<script>
+(function(){
+  var root=document.documentElement, KEY="ng-nagisa", st={};
+  try{st=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+  var calm=matchMedia("(prefers-reduced-motion: reduce)");
+  function still(){return calm.matches||root.classList.contains("ng-still")}
+  var PERIOD=7.5;
+  function now(){return (Date.now()/1000)%3600}     /* ページをまたいでも波が続くように時計の時刻を使う（3600 は 7.5 で割り切れる） */
+  function swash(ph){return Math.sin(Math.PI*Math.pow(ph,.42))}
+  function reach(k){return .27+.08*Math.sin(k*2.39996)}
+  function $all(s){return [].slice.call(document.querySelectorAll(s))}
+  function setText(key,v){$all('[data-ng="'+key+'"]').forEach(function(el){el.textContent=v})}
+
+  /* ---------- 時間帯 ---------- */
+  var LABEL={morning:"朝",day:"昼",evening:"夕方",night:"夜"};
+  var THEME={morning:"#a9cfd9",day:"#6fc3c4",evening:"#d98a5a",night:"#0d1630"};
+  function mode(){return st.tod&&NG_HOURS[st.tod]!=null?st.tod:"auto"}
+  function realHour(){var d=new Date();return d.getHours()+d.getMinutes()/60+d.getSeconds()/3600}
+  function targetHour(){var m=mode();return m==="auto"?realHour():NG_HOURS[m]}
+  var hourT=targetHour(), hourV=hourT;               /* 目標の時刻と、いま描いている時刻（なめらかに追いかける） */
+  function pad(n){return (n<10?"0":"")+n}
+  function showClock(){var d=new Date();setText("clock",pad(d.getHours())+":"+pad(d.getMinutes()))}
+  function applyTod(){
+    hourT=targetHour();
+    var tod=NG_TOD(hourT);
+    root.setAttribute("data-tod",tod);
+    setText("tod",LABEL[tod]);
+    setText("mode",mode()==="auto"?"時刻どおり":"固定");
+    var mc=document.getElementById("ng-theme-color");if(mc)mc.setAttribute("content",THEME[tod]);
+    showClock();
+  }
+  applyTod();
+  setInterval(function(){if(mode()==="auto")applyTod();else showClock();if(still())draw()},60000);   /* 1分ごとに時刻を更新 */
+
+  /* 時間帯を選ぶ：View Transition で、下から潮が満ちるように切り替わる */
+  $all("input[name=ng-tod]").forEach(function(r){
+    r.checked=mode()===r.value;
+    r.addEventListener("change",function(){
+      function go(){if(r.value==="auto")delete st.tod;else st.tod=r.value;save();applyTod()}
+      if(!document.startViewTransition||still()){go();if(still()){hourV=hourT;draw()}return}
+      root.classList.add("ng-vt-tod");
+      var vt=document.startViewTransition(go);
+      vt.ready.then(function(){root.animate({clipPath:["inset(100% 0 0 0)","inset(0 0 0 0)"]},
+        {duration:1100,easing:"cubic-bezier(.3,.7,.2,1)",pseudoElement:"::view-transition-new(root)"})}).catch(function(){});
+      vt.finished.then(function(){root.classList.remove("ng-vt-tod")},function(){root.classList.remove("ng-vt-tod")});
+    })});
+
+  var stillIn=document.getElementById("ng-still");
+  if(stillIn){stillIn.checked=!!st.still;stillIn.addEventListener("change",function(){st.still=stillIn.checked;root.classList.toggle("ng-still",st.still);save()})}
+  var reset=document.getElementById("ng-reset");
+  if(reset)reset.addEventListener("click",function(){st={};save();root.classList.remove("ng-still");if(stillIn)stillIn.checked=false;
+    $all("input[name=ng-tod]").forEach(function(r){r.checked=r.value==="auto"});applyTod();if(still())draw()});
+
+  /* ---------- 潮位（スクロール量）と今日の波の数 ---------- */
+  var tideT=0, tideV=0;
+  function readTide(){var max=document.documentElement.scrollHeight-innerHeight;tideT=max>0?Math.min(1,Math.max(0,scrollY/max)):0}
+  readTide();tideV=tideT;
+  function showStats(){
+    var pct=Math.round(tideV*100);setText("tide",pct);
+    $all('[data-ng="tidemeter"]').forEach(function(m){m.value=pct});
+    var d=new Date(),sec=d.getHours()*3600+d.getMinutes()*60+d.getSeconds();
+    setText("waves",Math.floor(sec/PERIOD+1).toLocaleString("ja-JP"));
+  }
+  showStats();setInterval(showStats,1000);
+  addEventListener("scroll",function(){readTide();if(still()){tideV=tideT;showStats();draw()}},{passive:true});
+
+  /* ---------- 共有ボタン：Web Share API（なければリンクをコピー） ---------- */
+  $all(".ng-share").forEach(function(b){b.addEventListener("click",function(){
+    var art=b.closest("article"),t=art&&art.querySelector(".ng-entry-title"),url=new URL(b.getAttribute("data-url"),location.href).href;
+    var data={title:t?t.textContent.trim():document.title,url:url};
+    if(navigator.share){navigator.share(data).catch(function(){})}
+    else if(navigator.clipboard){navigator.clipboard.writeText(url).then(function(){b.textContent="コピーしました";b.classList.add("is-done");setTimeout(function(){b.textContent="共有";b.classList.remove("is-done")},1600)})}
+  })});
+
+  /* ---------- 波の音：Web Audio API。ボタンを押したときだけ鳴らす ---------- */
+  var sBtn=document.getElementById("ng-sound"), A=null;
+  function noiseBuf(ctx,brown){
+    var len=ctx.sampleRate*3, b=ctx.createBuffer(1,len,ctx.sampleRate), d=b.getChannelData(0), last=0;
+    for(var i=0;i<len;i++){var w=Math.random()*2-1;if(brown){last=(last+.02*w)/1.02;d[i]=last*3.5}else d[i]=w}
+    return b;
+  }
+  function soundOn(){
+    var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+    var ctx=new AC(), master=ctx.createGain();master.gain.value=0;master.connect(ctx.destination);
+    function src(brown){var s=ctx.createBufferSource();s.buffer=noiseBuf(ctx,brown);s.loop=true;s.start();return s}
+    /* ざざーん：低めのノイズをローパスで。波が駆け上がるとき大きく、明るく */
+    var body=ctx.createBiquadFilter();body.type="lowpass";body.Q.value=.4;
+    var bodyG=ctx.createGain();bodyG.gain.value=0;
+    src(true).connect(body);body.connect(bodyG);bodyG.connect(master);
+    /* しゅわー：白いノイズをハイパスで。引き波の泡の音 */
+    var fizz=ctx.createBiquadFilter();fizz.type="bandpass";fizz.frequency.value=4200;fizz.Q.value=.5;
+    var fizzG=ctx.createGain();fizzG.gain.value=0;
+    src(false).connect(fizz);fizz.connect(fizzG);fizzG.connect(master);
+    master.gain.setTargetAtTime(.9,ctx.currentTime,.6);
+    function tick(){
+      var t=now(),k=Math.floor(t/PERIOD),ph=t/PERIOD-k,w=swash(ph),amp=reach(k)/.35;
+      var come=ph>.82?(ph-.82)/.18:0;                          /* 次の波が崩れはじめる */
+      var adv=ph<.25?1:Math.max(0,1-(ph-.25)/.15);
+      var loud=(.06+.55*Math.pow(w,1.4)*amp*(.45+.55*adv)+.22*come*come);
+      bodyG.gain.setTargetAtTime(loud,ctx.currentTime,.09);
+      body.frequency.setTargetAtTime(280+1900*w*adv+600*come,ctx.currentTime,.12);
+      fizzG.gain.setTargetAtTime((.015+.06*w*(1-adv))*amp,ctx.currentTime,.15);
+    }
+    tick();
+    A={ctx:ctx,master:master,timer:setInterval(tick,60)};
+  }
+  function soundOff(){if(!A)return;var a=A;A=null;clearInterval(a.timer);a.master.gain.setTargetAtTime(0,a.ctx.currentTime,.25);setTimeout(function(){a.ctx.close()},1200)}
+  if(sBtn){
+    if(!(window.AudioContext||window.webkitAudioContext))sBtn.hidden=true;
+    sBtn.addEventListener("click",function(){
+      var on=sBtn.getAttribute("aria-pressed")!=="true";
+      sBtn.setAttribute("aria-pressed",on);sBtn.setAttribute("aria-label",on?"波の音を止める":"波の音を鳴らす");
+      if(on)soundOn();else soundOff();
+    });
+  }
+
+  /* ---------- WebGL の背景 ---------- */
+  var cv=document.getElementById("ng-canvas"), gl=null;
+  var opt={antialias:false,alpha:false,depth:false,powerPreference:"low-power"};
+  try{gl=cv.getContext("webgl2",opt)||cv.getContext("webgl",opt)}catch(e){}
+  var U={};
+  function sh(type,src){var s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(s);return s}
+  function build(){
+    var prog=gl.createProgram();
+    gl.attachShader(prog,sh(gl.VERTEX_SHADER,"attribute vec2 a;void main(){gl_Position=vec4(a,0.0,1.0);}"));
+    gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,document.getElementById("ng-frag").textContent));
+    gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw gl.getProgramInfoLog(prog);
+    gl.useProgram(prog);
+    gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+    var a=gl.getAttribLocation(prog,"a");gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
+    ["u_res","u_time","u_tide","u_hour","u_rip"].forEach(function(n){U[n]=gl.getUniformLocation(prog,n)});
+  }
+  if(gl){try{build();root.classList.add("ng-on")}catch(e){if(window.console)console.warn(e);gl=null}}
+  if(!gl){root.classList.add("ng-off");return}
+  function draw(){if(gl)frame(performance.now())}
+
+  var scale=Math.min(devicePixelRatio||1,2)*.5, W=0, Hh=0;          /* 画面の半分の解像度で描く */
+  function size(){W=Math.max(1,Math.round(innerWidth*scale));Hh=Math.max(1,Math.round(innerHeight*scale));
+    if(cv.width!==W||cv.height!==Hh){cv.width=W;cv.height=Hh;gl.viewport(0,0,W,Hh)}}
+  size();addEventListener("resize",function(){size();if(still())draw()});
+
+  /* マウス・指でなぞると波紋 */
+  var rip=new Float32Array(24), ri=0, lastRip={x:-9,y:-9,t:0};
+  for(var i=0;i<8;i++)rip[i*3+2]=-1e4;
+  function addRip(cx,cy,force){
+    if(still())return;
+    var x=(cx-innerWidth/2)/innerHeight, y=(innerHeight/2-cy)/innerHeight, t=now();
+    if(!force&&(Math.hypot(x-lastRip.x,y-lastRip.y)<.035||t-lastRip.t<.07))return;
+    lastRip={x:x,y:y,t:t};rip[ri*3]=x;rip[ri*3+1]=y;rip[ri*3+2]=t;ri=(ri+1)%8;
+  }
+  addEventListener("pointermove",function(e){addRip(e.clientX,e.clientY)},{passive:true});
+  addEventListener("pointerdown",function(e){addRip(e.clientX,e.clientY,true)},{passive:true});
+  addEventListener("touchmove",function(e){var t=e.touches[0];if(t)addRip(t.clientX,t.clientY)},{passive:true});
+
+  var raf=0, last=0, n=0, acc=0, slow=0;
+  var STILL_T=PERIOD*3+PERIOD*.42;                    /* 静止画は、波が引きはじめて砂が濡れている瞬間 */
+  function frame(ts){
+    var dt=last?ts-last:16;last=ts;
+    var dh=((hourT-hourV+36)%24)-12;                    /* 時刻は近い向きに回して追いかける（22時→7時は夜明けを通る） */
+    if(still())hourV=hourT;else hourV=(hourV+dh*Math.min(1,dt/700)+24)%24;
+    tideV+=(tideT-tideV)*(still()?1:Math.min(1,dt/900));
+    gl.uniform2f(U.u_res,W,Hh);
+    gl.uniform1f(U.u_time,still()?STILL_T:now());
+    gl.uniform1f(U.u_tide,tideV);
+    gl.uniform1f(U.u_hour,hourV);
+    gl.uniform3fv(U.u_rip,rip);
+    gl.drawArrays(gl.TRIANGLES,0,3);
+    /* 重いときは自動で解像度を下げる */
+    n++;acc+=dt;if(acc>1000){var fps=n*1000/acc;slow=fps<28?slow+1:0;if(slow>=3&&scale>.3){scale*=.75;slow=0;size()}n=0;acc=0}
+  }
+  function loop(ts){frame(ts);raf=still()||document.hidden?0:requestAnimationFrame(loop)}
+  function kick(){if(!raf){last=0;if(still())draw();else if(!document.hidden)raf=requestAnimationFrame(loop)}}
+  kick();
+  document.addEventListener("visibilitychange",kick);   /* タブが裏に回ったら止まり、戻ったら再開 */
+  calm.addEventListener("change",kick);
+  new MutationObserver(function(){kick();if(still())draw()}).observe(root,{attributes:true,attributeFilter:["class","data-tod"]});
+  cv.addEventListener("webglcontextlost",function(e){e.preventDefault();cancelAnimationFrame(raf);raf=0;root.classList.replace("ng-on","ng-off")});
+})();
+</script>
+</body>
+</html>
