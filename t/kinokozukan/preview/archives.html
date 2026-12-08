@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>目次 ｜ きのこ観察図鑑</title>
+<meta name="description" content="雑木林や公園で出会ったきのこを、一頁ずつ図鑑に綴じています。食べずに、見るだけ。">
+<link rel="stylesheet" href="../style.css">
+<link rel="alternate" type="application/rss+xml" title="RSS" href="#">
+</head>
+<body id="page-top" class="kz">
+
+<!-- ===== 図版の原画（ページ内で使い回す絵） =====
+     色は style.css の変数（--kz-…）で決まる。表紙では金の線画、記事では彩色図になる -->
+<svg class="kz-defs" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="kz-g-fly" cx=".38" cy=".3" r=".8">
+      <stop offset="0" stop-color="#f0743f"/><stop offset=".55" stop-color="#d23a22"/><stop offset="1" stop-color="#9c2416"/>
+    </radialGradient>
+    <radialGradient id="kz-g-bolete" cx=".38" cy=".3" r=".8">
+      <stop offset="0" stop-color="#c58a4e"/><stop offset=".6" stop-color="#8f5a2c"/><stop offset="1" stop-color="#65391a"/>
+    </radialGradient>
+    <linearGradient id="kz-g-morel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d7b77c"/><stop offset="1" stop-color="#9c7444"/>
+    </linearGradient>
+    <linearGradient id="kz-g-stem" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#e9e1cc"/><stop offset=".45" stop-color="#fffaf0"/><stop offset="1" stop-color="#d8cdb3"/>
+    </linearGradient>
+    <linearGradient id="kz-g-bstem" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#d9c59a"/><stop offset=".45" stop-color="#efe2c2"/><stop offset="1" stop-color="#c4ad7e"/>
+    </linearGradient>
+
+    <!-- 図版：ベニテングタケ -->
+    <symbol id="kz-sp-beni" viewBox="0 0 160 200">
+      <ellipse class="kz-c-shadow" cx="80" cy="192" rx="52" ry="6"/>
+      <path class="kz-c-stem kz-c-stem-w" d="M71 96C70 128 68 156 64 172C58 182 62 192 80 192C98 192 102 182 96 172C92 156 90 128 89 96Z"/>
+      <path class="kz-c-line" d="M66 178C72 182 88 182 94 178M64 184C72 188 88 188 96 184"/>
+      <path class="kz-c-stem kz-c-stem-w" d="M70 112C74 119 86 119 90 112C96 117 95 125 90 128C84 131 76 131 70 128C65 125 64 117 70 112Z"/>
+      <path class="kz-c-line" d="M72 121L71 127M78 122V129M84 122L85 129"/>
+      <path class="kz-c-gill" d="M22 94C42 104 118 104 138 94C122 110 38 110 22 94Z"/>
+      <path class="kz-c-line" d="M40 101L44 105M54 103L56 107M68 104V108M80 104V109M92 104V108M106 103L104 107M120 101L116 105"/>
+      <path class="kz-c-cap kz-c-cap-fly" d="M20 95C18 50 48 24 80 24C112 24 142 50 140 95C118 104 42 104 20 95Z"/>
+      <path class="kz-c-shine" d="M44 52C52 40 64 33 76 31"/>
+      <g class="kz-c-wart">
+        <circle cx="80" cy="36" r="4.2"/><circle cx="62" cy="42" r="3.6"/><circle cx="98" cy="42" r="3.8"/><circle cx="46" cy="56" r="3.4"/>
+        <circle cx="114" cy="56" r="3.6"/><circle cx="72" cy="56" r="4"/><circle cx="92" cy="60" r="3.4"/><circle cx="34" cy="74" r="3"/>
+        <circle cx="56" cy="72" r="3.6"/><circle cx="80" cy="76" r="3.2"/><circle cx="104" cy="76" r="3.8"/><circle cx="126" cy="74" r="3"/>
+        <circle cx="42" cy="88" r="2.6"/><circle cx="66" cy="90" r="3"/><circle cx="92" cy="90" r="2.8"/><circle cx="116" cy="88" r="2.6"/>
+      </g>
+      <path class="kz-c-grass" d="M30 192C32 182 30 174 26 168M36 192C38 184 42 178 46 176M124 192C122 182 124 176 130 170M118 192C116 186 112 182 108 180"/>
+    </symbol>
+
+    <!-- 図版：ヤマドリタケ -->
+    <symbol id="kz-sp-yamadori" viewBox="0 0 160 200">
+      <ellipse class="kz-c-shadow" cx="80" cy="192" rx="54" ry="6"/>
+      <path class="kz-c-stem kz-c-stem-b" d="M58 104C46 136 42 166 52 182C60 194 100 194 108 182C118 166 114 136 102 104Z"/>
+      <path class="kz-c-net" d="M60 116L70 124L80 116L90 124L100 116M56 132L66 140L76 132L86 140L96 132L106 140M54 150L64 158L74 150L84 158L94 150L104 158L110 152M58 168L68 176L78 168L88 176L98 168L106 174M70 124L66 140L64 158L68 176M90 124L86 140L84 158L88 176M80 116L76 132L74 150L78 168M100 116L96 132L94 150L98 168"/>
+      <path class="kz-c-pore" d="M18 100C40 112 120 112 142 100C126 116 34 116 18 100Z"/>
+      <g class="kz-c-dot"><circle cx="44" cy="108" r="1"/><circle cx="56" cy="110" r="1"/><circle cx="68" cy="111" r="1"/><circle cx="80" cy="111.5" r="1"/><circle cx="92" cy="111" r="1"/><circle cx="104" cy="110" r="1"/><circle cx="116" cy="108" r="1"/><circle cx="62" cy="113" r="1"/><circle cx="98" cy="113" r="1"/></g>
+      <path class="kz-c-cap kz-c-cap-bolete" d="M16 101C12 62 42 34 80 34C118 34 148 62 144 101C120 112 40 112 16 101Z"/>
+      <path class="kz-c-shine" d="M38 64C46 50 60 42 74 40"/>
+      <path class="kz-c-leaf" d="M112 194C118 180 134 172 148 174C144 186 128 194 112 194Z"/>
+      <path class="kz-c-line" d="M114 193C124 184 136 179 146 176"/>
+      <path class="kz-c-grass" d="M22 192C24 184 22 176 18 170M28 192C30 186 34 180 38 178"/>
+    </symbol>
+
+    <!-- 図版：アミガサタケ -->
+    <symbol id="kz-sp-amigasa" viewBox="0 0 160 200">
+      <ellipse class="kz-c-shadow" cx="80" cy="192" rx="44" ry="6"/>
+      <path class="kz-c-stem kz-c-stem-w" d="M62 118C60 146 56 170 58 184C66 194 94 194 102 184C104 170 100 146 98 118Z"/>
+      <path class="kz-c-line" d="M66 134C64 150 63 166 64 180M94 134C96 150 97 166 96 180"/>
+      <path class="kz-c-cap kz-c-cap-morel" d="M80 16C56 18 44 56 46 96C47 116 58 126 80 126C102 126 113 116 114 96C116 56 104 18 80 16Z"/>
+      <path class="kz-c-pit" d="M80 18C74 28 72 40 74 52C76 64 72 76 74 90C75 102 72 114 74 125M80 18C88 28 90 40 88 54C86 66 90 78 88 92C87 104 90 114 88 125M58 40C64 46 70 50 74 52M102 40C96 46 92 52 88 54M48 66C56 70 66 72 73 70M112 66C104 70 96 72 89 72M46 92C56 94 66 92 74 90M114 92C104 94 96 92 88 92M54 112C60 110 68 106 73 104M106 112C100 110 94 106 88 104M60 40C56 52 54 64 58 72C60 82 56 92 58 102C60 110 58 118 60 122M100 40C104 52 106 64 102 74C100 84 104 94 102 104C100 112 102 118 100 122"/>
+      <path class="kz-c-grass" d="M34 192C36 182 34 174 30 168M42 192C44 186 48 180 52 178M126 192C124 184 126 176 132 170M118 192C116 186 112 182 108 180"/>
+    </symbol>
+
+    <!-- 小さなきのこ印（ロゴ・区切り） -->
+    <symbol id="kz-mark" viewBox="0 0 64 64">
+      <path class="kz-m-stem" d="M27 34C27 44 25 52 23 57C30 60 34 60 41 57C39 52 37 44 37 34Z"/>
+      <path class="kz-m-cap" d="M6 36C6 20 18 8 32 8C46 8 58 20 58 36C46 40 18 40 6 36Z"/>
+      <g class="kz-m-wart"><circle cx="32" cy="15" r="2.4"/><circle cx="22" cy="22" r="2.2"/><circle cx="42" cy="22" r="2.2"/><circle cx="16" cy="31" r="1.8"/><circle cx="31" cy="27" r="2.2"/><circle cx="48" cy="31" r="1.8"/></g>
+    </symbol>
+  </defs>
+</svg>
+
+<a class="kz-skip" href="#main">本文へ</a>
+
+<!-- ===== ヘッダー（深緑のクロス装・金の箔押し） ===== -->
+<header class="kz-header">
+  <div class="kz-wrap">
+    <div class="kz-bar">
+      <a class="kz-logo" href="index.html">
+        <svg class="kz-logo-mark" aria-hidden="true"><use href="#kz-mark"/></svg>
+        <span class="kz-logo-name">きのこ観察図鑑</span>
+      </a>
+      <nav class="kz-gnav" aria-label="案内">
+        <ul>
+          <li><a href="index.html">表紙</a></li>
+          <li><a href="archives.html">目次</a></li>
+          <li><a href="#kz-side">索引</a></li>
+          <li><a href="#">RSS</a></li>
+        </ul>
+      </nav>
+    </div>
+
+
+
+    <div class="kz-cover kz-cover-sub">
+      <div class="kz-plate kz-plate-sub">
+      
+      
+      
+      
+      
+      <p class="kz-plate-kicker">CONTENTS</p><h1 class="kz-plate-pt">目次</h1>
+      
+      </div>
+    </div>
+
+  </div>
+  <i class="kz-spores" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i>
+</header>
+
+<!-- ===== パンくず ===== -->
+<nav class="kz-crumb" aria-label="パンくずリスト">
+  <ol class="kz-wrap kz-narrow">
+    <li><a href="index.html">表紙</a></li>
+
+    
+    <li aria-current="page">目次</li>
+    
+
+  </ol>
+</nav>
+
+<main id="main" class="kz-main">
+  <div class="kz-wrap kz-narrow">
+
+
+
+
+    <section class="kz-list">
+      <h2 class="kz-sec-title"><span>目次</span></h2>
+      <ol>
+      
+        <li><a href="permanent.html"><span class="kz-list-t">白樺林のベニテングタケ</span><span class="kz-list-c">テングタケ科</span><time>2026.09.14</time></a></li>
+      
+        <li><a href="permanent.html"><span class="kz-list-t">針葉樹林のヤマドリタケ</span><span class="kz-list-c">イグチ科</span><time>2026.09.06</time></a></li>
+      
+        <li><a href="permanent.html"><span class="kz-list-t">切り株のナメコ</span><span class="kz-list-c">モエギタケ科</span><time>2026.08.28</time></a></li>
+      
+        <li><a href="permanent.html"><span class="kz-list-t">竹林のキヌガサタケ</span><span class="kz-list-c">スッポンタケ科</span><time>2026.06.30</time></a></li>
+      
+        <li><a href="permanent.html"><span class="kz-list-t">梅雨入りのタマゴタケ</span><span class="kz-list-c">テングタケ科</span><time>2026.06.18</time></a></li>
+      
+        <li><a href="permanent.html"><span class="kz-list-t">イチョウの下のアミガサタケ</span><span class="kz-list-c">アミガサタケ科</span><time>2026.04.12</time></a></li>
+      
+      </ol>
+    </section>
+
+
+
+
+
+
+  </div>
+</main>
+
+<!-- ===== 索引（プラグイン置き場） =====
+     検索・カテゴリ・月別アーカイブなどは、管理画面の
+     「プラグインの設定」から追加すると、ここに並びます。 -->
+<section class="kz-side" id="kz-side" aria-label="ブログ内の索引">
+  <div class="kz-wrap">
+    <h2 class="kz-sec-title"><span>索引</span></h2>
+
+    <div class="kz-plugins">
+    
+      <section class="kz-plugin kz-plugin-search" id="kz-plugin-1">
+        <h3 class="kz-plugin-title" style="text-align:left"><span>検索フォーム</span></h3>
+        <div class="kz-plugin-body">
+          
+          <div class="kz-plugin-content" style="text-align:left"><form onsubmit="alert('見本ページなので送信はできません。FC2上では送信されます。');return false" action="#" method="get"><p class="plugin-search"><input type="text" size="20" name="q" value="" maxlength="200"><br><input type="submit" value=" 検索 "></p></form></div>
+          
+        </div>
+      </section>
+    
+      <section class="kz-plugin kz-plugin-category" id="kz-plugin-2">
+        <h3 class="kz-plugin-title" style="text-align:left"><span>カテゴリ</span></h3>
+        <div class="kz-plugin-body">
+          
+          <div class="kz-plugin-content" style="text-align:left"><ul><li><a href="#">テングタケ科 (7)</a></li><li><a href="#">イグチ科 (9)</a></li><li><a href="#">アミガサタケ科 (2)</a></li><li><a href="#">キシメジ科 (6)</a></li><li><a href="#">未分類 (1)</a></li></ul></div>
+          
+        </div>
+      </section>
+    
+      <section class="kz-plugin kz-plugin-archives" id="kz-plugin-3">
+        <h3 class="kz-plugin-title" style="text-align:left"><span>月別アーカイブ</span></h3>
+        <div class="kz-plugin-body">
+          
+          <div class="kz-plugin-content" style="text-align:left"><ul><li><a href="#">2026/09 (5)</a></li><li><a href="#">2026/08 (3)</a></li><li><a href="#">2026/06 (2)</a></li><li><a href="#">2026/04 (2)</a></li></ul></div>
+          
+        </div>
+      </section>
+    
+    
+    
+    </div>
+
+
+  </div>
+</section>
+
+<!-- ===== フッター（裏表紙と奥付） ===== -->
+<footer class="kz-footer">
+  <div class="kz-wrap">
+    <div class="kz-ads"> </div>
+    <div class="kz-colophon">
+      <p class="kz-colophon-name"><svg class="kz-footer-mark" aria-hidden="true"><use href="#kz-mark"/></svg>きのこ観察図鑑</p>
+      <dl>
+        <div><dt>著者</dt><dd>胞子</dd></div>
+        <div><dt>発行</dt><dd>© 2026 きのこ観察図鑑</dd></div>
+      </dl>
+    </div>
+    <ul class="kz-footer-nav">
+      <li><a href="index.html">表紙</a></li>
+      <li><a href="archives.html">目次</a></li>
+      <li><a href="#kz-side">索引</a></li>
+      <li><a href="#">RSS</a></li>
+    </ul>
+    <p class="kz-caution">※図版はあくまで飾りです。野生のきのこを食べるときは、必ず詳しい人に確かめてもらいましょう。</p>
+  </div>
+</footer>
+
+<a class="kz-totop" href="#page-top" aria-label="ページの先頭へ">上へ</a>
+</body>
+</html>

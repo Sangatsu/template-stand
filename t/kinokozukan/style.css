@@ -1,0 +1,461 @@
+@charset "utf-8";
+/* =========================================================
+   きのこ観察図鑑（kinokozukan） — FC2ブログ用テンプレート
+   1カラム・1ページ1記事 / 古い原色きのこ図鑑
+   ヘッダー＝深緑のクロス装に金の箔押しと線画、記事＝図鑑の1頁（柱・図版・爪掛けの見出し）、
+   フッター＝裏表紙と奥付。日付＝観察日、カテゴリ＝分類
+   図版は記事番号の末尾で ベニテングタケ（1・4・7・0）／ヤマドリタケ（2・5・8）／アミガサタケ（3・6・9）
+   検索・カテゴリ・アーカイブはプラグインで追加（ページ下の「索引」に並ぶ）
+   フォント：Zen Old Mincho / EB Garamond（Google Fonts。読めなくても代替書体で成立）
+   ========================================================= */
+@import url("https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;1,500&family=Zen+Old+Mincho:wght@400;700;900&display=swap");
+
+:root {
+  /* 紙 */
+  --ground: #d8d0b8;        /* 地（机の上） */
+  --paper: #f8f3e3;         /* 頁 */
+  --plate: #fbf8ee;         /* 図版の台紙 */
+  /* 装丁 */
+  --cloth: #26331f;         /* 深緑のクロス */
+  --cloth-2: #33452a;
+  --gold: #c9a95a;          /* 金箔 */
+  --gold-lt: #ead39a;
+  /* 森の色 */
+  --moss: #4b6136;          /* 苔＝リンク */
+  --moss-soft: #8c9a64;
+  --moss-pale: #e5e6cc;
+  --rust: #a8432a;          /* 紅（毒・新種・必須） */
+  --ochre: #f1dfa8;         /* 黄土（太字のマーカー） */
+  /* 墨 */
+  --ink: #3a2e22;
+  --ink-soft: #77695a;
+  --line: #ddd2b5;
+  --wrap: 1120px;
+  --narrow: 820px;
+  --mincho: "Zen Old Mincho", "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "HG明朝E", "MS PMincho", serif;
+  --latin: "EB Garamond", "Garamond", "Times New Roman", serif;
+
+  /* 図版の色（表紙の線画では .kz-cover-fig で上書き） */
+  --kz-ink: #4a3a2a;
+  --kz-sw: 1.6;
+  --kz-fly: url(#kz-g-fly);
+  --kz-bolete: url(#kz-g-bolete);
+  --kz-morel: url(#kz-g-morel);
+  --kz-stem-w: url(#kz-g-stem);
+  --kz-stem-b: url(#kz-g-bstem);
+  --kz-gill: #f4ecd8;
+  --kz-pore: #e6cf74;
+  --kz-wart: #fffaf0;
+  --kz-pit: #6b4826;
+  --kz-leaf: #b9893f;
+  --kz-grass: #7f9455;
+  --kz-shadow: rgba(80, 60, 30, .16);
+  --kz-shine: rgba(255, 255, 255, .45);
+
+  /* 紙の繊維 */
+  --fiber: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .06' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .28 0 0 0 .5 -.22'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+  /* 紙のしみ（古書の焼け） */
+  --foxing: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='500'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.014' numOctaves='3' seed='21'/%3E%3CfeColorMatrix values='0 0 0 0 .62 0 0 0 0 .48 0 0 0 0 .26 0 0 0 .4 -.14'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");
+  /* クロス（布）の織り目 */
+  --weave:
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, .1) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, .05) 0 1px, transparent 1px 3px);
+  /* 胞子紋（区切り） */
+  --sporeprint: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-20 -20 40 40'%3E%3Cg stroke='%238a6a45' stroke-width='.7' stroke-linecap='round' opacity='.75'%3E%3Cpath d='M0-5V-18M0 5V18M-5 0H-18M5 0H18M3.5-3.5L12.7-12.7M-3.5 3.5L-12.7 12.7M3.5 3.5L12.7 12.7M-3.5-3.5L-12.7-12.7M1.9-4.6L6.9-16.6M-1.9 4.6L-6.9 16.6M4.6 1.9L16.6 6.9M-4.6-1.9L-16.6-6.9M4.6-1.9L16.6-6.9M-4.6 1.9L-16.6 6.9M1.9 4.6L6.9 16.6M-1.9-4.6L-6.9-16.6'/%3E%3C/g%3E%3Ccircle r='4' fill='none' stroke='%238a6a45' stroke-width='.8'/%3E%3C/svg%3E");
+  /* 小さなきのこ（見出しの印） */
+  --minikinoko: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M27 34C27 44 25 52 23 57C30 60 34 60 41 57C39 52 37 44 37 34Z' fill='%23f4ecd8' stroke='%234a3a2a' stroke-width='3'/%3E%3Cpath d='M6 36C6 20 18 8 32 8C46 8 58 20 58 36C46 40 18 40 6 36Z' fill='%23c4391f' stroke='%234a3a2a' stroke-width='3'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='32' cy='16' r='3'/%3E%3Ccircle cx='21' cy='24' r='2.6'/%3E%3Ccircle cx='43' cy='24' r='2.6'/%3E%3Ccircle cx='32' cy='29' r='2.4'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--fiber), var(--foxing), var(--ground);
+  font-family: var(--mincho);
+  font-size: 17px;
+  line-height: 1.95;
+  letter-spacing: .02em;
+  overflow-wrap: break-word;
+}
+a { color: var(--moss); }
+a:hover { color: var(--rust); }
+img { max-width: 100%; height: auto; }
+.kz-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+.kz-wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 28px; }
+.kz-narrow { max-width: var(--narrow); }
+.kz-skip { position: absolute; left: -9999px; top: 8px; z-index: 100; padding: 8px 14px; background: var(--paper); }
+.kz-skip:focus { left: 8px; }
+:focus-visible { outline: 2px solid var(--rust); outline-offset: 2px; }
+
+/* ===== 図版の塗り（SVG） ===== */
+.kz-c-cap, .kz-c-stem, .kz-c-gill, .kz-c-pore, .kz-c-leaf { stroke: var(--kz-ink); stroke-width: var(--kz-sw); stroke-linejoin: round; }
+.kz-c-cap-fly { fill: var(--kz-fly); }
+.kz-c-cap-bolete { fill: var(--kz-bolete); }
+.kz-c-cap-morel { fill: var(--kz-morel); }
+.kz-c-stem-w { fill: var(--kz-stem-w); }
+.kz-c-stem-b { fill: var(--kz-stem-b); }
+.kz-c-gill { fill: var(--kz-gill); }
+.kz-c-pore { fill: var(--kz-pore); }
+.kz-c-leaf { fill: var(--kz-leaf); }
+.kz-c-line, .kz-c-net, .kz-c-pit, .kz-c-grass, .kz-c-shine { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.kz-c-line { stroke: var(--kz-ink); stroke-width: calc(var(--kz-sw) * .6); opacity: .7; }
+.kz-c-net { stroke: #8f6c3c; stroke-width: calc(var(--kz-sw) * .55); opacity: .75; }
+.kz-c-pit { stroke: var(--kz-pit); stroke-width: calc(var(--kz-sw) * 1.7); }
+.kz-c-grass { stroke: var(--kz-grass); stroke-width: calc(var(--kz-sw) * 1.1); }
+.kz-c-shine { stroke: var(--kz-shine); stroke-width: 5; }
+.kz-c-wart { fill: var(--kz-wart); stroke: var(--kz-ink); stroke-width: calc(var(--kz-sw) * .4); }
+.kz-c-dot { fill: var(--kz-ink); opacity: .5; }
+.kz-c-shadow { fill: var(--kz-shadow); }
+/* ロゴの小さなきのこ */
+.kz-m-cap { fill: var(--kz-m-cap, var(--gold)); }
+.kz-m-stem { fill: var(--kz-m-stem, var(--gold-lt)); }
+.kz-m-wart { fill: var(--kz-m-wart, var(--cloth)); }
+
+/* ===== ヘッダー（深緑のクロス装） ===== */
+.kz-header {
+  position: relative; overflow: hidden; color: var(--gold-lt);
+  background: var(--weave), radial-gradient(ellipse at 50% 30%, var(--cloth-2), var(--cloth) 70%);
+  border-bottom: 6px solid #1b2516;
+  box-shadow: inset 0 -12px 0 -6px var(--gold);
+}
+.kz-bar { position: relative; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; padding: 16px 0; border-bottom: 1px solid rgba(201, 169, 90, .35); }
+.kz-logo { display: inline-flex; align-items: center; gap: 10px; color: var(--gold-lt); text-decoration: none; font-weight: 700; letter-spacing: .12em; }
+.kz-logo:hover { color: #fff; }
+.kz-logo-mark { width: 30px; height: 30px; }
+.kz-gnav ul { display: flex; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.kz-gnav a { display: block; padding: 4px 12px; font-size: 15px; letter-spacing: .16em; color: var(--gold-lt); text-decoration: none; border: 1px solid transparent; }
+.kz-gnav a:hover { color: var(--cloth); background: var(--gold-lt); }
+
+.kz-cover { position: relative; display: flex; justify-content: center; align-items: center; min-height: 430px; padding: 44px 0 64px; }
+.kz-plate {
+  position: relative; z-index: 2; max-width: 560px; padding: 40px 48px 34px; text-align: center;
+  border: 3px double var(--gold); outline: 1px solid rgba(201, 169, 90, .5); outline-offset: 7px;
+  background: rgba(20, 28, 16, .28);
+}
+.kz-plate::before, .kz-plate::after { /* 四隅の箔押し飾り */
+  content: ""; position: absolute; width: 18px; height: 18px; border: 2px solid var(--gold); transform: rotate(45deg); background: var(--cloth);
+}
+.kz-plate::before { left: 50%; top: -11px; margin-left: -9px; }
+.kz-plate::after { left: 50%; bottom: -11px; margin-left: -9px; }
+.kz-plate-kicker { margin: 0 0 10px; font-family: var(--latin); font-size: 14px; letter-spacing: .32em; color: var(--gold); }
+.kz-plate-title {
+  margin: 0; font-size: clamp(32px, 5.2vw, 54px); line-height: 1.3; font-weight: 900; letter-spacing: .14em;
+  color: var(--gold-lt); background: linear-gradient(180deg, #f6e5b4 10%, #c9a95a 55%, #9b7c3a 95%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, .15);
+}
+.kz-plate-rule { display: flex; align-items: center; gap: 12px; margin: 14px auto 12px; max-width: 280px; }
+.kz-plate-rule::before, .kz-plate-rule::after { content: ""; flex: 1; border-top: 1px solid var(--gold); }
+.kz-plate-rule svg { width: 26px; height: 26px; }
+.kz-plate-lead { margin: 0; font-size: 15px; line-height: 1.9; color: #e3dcc0; letter-spacing: .06em; }
+.kz-cover-sub { min-height: 0; padding: 34px 0 48px; }
+.kz-plate-sub { padding: 22px 40px 20px; min-width: 300px; }
+.kz-plate-pt { margin: 0; font-size: clamp(22px, 3.4vw, 30px); line-height: 1.5; font-weight: 700; letter-spacing: .12em; color: var(--gold-lt); }
+
+/* 表紙の線画（金） */
+.kz-cover-fig {
+  position: absolute; z-index: 1; width: 190px; height: 238px;
+  --kz-ink: var(--gold); --kz-sw: 1.3;
+  --kz-fly: #2c3b26; --kz-bolete: #2c3b26; --kz-morel: #2c3b26; --kz-stem-w: #2c3b26; --kz-stem-b: #2c3b26;
+  --kz-gill: #2c3b26; --kz-pore: #2c3b26; --kz-wart: #2c3b26; --kz-pit: var(--gold); --kz-leaf: #2c3b26;
+  --kz-grass: var(--gold); --kz-shadow: rgba(0, 0, 0, .18); --kz-shine: transparent;
+}
+.kz-cover-l { left: 2%; bottom: 20px; transform: rotate(-4deg); }
+.kz-cover-r { right: 3%; bottom: 26px; transform: rotate(5deg); }
+.kz-cover-s { right: 17%; bottom: 24px; width: 110px; height: 138px; opacity: .8; }
+
+/* 舞い上がる胞子 */
+.kz-spores { position: absolute; inset: 0; pointer-events: none; }
+.kz-spores b { position: absolute; bottom: -10px; width: 4px; height: 4px; border-radius: 50%; background: var(--gold-lt); opacity: 0; box-shadow: 0 0 6px rgba(234, 211, 154, .8); animation: kz-rise 14s linear infinite; }
+.kz-spores b:nth-child(1) { left: 8%;  animation-delay: 0s; }
+.kz-spores b:nth-child(2) { left: 19%; animation-delay: -3s; animation-duration: 17s; }
+.kz-spores b:nth-child(3) { left: 31%; animation-delay: -8s; width: 3px; height: 3px; }
+.kz-spores b:nth-child(4) { left: 44%; animation-delay: -5s; animation-duration: 19s; }
+.kz-spores b:nth-child(5) { left: 57%; animation-delay: -11s; width: 3px; height: 3px; }
+.kz-spores b:nth-child(6) { left: 68%; animation-delay: -2s; animation-duration: 16s; }
+.kz-spores b:nth-child(7) { left: 79%; animation-delay: -9s; }
+.kz-spores b:nth-child(8) { left: 88%; animation-delay: -6s; animation-duration: 18s; width: 3px; height: 3px; }
+.kz-spores b:nth-child(9) { left: 94%; animation-delay: -13s; }
+@keyframes kz-rise {
+  0% { transform: translate(0, 0); opacity: 0; }
+  15% { opacity: .8; }
+  50% { transform: translate(14px, -220px); }
+  85% { opacity: .5; }
+  100% { transform: translate(-6px, -460px); opacity: 0; }
+}
+
+/* ===== パンくず ===== */
+.kz-crumb ol { display: flex; flex-wrap: wrap; gap: 0 4px; margin: 22px auto 0; list-style: none; font-size: 13px; color: var(--ink-soft); letter-spacing: .08em; }
+.kz-crumb li + li::before { content: "›"; margin-right: 6px; color: var(--moss-soft); }
+.kz-crumb a { color: var(--ink-soft); text-decoration: none; }
+.kz-crumb a:hover { color: var(--rust); text-decoration: underline; }
+
+/* ===== 記事（図鑑の1頁） ===== */
+.kz-main { padding: 22px 0 30px; }
+.kz-page {
+  position: relative; margin: 0 0 56px; padding: 26px 48px 36px;
+  background: var(--fiber), var(--foxing), var(--paper);
+  border: 1px solid #d3c7a8;
+  box-shadow: 0 1px 0 #fffdf6 inset, 6px 6px 0 -1px #ece3cb, 6px 6px 0 0 #d3c7a8, 0 18px 30px -18px rgba(60, 45, 20, .55);
+}
+.kz-runhead { /* 柱 */
+  display: flex; justify-content: space-between; margin: 0 0 22px; padding-bottom: 6px;
+  font-size: 12px; letter-spacing: .2em; color: var(--ink-soft); border-bottom: 1px solid var(--ink-soft);
+}
+.kz-runhead span:last-child { font-family: var(--latin); font-size: 14px; letter-spacing: .08em; }
+.kz-thumb { /* 爪掛けの見出し（カテゴリ） */
+  position: absolute; right: -36px; top: 92px; display: block; width: 36px; max-height: 200px; overflow: hidden;
+  padding: 14px 0; writing-mode: vertical-rl; text-align: center; font-size: 14px; font-weight: 700; letter-spacing: .2em; line-height: 36px;
+  color: var(--gold-lt); text-decoration: none; background: var(--weave), var(--cloth); border-radius: 0 6px 6px 0;
+  box-shadow: 3px 3px 0 -1px rgba(0, 0, 0, .12);
+}
+.kz-thumb:hover { color: #fff; background: var(--weave), var(--moss); }
+
+.kz-page-head { display: grid; grid-template-columns: 1fr 250px; gap: 30px; align-items: start; margin-bottom: 28px; }
+.kz-page-no { margin: 0 0 4px; font-family: var(--latin); font-size: 17px; letter-spacing: .12em; color: var(--ink-soft); }
+.kz-new { display: inline-block; margin-left: 10px; padding: 0 9px; font-family: var(--mincho); font-size: 12px; line-height: 1.8; letter-spacing: .14em; color: #fff; background: var(--rust); border-radius: 2px; vertical-align: 2px; }
+.kz-page-title { margin: 0 0 18px; font-size: clamp(24px, 3.4vw, 32px); line-height: 1.45; font-weight: 900; letter-spacing: .08em; }
+.kz-page-title a { color: var(--ink); text-decoration: none; background: linear-gradient(var(--moss-soft), var(--moss-soft)) 0 100% / 0 2px no-repeat; transition: background-size .3s; }
+.kz-page-title a:hover { background-size: 100% 2px; color: var(--ink); }
+.kz-meta { margin: 0; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.kz-meta div { display: grid; grid-template-columns: 5.2em 1fr; border-top: 1px dotted var(--line); }
+.kz-meta div:first-child { border-top: 0; }
+.kz-meta dt { padding: 6px 0 6px 2px; font-size: 13px; letter-spacing: .2em; color: var(--ink-soft); }
+.kz-meta dd { margin: 0; padding: 6px 0; font-size: 15px; }
+
+/* 図版 */
+.kz-fig { margin: 0; }
+.kz-fig-frame {
+  position: relative; padding: 12px 16px 6px; background: var(--fiber), var(--plate);
+  border: 1px solid #b9a982; box-shadow: 0 0 0 4px var(--plate), 0 0 0 5px #b9a982;
+}
+.kz-fig-sp { display: block; width: 100%; height: auto; aspect-ratio: 160 / 200; }
+.kz-fig figcaption { margin-top: 12px; font-size: 13px; line-height: 1.6; text-align: center; letter-spacing: .06em; }
+.kz-fig figcaption i { display: block; font-family: var(--latin); font-size: 15px; color: var(--ink-soft); letter-spacing: .02em; }
+.kz-stamp {
+  position: absolute; right: 10px; top: 10px; display: grid; place-items: center; width: 38px; height: 38px;
+  font-size: 18px; font-weight: 900; border: 2px solid currentColor; border-radius: 50%; transform: rotate(-12deg);
+  box-shadow: inset 0 0 0 2px var(--plate), inset 0 0 0 3px currentColor; opacity: .85;
+}
+.kz-stamp-doku { color: var(--rust); }
+.kz-stamp-shoku { color: var(--moss); }
+/* 記事番号の末尾で図版を切り替え */
+.kz-fig .kz-fig-yamadori, .kz-fig .kz-fig-amigasa { display: none; }
+.kz-page:is([data-no$="2"], [data-no$="5"], [data-no$="8"]) .kz-fig .kz-fig-beni,
+.kz-page:is([data-no$="3"], [data-no$="6"], [data-no$="9"]) .kz-fig .kz-fig-beni { display: none; }
+.kz-page:is([data-no$="2"], [data-no$="5"], [data-no$="8"]) .kz-fig .kz-fig-yamadori,
+.kz-page:is([data-no$="3"], [data-no$="6"], [data-no$="9"]) .kz-fig .kz-fig-amigasa { display: block; }
+.kz-fig .kz-stamp.kz-fig-yamadori, .kz-fig .kz-stamp.kz-fig-amigasa { display: none; }
+.kz-page:is([data-no$="2"], [data-no$="5"], [data-no$="8"]) .kz-fig .kz-stamp.kz-fig-yamadori,
+.kz-page:is([data-no$="3"], [data-no$="6"], [data-no$="9"]) .kz-fig .kz-stamp.kz-fig-amigasa { display: grid; }
+
+/* 本文 */
+.kz-body { font-size: 17px; line-height: 2; }
+.kz-body > :first-child { margin-top: 0; }
+.kz-body p { margin: 0 0 1.4em; }
+.kz-body h2 {
+  margin: 2.2em 0 1em; padding: 0 0 8px 34px; font-size: 21px; line-height: 1.5; letter-spacing: .08em;
+  background: var(--minikinoko) 0 2px / 26px 26px no-repeat; border-bottom: 1px solid var(--ink);
+  box-shadow: 0 3px 0 -2px var(--line);
+}
+.kz-body h3 { margin: 1.8em 0 .8em; padding-left: 12px; font-size: 18px; letter-spacing: .06em; border-left: 4px solid var(--moss); }
+.kz-body h4 { margin: 1.6em 0 .6em; font-size: 16px; color: var(--moss); }
+.kz-body ul, .kz-body ol { margin: 0 0 1.4em; padding-left: 1.6em; }
+.kz-body li::marker { color: var(--moss); }
+.kz-body strong { font-weight: 700; background: linear-gradient(transparent 58%, var(--ochre) 58%); }
+.kz-body em { font-style: normal; text-emphasis: sesame var(--rust); -webkit-text-emphasis: sesame var(--rust); }
+.kz-body blockquote { /* 野帳の書き込み */
+  position: relative; margin: 1.6em 0; padding: 18px 22px 16px 26px; font-size: 16px;
+  background: repeating-linear-gradient(transparent 0 31px, #d6dcc0 31px 32px), #fbfbf2; background-position: 0 10px;
+  border-left: 4px solid var(--moss-soft); color: #4a4033;
+}
+.kz-body blockquote p:last-child { margin-bottom: 0; }
+.kz-body hr { height: 40px; margin: 2.2em 0; border: 0; background: var(--sporeprint) center / 40px 40px no-repeat; }
+.kz-body table { width: 100%; margin: 0 0 1.6em; border-collapse: collapse; font-size: 15px; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
+.kz-body th, .kz-body td { padding: 7px 10px; border-bottom: 1px solid var(--line); text-align: left; }
+.kz-body th { font-weight: 700; letter-spacing: .08em; background: var(--moss-pale); border-bottom: 1px solid var(--ink); }
+.kz-body img { display: block; margin: 0 auto 1.2em; padding: 6px; background: #fff; border: 1px solid #c9bc9b; }
+.kz-body pre, .kz-body code { font-family: ui-monospace, Consolas, monospace; font-size: .88em; background: #efe8d3; }
+.kz-body pre { padding: 12px 14px; overflow-x: auto; }
+.kz-body-more { margin-top: 1.6em; padding-top: 1.6em; border-top: 1px dashed var(--moss-soft); }
+.kz-more { text-align: center; margin: 1.6em 0 0; }
+
+.kz-btn {
+  display: inline-block; padding: 8px 26px; font: inherit; font-size: 15px; letter-spacing: .14em; cursor: pointer;
+  color: var(--moss); text-decoration: none; background: transparent; border: 1px solid var(--moss); border-radius: 2px;
+}
+.kz-btn:hover { color: var(--gold-lt); background: var(--cloth); border-color: var(--cloth); }
+.kz-btn-fill { color: var(--gold-lt); background: var(--weave), var(--cloth); border-color: var(--cloth); }
+.kz-btn-fill:hover { background: var(--weave), var(--moss); border-color: var(--moss); }
+
+.kz-page-foot { margin-top: 30px; padding-top: 14px; border-top: 1px solid var(--ink-soft); }
+.kz-tags { display: flex; flex-wrap: wrap; gap: 6px 8px; margin: 0 0 10px; padding: 0; list-style: none; }
+.kz-tags a { display: inline-block; padding: 1px 12px; font-size: 13px; color: var(--moss); text-decoration: none; background: var(--moss-pale); border-radius: 999px; }
+.kz-tags a::before { content: "#"; margin-right: 2px; opacity: .6; }
+.kz-tags a:hover { color: #fff; background: var(--moss); }
+.kz-page-links { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0; font-size: 14px; color: var(--ink-soft); }
+.kz-page-time { font-family: var(--latin); font-size: 15px; margin-right: auto; }
+.kz-page-links a { color: var(--moss); }
+.kz-page-links b { font-family: var(--latin); }
+
+/* ページ送り */
+.kz-pager { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 0 0 50px; }
+.kz-pager-link { flex: 1; max-width: 46%; padding: 10px 16px; font-size: 15px; line-height: 1.5; color: var(--ink); text-decoration: none; background: var(--paper); border: 1px solid #d3c7a8; }
+.kz-pager-link:hover { color: var(--rust); border-color: var(--moss-soft); }
+.kz-pager-k { display: block; font-size: 12px; letter-spacing: .2em; color: var(--moss); }
+.kz-next { text-align: right; margin-left: auto; }
+.kz-pager-index { padding: 6px 16px; font-size: 14px; letter-spacing: .2em; color: var(--gold-lt); text-decoration: none; background: var(--weave), var(--cloth); }
+.kz-pager-index:hover { color: #fff; }
+
+/* 見出し（目次・観察報告・索引） */
+.kz-sec-title { display: flex; align-items: center; gap: 16px; margin: 0 0 26px; font-size: 22px; letter-spacing: .3em; }
+.kz-sec-title::before, .kz-sec-title::after { content: ""; flex: 1; height: 5px; border-top: 1px solid currentColor; border-bottom: 1px solid currentColor; opacity: .55; }
+
+/* 目次 */
+.kz-list { margin-bottom: 50px; padding: 34px 44px; background: var(--fiber), var(--paper); border: 1px solid #d3c7a8; }
+.kz-list ol { margin: 0; padding: 0; list-style: none; counter-reset: kz; }
+.kz-list li { counter-increment: kz; }
+.kz-list a { display: grid; grid-template-columns: auto 1fr auto auto; align-items: baseline; gap: 4px 12px; padding: 10px 0; color: var(--ink); text-decoration: none; border-bottom: 1px dotted var(--line); }
+.kz-list a::before { content: counter(kz, decimal-leading-zero); font-family: var(--latin); color: var(--moss-soft); }
+.kz-list-t { display: flex; gap: 10px; align-items: baseline; min-width: 0; }
+.kz-list-t::after { content: ""; flex: 1; border-bottom: 2px dotted #c7b997; transform: translateY(-4px); }
+.kz-list-c { font-size: 13px; color: var(--moss); }
+.kz-list time { font-family: var(--latin); font-size: 15px; color: var(--ink-soft); }
+.kz-list a:hover .kz-list-t { color: var(--rust); }
+
+/* ===== 観察報告（コメント） ===== */
+.kz-comments { margin-bottom: 56px; }
+.kz-comment { margin-bottom: 18px; padding: 16px 22px 14px; background: var(--fiber), #fdfbf3; border: 1px solid var(--line); border-left: 4px solid var(--moss-soft); }
+.kz-comment-title { margin: 0; font-size: 16px; letter-spacing: .06em; }
+.kz-comment-meta { margin: 0 0 6px; font-size: 13px; color: var(--ink-soft); }
+.kz-comment-meta time { font-family: var(--latin); font-size: 14px; }
+.kz-comment-edit { margin-left: 10px; }
+.kz-comment-body { font-size: 15px; line-height: 1.9; }
+.kz-message:empty { display: none; }
+.kz-message { padding: 10px 14px; background: var(--moss-pale); font-size: 14px; }
+
+.kz-form { margin-top: 28px; padding: 28px 32px; background: var(--fiber), var(--paper); border: 1px solid #d3c7a8; }
+.kz-form-title { margin: 0 0 4px; font-size: 18px; letter-spacing: .12em; }
+.kz-form-note { margin: 0 0 18px; font-size: 13px; color: var(--ink-soft); }
+.kz-req { display: inline-block; padding: 0 6px; font-size: 11px; line-height: 1.7; color: #fff; background: var(--rust); border-radius: 2px; vertical-align: 1px; }
+.kz-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 22px; }
+.kz-form-grid p { margin: 0 0 10px; }
+.kz-form-wide { grid-column: 1 / -1; }
+.kz-form label { display: block; margin-bottom: 3px; font-size: 14px; letter-spacing: .08em; }
+.kz-form input[type="text"], .kz-form input[type="password"], .kz-form textarea {
+  width: 100%; padding: 8px 10px; font: inherit; font-size: 16px; color: var(--ink); background: #fffdf6;
+  border: 1px solid var(--line); border-bottom: 2px solid var(--moss-soft); border-radius: 0;
+}
+.kz-form input:focus, .kz-form textarea:focus { outline: 2px solid var(--moss-soft); outline-offset: 0; }
+.kz-form-check { align-self: end; }
+.kz-check { display: inline-flex !important; align-items: center; gap: 8px; cursor: pointer; }
+.kz-check input { accent-color: var(--moss); width: 16px; height: 16px; }
+.kz-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 16px; }
+
+/* ===== 索引（プラグイン） ===== */
+.kz-side { padding: 48px 0 56px; background: rgba(70, 60, 30, .07); border-top: 1px solid #c9bd9c; }
+.kz-plugins { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 30px 28px; align-items: start; }
+.kz-plugin { min-width: 0; background: var(--fiber), var(--paper); border: 1px solid #d3c7a8; box-shadow: 0 8px 16px -12px rgba(60, 45, 20, .5); }
+.kz-plugin-title { margin: 0; padding: 9px 16px; font-size: 15px; letter-spacing: .2em; color: var(--gold-lt); background: var(--weave), var(--cloth); border-bottom: 2px solid var(--gold); }
+.kz-plugin-title span::before { content: ""; display: inline-block; width: 16px; height: 16px; margin-right: 8px; vertical-align: -2px; background: var(--minikinoko) center / contain no-repeat; }
+.kz-plugin-body { padding: 18px 20px 16px; font-size: 15px; line-height: 1.8; overflow-wrap: anywhere; }
+.kz-plugin-desc { font-size: 13px; color: var(--ink-soft); margin-bottom: 8px; }
+.kz-plugin-desc + .kz-plugin-content, .kz-plugin-content + .kz-plugin-desc { margin-top: 8px; }
+.kz-plugin-content ul, .kz-plugin-content ol { margin: 0; padding: 0; list-style: none; }
+.kz-plugin-content li { padding: 6px 0 6px 1.1em; position: relative; border-bottom: 1px dotted var(--line); }
+.kz-plugin-content li:last-child { border-bottom: 0; }
+.kz-plugin-content li::before { content: ""; position: absolute; left: 1px; top: 1.05em; width: 6px; height: 6px; border-radius: 50%; background: var(--moss-soft); }
+.kz-plugin-content li li { border-bottom: 0; padding-top: 2px; padding-bottom: 2px; }
+.kz-plugin-content a { color: var(--ink); text-decoration: none; }
+.kz-plugin-content a:hover { color: var(--rust); text-decoration: underline; }
+.kz-plugin-content img { max-width: 100%; height: auto; }
+.kz-plugin-content input[type="text"], .kz-plugin-content input[type="search"], .kz-plugin-content select {
+  max-width: 100%; padding: 7px 10px; font: inherit; font-size: 15px; color: var(--ink); background: #fffdf6; border: 1px solid var(--line); border-bottom: 2px solid var(--moss-soft); border-radius: 0;
+}
+.kz-plugin-content select { width: 100%; }
+.kz-plugin-content input[type="submit"], .kz-plugin-content button {
+  margin-top: 8px; padding: 6px 20px; font: inherit; font-size: 14px; letter-spacing: .12em; color: var(--gold-lt); cursor: pointer;
+  background: var(--cloth); border: 1px solid var(--cloth); border-radius: 2px;
+}
+.kz-plugin-content input[type="submit"]:hover, .kz-plugin-content button:hover { background: var(--moss); border-color: var(--moss); }
+.kz-plugin-content table { width: 100%; border-collapse: collapse; font-size: 13px; text-align: center; }
+.kz-plugin-content th, .kz-plugin-content td { padding: 4px 0; }
+.kz-plugin-content th { color: var(--moss); border-bottom: 1px solid var(--line); }
+.kz-plugin-content td a { display: inline-block; min-width: 1.9em; color: var(--ink); background: var(--moss-pale); border-radius: 50%; text-decoration: none; }
+.kz-plugin-content td a:hover { color: #fff; background: var(--moss); }
+.kz-plugin-search .kz-plugin-content input[type="text"], .kz-plugin-search .kz-plugin-content input[type="search"] { width: 100%; }
+.kz-side-empty { margin: 0 auto; max-width: 34em; padding: 18px 22px; font-size: 14px; color: var(--ink-soft); text-align: center; background: var(--paper); border: 1px dashed var(--moss-soft); }
+
+/* ===== フッター（裏表紙と奥付） ===== */
+.kz-footer { padding: 44px 0 34px; text-align: center; color: #d9d0b0; background: var(--weave), var(--cloth); border-top: 6px solid #1b2516; box-shadow: inset 0 12px 0 -6px var(--gold); }
+.kz-ads { margin-bottom: 18px; }
+.kz-ads:empty { display: none; }
+.kz-colophon { display: inline-block; min-width: min(380px, 100%); margin: 0 0 22px; padding: 16px 28px 12px; text-align: left; border: 1px solid rgba(201, 169, 90, .7); outline: 1px solid rgba(201, 169, 90, .35); outline-offset: 4px; }
+.kz-colophon-name { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; padding-bottom: 8px; font-size: 19px; font-weight: 900; letter-spacing: .14em; color: var(--gold-lt); border-bottom: 1px solid rgba(201, 169, 90, .5); }
+.kz-footer-mark { width: 28px; height: 28px; flex: none; }
+.kz-colophon dl { margin: 0; font-size: 14px; }
+.kz-colophon dl div { display: grid; grid-template-columns: 4em 1fr; }
+.kz-colophon dt { letter-spacing: .3em; color: var(--gold); }
+.kz-colophon dd { margin: 0; }
+.kz-footer-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 24px; margin: 0 0 14px; padding: 0; list-style: none; font-size: 14px; letter-spacing: .14em; }
+.kz-footer-nav a { color: var(--gold-lt); text-decoration: none; }
+.kz-footer-nav a:hover { color: #fff; text-decoration: underline; }
+.kz-caution { margin: 0; font-size: 12px; color: #a9a385; letter-spacing: .04em; }
+
+.kz-totop {
+  position: fixed; right: 20px; bottom: 20px; z-index: 50; display: grid; place-items: center; width: 52px; height: 52px;
+  font-size: 13px; letter-spacing: .1em; color: var(--gold-lt); text-decoration: none; border-radius: 50%;
+  background: var(--weave), var(--cloth); border: 2px solid var(--gold); box-shadow: 0 4px 10px -4px rgba(30, 30, 10, .6);
+}
+.kz-totop:hover { color: #fff; background: var(--moss); }
+
+/* ===== スマートフォン ===== */
+@media (max-width: 960px) {
+  .kz-thumb { right: 0; border-radius: 6px 0 0 6px; width: 30px; line-height: 30px; font-size: 12px; opacity: .92; top: 70px; }
+  .kz-page { padding-right: 56px; }
+  .kz-cover-l { left: -30px; }
+  .kz-cover-r { right: -30px; }
+  .kz-cover-s { display: none; }
+}
+@media (max-width: 700px) {
+  body { font-size: 16px; }
+  .kz-wrap { padding: 0 14px; }
+  .kz-bar { padding: 12px 0; }
+  .kz-gnav { width: 100%; }
+  .kz-gnav ul { justify-content: space-between; }
+  .kz-gnav a { padding: 4px 6px; font-size: 14px; letter-spacing: .08em; }
+  .kz-cover { min-height: 0; padding: 30px 0 120px; }
+  .kz-cover-fig { width: 104px; height: 130px; bottom: 8px; }
+  .kz-cover-l { left: 2%; }
+  .kz-cover-r { right: 2%; }
+  .kz-plate { padding: 28px 20px 24px; }
+  .kz-cover-sub { padding: 26px 0 36px; }
+  .kz-plate-sub { min-width: 0; width: 100%; padding: 18px 16px; }
+  .kz-page { padding: 18px 18px 26px; box-shadow: 4px 4px 0 -1px #ece3cb, 4px 4px 0 0 #d3c7a8, 0 14px 24px -18px rgba(60, 45, 20, .55); }
+  .kz-thumb { display: none; }
+  .kz-runhead { margin-bottom: 16px; }
+  .kz-page-head { grid-template-columns: 1fr; gap: 20px; }
+  .kz-fig { max-width: 250px; width: 76%; margin: 0 auto; }
+  .kz-body { font-size: 16px; }
+  .kz-pager { flex-wrap: wrap; }
+  .kz-pager-link { max-width: none; flex-basis: 100%; }
+  .kz-pager-index { order: 3; margin: 0 auto; }
+  .kz-list { padding: 22px 16px; }
+  .kz-list a { grid-template-columns: auto 1fr auto; }
+  .kz-list-t { grid-column: 2 / -1; }
+  .kz-list-t::after { display: none; }
+  .kz-list-c { grid-column: 2; }
+  .kz-form { padding: 22px 16px; }
+  .kz-form-grid { grid-template-columns: 1fr; }
+  .kz-totop { width: 44px; height: 44px; font-size: 12px; right: 12px; bottom: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .kz-spores { display: none; }
+  .kz-page-title a { transition: none; }
+}
+@media print {
+  body, .kz-page, .kz-side { background: #fff; box-shadow: none; }
+  .kz-gnav, .kz-totop, .kz-form, .kz-pager, .kz-spores, .kz-side, .kz-thumb, .kz-cover-fig { display: none; }
+}

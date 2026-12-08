@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><!--not_index_area--><%sub_title> ｜ <!--/not_index_area--><%blog_name></title>
+<meta name="description" content="<%introduction>">
+<link rel="stylesheet" href="<%css_link>">
+<link rel="alternate" type="application/rss+xml" title="RSS" href="<%url>?xml">
+</head>
+<body id="page-top" class="kz">
+
+<!-- ===== 図版の原画（ページ内で使い回す絵） =====
+     色は style.css の変数（--kz-…）で決まる。表紙では金の線画、記事では彩色図になる -->
+<svg class="kz-defs" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="kz-g-fly" cx=".38" cy=".3" r=".8">
+      <stop offset="0" stop-color="#f0743f"/><stop offset=".55" stop-color="#d23a22"/><stop offset="1" stop-color="#9c2416"/>
+    </radialGradient>
+    <radialGradient id="kz-g-bolete" cx=".38" cy=".3" r=".8">
+      <stop offset="0" stop-color="#c58a4e"/><stop offset=".6" stop-color="#8f5a2c"/><stop offset="1" stop-color="#65391a"/>
+    </radialGradient>
+    <linearGradient id="kz-g-morel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d7b77c"/><stop offset="1" stop-color="#9c7444"/>
+    </linearGradient>
+    <linearGradient id="kz-g-stem" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#e9e1cc"/><stop offset=".45" stop-color="#fffaf0"/><stop offset="1" stop-color="#d8cdb3"/>
+    </linearGradient>
+    <linearGradient id="kz-g-bstem" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#d9c59a"/><stop offset=".45" stop-color="#efe2c2"/><stop offset="1" stop-color="#c4ad7e"/>
+    </linearGradient>
+
+    <!-- 図版：ベニテングタケ -->
+    <symbol id="kz-sp-beni" viewBox="0 0 160 200">
+      <ellipse class="kz-c-shadow" cx="80" cy="192" rx="52" ry="6"/>
+      <path class="kz-c-stem kz-c-stem-w" d="M71 96C70 128 68 156 64 172C58 182 62 192 80 192C98 192 102 182 96 172C92 156 90 128 89 96Z"/>
+      <path class="kz-c-line" d="M66 178C72 182 88 182 94 178M64 184C72 188 88 188 96 184"/>
+      <path class="kz-c-stem kz-c-stem-w" d="M70 112C74 119 86 119 90 112C96 117 95 125 90 128C84 131 76 131 70 128C65 125 64 117 70 112Z"/>
+      <path class="kz-c-line" d="M72 121L71 127M78 122V129M84 122L85 129"/>
+      <path class="kz-c-gill" d="M22 94C42 104 118 104 138 94C122 110 38 110 22 94Z"/>
+      <path class="kz-c-line" d="M40 101L44 105M54 103L56 107M68 104V108M80 104V109M92 104V108M106 103L104 107M120 101L116 105"/>
+      <path class="kz-c-cap kz-c-cap-fly" d="M20 95C18 50 48 24 80 24C112 24 142 50 140 95C118 104 42 104 20 95Z"/>
+      <path class="kz-c-shine" d="M44 52C52 40 64 33 76 31"/>
+      <g class="kz-c-wart">
+        <circle cx="80" cy="36" r="4.2"/><circle cx="62" cy="42" r="3.6"/><circle cx="98" cy="42" r="3.8"/><circle cx="46" cy="56" r="3.4"/>
+        <circle cx="114" cy="56" r="3.6"/><circle cx="72" cy="56" r="4"/><circle cx="92" cy="60" r="3.4"/><circle cx="34" cy="74" r="3"/>
+        <circle cx="56" cy="72" r="3.6"/><circle cx="80" cy="76" r="3.2"/><circle cx="104" cy="76" r="3.8"/><circle cx="126" cy="74" r="3"/>
+        <circle cx="42" cy="88" r="2.6"/><circle cx="66" cy="90" r="3"/><circle cx="92" cy="90" r="2.8"/><circle cx="116" cy="88" r="2.6"/>
+      </g>
+      <path class="kz-c-grass" d="M30 192C32 182 30 174 26 168M36 192C38 184 42 178 46 176M124 192C122 182 124 176 130 170M118 192C116 186 112 182 108 180"/>
+    </symbol>
+
+    <!-- 図版：ヤマドリタケ -->
+    <symbol id="kz-sp-yamadori" viewBox="0 0 160 200">
+      <ellipse class="kz-c-shadow" cx="80" cy="192" rx="54" ry="6"/>
+      <path class="kz-c-stem kz-c-stem-b" d="M58 104C46 136 42 166 52 182C60 194 100 194 108 182C118 166 114 136 102 104Z"/>
+      <path class="kz-c-net" d="M60 116L70 124L80 116L90 124L100 116M56 132L66 140L76 132L86 140L96 132L106 140M54 150L64 158L74 150L84 158L94 150L104 158L110 152M58 168L68 176L78 168L88 176L98 168L106 174M70 124L66 140L64 158L68 176M90 124L86 140L84 158L88 176M80 116L76 132L74 150L78 168M100 116L96 132L94 150L98 168"/>
+      <path class="kz-c-pore" d="M18 100C40 112 120 112 142 100C126 116 34 116 18 100Z"/>
+      <g class="kz-c-dot"><circle cx="44" cy="108" r="1"/><circle cx="56" cy="110" r="1"/><circle cx="68" cy="111" r="1"/><circle cx="80" cy="111.5" r="1"/><circle cx="92" cy="111" r="1"/><circle cx="104" cy="110" r="1"/><circle cx="116" cy="108" r="1"/><circle cx="62" cy="113" r="1"/><circle cx="98" cy="113" r="1"/></g>
+      <path class="kz-c-cap kz-c-cap-bolete" d="M16 101C12 62 42 34 80 34C118 34 148 62 144 101C120 112 40 112 16 101Z"/>
+      <path class="kz-c-shine" d="M38 64C46 50 60 42 74 40"/>
+      <path class="kz-c-leaf" d="M112 194C118 180 134 172 148 174C144 186 128 194 112 194Z"/>
+      <path class="kz-c-line" d="M114 193C124 184 136 179 146 176"/>
+      <path class="kz-c-grass" d="M22 192C24 184 22 176 18 170M28 192C30 186 34 180 38 178"/>
+    </symbol>
+
+    <!-- 図版：アミガサタケ -->
+    <symbol id="kz-sp-amigasa" viewBox="0 0 160 200">
+      <ellipse class="kz-c-shadow" cx="80" cy="192" rx="44" ry="6"/>
+      <path class="kz-c-stem kz-c-stem-w" d="M62 118C60 146 56 170 58 184C66 194 94 194 102 184C104 170 100 146 98 118Z"/>
+      <path class="kz-c-line" d="M66 134C64 150 63 166 64 180M94 134C96 150 97 166 96 180"/>
+      <path class="kz-c-cap kz-c-cap-morel" d="M80 16C56 18 44 56 46 96C47 116 58 126 80 126C102 126 113 116 114 96C116 56 104 18 80 16Z"/>
+      <path class="kz-c-pit" d="M80 18C74 28 72 40 74 52C76 64 72 76 74 90C75 102 72 114 74 125M80 18C88 28 90 40 88 54C86 66 90 78 88 92C87 104 90 114 88 125M58 40C64 46 70 50 74 52M102 40C96 46 92 52 88 54M48 66C56 70 66 72 73 70M112 66C104 70 96 72 89 72M46 92C56 94 66 92 74 90M114 92C104 94 96 92 88 92M54 112C60 110 68 106 73 104M106 112C100 110 94 106 88 104M60 40C56 52 54 64 58 72C60 82 56 92 58 102C60 110 58 118 60 122M100 40C104 52 106 64 102 74C100 84 104 94 102 104C100 112 102 118 100 122"/>
+      <path class="kz-c-grass" d="M34 192C36 182 34 174 30 168M42 192C44 186 48 180 52 178M126 192C124 184 126 176 132 170M118 192C116 186 112 182 108 180"/>
+    </symbol>
+
+    <!-- 小さなきのこ印（ロゴ・区切り） -->
+    <symbol id="kz-mark" viewBox="0 0 64 64">
+      <path class="kz-m-stem" d="M27 34C27 44 25 52 23 57C30 60 34 60 41 57C39 52 37 44 37 34Z"/>
+      <path class="kz-m-cap" d="M6 36C6 20 18 8 32 8C46 8 58 20 58 36C46 40 18 40 6 36Z"/>
+      <g class="kz-m-wart"><circle cx="32" cy="15" r="2.4"/><circle cx="22" cy="22" r="2.2"/><circle cx="42" cy="22" r="2.2"/><circle cx="16" cy="31" r="1.8"/><circle cx="31" cy="27" r="2.2"/><circle cx="48" cy="31" r="1.8"/></g>
+    </symbol>
+  </defs>
+</svg>
+
+<a class="kz-skip" href="#main">本文へ</a>
+
+<!-- ===== ヘッダー（深緑のクロス装・金の箔押し） ===== -->
+<header class="kz-header">
+  <div class="kz-wrap">
+    <div class="kz-bar">
+      <a class="kz-logo" href="<%url>">
+        <svg class="kz-logo-mark" aria-hidden="true"><use href="#kz-mark"/></svg>
+        <span class="kz-logo-name"><%blog_name></span>
+      </a>
+      <nav class="kz-gnav" aria-label="案内">
+        <ul>
+          <li><a href="<%url>">表紙</a></li>
+          <li><a href="<%url>archives.html">目次</a></li>
+          <li><a href="#kz-side">索引</a></li>
+          <li><a href="<%url>?xml">RSS</a></li>
+        </ul>
+      </nav>
+    </div>
+
+<!--index_area-->
+    <div class="kz-cover">
+      <svg class="kz-cover-fig kz-cover-l" viewBox="0 0 160 200" aria-hidden="true"><use href="#kz-sp-yamadori"/></svg>
+      <div class="kz-plate">
+        <p class="kz-plate-kicker">FIELD GUIDE TO MUSHROOMS</p>
+        <h1 class="kz-plate-title"><%blog_name></h1>
+        <p class="kz-plate-rule" aria-hidden="true"><svg><use href="#kz-mark"/></svg></p>
+        <p class="kz-plate-lead"><%introduction></p>
+      </div>
+      <svg class="kz-cover-fig kz-cover-r" viewBox="0 0 160 200" aria-hidden="true"><use href="#kz-sp-beni"/></svg>
+      <svg class="kz-cover-fig kz-cover-s" viewBox="0 0 160 200" aria-hidden="true"><use href="#kz-sp-amigasa"/></svg>
+    </div>
+<!--/index_area-->
+<!--not_index_area-->
+    <div class="kz-cover kz-cover-sub">
+      <div class="kz-plate kz-plate-sub">
+      <!--permanent_area--><p class="kz-plate-kicker">図鑑より</p><p class="kz-plate-pt"><%blog_name></p><!--/permanent_area-->
+      <!--category_area--><p class="kz-plate-kicker">分類</p><h1 class="kz-plate-pt"><%sub_title></h1><!--/category_area-->
+      <!--date_area--><p class="kz-plate-kicker">観察の月</p><h1 class="kz-plate-pt"><%sub_title></h1><!--/date_area-->
+      <!--search_area--><p class="kz-plate-kicker">検索</p><h1 class="kz-plate-pt">「<%search_word>」</h1><!--/search_area-->
+      <!--tag_area--><p class="kz-plate-kicker">タグ</p><h1 class="kz-plate-pt">#<%tag_word></h1><!--/tag_area-->
+      <!--titlelist_area--><p class="kz-plate-kicker">CONTENTS</p><h1 class="kz-plate-pt">目次</h1><!--/titlelist_area-->
+      <!--edit_area--><p class="kz-plate-kicker">観察報告</p><h1 class="kz-plate-pt">報告の書き直し</h1><!--/edit_area-->
+      </div>
+    </div>
+<!--/not_index_area-->
+  </div>
+  <i class="kz-spores" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i>
+</header>
+
+<!-- ===== パンくず ===== -->
+<nav class="kz-crumb" aria-label="パンくずリスト">
+  <ol class="kz-wrap kz-narrow">
+    <li><a href="<%url>">表紙</a></li>
+<!--not_index_area-->
+    <!--not_titlelist_area--><!--not_permanent_area--><li><a href="<%url>archives.html">目次</a></li><!--/not_permanent_area--><!--/not_titlelist_area-->
+    <!--titlelist_area--><li aria-current="page">目次</li><!--/titlelist_area-->
+    <!--not_titlelist_area--><li aria-current="page"><%sub_title></li><!--/not_titlelist_area-->
+<!--/not_index_area-->
+  </ol>
+</nav>
+
+<main id="main" class="kz-main">
+  <div class="kz-wrap kz-narrow">
+<!--not_edit_area-->
+<!--not_titlelist_area-->
+
+<!--topentry-->
+    <article class="kz-page" id="entry-<%topentry_no>" data-no="<%topentry_no>">
+      <p class="kz-runhead" aria-hidden="true"><span><%blog_name></span><span>p.<%topentry_no></span></p>
+      <a class="kz-thumb" href="<%topentry_category_link>"><%topentry_category></a>
+
+      <header class="kz-page-head">
+        <div class="kz-page-headtext">
+          <p class="kz-page-no">No.<%topentry_no><!--topentry_isnew--><span class="kz-new">新種</span><!--/topentry_isnew--></p>
+          <h2 class="kz-page-title"><a href="<%topentry_link>"><%topentry_title></a></h2>
+          <dl class="kz-meta">
+            <div><dt>分類</dt><dd><a href="<%topentry_category_link>"><%topentry_category></a></dd></div>
+            <div><dt>観察日</dt><dd><time><%topentry_year>年<%topentry_month>月<%topentry_day>日（<%topentry_wayoubi>）</time></dd></div>
+            <div><dt>観察者</dt><dd><%author_name></dd></div>
+          </dl>
+        </div>
+
+        <figure class="kz-fig" aria-hidden="true">
+          <div class="kz-fig-frame">
+            <svg class="kz-fig-sp kz-fig-beni" viewBox="0 0 160 200"><use href="#kz-sp-beni"/></svg>
+            <svg class="kz-fig-sp kz-fig-yamadori" viewBox="0 0 160 200"><use href="#kz-sp-yamadori"/></svg>
+            <svg class="kz-fig-sp kz-fig-amigasa" viewBox="0 0 160 200"><use href="#kz-sp-amigasa"/></svg>
+            <span class="kz-stamp kz-stamp-doku kz-fig-beni">毒</span>
+            <span class="kz-stamp kz-stamp-shoku kz-fig-yamadori">食</span>
+            <span class="kz-stamp kz-stamp-shoku kz-fig-amigasa">食</span>
+          </div>
+          <figcaption>
+            <span class="kz-fig-beni">第<%topentry_no>図　ベニテングタケ<i>Amanita muscaria</i></span>
+            <span class="kz-fig-yamadori">第<%topentry_no>図　ヤマドリタケ<i>Boletus edulis</i></span>
+            <span class="kz-fig-amigasa">第<%topentry_no>図　アミガサタケ<i>Morchella esculenta</i></span>
+          </figcaption>
+        </figure>
+      </header>
+
+      <div class="kz-body"><%topentry_body></div>
+      <!--more_link--><p class="kz-more"><a class="kz-btn" href="<%topentry_link>#more">続きを読む</a></p><!--/more_link-->
+      <!--more--><div id="more" class="kz-body kz-body-more"><%topentry_more></div><!--/more-->
+
+      <footer class="kz-page-foot">
+        <!--topentry_tag--><ul class="kz-tags" aria-label="タグ"><!--tag_list--><li><a href="<%url>?tag=<%topentry_tag_list_parsename>"><%topentry_tag_list_name></a></li><!--/tag_list--></ul><!--/topentry_tag-->
+        <p class="kz-page-links">
+          <time class="kz-page-time"><%topentry_year>.<%topentry_month>.<%topentry_day> <%topentry_hour>:<%topentry_minute></time>
+          <a href="<%topentry_link>">この頁のURL</a>
+          <!--allow_comment--><a href="<%topentry_link>#comments">観察報告 <b><%topentry_comment_num></b></a><!--/allow_comment-->
+        </p>
+      </footer>
+    </article>
+<!--/topentry-->
+
+    <nav class="kz-pager" aria-label="ページ移動">
+    <!--not_permanent_area-->
+      <!--prevpage--><a class="kz-pager-link kz-prev" href="<%prevpage_url>"><span class="kz-pager-k">前の頁</span>新しい記録</a><!--/prevpage-->
+      <a class="kz-pager-index" href="<%url>archives.html">目次</a>
+      <!--nextpage--><a class="kz-pager-link kz-next" href="<%nextpage_url>"><span class="kz-pager-k">次の頁</span>以前の記録</a><!--/nextpage-->
+    <!--/not_permanent_area-->
+    <!--permanent_area-->
+      <!--preventry--><a class="kz-pager-link kz-prev" href="<%preventry_url>"><span class="kz-pager-k">前の頁</span><%preventry_title></a><!--/preventry-->
+      <a class="kz-pager-index" href="<%url>archives.html">目次</a>
+      <!--nextentry--><a class="kz-pager-link kz-next" href="<%nextentry_url>"><span class="kz-pager-k">次の頁</span><%nextentry_title></a><!--/nextentry-->
+    <!--/permanent_area-->
+    </nav>
+<!--/not_titlelist_area-->
+
+<!--titlelist_area-->
+    <section class="kz-list">
+      <h2 class="kz-sec-title"><span>目次</span></h2>
+      <ol>
+      <!--titlelist-->
+        <li><a href="<%titlelist_url>"><span class="kz-list-t"><%titlelist_title></span><span class="kz-list-c"><%titlelist_category></span><time><%titlelist_year>.<%titlelist_month>.<%titlelist_day></time></a></li>
+      <!--/titlelist-->
+      </ol>
+    </section>
+<!--/titlelist_area-->
+
+<!--comment_area-->
+    <section class="kz-comments" id="comments">
+      <h2 class="kz-sec-title"><span>観察報告</span></h2>
+      <div class="kz-comment-list">
+      <!--comment-->
+        <article class="kz-comment" id="comment<%comment_no>">
+          <header class="kz-comment-head">
+            <h3 class="kz-comment-title"><%comment_title></h3>
+            <p class="kz-comment-meta"><span class="kz-comment-name"><%comment_url+name></span>　<time><%comment_year>.<%comment_month>.<%comment_day> <%comment_hour>:<%comment_minute></time>
+            <!--comment_edit--><a class="kz-comment-edit" href="<%comment_edit_link>">書き直す</a><!--/comment_edit--></p>
+          </header>
+          <div class="kz-comment-body"><%comment_body></div>
+        </article>
+      <!--/comment-->
+      </div>
+      <p class="kz-message" role="status"><%edit_message></p>
+
+      <form action="./" method="post" name="comment_form" id="comment_form" class="kz-form">
+        <h3 class="kz-form-title">観察報告を寄せる</h3>
+        <p class="kz-form-note"><span class="kz-req">必須</span> の項目はご記入ください。</p>
+        <input type="hidden" name="mode" value="regist">
+        <input type="hidden" name="comment[no]" value="<%pno>">
+        <div class="kz-form-grid">
+          <p><label for="kz-f-name">お名前</label><input type="text" id="kz-f-name" name="comment[name]" autocomplete="name"></p>
+          <p><label for="kz-f-title">題名</label><input type="text" id="kz-f-title" name="comment[title]"></p>
+          <p><label for="kz-f-mail">メールアドレス</label><input type="text" id="kz-f-mail" inputmode="email" name="comment[mail]" autocomplete="email"></p>
+          <p><label for="kz-f-url">URL</label><input type="text" id="kz-f-url" inputmode="url" name="comment[url]" autocomplete="url"></p>
+          <p class="kz-form-wide"><label for="kz-f-body">本文 <span class="kz-req">必須</span></label><textarea id="kz-f-body" name="comment[body]" rows="7" required></textarea></p>
+          <p><label for="kz-f-pass">編集用パスワード</label><input type="password" id="kz-f-pass" name="comment[pass]" autocomplete="new-password"></p>
+          <!--accept_secret_comment--><p class="kz-form-check"><label class="kz-check"><input type="checkbox" name="comment[himitu]">管理者にだけ表示を許可する</label></p><!--/accept_secret_comment-->
+        </div>
+        <div class="kz-actions"><button type="submit" class="kz-btn kz-btn-fill">報告を送る</button></div>
+      </form>
+    </section>
+<!--/comment_area-->
+<!--/not_edit_area-->
+
+<!--edit_area-->
+    <section class="kz-comments">
+      <p class="kz-message" role="status"><%edit_message></p>
+      <form action="./" method="post" class="kz-form" id="comment_edit_form">
+        <h2 class="kz-form-title">観察報告の書き直し</h2>
+        <input type="hidden" name="mode" value="edit">
+        <input type="hidden" name="mode2" value="edited">
+        <input type="hidden" name="edit[rno]" value="<%eno>">
+        <div class="kz-form-grid">
+          <p><label for="kz-e-name">お名前</label><input type="text" id="kz-e-name" name="edit[name]" value="<%edit_name>"></p>
+          <p><label for="kz-e-title">題名</label><input type="text" id="kz-e-title" name="edit[title]" value="<%edit_title>"></p>
+          <p><label for="kz-e-mail">メールアドレス</label><input type="text" id="kz-e-mail" name="edit[mail]" value="<%edit_mail>"></p>
+          <p><label for="kz-e-url">URL</label><input type="text" id="kz-e-url" name="edit[url]" value="<%edit_url>"></p>
+          <p class="kz-form-wide"><label for="kz-e-body">本文</label><textarea id="kz-e-body" name="edit[body]" rows="7"><%edit_body></textarea></p>
+          <p><label for="kz-e-pass">パスワード</label><input type="password" id="kz-e-pass" name="edit[pass]" autocomplete="current-password"></p>
+          <p class="kz-form-check"><label class="kz-check"><input type="checkbox" name="edit[himitu]">管理者にだけ表示を許可する</label></p>
+        </div>
+        <div class="kz-actions">
+          <button type="submit" class="kz-btn kz-btn-fill">書き直す</button>
+          <button type="submit" name="edit[delete]" value="削除" formnovalidate class="kz-btn">削除する</button>
+        </div>
+      </form>
+    </section>
+<!--/edit_area-->
+  </div>
+</main>
+
+<!-- ===== 索引（プラグイン置き場） =====
+     検索・カテゴリ・月別アーカイブなどは、管理画面の
+     「プラグインの設定」から追加すると、ここに並びます。 -->
+<section class="kz-side" id="kz-side" aria-label="ブログ内の索引">
+  <div class="kz-wrap">
+    <h2 class="kz-sec-title"><span>索引</span></h2>
+<!--plugin-->
+    <div class="kz-plugins">
+    <!--plugin_first-->
+      <section class="kz-plugin kz-plugin-<%plugin_first_tag>" id="kz-plugin-<%plugin_first_no>">
+        <h3 class="kz-plugin-title" style="text-align:<%plugin_first_talign>"><span><%plugin_first_title></span></h3>
+        <div class="kz-plugin-body">
+          <!--plugin_first_description--><div class="kz-plugin-desc" style="text-align:<%plugin_first_ialign>"><%plugin_first_description></div><!--/plugin_first_description-->
+          <div class="kz-plugin-content" style="text-align:<%plugin_first_align>"><%plugin_first_content></div>
+          <!--plugin_first_description2--><div class="kz-plugin-desc" style="text-align:<%plugin_first_ialign>"><%plugin_first_description2></div><!--/plugin_first_description2-->
+        </div>
+      </section>
+    <!--/plugin_first-->
+    <!--plugin_second-->
+      <section class="kz-plugin kz-plugin-<%plugin_second_tag>" id="kz-plugin-<%plugin_second_no>">
+        <h3 class="kz-plugin-title" style="text-align:<%plugin_second_talign>"><span><%plugin_second_title></span></h3>
+        <div class="kz-plugin-body">
+          <!--plugin_second_description--><div class="kz-plugin-desc" style="text-align:<%plugin_second_ialign>"><%plugin_second_description></div><!--/plugin_second_description-->
+          <div class="kz-plugin-content" style="text-align:<%plugin_second_align>"><%plugin_second_content></div>
+          <!--plugin_second_description2--><div class="kz-plugin-desc" style="text-align:<%plugin_second_ialign>"><%plugin_second_description2></div><!--/plugin_second_description2-->
+        </div>
+      </section>
+    <!--/plugin_second-->
+    <!--plugin_third-->
+      <section class="kz-plugin kz-plugin-<%plugin_third_tag>" id="kz-plugin-<%plugin_third_no>">
+        <h3 class="kz-plugin-title" style="text-align:<%plugin_third_talign>"><span><%plugin_third_title></span></h3>
+        <div class="kz-plugin-body">
+          <!--plugin_third_description--><div class="kz-plugin-desc" style="text-align:<%plugin_third_ialign>"><%plugin_third_description></div><!--/plugin_third_description-->
+          <div class="kz-plugin-content" style="text-align:<%plugin_third_align>"><%plugin_third_content></div>
+          <!--plugin_third_description2--><div class="kz-plugin-desc" style="text-align:<%plugin_third_ialign>"><%plugin_third_description2></div><!--/plugin_third_description2-->
+        </div>
+      </section>
+    <!--/plugin_third-->
+    </div>
+<!--/plugin-->
+<!--not_plugin-->
+    <p class="kz-side-empty">管理画面の「プラグインの設定」から、検索・カテゴリ・月別アーカイブなどを追加できます。</p>
+<!--/not_plugin-->
+  </div>
+</section>
+
+<!-- ===== フッター（裏表紙と奥付） ===== -->
+<footer class="kz-footer">
+  <div class="kz-wrap">
+    <div class="kz-ads"><%ad> <%ad2></div>
+    <div class="kz-colophon">
+      <p class="kz-colophon-name"><svg class="kz-footer-mark" aria-hidden="true"><use href="#kz-mark"/></svg><%blog_name></p>
+      <dl>
+        <div><dt>著者</dt><dd><%author_name></dd></div>
+        <div><dt>発行</dt><dd>© <%now_year> <%blog_name></dd></div>
+      </dl>
+    </div>
+    <ul class="kz-footer-nav">
+      <li><a href="<%url>">表紙</a></li>
+      <li><a href="<%url>archives.html">目次</a></li>
+      <li><a href="#kz-side">索引</a></li>
+      <li><a href="<%url>?xml">RSS</a></li>
+    </ul>
+    <p class="kz-caution">※図版はあくまで飾りです。野生のきのこを食べるときは、必ず詳しい人に確かめてもらいましょう。</p>
+  </div>
+</footer>
+
+<a class="kz-totop" href="#page-top" aria-label="ページの先頭へ">上へ</a>
+</body>
+</html>
