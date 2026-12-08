@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><!--not_index_area--><%sub_title> - 会話 ｜ <!--/not_index_area--><%blog_name></title>
+<meta name="description" content="<%introduction>">
+<link rel="stylesheet" href="<%css_link>">
+<link rel="alternate" type="application/rss+xml" title="RSS" href="<%url>?xml">
+</head>
+<body id="page-top" class="ms">
+
+<a class="ms-skip" href="#main">本文へ</a>
+
+<!-- ===== デスクトップ：左に連絡先リストの窓、右に会話の窓 ===== -->
+<div class="ms-desktop">
+
+  <!-- ===== 連絡先リストの窓（サイドバー） ===== -->
+  <aside class="ms-win ms-list" id="ms-list" aria-label="連絡先リスト">
+    <div class="ms-titlebar">
+      <span class="ms-titlebar-icon" aria-hidden="true"></span>
+      <span class="ms-titlebar-text">メッセンジャー</span>
+      <span class="ms-titlebar-btns" aria-hidden="true"><i class="ms-b-min"></i><i class="ms-b-max"></i><i class="ms-b-close"></i></span>
+    </div>
+    <div class="ms-menubar" aria-hidden="true"><span>ファイル(<u>F</u>)</span><span>連絡先(<u>C</u>)</span><span>操作(<u>A</u>)</span><span>ツール(<u>T</u>)</span><span>ヘルプ(<u>H</u>)</span></div>
+
+    <!-- 自分の表示名・状態・個人用メッセージ -->
+    <div class="ms-me">
+      <div class="ms-dp ms-dp-me">
+        <!--myimage--><img src="<%image>" alt="" width="64" height="64" loading="lazy" onerror="this.style.display='none'"><!--/myimage-->
+      </div>
+      <div class="ms-me-text">
+<!--index_area-->
+        <h1 class="ms-me-name"><a href="<%url>"><%blog_name></a></h1>
+<!--/index_area-->
+<!--not_index_area-->
+        <p class="ms-me-name"><a href="<%url>"><%blog_name></a></p>
+<!--/not_index_area-->
+        <p class="ms-me-status"><span class="ms-dot" aria-hidden="true"></span><%author_name> <span class="ms-me-state">(オンライン)</span> <span class="ms-caret" aria-hidden="true">▼</span></p>
+        <div class="ms-me-psm"><%introduction></div>
+      </div>
+    </div>
+
+    <p class="ms-inbox"><a href="<%url>archives.html"><span class="ms-ico ms-ico-mail" aria-hidden="true"></span>これまでの会話 (<%total_num>)</a></p>
+
+    <div class="ms-contacts">
+      <!-- メニュー（連絡先の形に並べた、ふつうのリンク） -->
+      <details class="ms-group" open>
+        <summary class="ms-group-title">メニュー (4)</summary>
+        <nav aria-label="メニュー">
+          <ul class="ms-buddies">
+            <li><a href="<%url>">トップ <span class="ms-psm">- いちばん新しい会話</span></a></li>
+            <li><a href="<%url>archives.html">会話の履歴 <span class="ms-psm">- 記事一覧</span></a></li>
+            <li><a href="<%url>?xml">RSS <span class="ms-psm">- 更新のお知らせ</span></a></li>
+            <li class="ms-away"><a href="#ms-foot">このブログについて <span class="ms-state">(退席中)</span></a></li>
+          </ul>
+        </nav>
+      </details>
+
+      <!-- ===== プラグイン置き場（グループとして並ぶ） ===== -->
+<!--plugin-->
+      <div class="ms-plugins" id="ms-side">
+      <!--plugin_first-->
+        <details class="ms-group ms-plugin ms-plugin-<%plugin_first_tag>" id="ms-plugin-<%plugin_first_no>" open>
+          <summary class="ms-group-title" style="text-align:<%plugin_first_talign>"><%plugin_first_title></summary>
+          <!--plugin_first_description--><div class="ms-plugin-desc" style="text-align:<%plugin_first_ialign>"><%plugin_first_description></div><!--/plugin_first_description-->
+          <div class="ms-plugin-content" style="text-align:<%plugin_first_align>"><%plugin_first_content></div>
+          <!--plugin_first_description2--><div class="ms-plugin-desc" style="text-align:<%plugin_first_ialign>"><%plugin_first_description2></div><!--/plugin_first_description2-->
+        </details>
+      <!--/plugin_first-->
+      <!--plugin_second-->
+        <details class="ms-group ms-plugin ms-plugin-<%plugin_second_tag>" id="ms-plugin-<%plugin_second_no>" open>
+          <summary class="ms-group-title" style="text-align:<%plugin_second_talign>"><%plugin_second_title></summary>
+          <!--plugin_second_description--><div class="ms-plugin-desc" style="text-align:<%plugin_second_ialign>"><%plugin_second_description></div><!--/plugin_second_description-->
+          <div class="ms-plugin-content" style="text-align:<%plugin_second_align>"><%plugin_second_content></div>
+          <!--plugin_second_description2--><div class="ms-plugin-desc" style="text-align:<%plugin_second_ialign>"><%plugin_second_description2></div><!--/plugin_second_description2-->
+        </details>
+      <!--/plugin_second-->
+      <!--plugin_third-->
+        <details class="ms-group ms-plugin ms-plugin-<%plugin_third_tag>" id="ms-plugin-<%plugin_third_no>" open>
+          <summary class="ms-group-title" style="text-align:<%plugin_third_talign>"><%plugin_third_title></summary>
+          <!--plugin_third_description--><div class="ms-plugin-desc" style="text-align:<%plugin_third_ialign>"><%plugin_third_description></div><!--/plugin_third_description-->
+          <div class="ms-plugin-content" style="text-align:<%plugin_third_align>"><%plugin_third_content></div>
+          <!--plugin_third_description2--><div class="ms-plugin-desc" style="text-align:<%plugin_third_ialign>"><%plugin_third_description2></div><!--/plugin_third_description2-->
+        </details>
+      <!--/plugin_third-->
+      </div>
+<!--/plugin-->
+<!--not_plugin-->
+      <details class="ms-group" id="ms-side" open>
+        <summary class="ms-group-title">オフライン (0)</summary>
+        <p class="ms-side-empty">管理画面の「プラグインの設定」から、検索・カテゴリ・月別アーカイブなどを追加すると、ここにグループとして並びます。</p>
+      </details>
+<!--/not_plugin-->
+    </div>
+
+    <p class="ms-add" aria-hidden="true"><span class="ms-ico ms-ico-add"></span>連絡先を追加する</p>
+  </aside>
+
+  <!-- ===== 会話の窓（本文） ===== -->
+  <div class="ms-win ms-chat" id="ms-chat">
+    <div class="ms-titlebar">
+      <span class="ms-titlebar-icon" aria-hidden="true"></span>
+      <span class="ms-titlebar-text"><!--index_area--><%blog_name><!--/index_area--><!--not_index_area--><%sub_title><!--/not_index_area--> - 会話</span>
+      <span class="ms-titlebar-btns" aria-hidden="true"><i class="ms-b-min"></i><i class="ms-b-max"></i><i class="ms-b-close"></i></span>
+    </div>
+    <div class="ms-menubar" aria-hidden="true"><span>ファイル(<u>F</u>)</span><span>編集(<u>E</u>)</span><span>操作(<u>A</u>)</span><span>ツール(<u>T</u>)</span><span>ヘルプ(<u>H</u>)</span></div>
+
+    <!-- 大きいアイコンのツールバー（ふつうのリンク＋揺さぶり） -->
+    <nav class="ms-toolbar" aria-label="ツールバー">
+      <a href="<%url>"><span class="ms-tool ms-tool-home" aria-hidden="true"></span>トップ</a>
+      <a href="<%url>archives.html"><span class="ms-tool ms-tool-log" aria-hidden="true"></span>履歴</a>
+      <a href="<%url>?xml"><span class="ms-tool ms-tool-rss" aria-hidden="true"></span>RSS</a>
+      <a href="#ms-list"><span class="ms-tool ms-tool-people" aria-hidden="true"></span>連絡先</a>
+      <button type="button" class="ms-nudge-btn" id="ms-nudge"><span class="ms-tool ms-tool-nudge" aria-hidden="true"></span>揺さぶり</button>
+    </nav>
+
+    <p class="ms-to">宛先: <b>この会話を読んでいるあなた</b> &lt;<%url>&gt;</p>
+
+    <div class="ms-chat-body">
+      <main id="main" class="ms-log">
+
+<!--not_index_area-->
+        <div class="ms-pagehead">
+        <!--permanent_area--><p class="ms-sys"><a href="<%url>">トップ</a> ＞ <a href="<%url>archives.html">会話の履歴</a> ＞ この会話</p><!--/permanent_area-->
+        <!--category_area--><p class="ms-sys"><a href="<%url>">トップ</a> ＞ カテゴリ</p><h1 class="ms-pagehead-t">グループ「<%sub_title>」の会話</h1><!--/category_area-->
+        <!--date_area--><p class="ms-sys"><a href="<%url>">トップ</a> ＞ 過去の会話</p><h1 class="ms-pagehead-t"><%sub_title> の会話</h1><!--/date_area-->
+        <!--search_area--><p class="ms-sys"><a href="<%url>">トップ</a> ＞ 検索</p><h1 class="ms-pagehead-t">「<%search_word>」を含む会話</h1><!--/search_area-->
+        <!--tag_area--><p class="ms-sys"><a href="<%url>">トップ</a> ＞ タグ</p><h1 class="ms-pagehead-t">タグ「<%tag_word>」の会話</h1><!--/tag_area-->
+        <!--titlelist_area--><p class="ms-sys"><a href="<%url>">トップ</a> ＞ 会話の履歴</p><!--/titlelist_area-->
+        <!--edit_area--><p class="ms-sys"><a href="<%url>">トップ</a> ＞ 発言の編集</p><!--/edit_area-->
+        </div>
+<!--/not_index_area-->
+
+<!--not_edit_area-->
+<!--not_titlelist_area-->
+<!--index_area-->
+        <p class="ms-sys ms-sys-warn"><span class="ms-ico ms-ico-info" aria-hidden="true"></span>パスワードやクレジットカード番号は、会話の中で絶対に教えないでください。</p>
+<!--/index_area-->
+
+<!--topentry-->
+        <article class="ms-entry" id="entry-<%topentry_no>">
+          <p class="ms-daysep"><span><%topentry_year>年<%topentry_month>月<%topentry_day>日 (<%topentry_wayoubi>)</span></p>
+          <header class="ms-said">
+            <p class="ms-said-who"><span class="ms-said-name"><%author_name></span> の発言 (<time datetime="<%topentry_year>-<%topentry_month>-<%topentry_day>T<%topentry_hour>:<%topentry_minute>"><%topentry_hour>:<%topentry_minute></time>):<!--topentry_isnew--> <span class="ms-new">新着</span><!--/topentry_isnew--></p>
+            <h2 class="ms-entry-title"><a href="<%topentry_link>"><%topentry_title></a></h2>
+          </header>
+
+          <div class="ms-msg"><%topentry_body></div>
+          <!--more_link--><p class="ms-more"><a href="<%topentry_link>#more">続きを表示する…</a></p><!--/more_link-->
+          <!--more--><div id="more" class="ms-msg ms-msg-more"><%topentry_more></div><!--/more-->
+
+          <footer class="ms-entry-foot">
+            <!--topentry_tag--><p class="ms-tags">タグ: <!--tag_list--><a href="<%url>?tag=<%topentry_tag_list_parsename>"><%topentry_tag_list_name></a> <!--/tag_list--></p><!--/topentry_tag-->
+            <p class="ms-entry-links">
+              グループ: <a href="<%topentry_category_link>"><%topentry_category></a>
+              ・ <a href="<%topentry_link>">この会話のURL</a>
+              <!--allow_comment-->・ <a href="<%topentry_link>#comments">返事 (<%topentry_comment_num>)</a><!--/allow_comment-->
+            </p>
+          </footer>
+        </article>
+<!--/topentry-->
+
+        <nav class="ms-pager" aria-label="ページ移動">
+        <!--not_permanent_area-->
+          <!--prevpage--><a class="ms-btn ms-pager-prev" href="<%prevpage_url>">« 新しい会話</a><!--/prevpage-->
+          <!--nextpage--><a class="ms-btn ms-pager-next" href="<%nextpage_url>">前の会話 »</a><!--/nextpage-->
+        <!--/not_permanent_area-->
+        <!--permanent_area-->
+          <!--preventry--><a class="ms-btn ms-pager-prev" href="<%preventry_url>">« <%preventry_title></a><!--/preventry-->
+          <!--nextentry--><a class="ms-btn ms-pager-next" href="<%nextentry_url>"><%nextentry_title> »</a><!--/nextentry-->
+        <!--/permanent_area-->
+        </nav>
+<!--/not_titlelist_area-->
+
+<!--titlelist_area-->
+        <section class="ms-history">
+          <h1 class="ms-pagehead-t">会話の履歴</h1>
+          <table class="ms-history-table">
+            <thead><tr><th scope="col">日付</th><th scope="col">件名</th><th scope="col">グループ</th></tr></thead>
+            <tbody>
+            <!--titlelist-->
+              <tr><td class="ms-h-date"><%titlelist_year>/<%titlelist_month>/<%titlelist_day></td><td><a href="<%titlelist_url>"><%titlelist_title></a></td><td class="ms-h-cat"><%titlelist_category></td></tr>
+            <!--/titlelist-->
+            </tbody>
+          </table>
+        </section>
+<!--/titlelist_area-->
+
+<!--comment_area-->
+        <section class="ms-comments" id="comments" aria-label="コメント">
+          <p class="ms-sys">この会話に参加しているのは、あなたを含めて何人かです。</p>
+        <!--comment-->
+          <article class="ms-comment" id="comment<%comment_no>">
+            <header class="ms-said">
+              <p class="ms-said-who"><span class="ms-said-name ms-said-guest"><%comment_url+name></span> の発言 (<time><%comment_year>/<%comment_month>/<%comment_day> <%comment_hour>:<%comment_minute></time>):
+              <!--comment_edit--><a class="ms-comment-edit" href="<%comment_edit_link>">[編集]</a><!--/comment_edit--></p>
+              <h3 class="ms-comment-title"><%comment_title></h3>
+            </header>
+            <div class="ms-msg"><%comment_body></div>
+          </article>
+        <!--/comment-->
+          <p class="ms-message" role="status"><%edit_message></p>
+        </section>
+<!--/comment_area-->
+<!--/not_edit_area-->
+
+<!--edit_area-->
+        <section class="ms-comments">
+          <h1 class="ms-pagehead-t">発言の編集</h1>
+          <p class="ms-message" role="status"><%edit_message></p>
+          <form action="./" method="post" class="ms-form" id="comment_edit_form">
+            <input type="hidden" name="mode" value="edit">
+            <input type="hidden" name="mode2" value="edited">
+            <input type="hidden" name="edit[rno]" value="<%eno>">
+            <div class="ms-fields">
+              <label>表示名<input type="text" name="edit[name]" value="<%edit_name>"></label>
+              <label>件名<input type="text" name="edit[title]" value="<%edit_title>"></label>
+              <label>メール<input type="text" name="edit[mail]" value="<%edit_mail>"></label>
+              <label>URL<input type="text" name="edit[url]" value="<%edit_url>"></label>
+              <label>パスワード<input type="password" name="edit[pass]" autocomplete="current-password"></label>
+            </div>
+            <div class="ms-compose">
+              <textarea name="edit[body]" rows="5" aria-label="発言"><%edit_body></textarea>
+              <div class="ms-send">
+                <button type="submit" class="ms-btn ms-btn-send">編集</button>
+                <button type="submit" name="edit[delete]" value="削除" formnovalidate class="ms-btn">削除</button>
+              </div>
+            </div>
+            <p class="ms-form-opt"><label class="ms-check"><input type="checkbox" name="edit[himitu]">管理者にだけ見せる</label></p>
+          </form>
+        </section>
+<!--/edit_area-->
+
+      </main>
+
+      <!-- 表示画像（相手＝ブログの持ち主、自分＝読んでいる人） -->
+      <aside class="ms-dps" aria-hidden="true">
+        <div class="ms-dp ms-dp-them">
+          <!--myimage--><img src="<%image>" alt="" width="96" height="96" loading="lazy" onerror="this.style.display='none'"><!--/myimage-->
+        </div>
+        <div class="ms-dp ms-dp-you"></div>
+      </aside>
+    </div>
+
+<!--comment_area-->
+    <!-- 入力欄＝コメント投稿フォーム -->
+    <form action="./" method="post" name="comment_form" id="comment_form" class="ms-form ms-form-post">
+      <input type="hidden" name="mode" value="regist">
+      <input type="hidden" name="comment[no]" value="<%pno>">
+      <div class="ms-fields">
+        <label>表示名<input type="text" name="comment[name]" autocomplete="name"></label>
+        <label>件名<input type="text" name="comment[title]"></label>
+        <label>メール<input type="text" inputmode="email" name="comment[mail]" autocomplete="email"></label>
+        <label>URL<input type="text" inputmode="url" name="comment[url]" autocomplete="url"></label>
+        <label>パスワード<input type="password" name="comment[pass]" autocomplete="new-password"></label>
+      </div>
+      <div class="ms-fmtbar" aria-hidden="true"><span class="ms-fmt-a">A</span><span class="ms-fmt-emo"></span><span class="ms-fmt-wink"></span><span class="ms-fmt-bg"></span></div>
+      <div class="ms-compose">
+        <textarea name="comment[body]" rows="4" required aria-label="発言（コメント本文）" placeholder="ここに発言を入力…"></textarea>
+        <div class="ms-send">
+          <button type="submit" class="ms-btn ms-btn-send">送信(<u>S</u>)</button>
+          <button type="reset" class="ms-btn">消去</button>
+        </div>
+      </div>
+      <!--accept_secret_comment--><p class="ms-form-opt"><label class="ms-check"><input type="checkbox" name="comment[himitu]">管理者にだけ見せる</label></p><!--/accept_secret_comment-->
+    </form>
+<!--/comment_area-->
+
+    <p class="ms-statusbar"><span class="ms-dot" aria-hidden="true"></span><%author_name> はオンラインです。これまでの会話は <%total_num> 件。</p>
+  </div>
+</div>
+
+<!-- ===== フッター ===== -->
+<footer class="ms-foot" id="ms-foot">
+  <div class="ms-ads"><%ad> <%ad2></div>
+  <p class="ms-foot-nav"><a href="<%url>">トップ</a> ・ <a href="<%url>archives.html">会話の履歴</a> ・ <a href="<%url>?xml">RSS</a> ・ <a href="#page-top">ページの上へ</a></p>
+  <p class="ms-copy"><small>&copy; <%now_year> <%author_name> ・ <%blog_name></small></p>
+</footer>
+
+<!-- ===== 右下の通知（サインインのお知らせ） ===== -->
+<div class="ms-toast" aria-hidden="true">
+  <div class="ms-toast-head"><span class="ms-titlebar-icon"></span>メッセンジャー</div>
+  <div class="ms-toast-body">
+    <span class="ms-toast-dp"><!--myimage--><img src="<%image>" alt="" width="40" height="40" loading="lazy" onerror="this.style.display='none'"><!--/myimage--></span>
+    <p><b><%author_name></b> さんが<br>サインインしました。</p>
+  </div>
+</div>
+
+<script>
+/* 揺さぶり：会話の窓をゆらして、会話の中にお知らせを一行足す */
+(function () {
+  var btn = document.getElementById('ms-nudge'), win = document.getElementById('ms-chat');
+  if (!btn || !win) return;
+  btn.addEventListener('click', function () {
+    win.classList.remove('is-nudge'); void win.offsetWidth; win.classList.add('is-nudge');
+    var log = document.getElementById('main'), p = document.createElement('p');
+    p.className = 'ms-sys ms-sys-nudge'; p.setAttribute('role', 'status');
+    p.textContent = '揺さぶりを送信しました。';
+    log.appendChild(p); p.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  });
+})();
+/* 顔文字 :) (Y) (L) などを、記事とコメントの中だけ小さな絵に置き換える */
+(function () {
+  var map = { ':)': 'smile', ':-)': 'smile', ':D': 'grin', ':-D': 'grin', ';)': 'wink', ';-)': 'wink',
+              ':(': 'sad', ':-(': 'sad', ':P': 'tongue', ':p': 'tongue', '(Y)': 'yes', '(y)': 'yes', '(L)': 'heart', '(l)': 'heart' };
+  var re = /:-?\)|:-?D|;-?\)|:-?\(|:[Pp]|\([YyLl]\)/g;
+  var roots = document.querySelectorAll('.ms-msg');
+  for (var i = 0; i < roots.length; i++) walk(roots[i]);
+  function walk(node) {
+    var kids = Array.prototype.slice.call(node.childNodes);
+    for (var j = 0; j < kids.length; j++) {
+      var n = kids[j];
+      if (n.nodeType === 3) swap(n);
+      else if (n.nodeType === 1 && !/^(A|CODE|PRE|SCRIPT|STYLE|TEXTAREA)$/.test(n.nodeName)) walk(n);
+    }
+  }
+  function swap(t) {
+    var s = t.nodeValue; re.lastIndex = 0;
+    if (!re.test(s)) return;
+    var frag = document.createDocumentFragment(), last = 0, m; re.lastIndex = 0;
+    while ((m = re.exec(s))) {
+      frag.appendChild(document.createTextNode(s.slice(last, m.index)));
+      var e = document.createElement('span');
+      e.className = 'ms-emo ms-emo-' + map[m[0]]; e.setAttribute('role', 'img'); e.setAttribute('aria-label', m[0]);
+      frag.appendChild(e); last = m.index + m[0].length;
+    }
+    frag.appendChild(document.createTextNode(s.slice(last)));
+    t.parentNode.replaceChild(frag, t);
+  }
+})();
+</script>
+</body>
+</html>
