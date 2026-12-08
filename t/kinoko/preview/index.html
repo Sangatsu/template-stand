@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>茸の王国</title>
+<meta name="description" content="紅葉の森の奥、きのこの城の城下町から。実りの季節のできごとを、布告にして貼り出しています。">
+<link rel="stylesheet" href="../style.css">
+<link rel="alternate" type="application/rss+xml" title="RSS" href="#">
+</head>
+<body id="page-top" class="kn">
+
+<!-- ===== きのこの型（ページ内で使い回す絵） ===== -->
+<svg class="kn-defs" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- もみじ -->
+    <path id="kn-maple" d="M0 14V4M0 4L-3-2-11 1-9-3-15-7-9-8-11-14-5-11-4-17 0-12 4-17 5-11 11-14 9-8 15-7 9-3 11 1 3-2Z"/>
+    <!-- どんぐり -->
+    <g id="kn-acorn">
+      <path class="kn-c-nut" d="M-7 0C-7 9-3 15 0 17C3 15 7 9 7 0Z"/>
+      <path class="kn-c-cup" d="M-8.5 1C-9-4-5-7 0-7S9-4 8.5 1Z"/>
+      <path class="kn-c-twig" d="M0-7L1-11"/>
+    </g>
+
+    <!-- 紋章：ベニテングタケ -->
+    <symbol id="kn-sp-amanita" viewBox="0 0 120 120">
+      <path class="kn-c-grass" d="M18 108C22 98 24 94 30 90M26 108C26 100 30 96 36 94M96 108C94 100 90 96 86 94M104 108C100 100 96 96 92 94"/>
+      <path class="kn-c-stalk" d="M50 104C44 104 42 98 46 94C50 90 50 76 51 60H69C70 76 70 90 74 94C78 98 76 104 70 104Z"/>
+      <path class="kn-c-skirt" d="M49 70C52 76 68 76 71 70L72 76C66 81 54 81 48 76Z"/>
+      <path class="kn-c-red" d="M18 62C18 34 38 18 60 18S102 34 102 62C92 66 28 66 18 62Z"/>
+      <path class="kn-c-shine" d="M34 38C40 30 48 26 56 25"/>
+      <g class="kn-c-wart"><circle cx="40" cy="44" r="5"/><circle cx="58" cy="32" r="4.5"/><circle cx="76" cy="40" r="5.5"/><circle cx="88" cy="54" r="3.5"/><circle cx="30" cy="56" r="3.5"/><circle cx="60" cy="52" r="4"/><circle cx="72" cy="25" r="2.5"/></g>
+      <use href="#kn-maple" class="kn-c-maple" transform="translate(92 98) rotate(-24) scale(.7)"/>
+    </symbol>
+
+    <!-- 紋章：ヤマドリタケ -->
+    <symbol id="kn-sp-porcini" viewBox="0 0 120 120">
+      <path class="kn-c-grass" d="M16 108C20 98 24 94 30 92M106 108C102 100 98 96 92 94"/>
+      <path class="kn-c-pstalk" d="M40 104C34 102 34 90 38 80C42 70 44 60 46 54H76C78 62 82 72 84 82C86 92 84 102 78 104Z"/>
+      <path class="kn-c-net" d="M46 64L54 70L62 64L70 70L76 64M42 78L50 84L58 78L66 84L74 78L82 84M40 92L48 98L56 92L64 98L72 92L80 98"/>
+      <path class="kn-c-brown" d="M14 58C14 32 34 16 61 16S108 32 108 58C108 64 100 66 61 66S14 64 14 58Z"/>
+      <path class="kn-c-brown-rim" d="M16 60C26 64 96 64 106 60"/>
+      <path class="kn-c-shine" d="M30 36C38 28 48 24 58 23"/>
+      <use href="#kn-acorn" transform="translate(98 94) rotate(18) scale(.85)"/>
+    </symbol>
+
+    <!-- 紋章：アンズタケ -->
+    <symbol id="kn-sp-chanterelle" viewBox="0 0 120 120">
+      <path class="kn-c-grass" d="M14 108C18 100 22 96 28 94M108 108C104 100 100 96 94 94"/>
+      <g class="kn-c-orange">
+        <path d="M70 104C68 92 66 76 62 64C56 62 46 56 44 50C50 46 60 46 66 44C72 46 84 44 92 46C94 52 84 62 76 66C76 80 78 94 80 104Z"/>
+        <path d="M44 106C44 96 42 86 38 78C32 76 24 72 22 66C28 62 36 62 42 60C46 62 56 62 62 62C62 68 54 76 48 80C48 90 50 100 52 106Z"/>
+        <path d="M86 106C86 98 86 90 88 84C84 80 78 76 78 72C84 70 90 70 94 68C98 70 104 70 108 72C108 78 102 82 96 86C94 94 94 100 96 106Z"/>
+      </g>
+      <path class="kn-c-gill" d="M50 50C56 54 62 56 66 60M60 48C62 52 64 56 66 60M74 48C72 52 70 56 68 60M86 50C80 54 74 58 70 62M28 66C32 70 36 72 40 76M38 64C40 68 40 72 42 76M54 64C50 68 46 72 44 78M84 72C86 76 88 80 90 82M94 70C94 74 92 78 92 82M104 72C100 76 96 80 94 84"/>
+      <use href="#kn-maple" class="kn-c-maple kn-c-maple2" transform="translate(22 96) rotate(30) scale(.62)"/>
+    </symbol>
+
+    <!-- 小さなきのこ印（ロゴ・区切り） -->
+    <symbol id="kn-mark" viewBox="0 0 40 40">
+      <path class="kn-c-stalk" d="M15 36C13 36 13 33 15 32C17 30 17 26 17 22H23C23 26 23 30 25 32C27 33 27 36 25 36Z"/>
+      <path class="kn-c-red" d="M4 22C4 12 11 5 20 5S36 12 36 22C32 24 8 24 4 22Z"/>
+      <g class="kn-c-wart"><circle cx="13" cy="15" r="2.4"/><circle cx="22" cy="10" r="2"/><circle cx="28" cy="17" r="2.4"/><circle cx="19" cy="19" r="1.6"/></g>
+    </symbol>
+  </defs>
+</svg>
+
+<a class="kn-skip" href="#main">本文へ</a>
+
+<!-- ===== ヘッダー（夕暮れの茸の王国） ===== -->
+<header class="kn-header">
+  <!-- 背景の情景 -->
+  <svg class="kn-scene" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <circle class="kn-s-moonglow" cx="1180" cy="120" r="110"/>
+    <circle class="kn-s-moon" cx="1180" cy="120" r="54"/>
+    <g class="kn-s-star"><circle cx="160" cy="70" r="1.6"/><circle cx="420" cy="44" r="1.2"/><circle cx="640" cy="90" r="1.4"/><circle cx="900" cy="52" r="1.1"/><circle cx="1340" cy="60" r="1.5"/><circle cx="1010" cy="140" r="1"/><circle cx="300" cy="130" r="1"/></g>
+    <!-- 遠い山 -->
+    <path class="kn-s-far" d="M0 330C120 280 220 300 330 270C450 238 540 290 660 262C790 232 880 280 1000 252C1130 222 1260 270 1440 240V520H0Z"/>
+    <!-- 紅葉の森（遠景） -->
+    <g class="kn-s-trees1">
+      <circle cx="30" cy="340" r="46"/><circle cx="100" cy="326" r="52"/><circle cx="180" cy="344" r="44"/><circle cx="250" cy="320" r="50"/><circle cx="330" cy="342" r="46"/><circle cx="410" cy="330" r="54"/><circle cx="490" cy="350" r="40"/><circle cx="560" cy="328" r="48"/>
+      <circle cx="1240" cy="330" r="48"/><circle cx="1310" cy="318" r="54"/><circle cx="1390" cy="336" r="48"/><circle cx="1440" cy="320" r="40"/><circle cx="640" cy="346" r="40"/><circle cx="1160" cy="346" r="42"/>
+    </g>
+    <g class="kn-s-trees2">
+      <circle cx="60" cy="380" r="44"/><circle cx="150" cy="372" r="40"/><circle cx="230" cy="388" r="46"/><circle cx="330" cy="378" r="42"/><circle cx="430" cy="392" r="44"/><circle cx="540" cy="384" r="38"/>
+      <circle cx="1200" cy="384" r="42"/><circle cx="1290" cy="374" r="46"/><circle cx="1380" cy="388" r="44"/>
+    </g>
+    <g class="kn-s-trees3">
+      <circle cx="110" cy="410" r="34"/><circle cx="280" cy="420" r="30"/><circle cx="470" cy="424" r="32"/><circle cx="1250" cy="420" r="32"/><circle cx="1420" cy="414" r="34"/>
+    </g>
+
+    <!-- 茸の城 -->
+    <g class="kn-s-castle" transform="translate(880 0)">
+      <!-- 城壁 -->
+      <path class="kn-s-wall" d="M20 440V372H44V360H60V372H84V360H100V372H124V360H140V372H164V360H180V372H204V360H220V372H244V360H260V372H284V440Z"/>
+      <!-- 左の塔 -->
+      <path class="kn-s-stalk" d="M38 440C30 440 30 430 36 424C42 416 42 360 44 300H80C82 360 82 416 88 424C94 430 94 440 86 440Z"/>
+      <path class="kn-s-cap-o" d="M8 304C8 264 34 240 62 240S116 264 116 304C104 310 20 310 8 304Z"/>
+      <g class="kn-s-spot"><circle cx="40" cy="270" r="6"/><circle cx="70" cy="258" r="5"/><circle cx="92" cy="284" r="5.5"/><circle cx="56" cy="290" r="3.5"/></g>
+      <circle class="kn-s-win" cx="62" cy="342" r="8"/><circle class="kn-s-win" cx="62" cy="388" r="6"/>
+      <!-- 右の塔 -->
+      <path class="kn-s-stalk" d="M224 440C216 440 216 430 222 424C228 416 228 380 230 330H260C262 380 262 416 268 424C274 430 274 440 266 440Z"/>
+      <path class="kn-s-cap-b" d="M198 334C198 300 220 280 245 280S292 300 292 334C282 340 208 340 198 334Z"/>
+      <path class="kn-s-rim" d="M200 336C214 340 276 340 290 336"/>
+      <circle class="kn-s-win" cx="245" cy="366" r="7"/><circle class="kn-s-win" cx="245" cy="404" r="5"/>
+      <!-- 中央の大塔 -->
+      <path class="kn-s-stalk" d="M118 440C106 440 106 426 114 418C124 406 124 300 128 196H176C180 300 180 406 190 418C198 426 198 440 186 440Z"/>
+      <path class="kn-s-skirt" d="M126 250C134 262 170 262 178 250L180 262C168 272 136 272 124 262Z"/>
+      <path class="kn-s-cap-r" d="M64 204C64 140 104 104 152 104S240 140 240 204C220 214 84 214 64 204Z"/>
+      <path class="kn-s-shine" d="M92 160C104 138 122 124 144 118"/>
+      <g class="kn-s-spot"><circle cx="110" cy="164" r="10"/><circle cx="148" cy="136" r="8"/><circle cx="192" cy="150" r="11"/><circle cx="216" cy="184" r="6"/><circle cx="86" cy="192" r="6"/><circle cx="160" cy="180" r="7"/><circle cx="174" cy="112" r="4"/></g>
+      <circle class="kn-s-win" cx="152" cy="298" r="10"/><circle class="kn-s-win" cx="138" cy="346" r="7"/><circle class="kn-s-win" cx="166" cy="346" r="7"/>
+      <path class="kn-s-door" d="M136 440V404C136 392 144 386 152 386S168 392 168 404V440Z"/>
+      <!-- 旗 -->
+      <path class="kn-s-pole" d="M152 106V56"/>
+      <path class="kn-s-flag" d="M153 58L188 66L153 76Z"/>
+      <path class="kn-s-pole" d="M62 242V214"/><path class="kn-s-flag kn-s-flag2" d="M63 216L84 221L63 227Z"/>
+    </g>
+
+    <!-- 手前の丘 -->
+    <path class="kn-s-hill2" d="M0 450C200 420 380 440 560 428C740 416 900 446 1080 438C1240 430 1340 420 1440 428V520H0Z"/>
+    <path class="kn-s-path" d="M1032 440C1020 460 990 476 940 490C880 506 820 512 780 520H860C900 510 960 498 1000 482C1030 470 1048 456 1048 440Z"/>
+    <path class="kn-s-hill1" d="M0 478C140 462 300 474 460 470C560 468 640 482 720 500L700 520H0ZM1440 474C1320 468 1200 480 1100 500L1120 520H1440Z"/>
+
+    <!-- 道ばたの小さな茸 -->
+    <g class="kn-s-small">
+      <g transform="translate(980 450)"><path class="kn-s-stalk" d="M-4 14V0H4V14Z"/><path class="kn-s-cap-r" d="M-14 2C-14-10-6-16 0-16S14-10 14 2Z"/></g>
+      <g transform="translate(1100 444) scale(.8)"><path class="kn-s-stalk" d="M-4 14V0H4V14Z"/><path class="kn-s-cap-o" d="M-14 2C-14-10-6-16 0-16S14-10 14 2Z"/></g>
+      <g transform="translate(1140 450) scale(.6)"><path class="kn-s-stalk" d="M-4 14V0H4V14Z"/><path class="kn-s-cap-b" d="M-14 2C-14-10-6-16 0-16S14-10 14 2Z"/></g>
+      <g transform="translate(840 448) scale(.7)"><path class="kn-s-stalk" d="M-4 14V0H4V14Z"/><path class="kn-s-cap-b" d="M-14 2C-14-10-6-16 0-16S14-10 14 2Z"/></g>
+    </g>
+
+    <!-- 手前の大きな茸（左右の額縁） -->
+    <g class="kn-s-front">
+      <g transform="translate(60 520)">
+        <path class="kn-s-stalk" d="M-16 0C-14-30-12-60-10-92H14C16-60 18-30 22 0Z"/>
+        <path class="kn-s-cap-r" d="M-66-86C-66-130-34-156 2-156S70-130 70-86C50-78-46-78-66-86Z"/>
+        <g class="kn-s-spot"><circle cx="-34" cy="-118" r="9"/><circle cx="4" cy="-138" r="7"/><circle cx="38" cy="-112" r="10"/><circle cx="-4" cy="-104" r="5"/></g>
+      </g>
+      <g transform="translate(170 520) scale(.62)">
+        <path class="kn-s-stalk" d="M-16 0C-14-30-12-60-10-92H14C16-60 18-30 22 0Z"/>
+        <path class="kn-s-cap-b" d="M-66-86C-66-130-34-156 2-156S70-130 70-86C50-78-46-78-66-86Z"/>
+      </g>
+      <g transform="translate(1390 520) scale(.9)">
+        <path class="kn-s-stalk" d="M-16 0C-14-30-12-60-10-92H14C16-60 18-30 22 0Z"/>
+        <path class="kn-s-cap-o" d="M-66-86C-66-130-34-156 2-156S70-130 70-86C50-78-46-78-66-86Z"/>
+        <g class="kn-s-spot"><circle cx="-30" cy="-116" r="8"/><circle cx="20" cy="-132" r="6"/><circle cx="40" cy="-104" r="7"/></g>
+      </g>
+      <g transform="translate(1290 520) scale(.5)">
+        <path class="kn-s-stalk" d="M-16 0C-14-30-12-60-10-92H14C16-60 18-30 22 0Z"/>
+        <path class="kn-s-cap-r" d="M-66-86C-66-130-34-156 2-156S70-130 70-86C50-78-46-78-66-86Z"/>
+      </g>
+    </g>
+  </svg>
+  <!-- 舞う落ち葉と胞子のひかり -->
+  <i class="kn-leaves" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i>
+  <i class="kn-glow" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b></i>
+
+  <div class="kn-wrap kn-hwrap">
+    <div class="kn-bar">
+      <a class="kn-logo" href="index.html">
+        <svg class="kn-logo-mark" aria-hidden="true"><use href="#kn-mark"/></svg>
+        <span class="kn-logo-name">茸の王国</span>
+      </a>
+      <nav class="kn-gnav" aria-label="案内">
+        <ul>
+          <li><a href="index.html">城門</a></li>
+          <li><a href="archives.html">年代記</a></li>
+          <li><a href="#kn-side">掲示板</a></li>
+          <li><a href="#">RSS</a></li>
+        </ul>
+      </nav>
+    </div>
+
+
+    <div class="kn-hero">
+      <div class="kn-sign">
+        <p class="kn-sign-kicker">REGNUM FUNGORUM<span>実りの章</span></p>
+        <h1 class="kn-sign-title">茸の王国</h1>
+        <p class="kn-sign-lead">紅葉の森の奥、きのこの城の城下町から。実りの季節のできごとを、布告にして貼り出しています。</p>
+      </div>
+    </div>
+
+
+  </div>
+</header>
+
+<!-- ===== パンくず ===== -->
+<nav class="kn-crumb" aria-label="パンくずリスト">
+  <ol class="kn-wrap kn-narrow">
+    <li><a href="index.html">城門</a></li>
+
+  </ol>
+</nav>
+
+<main id="main" class="kn-main">
+  <div class="kn-wrap kn-narrow">
+
+
+
+
+    <article class="kn-post" id="entry-31" data-no="31">
+      <header class="kn-post-head">
+        <div class="kn-post-headtext">
+          <p class="kn-post-no">布告 No.31<span class="kn-new">新しい布告</span></p>
+          <h2 class="kn-post-title"><a href="permanent.html">森いちばんの赤い笠</a></h2>
+          <p class="kn-post-meta">
+            <span><span class="kn-k">王国暦</span><time>2026年10月18日（日）</time></span>
+            <span><span class="kn-k">領地</span><a href="#">城の裏の森</a></span>
+          </p>
+        </div>
+        <div class="kn-crest" aria-hidden="true">
+          <svg class="kn-em kn-em-amanita" viewBox="0 0 120 120"><use href="#kn-sp-amanita"/></svg>
+          <svg class="kn-em kn-em-porcini" viewBox="0 0 120 120"><use href="#kn-sp-porcini"/></svg>
+          <svg class="kn-em kn-em-chanterelle" viewBox="0 0 120 120"><use href="#kn-sp-chanterelle"/></svg>
+        </div>
+      </header>
+
+      <div class="kn-body"><p>城の裏手の森で、今年いちばんのベニテングタケが顔を出しました。赤い笠に白いいぼ、まるで王冠のよう。見張り番の話では、<strong>夜になると笠のまわりがほんのり光る</strong>のだそうです。</p>
+<h2>秋の収穫祭のしたく</h2>
+<p>来週はいよいよ収穫祭。城下ではこんな準備が進んでいます。</p>
+<ul><li>どんぐりを拾って、広場の飾りにする</li><li>もみじの葉で、城門のリースを編む</li><li>ヤマドリタケのスープを大鍋で煮込む</li></ul>
+<h3>今年の当番表</h3>
+<p>くじ引きで決まった担当です。雨の日は東の塔に集まります。</p>
+<table><tr><th>係</th><th>場所</th><th>集合</th></tr><tr><td>どんぐり拾い</td><td>北の樫の森</td><td>朝の鐘</td></tr><tr><td>リース編み</td><td>城門前</td><td>昼の鐘</td></tr><tr><td>スープ番</td><td>大広間の厨房</td><td>夕の鐘</td></tr></table>
+<blockquote>実りの季節は短い。だからこそ、森じゅうで分け合って祝うのです。</blockquote>
+<hr>
+<p>なお、ベニテングタケは見るだけのきのこ。スープには入れませんので、ご安心を。</p></div>
+      <p class="kn-more"><a class="kn-btn" href="permanent.html#more">続きを読む</a></p>
+      
+
+      <footer class="kn-post-foot">
+        <ul class="kn-tags" aria-label="タグ"><li><a href="index.html?tag=x">収穫祭</a></li><li><a href="index.html?tag=y">きのこ図鑑</a></li></ul>
+        <div class="kn-post-foot-row">
+          <p class="kn-post-links">
+            <a href="permanent.html">この布告のURL</a>
+            <a href="permanent.html#comments">旅人の声 <b>2</b></a>
+          </p>
+          <p class="kn-scribe"><span>記録係</span>こけもも</p>
+        </div>
+      </footer>
+    </article>
+
+    <article class="kn-post" id="entry-32" data-no="32">
+      <header class="kn-post-head">
+        <div class="kn-post-headtext">
+          <p class="kn-post-no">布告 No.32</p>
+          <h2 class="kn-post-title"><a href="permanent.html">樫の森のヤマドリタケ</a></h2>
+          <p class="kn-post-meta">
+            <span><span class="kn-k">王国暦</span><time>2026年10月12日（月）</time></span>
+            <span><span class="kn-k">領地</span><a href="#">北の樫の森</a></span>
+          </p>
+        </div>
+        <div class="kn-crest" aria-hidden="true">
+          <svg class="kn-em kn-em-amanita" viewBox="0 0 120 120"><use href="#kn-sp-amanita"/></svg>
+          <svg class="kn-em kn-em-porcini" viewBox="0 0 120 120"><use href="#kn-sp-porcini"/></svg>
+          <svg class="kn-em kn-em-chanterelle" viewBox="0 0 120 120"><use href="#kn-sp-chanterelle"/></svg>
+        </div>
+      </header>
+
+      <div class="kn-body"><p>北の樫の森で、まるまる太ったヤマドリタケを見つけました。傘の裏がまだ白いので、採りごろです。今夜はバターで焼いて、王様にお出しします。</p></div>
+      
+      
+
+      <footer class="kn-post-foot">
+        <ul class="kn-tags" aria-label="タグ"><li><a href="index.html?tag=x">収穫祭</a></li><li><a href="index.html?tag=y">きのこ図鑑</a></li></ul>
+        <div class="kn-post-foot-row">
+          <p class="kn-post-links">
+            <a href="permanent.html">この布告のURL</a>
+            <a href="permanent.html#comments">旅人の声 <b>1</b></a>
+          </p>
+          <p class="kn-scribe"><span>記録係</span>こけもも</p>
+        </div>
+      </footer>
+    </article>
+
+    <article class="kn-post" id="entry-33" data-no="33">
+      <header class="kn-post-head">
+        <div class="kn-post-headtext">
+          <p class="kn-post-no">布告 No.33</p>
+          <h2 class="kn-post-title"><a href="permanent.html">苔の上のアンズタケ</a></h2>
+          <p class="kn-post-meta">
+            <span><span class="kn-k">王国暦</span><time>2026年10月05日（月）</time></span>
+            <span><span class="kn-k">領地</span><a href="#">杉林の小道</a></span>
+          </p>
+        </div>
+        <div class="kn-crest" aria-hidden="true">
+          <svg class="kn-em kn-em-amanita" viewBox="0 0 120 120"><use href="#kn-sp-amanita"/></svg>
+          <svg class="kn-em kn-em-porcini" viewBox="0 0 120 120"><use href="#kn-sp-porcini"/></svg>
+          <svg class="kn-em kn-em-chanterelle" viewBox="0 0 120 120"><use href="#kn-sp-chanterelle"/></svg>
+        </div>
+      </header>
+
+      <div class="kn-body"><p>杉林の苔の上に、杏色のアンズタケがぽつぽつ。ほんのり果物のような香りがして、森の小道がいい匂いでした。</p></div>
+      
+      
+
+      <footer class="kn-post-foot">
+        <ul class="kn-tags" aria-label="タグ"><li><a href="index.html?tag=x">収穫祭</a></li><li><a href="index.html?tag=y">きのこ図鑑</a></li></ul>
+        <div class="kn-post-foot-row">
+          <p class="kn-post-links">
+            <a href="permanent.html">この布告のURL</a>
+            <a href="permanent.html#comments">旅人の声 <b>0</b></a>
+          </p>
+          <p class="kn-scribe"><span>記録係</span>こけもも</p>
+        </div>
+      </footer>
+    </article>
+
+
+    <nav class="kn-pager" aria-label="ページ移動">
+    
+      
+      <a class="kn-pager-index" href="archives.html">年代記</a>
+      <a class="kn-pager-link kn-next" href="#"><span class="kn-pager-k">次のページ</span>むかしの布告</a>
+    
+    
+    </nav>
+
+
+
+
+
+
+
+
+  </div>
+</main>
+
+<!-- ===== 森の掲示板（プラグイン置き場） =====
+     検索・カテゴリ・月別アーカイブなどは、管理画面の
+     「プラグインの設定」から追加すると、ここに並びます。 -->
+<section class="kn-side" id="kn-side" aria-label="森の掲示板">
+  <div class="kn-wrap">
+    <h2 class="kn-sec-title kn-sec-title-light"><span>森の掲示板</span></h2>
+
+    <div class="kn-plugins">
+    
+      <section class="kn-plugin kn-plugin-search" id="kn-plugin-1">
+        <h3 class="kn-plugin-title" style="text-align:left"><span>検索フォーム</span></h3>
+        <div class="kn-plugin-body">
+          
+          <div class="kn-plugin-content" style="text-align:left"><form onsubmit="alert('見本ページなので送信はできません。FC2上では送信されます。');return false" action="#" method="get"><p class="plugin-search"><input type="text" size="20" name="q" value="" maxlength="200"><br><input type="submit" value=" 検索 "></p></form></div>
+          
+        </div>
+      </section>
+    
+      <section class="kn-plugin kn-plugin-category" id="kn-plugin-2">
+        <h3 class="kn-plugin-title" style="text-align:left"><span>カテゴリ</span></h3>
+        <div class="kn-plugin-body">
+          
+          <div class="kn-plugin-content" style="text-align:left"><ul><li><a href="#">城の裏の森 (9)</a></li><li><a href="#">北の樫の森 (7)</a></li><li><a href="#">杉林の小道 (5)</a></li><li><a href="#">城下町 (12)</a></li><li><a href="#">未分類 (1)</a></li></ul></div>
+          
+        </div>
+      </section>
+    
+      <section class="kn-plugin kn-plugin-archives" id="kn-plugin-3">
+        <h3 class="kn-plugin-title" style="text-align:left"><span>月別アーカイブ</span></h3>
+        <div class="kn-plugin-body">
+          
+          <div class="kn-plugin-content" style="text-align:left"><ul><li><a href="#">2026/10 (3)</a></li><li><a href="#">2026/09 (6)</a></li><li><a href="#">2026/08 (2)</a></li><li><a href="#">2026/07 (1)</a></li></ul></div>
+          
+        </div>
+      </section>
+    
+    
+    
+    </div>
+
+
+  </div>
+</section>
+
+<!-- ===== フッター（森の地面） ===== -->
+<footer class="kn-footer">
+  <svg class="kn-footer-edge" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 60V40C60 34 120 42 180 36S300 30 360 38 480 44 540 36 660 28 720 36 840 44 900 38 1020 30 1080 36 1200 44 1260 38 1380 30 1440 36V60Z"/>
+  </svg>
+  <div class="kn-wrap">
+    <div class="kn-ads"> </div>
+    <p class="kn-footer-name"><svg class="kn-footer-mark" aria-hidden="true"><use href="#kn-mark"/></svg>茸の王国</p>
+    <ul class="kn-footer-nav">
+      <li><a href="index.html">城門</a></li>
+      <li><a href="archives.html">年代記</a></li>
+      <li><a href="#kn-side">掲示板</a></li>
+      <li><a href="#">RSS</a></li>
+    </ul>
+    <p class="kn-copy"><small>© 2026 茸の王国</small></p>
+  </div>
+</footer>
+
+<a class="kn-totop" href="#page-top" aria-label="ページの先頭へ">上へ</a>
+</body>
+</html>
