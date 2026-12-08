@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>記事一覧 ｜ Hyper Blog 5</title>
+<meta name="description" content="角丸とグラデーションとアニメーションが好きです。中身より見た目で勝負しています。">
+<link rel="stylesheet" href="../style.css">
+<link rel="alternate" type="application/rss+xml" title="RSS" href="#">
+<script>
+/* 読み込み前に、前回えらんだ色・モードを戻す（ちらつき防止） */
+(function(){try{var s=JSON.parse(localStorage.getItem("h5-theme")||"{}"),r=document.documentElement;
+if(s.hue!=null)r.style.setProperty("--hue",s.hue);
+["rainbow","tilt","neon","spin","still"].forEach(function(k){if(s[k])r.classList.add("h5-"+k)});}catch(e){}})();
+</script>
+</head>
+<body id="page-top" class="h5">
+
+<a class="h5-skip" href="#main">本文へ</a>
+
+<!-- ===== 読んだ量（HTML5 の progress 要素） ===== -->
+<progress class="h5-progress" id="h5-progress" value="0" max="100" aria-hidden="true"></progress>
+
+<!-- ===== 背景：動くグラデーション＋遠近法のグリッド床 ===== -->
+<div class="h5-bg" aria-hidden="true">
+  <div class="h5-blob h5-blob-1"></div>
+  <div class="h5-blob h5-blob-2"></div>
+  <div class="h5-blob h5-blob-3"></div>
+  <div class="h5-floor"></div>
+</div>
+
+<!-- ===== ヘッダー（canvas の粒子つき） ===== -->
+<header class="h5-header">
+  <canvas class="h5-canvas" id="h5-canvas" aria-hidden="true"></canvas>
+  <div class="h5-header-in">
+    <p class="h5-badges" aria-hidden="true">
+      <span class="h5-shield h5-shield-html"><b>5</b><i>HTML</i></span>
+      <span class="h5-shield h5-shield-css"><b>3</b><i>CSS</i></span>
+      <span class="h5-shield h5-shield-js"><b>JS</b><i>ES5</i></span>
+    </p>
+
+
+    <p class="h5-title"><a href="index.html" data-text="Hyper Blog 5">Hyper Blog 5</a></p>
+
+    <p class="h5-lead">角丸とグラデーションとアニメーションが好きです。中身より見た目で勝負しています。</p>
+    <nav class="h5-nav" aria-label="メニュー">
+      <a class="h5-pill" href="index.html">Home</a>
+      <a class="h5-pill" href="archives.html">Archives</a>
+      <a class="h5-pill" href="#h5-side">Sidebar</a>
+      <a class="h5-pill" href="#">RSS</a>
+    </nav>
+  </div>
+  <div class="h5-ticker" aria-hidden="true"><p><span>border-radius!</span><span>box-shadow!</span><span>text-shadow!</span><span>@keyframes!</span><span>transform: rotate3d()!</span><span>linear-gradient()!</span><span>rgba()!</span><span>@font-face!</span><span>&lt;canvas&gt;!</span><span>localStorage!</span><span>&lt;progress&gt;!</span><span>transition: all .3s!</span><span>backdrop-filter!</span><span>mix-blend-mode!</span><span>border-radius!</span><span>box-shadow!</span><span>text-shadow!</span><span>@keyframes!</span><span>transform: rotate3d()!</span><span>linear-gradient()!</span><span>rgba()!</span><span>@font-face!</span><span>&lt;canvas&gt;!</span><span>localStorage!</span><span>&lt;progress&gt;!</span><span>transition: all .3s!</span><span>backdrop-filter!</span><span>mix-blend-mode!</span></p></div>
+</header>
+
+<div class="h5-wrap">
+
+  <!-- ===== 本文 ===== -->
+  <main id="main" class="h5-main">
+
+
+    <div class="h5-pagehead h5-glass">
+    
+    
+    
+    
+    
+    <p class="h5-crumb"><a href="index.html">Home</a> <i>/</i> Archives</p>
+    
+    </div>
+
+
+
+
+
+
+    <section class="h5-list h5-glass">
+      <h1 class="h5-sec-title">Archives</h1>
+      <ol class="h5-list-items">
+      
+        <li><a href="permanent.html"><time>2026.12.08</time><span class="h5-list-t">ブログを HTML5 + CSS3 でフルリニューアルしました！</span><span class="h5-chip">Web制作</span></a></li>
+      
+        <li><a href="permanent.html"><time>2026.12.03</time><span class="h5-list-t">テーマカラーが自由に変えられます</span><span class="h5-chip">おしらせ</span></a></li>
+      
+        <li><a href="permanent.html"><time>2026.11.27</time><span class="h5-list-t">日付が回る理由</span><span class="h5-chip">Web制作</span></a></li>
+      
+        <li><a href="permanent.html"><time>2026.11.20</time><span class="h5-list-t">box-shadow を100個重ねてみた</span><span class="h5-chip">ネタ</span></a></li>
+      
+        <li><a href="permanent.html"><time>2026.11.01</time><span class="h5-list-t">ブログ開設1周年！</span><span class="h5-chip">日記</span></a></li>
+      
+        <li><a href="permanent.html"><time>2026.10.24</time><span class="h5-list-t">角丸が画像だったころの話</span><span class="h5-chip">Web制作</span></a></li>
+      
+      </ol>
+    </section>
+
+
+
+
+
+
+  </main>
+
+  <!-- ===== サイドバー ===== -->
+  <aside class="h5-side" id="h5-side">
+    <section class="h5-card h5-glass h5-profile">
+      <p class="h5-avatar"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff3cac'/%3E%3Cstop offset='1' stop-color='%232b86c5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='80' height='80' fill='url(%23g)'/%3E%3Ctext x='40' y='52' font-family='Consolas,monospace' font-size='30' font-weight='900' text-anchor='middle' fill='%23fff'%3E%26lt;/%26gt;%3C/text%3E%3C/svg%3E" alt="" width="96" height="96" loading="lazy" onerror="this.parentNode.style.display='none'"></p>
+      <p class="h5-prof-name">なな</p>
+      <p class="h5-prof-stat"><b>42</b><i>entries</i></p>
+    </section>
+
+
+  
+    <section class="h5-card h5-glass h5-plugin h5-plugin-search" id="h5-plugin-1">
+      <h2 class="h5-card-title" style="text-align:left">検索フォーム</h2>
+      
+      <div class="h5-plugin-content" style="text-align:left"><form onsubmit="alert('見本ページなので送信はできません。FC2上では送信されます。');return false" action="#" method="get"><p class="plugin-search"><input type="text" size="20" name="q" value="" maxlength="200"><br><input type="submit" value=" 検索 "></p></form></div>
+      
+    </section>
+  
+    <section class="h5-card h5-glass h5-plugin h5-plugin-category" id="h5-plugin-2">
+      <h2 class="h5-card-title" style="text-align:left">カテゴリ</h2>
+      
+      <div class="h5-plugin-content" style="text-align:left"><ul><li><a href="#">Web制作 (28)</a></li><li><a href="#">おしらせ (6)</a></li><li><a href="#">日記 (5)</a></li><li><a href="#">ネタ (3)</a></li></ul></div>
+      
+    </section>
+  
+    <section class="h5-card h5-glass h5-plugin h5-plugin-archives" id="h5-plugin-3">
+      <h2 class="h5-card-title" style="text-align:left">月別アーカイブ</h2>
+      
+      <div class="h5-plugin-content" style="text-align:left"><ul><li><a href="#">2026/12 (1)</a></li><li><a href="#">2026/11 (6)</a></li><li><a href="#">2026/10 (4)</a></li><li><a href="#">2026/09 (4)</a></li><li><a href="#">2026/08 (9)</a></li></ul></div>
+      
+    </section>
+  
+  
+  
+
+
+
+    <section class="h5-card h5-glass h5-powered" aria-label="使用技術（飾り）">
+      <h2 class="h5-card-title">Powered by</h2>
+      <ul class="h5-meters">
+        <li><span>HTML5</span><meter min="0" max="100" value="100"></meter></li>
+        <li><span>CSS3</span><meter min="0" max="100" value="100"></meter></li>
+        <li><span>やる気</span><meter min="0" max="100" low="30" value="12"></meter></li>
+      </ul>
+    </section>
+  </aside>
+</div>
+
+<!-- ===== フッター ===== -->
+<footer class="h5-footer">
+  <div class="h5-ads"> </div>
+  <p class="h5-valid" aria-hidden="true"><span>&lt;!DOCTYPE html&gt;</span><span>UTF-8</span><span>Responsive</span><span>No Flash</span></p>
+  <p class="h5-copy"><small>&copy; 2026 <a href="index.html">Hyper Blog 5</a> / なな</small></p>
+  <p class="h5-totop"><a class="h5-btn h5-btn-ghost" href="#page-top">&uarr; Top</a></p>
+</footer>
+
+<!-- ===== 色・動きを変えるパネル（設定はブラウザに保存） ===== -->
+<details class="h5-panel" id="h5-panel">
+  <summary class="h5-panel-btn" title="テーマを変える"><span aria-hidden="true">&#9881;</span><span class="h5-sr">テーマを変える</span></summary>
+  <div class="h5-panel-body h5-glass">
+    <p class="h5-panel-title">Theme Controller</p>
+    <p class="h5-panel-row"><label for="h5-hue">Hue <output id="h5-hue-out" for="h5-hue">270</output>&deg;</label>
+      <input type="range" id="h5-hue" min="0" max="359" value="270"></p>
+    <p class="h5-panel-row h5-panel-pick"><label for="h5-color">Color picker</label><input type="color" id="h5-color" value="#9933ff"></p>
+    <p class="h5-swatches">
+      <button type="button" data-hue="270" style="--h:270" title="Purple"></button>
+      <button type="button" data-hue="330" style="--h:330" title="Pink"></button>
+      <button type="button" data-hue="10" style="--h:10" title="Red"></button>
+      <button type="button" data-hue="40" style="--h:40" title="Orange"></button>
+      <button type="button" data-hue="140" style="--h:140" title="Green"></button>
+      <button type="button" data-hue="185" style="--h:185" title="Cyan"></button>
+      <button type="button" data-hue="220" style="--h:220" title="Blue"></button>
+    </p>
+    <p class="h5-switch"><label><input type="checkbox" data-mode="rainbow"><span></span>Rainbow（色が勝手に回る）</label></p>
+    <p class="h5-switch"><label><input type="checkbox" data-mode="tilt"><span></span>3D Tilt（記事が傾く）</label></p>
+    <p class="h5-switch"><label><input type="checkbox" data-mode="neon"><span></span>Neon（全部光る）</label></p>
+    <p class="h5-switch"><label><input type="checkbox" data-mode="spin"><span></span>Spin（ロゴが回る）</label></p>
+    <p class="h5-switch"><label><input type="checkbox" data-mode="still"><span></span>Stop（動きを全部止める）</label></p>
+    <p class="h5-panel-reset"><button type="button" class="h5-btn h5-btn-ghost" id="h5-reset">Reset</button></p>
+  </div>
+</details>
+
+<script>
+(function(){
+  var root=document.documentElement, KEY="h5-theme", st={};
+  try{st=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+  var hue=document.getElementById("h5-hue"), out=document.getElementById("h5-hue-out"), pick=document.getElementById("h5-color");
+  function hsl2hex(h){var s=.9,l=.6,a=s*Math.min(l,1-l);function f(n){var k=(n+h/30)%12,c=l-a*Math.max(-1,Math.min(k-3,9-k,1));return("0"+Math.round(c*255).toString(16)).slice(-2)}return"#"+f(0)+f(8)+f(4)}
+  function hex2hue(x){var r=parseInt(x.substr(1,2),16)/255,g=parseInt(x.substr(3,2),16)/255,b=parseInt(x.substr(5,2),16)/255,M=Math.max(r,g,b),m=Math.min(r,g,b),d=M-m,h=0;
+    if(d){h=M===r?((g-b)/d)%6:M===g?(b-r)/d+2:(r-g)/d+4}h=Math.round(h*60);return(h+360)%360}
+  function setHue(h,keep){h=Math.round(h)%360;root.style.setProperty("--hue",h);if(hue)hue.value=h;if(out)out.textContent=h;if(pick)pick.value=hsl2hex(h);if(!keep){st.hue=h;save()}}
+  setHue(st.hue!=null?st.hue:270,true);
+  if(hue)hue.addEventListener("input",function(){setHue(+hue.value)});
+  if(pick)pick.addEventListener("input",function(){setHue(hex2hue(pick.value))});
+  [].forEach.call(document.querySelectorAll(".h5-swatches button"),function(b){b.addEventListener("click",function(){setHue(+b.getAttribute("data-hue"))})});
+  [].forEach.call(document.querySelectorAll("[data-mode]"),function(c){var k=c.getAttribute("data-mode");c.checked=!!st[k];
+    c.addEventListener("change",function(){st[k]=c.checked;root.classList.toggle("h5-"+k,c.checked);save()})});
+  var reset=document.getElementById("h5-reset");
+  if(reset)reset.addEventListener("click",function(){st={};save();["rainbow","tilt","neon","spin","still"].forEach(function(k){root.classList.remove("h5-"+k)});
+    [].forEach.call(document.querySelectorAll("[data-mode]"),function(c){c.checked=false});setHue(270)});
+
+  var calm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function still(){return calm||root.classList.contains("h5-still")}
+
+  /* Rainbow：色相を回し続ける */
+  setInterval(function(){if(root.classList.contains("h5-rainbow")&&!still()){var h=(+getComputedStyle(root).getPropertyValue("--hue")||0)+1;setHue(h,true)}},60);
+
+  /* 読んだ量 */
+  var bar=document.getElementById("h5-progress");
+  function prog(){var d=document.documentElement,max=d.scrollHeight-d.clientHeight;if(bar)bar.value=max>0?d.scrollTop/max*100:0}
+  addEventListener("scroll",prog,{passive:true});prog();
+
+  /* スクロールで記事が起き上がる（画面の外にある記事だけ） */
+  if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.remove("h5-later");e.target.classList.add("h5-in");io.unobserve(e.target)}})},{threshold:.08});
+    [].forEach.call(document.querySelectorAll(".h5-entry"),function(el){if(el.getBoundingClientRect().top>innerHeight){el.classList.add("h5-later");io.observe(el)}})}
+
+  /* 3D Tilt：マウスの位置で記事が傾く */
+  [].forEach.call(document.querySelectorAll(".h5-entry"),function(el){
+    el.addEventListener("mousemove",function(e){if(!root.classList.contains("h5-tilt")||still())return;var r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      el.style.setProperty("--rx",(-y*8).toFixed(2)+"deg");el.style.setProperty("--ry",(x*10).toFixed(2)+"deg");el.style.setProperty("--mx",((x+.5)*100).toFixed(1)+"%");el.style.setProperty("--my",((y+.5)*100).toFixed(1)+"%")});
+    el.addEventListener("mouseleave",function(){el.style.setProperty("--rx","0deg");el.style.setProperty("--ry","0deg")})});
+
+  /* ヘッダーの canvas：つながる粒子 */
+  var cv=document.getElementById("h5-canvas");
+  if(cv&&cv.getContext){var cx=cv.getContext("2d"),P=[],W,H,mouse={x:-999,y:-999},dpr=Math.min(window.devicePixelRatio||1,2);
+    function size(){W=cv.offsetWidth;H=cv.offsetHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+      var n=Math.min(90,Math.round(W*H/9000));P=[];for(var i=0;i<n;i++)P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.6,vy:(Math.random()-.5)*.6,r:Math.random()*2+1})}
+    size();addEventListener("resize",size);
+    cv.parentNode.addEventListener("mousemove",function(e){var r=cv.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top});
+    cv.parentNode.addEventListener("mouseleave",function(){mouse.x=mouse.y=-999});
+    function draw(){var h=+getComputedStyle(root).getPropertyValue("--hue")||270;cx.clearRect(0,0,W,H);
+      for(var i=0;i<P.length;i++){var p=P[i];if(!still()){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1}
+        for(var j=i+1;j<P.length;j++){var q=P[j],dx=p.x-q.x,dy=p.y-q.y,d=dx*dx+dy*dy;if(d<12000){cx.strokeStyle="hsla("+(h+(p.x/W)*120)+",100%,75%,"+(1-d/12000)*.5+")";cx.lineWidth=1;cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(q.x,q.y);cx.stroke()}}
+        var mx=p.x-mouse.x,my=p.y-mouse.y,md=mx*mx+my*my;if(md<20000){cx.strokeStyle="hsla("+(h+180)+",100%,80%,"+(1-md/20000)*.8+")";cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(mouse.x,mouse.y);cx.stroke()}
+        cx.fillStyle="hsla("+(h+(p.y/H)*90)+",100%,85%,.9)";cx.beginPath();cx.arc(p.x,p.y,p.r,0,Math.PI*2);cx.fill()}
+      requestAnimationFrame(draw)}
+    draw()}
+})();
+</script>
+</body>
+</html>
