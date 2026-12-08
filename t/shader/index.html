@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shader｜テンプレ無人販売所</title>
+<meta name="description" content="背景は画像ではなく、見ている人のGPUがその場で描くWebGLのシェーダー。View Transitions、スクロール駆動アニメーション、Popover と、新しいWeb技術を詰め込んだ。">
+<meta property="og:title" content="Shader｜テンプレ無人販売所">
+<meta property="og:description" content="背景は画像ではなく、見ている人のGPUがその場で描くWebGLのシェーダー。View Transitions、スクロール駆動アニメーション、Popover と、新しいWeb技術を詰め込んだ。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='9' width='26' height='18' rx='2' fill='%23b07b4c'/%3E%3Crect x='11' y='13' width='10' height='3' rx='1.5' fill='%235e3d24'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../site.css">
+</head>
+<body>
+<div class="awning" aria-hidden="true"></div>
+<header class="sign-area wrap">
+  <div class="sign"><div class="sign-title"><a href="../../index.html">テンプレ無人販売所</a></div><p><span class="nb">FC2ブログ用テンプレート</span>　<span class="nb">ご自由にお持ちください</span></p></div>
+</header>
+<main class="wrap">
+  <p class="crumb"><a href="../../index.html">← 棚にもどる</a></p>
+  <div class="detail">
+    <div>
+      <div class="bag">
+        <a class="thumb" href="preview/index.html" target="_blank" rel="noopener"><img src="../../thumbs/shader.png" alt="Shader の見本" width="640" height="400"></a>
+        <span class="price" aria-label="無料">0円<small>ご自由に</small></span>
+      </div>
+    </div>
+    <div>
+      <h1>Shader<code>shader</code></h1>
+      <p class="catch">背景は画像ではなく、見ている人のGPUがその場で描くWebGLのシェーダー。View Transitions、スクロール駆動アニメーション、Popover と、新しいWeb技術を詰め込んだ。</p>
+      <p class="bag note" style="box-shadow:none">サイドバーに、見ているブラウザがいくつ対応しているかが出る。ノートPCのファンが回ったら歯車で止めてほしい。</p>
+      <p class="small">入荷 2026.12.09　<span class="tag new">NEW</span></p>
+      
+      
+
+      <div class="panel">
+        <h2>見本を見る</h2>
+        <div class="btns"><a class="btn" href="preview/index.html" target="_blank" rel="noopener">トップ</a><a class="btn" href="preview/permanent.html" target="_blank" rel="noopener">個別記事</a><a class="btn" href="preview/archives.html" target="_blank" rel="noopener">記事一覧</a><a class="btn" href="preview/noplugin.html" target="_blank" rel="noopener">プラグインなし</a></div>
+        <p class="small" style="margin:8px 0 0">ダミーの記事を入れた見本です。別のタブで開きます。</p>
+      </div>
+
+      <div class="panel">
+        <h2>持ち帰る</h2>
+        <div class="btns">
+          <a class="btn primary" href="shader.zip" download>まとめてダウンロード（zip）</a>
+        </div>
+        <div class="btns" style="margin-top:10px">
+          <button class="btn" type="button" data-copy="template.html">template.html をコピー</button>
+          <button class="btn" type="button" data-copy="style.css">style.css をコピー</button>
+        </div>
+        <p class="small" style="margin:8px 0 0">コピーがうまくいかないときは <a href="template.html" target="_blank" rel="noopener">template.html</a>・<a href="style.css" target="_blank" rel="noopener">style.css</a> を直接開いてください。</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="section" aria-labelledby="howto">
+    <div class="section-head"><h2 id="howto">持ち帰りかた</h2><span>FC2ブログの場合</span></div>
+    <div class="panel" style="margin:0">
+      <ol class="steps">
+        <li>FC2ブログの管理画面で、PC用テンプレートを新しく1つ作る（共有テンプレートから適当なものを選べばOK）</li>
+        <li>「HTML編集」に <code>template.html</code> の中身を全部貼り付ける</li>
+        <li>「スタイルシート編集」に <code>style.css</code> の中身を全部貼り付ける</li>
+        <li>保存して、適用する</li>
+      </ol>
+      <p class="small" style="margin:10px 0 0">細かいことは下の説明書に書いてあります。書いていないことは、店主も知りません。</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="readme">
+    <div class="section-head"><h2 id="readme">説明書</h2><span>README.md そのまま</span></div>
+    <article class="readme">
+<h2>Shader（shader） — FC2ブログ用テンプレート</h2>
+<p>背景を画像ではなく <strong>WebGL のフラグメントシェーダー</strong> で、見ている人の GPU がその場で描き続けるテンプレート。ノイズを3回ねじって重ねた（ドメインワーピング）流れる模様が、マウスに少し引き寄せられ、スクロールで流れていく。そのうえに、2026年のブラウザで使える新しめの Web 機能（View Transitions、スクロール駆動アニメーション、Popover API、Anchor Positioning、コンテナクエリ、<code>:has()</code>、<code>oklch()</code>、<code>light-dark()</code>、Speculation Rules など）をできるだけ盛り込んだ。2カラム（960px以下で1カラム）。</p>
+<p><strong>検索・カテゴリ・月別アーカイブはテンプレートに組み込んでいません。</strong> プラグインで追加すると、右のサイドバーに折りたためるカードで並びます。</p>
+<h3>ファイル</h3>
+<ul><li><code>template.html</code> … FC2「HTML編集」に全文を貼り付け（GLSL シェーダーと JavaScript を含む）</li><li><code>style.css</code> … FC2「スタイルシート編集」に全文を貼り付け（Webフォントは使わない）</li><li><code>preview/</code> … ダミーデータ入りの見本（<code>make_preview.py</code> で再生成）<ul><li><code>index.html</code> トップ／<code>permanent.html</code> 個別記事／<code>archives.html</code> 記事一覧／<code>noplugin.html</code> プラグイン未設定時</li></ul></li></ul>
+<h3>使っている技術</h3>
+<div class="table"><table><thead><tr><th>技術</th><th>どこで</th><th>非対応ブラウザでは</th></tr></thead><tbody><tr><td>WebGL（2 → 1 の順に試す）＋ GLSL</td><td>全画面の背景。マウス・スクロール・色相・テーマを uniform で渡す</td><td>CSS の <code>radial-gradient</code> の背景になる</td></tr><tr><td>View Transitions（ページ間）</td><td>一覧 → 記事でタイトルと日付がつながって動く（<code>@view-transition</code>）</td><td>普通にページが切り替わる</td></tr><tr><td>View Transitions（同一ページ）</td><td>テーマ切り替えで、押した場所から円が広がる</td><td>すぐ切り替わる</td></tr><tr><td>スクロール駆動アニメーション</td><td>上端の読んだ量バー、ヒーローが奥へ引く、記事・カードが浮かび上がる（<code>scroll()</code> / <code>view()</code>）</td><td>動かない（表示はされる）</td></tr><tr><td>Popover API ＋ <code>@starting-style</code></td><td>右上の歯車の設定パネルと、その出入りのアニメーション</td><td>—</td></tr><tr><td>Anchor Positioning</td><td>設定パネルを歯車の真下に付ける</td><td>右上の固定位置に出る</td></tr><tr><td>コンテナクエリ（<code>cqi</code>）</td><td>記事カードの幅で、日付を左列 ↔ 上に組み替え、見出しの大きさも変える</td><td>常に左列</td></tr><tr><td><code>:has()</code> / <code>:user-invalid</code></td><td>個別ページのヒーローを小さく、入力ミスの欄だけ赤く、テーマのセグメント</td><td>—</td></tr><tr><td><code>oklch()</code> / <code>color-mix()</code> / <code>light-dark()</code></td><td>すべての色を色相 <code>--gl-h</code> ひとつから作り、ダーク／ライトを1行で切り替え</td><td>—</td></tr><tr><td><code>@property</code></td><td>ロゴ・アバター・記事の縁取りの回転するグラデーション</td><td>回らない</td></tr><tr><td><code>interpolate-size</code> ＋ <code>::details-content</code></td><td>サイドバーのカード（<code>&lt;details&gt;</code>）の開閉がなめらかに伸び縮み</td><td>パッと開閉</td></tr><tr><td><code>field-sizing: content</code></td><td>コメント欄が文字の量に合わせて伸びる</td><td>普通のテキストエリア</td></tr><tr><td><code>text-wrap: balance / pretty</code></td><td>見出しと本文の改行位置を整える</td><td>—</td></tr><tr><td>Speculation Rules</td><td>ブログ内リンクにカーソルを乗せると次のページを先読み（prefetch、クエリ付きURLは除外）</td><td>何もしない</td></tr><tr><td>Web Share API / Clipboard API</td><td>記事の「Share」ボタン（スマホは共有シート、PCはリンクをコピー）</td><td>—</td></tr></tbody></table></div>
+<p>サイドバーの「このブラウザの対応状況」に、上のうち14項目を見ている人のブラウザで調べた結果（✓／–）が出る。</p>
+<h3>設定パネル（右上の歯車）</h3>
+<div class="table"><table><thead><tr><th>項目</th><th>内容</th></tr></thead><tbody><tr><td>Theme</td><td>Dark（初期）／Light／Auto（OSの設定に合わせる）。シェーダーもなめらかに明るくなる</td></tr><tr><td>Hue</td><td>色相 0〜359°（初期 200＝シアン）。文字色・ボタン・背景のシェーダーまで全部変わる</td></tr><tr><td>色の丸ボタン</td><td>シアン・青・紫・ローズ・琥珀・緑のプリセット</td></tr><tr><td>動きを止める</td><td>シェーダーを1枚の静止画にし、CSSのアニメーションも止める</td></tr><tr><td>Reset</td><td>初期状態に戻す</td></tr></tbody></table></div>
+<ul><li>設定は<strong>見た人のブラウザ</strong>の <code>localStorage</code>（キー <code>gl-theme</code>）に保存される。ブログの持ち主が配るものではない</li><li>初期の色を変えたいときは、<code>style.css</code> の <code>--gl-h</code> と、<code>template.html</code> の <code>H=...:200</code>・<code>gl-hue</code> の <code>value</code>・Reset の <code>setHue(200,...)</code> の数字をそろえて変える</li><li>初期のテーマを Light にしたいときは、<code>template.html</code> 先頭の <code>&lt;html ... data-theme="dark"&gt;</code> と Reset 内の <code>"dark"</code> を <code>light</code> に変える</li></ul>
+<h3>背景シェーダーについて</h3>
+<ul><li><code>template.html</code> の <code>&lt;script type="x-shader/x-fragment" id="gl-frag"&gt;</code> の中身が GLSL。ここを書き換えれば背景の絵を自由に変えられる（使える uniform：<code>u_res</code> <code>u_time</code> <code>u_mouse</code> <code>u_scroll</code> <code>u_hue</code> <code>u_light</code>）</li><li>画面の半分の解像度で描いて引き伸ばしている。1秒ごとに fps を測り、28fps を下回り続けると自動でさらに解像度を下げる</li><li>時間は時計の時刻から取るので、ページを移動しても模様が途切れずに続く</li><li>タブが裏に回ると描画を止める。<code>prefers-reduced-motion</code> のとき・「動きを止める」のときは静止画を1枚だけ描く</li><li>ヒーローの小さな表示（<code>WebGL 2</code> / fps / 解像度）は実際の値</li></ul>
+<h3>プラグインの追加（検索・カテゴリ・アーカイブ）</h3>
+<ol><li>管理画面 › 環境設定 › <strong>プラグインの設定</strong></li><li>「公式プラグイン追加」から「検索フォーム」「カテゴリ」「月別アーカイブ」などを追加</li><li>表示位置はプラグインカテゴリ <strong>1〜3 のどれでも可</strong>（1→2→3の順にサイドバーへ並ぶ）</li></ol>
+<ul><li>各カードは <code>&lt;details open&gt;</code> で、見出しを押すと折りたためる。<code>gl-plugin-（識別タグ）</code> のクラスと <code>gl-plugin-（通番）</code> のidが付く</li><li>プラグインが1つもないときは、追加方法の案内カードが出る（<code>not_plugin</code>）</li></ul>
+<h3>デザイン</h3>
+<ul><li><strong>背景</strong>：ほぼ黒の夜に、色相から作った3色の光の帯がゆっくり流れる。周辺は少し暗く、ごく薄い粒子ノイズ</li><li><strong>上のバー</strong>：すりガラスで上に固定。回るグラデーションのロゴ、ブログ名、メニュー、歯車</li><li><strong>ヒーロー</strong>：実測の WebGL 情報、大きなブログ名、紹介文、scroll の線。スクロールすると、ぼけながら奥へ引いていく。個別記事などでは小さくなる</li><li><strong>記事</strong>：すりガラスのカード。左に大きなグラデーションの日付（スクロールしても付いてくる）、右に本文。ホバーで縁取りが回る</li><li><strong>本文</strong>：h2＝光る角丸の四角、h3＝アクセント色、太字＝マーカー、引用＝左線のイタリック、hr＝グラデーションの線、表は横スクロール可、<code>code</code>／<code>pre</code>＝等幅</li><li><strong>コメント</strong>：番号はグラデーションの角丸、フォームはラベルが上の素直な形、チェックボックスはスイッチ</li><li><strong>サイドバー</strong>：プロフィール（回る輪のアバター、記事数）、プラグイン、対応状況</li></ul>
+<h3>仕様メモ・注意</h3>
+<ul><li>コメント投稿フォームは <code>action="./"</code>（実地確認済みルール）。編集フォームも <code>./</code> にしているが、編集側は未検証</li><li>広告 <code>&lt;%ad&gt;</code> <code>&lt;%ad2&gt;</code> はフッター上部に設置済み（削除しないこと）</li><li>テンプレート内の変数・ブロックはすべて変数一覧に載っているもの（<code>make_preview.py</code> 実行時に自動チェック）</li><li>View Transition の名前に記事番号を使う（<code>gl-t&lt;%topentry_no&gt;</code> / <code>gl-d&lt;%topentry_no&gt;</code>）。同じページに同じ記事が2回出ることはないので重複しない</li><li>Speculation Rules はリンク先を先読みするだけ（prerender はしない）。アクセス解析の数が増えることはない想定だが、気になる場合は <code>&lt;script type="speculationrules"&gt;</code> を丸ごと消してよい</li><li>重い：古いノートPCではファンが回ることがある。見る人は歯車の「動きを止める」で止められる</li><li><code>backdrop-filter</code> 非対応のブラウザでは、すりガラスがただの半透明になる</li></ul>
+<h3>動作確認</h3>
+<div class="table"><table><thead><tr><th>項目</th><th>状況</th></tr></thead><tbody><tr><td>トップ／個別記事／記事一覧／プラグイン未設定（ダミーデータ）</td><td>ローカル見本で表示確認済み</td></tr><tr><td>WebGL 背景・設定パネル（テーマ・色相・停止・保存）</td><td>ローカル見本で確認済み</td></tr><tr><td>PC・スマートフォン幅（375px）表示</td><td>ローカル見本で確認済み</td></tr><tr><td>ページ間の View Transitions・Speculation Rules</td><td>未検証（ローカル見本では各ページが別URLなので動くはずだが、FC2上は未確認）</td></tr><tr><td>検索・カテゴリ・月別アーカイブ プラグイン（FC2の実出力）</td><td>未検証（見本は模したHTML）</td></tr><tr><td>カテゴリ・月別・検索・タグページ、前後移動</td><td>未検証（FC2上）</td></tr><tr><td>コメント表示・投稿・編集・非公開</td><td>未検証（FC2上）</td></tr><tr><td>FC2 上での JavaScript・<code>&lt;script type="speculationrules"&gt;</code> の扱い</td><td>未検証</td></tr></tbody></table></div>
+    </article>
+  </section>
+</main>
+<script>
+document.querySelectorAll("[data-copy]").forEach(function (b) {
+  b.addEventListener("click", function () {
+    fetch(b.dataset.copy).then(function (r) { if (!r.ok) throw 0; return r.text(); })
+      .then(function (txt) { return navigator.clipboard.writeText(txt); })
+      .then(function () { b.setAttribute("data-done", ""); b.textContent = b.dataset.copy + " をコピーしました"; })
+      .catch(function () { window.open(b.dataset.copy, "_blank"); });
+  });
+});
+</script>
+<footer class="foot wrap">
+  <p>テンプレ無人販売所　／　店主不在　／　サポートなし・改変自由・使用報告不要　／　<a href="../../index.html#contact">店主への連絡</a></p>
+  <p>作るのが楽しいので作っています。使う人がいるかどうかは知りません。</p>
+</footer>
+</body>
+</html>
