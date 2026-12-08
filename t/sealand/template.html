@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><!--not_index_area--><%sub_title> ｜ <!--/not_index_area--><%blog_name></title>
+<meta name="description" content="<%introduction>">
+<link rel="stylesheet" href="<%css_link>">
+<link rel="alternate" type="application/rss+xml" title="RSS" href="<%url>?xml">
+</head>
+<body id="page-top" class="sl">
+
+<!-- ===== 絵の型（ページ内で使い回す） ===== -->
+<svg class="sl-defs" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- 旗（左上が赤、右下が黒、左下から右上へ白い帯） -->
+    <symbol id="sl-flag" viewBox="0 0 30 20">
+      <rect width="30" height="20" class="sl-f-black"/>
+      <path d="M0 0H30L0 20Z" class="sl-f-red"/>
+      <path d="M0 16.5L24.75 0H30V3.5L5.25 20H0Z" class="sl-f-white"/>
+    </symbol>
+
+    <!-- 海上要塞（二本の塔と甲板） -->
+    <symbol id="sl-fort" viewBox="0 0 400 300">
+      <!-- 塔 -->
+      <g class="sl-fort-tower">
+        <rect x="112" y="128" width="54" height="172" rx="3"/>
+        <rect x="234" y="128" width="54" height="172" rx="3"/>
+      </g>
+      <g class="sl-fort-shade">
+        <rect x="150" y="128" width="16" height="172"/>
+        <rect x="272" y="128" width="16" height="172"/>
+      </g>
+      <g class="sl-fort-band">
+        <rect x="112" y="160" width="54" height="3"/><rect x="234" y="160" width="54" height="3"/>
+        <rect x="112" y="200" width="54" height="3"/><rect x="234" y="200" width="54" height="3"/>
+        <rect x="112" y="240" width="54" height="3"/><rect x="234" y="240" width="54" height="3"/>
+      </g>
+      <g class="sl-fort-win">
+        <rect x="128" y="172" width="6" height="10"/><rect x="144" y="172" width="6" height="10"/>
+        <rect x="250" y="172" width="6" height="10"/><rect x="266" y="172" width="6" height="10"/>
+        <rect x="128" y="212" width="6" height="10"/><rect x="144" y="212" width="6" height="10"/>
+        <rect x="250" y="212" width="6" height="10"/><rect x="266" y="212" width="6" height="10"/>
+      </g>
+      <!-- さび -->
+      <g class="sl-fort-rust">
+        <rect x="131" y="182" width="2" height="16"/><rect x="253" y="222" width="2" height="12"/>
+        <rect x="147" y="222" width="2" height="10"/><rect x="269" y="182" width="2" height="15"/>
+      </g>
+      <!-- 甲板 -->
+      <rect class="sl-fort-deck" x="88" y="112" width="224" height="18" rx="2"/>
+      <rect class="sl-fort-under" x="88" y="128" width="224" height="5"/>
+      <!-- ヘリ甲板（右へ張り出し） -->
+      <path class="sl-fort-heli" d="M312 104H372L366 112H312Z"/>
+      <path class="sl-fort-strut" d="M318 112L300 128M360 112L300 136" />
+      <!-- 手すり -->
+      <path class="sl-fort-rail" d="M88 112V102H200M88 102H100M112 102V112M136 102V112M160 102V112M184 102V112M312 104V96H372V104M326 96V104M342 96V104M358 96V104"/>
+      <!-- 甲板の小屋 -->
+      <rect class="sl-fort-hut" x="200" y="82" width="70" height="30"/>
+      <rect class="sl-fort-hutroof" x="196" y="78" width="78" height="6"/>
+      <g class="sl-fort-hutwin"><rect x="210" y="90" width="10" height="9"/><rect x="226" y="90" width="10" height="9"/><rect x="242" y="90" width="10" height="9"/></g>
+      <rect class="sl-fort-hut" x="104" y="90" width="34" height="22"/>
+      <rect class="sl-fort-hutroof" x="101" y="86" width="40" height="5"/>
+      <!-- アンテナ -->
+      <path class="sl-fort-mast" d="M258 78V36M250 46H266M252 58H264M258 36L246 78M258 36L270 78"/>
+      <!-- 旗ざお -->
+      <path class="sl-fort-pole" d="M158 86V22"/>
+      <circle class="sl-fort-pole-top" cx="158" cy="21" r="2"/>
+    </symbol>
+
+    <!-- 波（横に2周期） -->
+    <path id="sl-wave" d="M0 10Q25 0 50 10T100 10T150 10T200 10T250 10T300 10T350 10T400 10T450 10T500 10T550 10T600 10T650 10T700 10T750 10T800 10V40H0Z"/>
+
+    <!-- カモメ -->
+    <path id="sl-gull" d="M-16 2Q-8-6 0 2Q8-6 16 2Q8-2 0 5Q-8-2-16 2Z"/>
+
+    <!-- 浮き輪 -->
+    <symbol id="sl-buoy" viewBox="-20 -20 40 40">
+      <circle r="16" class="sl-buoy-w"/>
+      <path class="sl-buoy-r" d="M0-16A16 16 0 0 1 11.3-11.3L6.4-6.4A9 9 0 0 0 0-9ZM16 0A16 16 0 0 1 11.3 11.3L6.4 6.4A9 9 0 0 0 9 0ZM0 16A16 16 0 0 1-11.3 11.3L-6.4 6.4A9 9 0 0 0 0 9ZM-16 0A16 16 0 0 1-11.3-11.3L-6.4-6.4A9 9 0 0 0-9 0Z"/>
+      <circle r="9" class="sl-buoy-hole"/>
+    </symbol>
+  </defs>
+</svg>
+
+<a class="sl-skip" href="#main">本文へ</a>
+
+<!-- ===== ヘッダー（北海と要塞） ===== -->
+<header class="sl-header">
+  <div class="sl-ribbon" aria-hidden="true"></div>
+  <div class="sl-wrap">
+    <div class="sl-bar">
+      <a class="sl-logo" href="<%url>">
+        <svg class="sl-logo-flag" aria-hidden="true" viewBox="0 0 30 20"><use href="#sl-flag"/></svg>
+        <span class="sl-logo-name"><%blog_name></span>
+      </a>
+      <nav class="sl-gnav" aria-label="案内">
+        <ul>
+          <li><a href="<%url>">ホーム</a></li>
+          <li><a href="<%url>archives.html">記事一覧</a></li>
+          <li><a href="#sl-side">掲示板</a></li>
+          <li><a href="<%url>?xml">RSS</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+<!--index_area-->
+  <div class="sl-wrap sl-hero">
+    <div class="sl-hero-text">
+      <p class="sl-kicker"><span class="sl-kicker-tag">NORTH SEA</span>51°53′N　1°28′E</p>
+      <h1 class="sl-hero-title"><%blog_name></h1>
+      <p class="sl-hero-lead"><%introduction></p>
+      <p class="sl-motto" aria-hidden="true">E MARE LIBERTAS<small>海より、自由を</small></p>
+    </div>
+    <div class="sl-scene" aria-hidden="true">
+      <div class="sl-scene-sun"></div>
+      <svg class="sl-gull sl-gull-1" viewBox="-17 -7 34 13"><use href="#sl-gull"/></svg>
+      <svg class="sl-gull sl-gull-2" viewBox="-17 -7 34 13"><use href="#sl-gull"/></svg>
+      <svg class="sl-gull sl-gull-3" viewBox="-17 -7 34 13"><use href="#sl-gull"/></svg>
+      <svg class="sl-scene-fort" viewBox="0 0 400 300">
+        <use href="#sl-fort"/>
+        <g class="sl-scene-flag"><use href="#sl-flag" x="159" y="22" width="33" height="22"/></g>
+      </svg>
+      <span class="sl-scene-label">約12km 沖合<br>二本の塔の上</span>
+    </div>
+  </div>
+<!--/index_area-->
+<!--not_index_area-->
+  <div class="sl-wrap sl-hero sl-hero-sub">
+    <div class="sl-hero-text">
+    <!--permanent_area--><p class="sl-kicker"><span class="sl-kicker-tag">LOG</span>塔からの通信</p><p class="sl-hero-pt"><%blog_name></p><!--/permanent_area-->
+    <!--category_area--><p class="sl-kicker"><span class="sl-kicker-tag">CATEGORY</span>カテゴリ</p><h1 class="sl-hero-pt"><%sub_title></h1><!--/category_area-->
+    <!--date_area--><p class="sl-kicker"><span class="sl-kicker-tag">MONTH</span>月別</p><h1 class="sl-hero-pt"><%sub_title></h1><!--/date_area-->
+    <!--search_area--><p class="sl-kicker"><span class="sl-kicker-tag">SEARCH</span>検索</p><h1 class="sl-hero-pt">「<%search_word>」</h1><!--/search_area-->
+    <!--tag_area--><p class="sl-kicker"><span class="sl-kicker-tag">TAG</span>タグ</p><h1 class="sl-hero-pt">#<%tag_word></h1><!--/tag_area-->
+    <!--titlelist_area--><p class="sl-kicker"><span class="sl-kicker-tag">INDEX</span>一覧</p><h1 class="sl-hero-pt">記事一覧</h1><!--/titlelist_area-->
+    <!--edit_area--><p class="sl-kicker"><span class="sl-kicker-tag">RADIO</span>無線室</p><h1 class="sl-hero-pt">電文の書き直し</h1><!--/edit_area-->
+    </div>
+    <svg class="sl-sub-fort" aria-hidden="true" viewBox="0 0 400 300"><use href="#sl-fort"/></svg>
+  </div>
+<!--/not_index_area-->
+
+  <!-- 海 -->
+  <div class="sl-sea" aria-hidden="true">
+    <svg class="sl-sea-l sl-sea-1" viewBox="0 0 800 40" preserveAspectRatio="none"><use href="#sl-wave"/></svg>
+    <svg class="sl-sea-l sl-sea-2" viewBox="0 0 800 40" preserveAspectRatio="none"><use href="#sl-wave"/></svg>
+    <svg class="sl-sea-l sl-sea-3" viewBox="0 0 800 40" preserveAspectRatio="none"><use href="#sl-wave"/></svg>
+  </div>
+</header>
+
+<!-- ===== パンくず ===== -->
+<nav class="sl-crumb" aria-label="パンくずリスト">
+  <ol class="sl-wrap sl-narrow">
+    <li><a href="<%url>">ホーム</a></li>
+<!--not_index_area-->
+    <!--not_titlelist_area--><!--not_permanent_area--><li><a href="<%url>archives.html">記事一覧</a></li><!--/not_permanent_area--><!--/not_titlelist_area-->
+    <!--titlelist_area--><li aria-current="page">記事一覧</li><!--/titlelist_area-->
+    <!--not_titlelist_area--><li aria-current="page"><%sub_title></li><!--/not_titlelist_area-->
+<!--/not_index_area-->
+  </ol>
+</nav>
+
+<main id="main" class="sl-main">
+  <div class="sl-wrap sl-narrow">
+<!--not_edit_area-->
+<!--not_titlelist_area-->
+
+<!--topentry-->
+    <article class="sl-post" id="entry-<%topentry_no>" data-no="<%topentry_no>">
+      <div class="sl-post-corner" aria-hidden="true"></div>
+      <header class="sl-post-head">
+        <div class="sl-post-headtext">
+          <p class="sl-post-log">
+            <span class="sl-logno">LOG No.<%topentry_no></span>
+            <!--topentry_isnew--><span class="sl-new">NEW</span><!--/topentry_isnew-->
+          </p>
+          <h2 class="sl-post-title"><a href="<%topentry_link>"><%topentry_title></a></h2>
+          <p class="sl-post-meta">
+            <time><%topentry_year>.<%topentry_month>.<%topentry_day>（<%topentry_wayoubi>）<%topentry_hour>:<%topentry_minute></time>
+            <a class="sl-cat" href="<%topentry_category_link>"><%topentry_category></a>
+          </p>
+        </div>
+        <div class="sl-gauge" aria-hidden="true">
+          <p class="sl-gauge-k">本日の海況</p>
+          <p class="sl-gauge-force">FORCE <b class="sl-force"></b></p>
+          <p class="sl-gauge-name"><b class="sl-d sl-d0">静穏</b><b class="sl-d sl-d1">至軽風</b><b class="sl-d sl-d2">軽風</b><b class="sl-d sl-d3">軟風</b><b class="sl-d sl-d4">和風</b><b class="sl-d sl-d5">疾風</b><b class="sl-d sl-d6">雄風</b><b class="sl-d sl-d7">強風</b><b class="sl-d sl-d8">疾強風</b><b class="sl-d sl-d9">大強風</b></p>
+          <div class="sl-gauge-sea">
+            <svg class="sl-gauge-fort" viewBox="0 0 400 300"><use href="#sl-fort"/></svg>
+            <svg class="sl-gauge-wave" viewBox="0 0 800 40" preserveAspectRatio="none"><use href="#sl-wave"/></svg>
+          </div>
+          <div class="sl-gauge-bar"><span></span></div>
+        </div>
+      </header>
+
+      <div class="sl-body"><%topentry_body></div>
+      <!--more_link--><p class="sl-more"><a class="sl-btn" href="<%topentry_link>#more">続きを読む</a></p><!--/more_link-->
+      <!--more--><div id="more" class="sl-body sl-body-more"><%topentry_more></div><!--/more-->
+
+      <footer class="sl-post-foot">
+        <div class="sl-post-foot-l">
+          <!--topentry_tag--><ul class="sl-tags" aria-label="タグ"><!--tag_list--><li><a href="<%url>?tag=<%topentry_tag_list_parsename>"><%topentry_tag_list_name></a></li><!--/tag_list--></ul><!--/topentry_tag-->
+          <p class="sl-post-links">
+            <a href="<%topentry_link>">この記事のURL</a>
+            <!--allow_comment--><a href="<%topentry_link>#comments">無線 <b><%topentry_comment_num></b></a><!--/allow_comment-->
+          </p>
+        </div>
+        <div class="sl-stamp" aria-hidden="true">
+          <span class="sl-stamp-top">ENTRY PERMITTED</span>
+          <span class="sl-stamp-mid">ROUGHS TOWER</span>
+          <span class="sl-stamp-date"><%topentry_year>.<%topentry_month>.<%topentry_day></span>
+        </div>
+      </footer>
+    </article>
+<!--/topentry-->
+
+    <nav class="sl-pager" aria-label="ページ移動">
+    <!--not_permanent_area-->
+      <!--prevpage--><a class="sl-pager-link sl-prev" href="<%prevpage_url>"><span class="sl-pager-k">PREV</span>新しい記事</a><!--/prevpage-->
+      <a class="sl-pager-index" href="<%url>archives.html">一覧</a>
+      <!--nextpage--><a class="sl-pager-link sl-next" href="<%nextpage_url>"><span class="sl-pager-k">NEXT</span>以前の記事</a><!--/nextpage-->
+    <!--/not_permanent_area-->
+    <!--permanent_area-->
+      <!--preventry--><a class="sl-pager-link sl-prev" href="<%preventry_url>"><span class="sl-pager-k">PREV</span><%preventry_title></a><!--/preventry-->
+      <a class="sl-pager-index" href="<%url>archives.html">一覧</a>
+      <!--nextentry--><a class="sl-pager-link sl-next" href="<%nextentry_url>"><span class="sl-pager-k">NEXT</span><%nextentry_title></a><!--/nextentry-->
+    <!--/permanent_area-->
+    </nav>
+<!--/not_titlelist_area-->
+
+<!--titlelist_area-->
+    <section class="sl-list">
+      <h2 class="sl-sec-title"><span>航海日誌の一覧</span></h2>
+      <ol>
+      <!--titlelist-->
+        <li><a href="<%titlelist_url>"><time><%titlelist_year>.<%titlelist_month>.<%titlelist_day></time><span class="sl-list-c"><%titlelist_category></span><span class="sl-list-t"><%titlelist_title></span></a></li>
+      <!--/titlelist-->
+      </ol>
+    </section>
+<!--/titlelist_area-->
+
+<!--comment_area-->
+    <section class="sl-comments" id="comments">
+      <h2 class="sl-sec-title"><span>無線室</span></h2>
+      <div class="sl-comment-list">
+      <!--comment-->
+        <article class="sl-comment" id="comment<%comment_no>">
+          <header class="sl-comment-head">
+            <h3 class="sl-comment-title"><%comment_title></h3>
+            <p class="sl-comment-meta"><span class="sl-comment-name"><%comment_url+name></span>　<time><%comment_year>.<%comment_month>.<%comment_day> <%comment_hour>:<%comment_minute></time>
+            <!--comment_edit--><a class="sl-comment-edit" href="<%comment_edit_link>">書き直す</a><!--/comment_edit--></p>
+          </header>
+          <div class="sl-comment-body"><%comment_body></div>
+        </article>
+      <!--/comment-->
+      </div>
+      <p class="sl-message" role="status"><%edit_message></p>
+
+      <form action="./" method="post" name="comment_form" id="comment_form" class="sl-form">
+        <h3 class="sl-form-title"><span class="sl-form-k">TO: ROUGHS TOWER</span>塔へ打電する</h3>
+        <p class="sl-form-note"><span class="sl-req">必須</span> の項目はご記入ください。</p>
+        <input type="hidden" name="mode" value="regist">
+        <input type="hidden" name="comment[no]" value="<%pno>">
+        <div class="sl-form-grid">
+          <p><label for="sl-f-name">お名前</label><input type="text" id="sl-f-name" name="comment[name]" autocomplete="name"></p>
+          <p><label for="sl-f-title">題名</label><input type="text" id="sl-f-title" name="comment[title]"></p>
+          <p><label for="sl-f-mail">メールアドレス</label><input type="text" id="sl-f-mail" inputmode="email" name="comment[mail]" autocomplete="email"></p>
+          <p><label for="sl-f-url">URL</label><input type="text" id="sl-f-url" inputmode="url" name="comment[url]" autocomplete="url"></p>
+          <p class="sl-form-wide"><label for="sl-f-body">本文 <span class="sl-req">必須</span></label><textarea id="sl-f-body" name="comment[body]" rows="7" required></textarea></p>
+          <p><label for="sl-f-pass">編集用パスワード</label><input type="password" id="sl-f-pass" name="comment[pass]" autocomplete="new-password"></p>
+          <!--accept_secret_comment--><p class="sl-form-check"><label class="sl-check"><input type="checkbox" name="comment[himitu]">管理者にだけ表示を許可する</label></p><!--/accept_secret_comment-->
+        </div>
+        <div class="sl-actions"><button type="submit" class="sl-btn sl-btn-fill">打電する</button></div>
+      </form>
+    </section>
+<!--/comment_area-->
+<!--/not_edit_area-->
+
+<!--edit_area-->
+    <section class="sl-comments">
+      <p class="sl-message" role="status"><%edit_message></p>
+      <form action="./" method="post" class="sl-form" id="comment_edit_form">
+        <h2 class="sl-form-title"><span class="sl-form-k">RE-SEND</span>電文の書き直し</h2>
+        <input type="hidden" name="mode" value="edit">
+        <input type="hidden" name="mode2" value="edited">
+        <input type="hidden" name="edit[rno]" value="<%eno>">
+        <div class="sl-form-grid">
+          <p><label for="sl-e-name">お名前</label><input type="text" id="sl-e-name" name="edit[name]" value="<%edit_name>"></p>
+          <p><label for="sl-e-title">題名</label><input type="text" id="sl-e-title" name="edit[title]" value="<%edit_title>"></p>
+          <p><label for="sl-e-mail">メールアドレス</label><input type="text" id="sl-e-mail" name="edit[mail]" value="<%edit_mail>"></p>
+          <p><label for="sl-e-url">URL</label><input type="text" id="sl-e-url" name="edit[url]" value="<%edit_url>"></p>
+          <p class="sl-form-wide"><label for="sl-e-body">本文</label><textarea id="sl-e-body" name="edit[body]" rows="7"><%edit_body></textarea></p>
+          <p><label for="sl-e-pass">パスワード</label><input type="password" id="sl-e-pass" name="edit[pass]" autocomplete="current-password"></p>
+          <p class="sl-form-check"><label class="sl-check"><input type="checkbox" name="edit[himitu]">管理者にだけ表示を許可する</label></p>
+        </div>
+        <div class="sl-actions">
+          <button type="submit" class="sl-btn sl-btn-fill">書き直す</button>
+          <button type="submit" name="edit[delete]" value="削除" formnovalidate class="sl-btn">削除する</button>
+        </div>
+      </form>
+    </section>
+<!--/edit_area-->
+  </div>
+</main>
+
+<!-- ===== 甲板の掲示板（プラグイン置き場） =====
+     検索・カテゴリ・月別アーカイブなどは、管理画面の
+     「プラグインの設定」から追加すると、ここに並びます。 -->
+<section class="sl-side" id="sl-side" aria-label="ブログ内の掲示板">
+  <div class="sl-wrap">
+    <h2 class="sl-sec-title"><span>甲板の掲示板</span></h2>
+<!--plugin-->
+    <div class="sl-plugins">
+    <!--plugin_first-->
+      <section class="sl-plugin sl-plugin-<%plugin_first_tag>" id="sl-plugin-<%plugin_first_no>">
+        <h3 class="sl-plugin-title" style="text-align:<%plugin_first_talign>"><span><%plugin_first_title></span></h3>
+        <div class="sl-plugin-body">
+          <!--plugin_first_description--><div class="sl-plugin-desc" style="text-align:<%plugin_first_ialign>"><%plugin_first_description></div><!--/plugin_first_description-->
+          <div class="sl-plugin-content" style="text-align:<%plugin_first_align>"><%plugin_first_content></div>
+          <!--plugin_first_description2--><div class="sl-plugin-desc" style="text-align:<%plugin_first_ialign>"><%plugin_first_description2></div><!--/plugin_first_description2-->
+        </div>
+      </section>
+    <!--/plugin_first-->
+    <!--plugin_second-->
+      <section class="sl-plugin sl-plugin-<%plugin_second_tag>" id="sl-plugin-<%plugin_second_no>">
+        <h3 class="sl-plugin-title" style="text-align:<%plugin_second_talign>"><span><%plugin_second_title></span></h3>
+        <div class="sl-plugin-body">
+          <!--plugin_second_description--><div class="sl-plugin-desc" style="text-align:<%plugin_second_ialign>"><%plugin_second_description></div><!--/plugin_second_description-->
+          <div class="sl-plugin-content" style="text-align:<%plugin_second_align>"><%plugin_second_content></div>
+          <!--plugin_second_description2--><div class="sl-plugin-desc" style="text-align:<%plugin_second_ialign>"><%plugin_second_description2></div><!--/plugin_second_description2-->
+        </div>
+      </section>
+    <!--/plugin_second-->
+    <!--plugin_third-->
+      <section class="sl-plugin sl-plugin-<%plugin_third_tag>" id="sl-plugin-<%plugin_third_no>">
+        <h3 class="sl-plugin-title" style="text-align:<%plugin_third_talign>"><span><%plugin_third_title></span></h3>
+        <div class="sl-plugin-body">
+          <!--plugin_third_description--><div class="sl-plugin-desc" style="text-align:<%plugin_third_ialign>"><%plugin_third_description></div><!--/plugin_third_description-->
+          <div class="sl-plugin-content" style="text-align:<%plugin_third_align>"><%plugin_third_content></div>
+          <!--plugin_third_description2--><div class="sl-plugin-desc" style="text-align:<%plugin_third_ialign>"><%plugin_third_description2></div><!--/plugin_third_description2-->
+        </div>
+      </section>
+    <!--/plugin_third-->
+    </div>
+<!--/plugin-->
+<!--not_plugin-->
+    <p class="sl-side-empty">管理画面の「プラグインの設定」から、検索・カテゴリ・月別アーカイブなどを追加できます。</p>
+<!--/not_plugin-->
+  </div>
+</section>
+
+<!-- ===== フッター（夜の北海） ===== -->
+<footer class="sl-footer">
+  <div class="sl-footer-ribbon" aria-hidden="true"></div>
+  <div class="sl-wrap">
+    <div class="sl-ads"><%ad> <%ad2></div>
+    <ul class="sl-facts" aria-label="塔のこと">
+      <li><b>1967</b><span>年</span><small>建国を宣言した年</small></li>
+      <li><b>12</b><span>km</span><small>イギリスの海岸から</small></li>
+      <li><b>2</b><span>本</span><small>甲板を支える塔</small></li>
+      <li><b>1</b><span>枚</span><small>赤と黒と白の旗</small></li>
+    </ul>
+    <p class="sl-footer-name"><svg class="sl-footer-flag" aria-hidden="true" viewBox="0 0 30 20"><use href="#sl-flag"/></svg><%blog_name></p>
+    <ul class="sl-footer-nav">
+      <li><a href="<%url>">ホーム</a></li>
+      <li><a href="<%url>archives.html">記事一覧</a></li>
+      <li><a href="#sl-side">掲示板</a></li>
+      <li><a href="<%url>?xml">RSS</a></li>
+    </ul>
+    <p class="sl-copy"><small>© <%now_year> <%blog_name></small></p>
+  </div>
+</footer>
+
+<a class="sl-totop" href="#page-top" aria-label="ページの先頭へ"><svg aria-hidden="true" viewBox="-20 -20 40 40"><use href="#sl-buoy"/></svg></a>
+</body>
+</html>

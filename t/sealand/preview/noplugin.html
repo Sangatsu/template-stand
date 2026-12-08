@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>北海の塔から</title>
+<meta name="description" content="海岸から約12km、二本のコンクリートの塔の上で暮らす日々の記録。今日の風と波と、旗のこと。">
+<link rel="stylesheet" href="../style.css">
+<link rel="alternate" type="application/rss+xml" title="RSS" href="#">
+</head>
+<body id="page-top" class="sl">
+
+<!-- ===== 絵の型（ページ内で使い回す） ===== -->
+<svg class="sl-defs" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- 旗（左上が赤、右下が黒、左下から右上へ白い帯） -->
+    <symbol id="sl-flag" viewBox="0 0 30 20">
+      <rect width="30" height="20" class="sl-f-black"/>
+      <path d="M0 0H30L0 20Z" class="sl-f-red"/>
+      <path d="M0 16.5L24.75 0H30V3.5L5.25 20H0Z" class="sl-f-white"/>
+    </symbol>
+
+    <!-- 海上要塞（二本の塔と甲板） -->
+    <symbol id="sl-fort" viewBox="0 0 400 300">
+      <!-- 塔 -->
+      <g class="sl-fort-tower">
+        <rect x="112" y="128" width="54" height="172" rx="3"/>
+        <rect x="234" y="128" width="54" height="172" rx="3"/>
+      </g>
+      <g class="sl-fort-shade">
+        <rect x="150" y="128" width="16" height="172"/>
+        <rect x="272" y="128" width="16" height="172"/>
+      </g>
+      <g class="sl-fort-band">
+        <rect x="112" y="160" width="54" height="3"/><rect x="234" y="160" width="54" height="3"/>
+        <rect x="112" y="200" width="54" height="3"/><rect x="234" y="200" width="54" height="3"/>
+        <rect x="112" y="240" width="54" height="3"/><rect x="234" y="240" width="54" height="3"/>
+      </g>
+      <g class="sl-fort-win">
+        <rect x="128" y="172" width="6" height="10"/><rect x="144" y="172" width="6" height="10"/>
+        <rect x="250" y="172" width="6" height="10"/><rect x="266" y="172" width="6" height="10"/>
+        <rect x="128" y="212" width="6" height="10"/><rect x="144" y="212" width="6" height="10"/>
+        <rect x="250" y="212" width="6" height="10"/><rect x="266" y="212" width="6" height="10"/>
+      </g>
+      <!-- さび -->
+      <g class="sl-fort-rust">
+        <rect x="131" y="182" width="2" height="16"/><rect x="253" y="222" width="2" height="12"/>
+        <rect x="147" y="222" width="2" height="10"/><rect x="269" y="182" width="2" height="15"/>
+      </g>
+      <!-- 甲板 -->
+      <rect class="sl-fort-deck" x="88" y="112" width="224" height="18" rx="2"/>
+      <rect class="sl-fort-under" x="88" y="128" width="224" height="5"/>
+      <!-- ヘリ甲板（右へ張り出し） -->
+      <path class="sl-fort-heli" d="M312 104H372L366 112H312Z"/>
+      <path class="sl-fort-strut" d="M318 112L300 128M360 112L300 136" />
+      <!-- 手すり -->
+      <path class="sl-fort-rail" d="M88 112V102H200M88 102H100M112 102V112M136 102V112M160 102V112M184 102V112M312 104V96H372V104M326 96V104M342 96V104M358 96V104"/>
+      <!-- 甲板の小屋 -->
+      <rect class="sl-fort-hut" x="200" y="82" width="70" height="30"/>
+      <rect class="sl-fort-hutroof" x="196" y="78" width="78" height="6"/>
+      <g class="sl-fort-hutwin"><rect x="210" y="90" width="10" height="9"/><rect x="226" y="90" width="10" height="9"/><rect x="242" y="90" width="10" height="9"/></g>
+      <rect class="sl-fort-hut" x="104" y="90" width="34" height="22"/>
+      <rect class="sl-fort-hutroof" x="101" y="86" width="40" height="5"/>
+      <!-- アンテナ -->
+      <path class="sl-fort-mast" d="M258 78V36M250 46H266M252 58H264M258 36L246 78M258 36L270 78"/>
+      <!-- 旗ざお -->
+      <path class="sl-fort-pole" d="M158 86V22"/>
+      <circle class="sl-fort-pole-top" cx="158" cy="21" r="2"/>
+    </symbol>
+
+    <!-- 波（横に2周期） -->
+    <path id="sl-wave" d="M0 10Q25 0 50 10T100 10T150 10T200 10T250 10T300 10T350 10T400 10T450 10T500 10T550 10T600 10T650 10T700 10T750 10T800 10V40H0Z"/>
+
+    <!-- カモメ -->
+    <path id="sl-gull" d="M-16 2Q-8-6 0 2Q8-6 16 2Q8-2 0 5Q-8-2-16 2Z"/>
+
+    <!-- 浮き輪 -->
+    <symbol id="sl-buoy" viewBox="-20 -20 40 40">
+      <circle r="16" class="sl-buoy-w"/>
+      <path class="sl-buoy-r" d="M0-16A16 16 0 0 1 11.3-11.3L6.4-6.4A9 9 0 0 0 0-9ZM16 0A16 16 0 0 1 11.3 11.3L6.4 6.4A9 9 0 0 0 9 0ZM0 16A16 16 0 0 1-11.3 11.3L-6.4 6.4A9 9 0 0 0 0 9ZM-16 0A16 16 0 0 1-11.3-11.3L-6.4-6.4A9 9 0 0 0-9 0Z"/>
+      <circle r="9" class="sl-buoy-hole"/>
+    </symbol>
+  </defs>
+</svg>
+
+<a class="sl-skip" href="#main">本文へ</a>
+
+<!-- ===== ヘッダー（北海と要塞） ===== -->
+<header class="sl-header">
+  <div class="sl-ribbon" aria-hidden="true"></div>
+  <div class="sl-wrap">
+    <div class="sl-bar">
+      <a class="sl-logo" href="index.html">
+        <svg class="sl-logo-flag" aria-hidden="true" viewBox="0 0 30 20"><use href="#sl-flag"/></svg>
+        <span class="sl-logo-name">北海の塔から</span>
+      </a>
+      <nav class="sl-gnav" aria-label="案内">
+        <ul>
+          <li><a href="index.html">ホーム</a></li>
+          <li><a href="archives.html">記事一覧</a></li>
+          <li><a href="#sl-side">掲示板</a></li>
+          <li><a href="#">RSS</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+
+  <div class="sl-wrap sl-hero">
+    <div class="sl-hero-text">
+      <p class="sl-kicker"><span class="sl-kicker-tag">NORTH SEA</span>51°53′N　1°28′E</p>
+      <h1 class="sl-hero-title">北海の塔から</h1>
+      <p class="sl-hero-lead">海岸から約12km、二本のコンクリートの塔の上で暮らす日々の記録。今日の風と波と、旗のこと。</p>
+      <p class="sl-motto" aria-hidden="true">E MARE LIBERTAS<small>海より、自由を</small></p>
+    </div>
+    <div class="sl-scene" aria-hidden="true">
+      <div class="sl-scene-sun"></div>
+      <svg class="sl-gull sl-gull-1" viewBox="-17 -7 34 13"><use href="#sl-gull"/></svg>
+      <svg class="sl-gull sl-gull-2" viewBox="-17 -7 34 13"><use href="#sl-gull"/></svg>
+      <svg class="sl-gull sl-gull-3" viewBox="-17 -7 34 13"><use href="#sl-gull"/></svg>
+      <svg class="sl-scene-fort" viewBox="0 0 400 300">
+        <use href="#sl-fort"/>
+        <g class="sl-scene-flag"><use href="#sl-flag" x="159" y="22" width="33" height="22"/></g>
+      </svg>
+      <span class="sl-scene-label">約12km 沖合<br>二本の塔の上</span>
+    </div>
+  </div>
+
+
+
+  <!-- 海 -->
+  <div class="sl-sea" aria-hidden="true">
+    <svg class="sl-sea-l sl-sea-1" viewBox="0 0 800 40" preserveAspectRatio="none"><use href="#sl-wave"/></svg>
+    <svg class="sl-sea-l sl-sea-2" viewBox="0 0 800 40" preserveAspectRatio="none"><use href="#sl-wave"/></svg>
+    <svg class="sl-sea-l sl-sea-3" viewBox="0 0 800 40" preserveAspectRatio="none"><use href="#sl-wave"/></svg>
+  </div>
+</header>
+
+<!-- ===== パンくず ===== -->
+<nav class="sl-crumb" aria-label="パンくずリスト">
+  <ol class="sl-wrap sl-narrow">
+    <li><a href="index.html">ホーム</a></li>
+
+  </ol>
+</nav>
+
+<main id="main" class="sl-main">
+  <div class="sl-wrap sl-narrow">
+
+
+
+
+    <article class="sl-post" id="entry-24" data-no="24">
+      <div class="sl-post-corner" aria-hidden="true"></div>
+      <header class="sl-post-head">
+        <div class="sl-post-headtext">
+          <p class="sl-post-log">
+            <span class="sl-logno">LOG No.24</span>
+            <span class="sl-new">NEW</span>
+          </p>
+          <h2 class="sl-post-title"><a href="permanent.html">霧の朝、陸が見えない</a></h2>
+          <p class="sl-post-meta">
+            <time>2026.11.30（月）06:40</time>
+            <a class="sl-cat" href="#">塔の暮らし</a>
+          </p>
+        </div>
+        <div class="sl-gauge" aria-hidden="true">
+          <p class="sl-gauge-k">本日の海況</p>
+          <p class="sl-gauge-force">FORCE <b class="sl-force"></b></p>
+          <p class="sl-gauge-name"><b class="sl-d sl-d0">静穏</b><b class="sl-d sl-d1">至軽風</b><b class="sl-d sl-d2">軽風</b><b class="sl-d sl-d3">軟風</b><b class="sl-d sl-d4">和風</b><b class="sl-d sl-d5">疾風</b><b class="sl-d sl-d6">雄風</b><b class="sl-d sl-d7">強風</b><b class="sl-d sl-d8">疾強風</b><b class="sl-d sl-d9">大強風</b></p>
+          <div class="sl-gauge-sea">
+            <svg class="sl-gauge-fort" viewBox="0 0 400 300"><use href="#sl-fort"/></svg>
+            <svg class="sl-gauge-wave" viewBox="0 0 800 40" preserveAspectRatio="none"><use href="#sl-wave"/></svg>
+          </div>
+          <div class="sl-gauge-bar"><span></span></div>
+        </div>
+      </header>
+
+      <div class="sl-body"><p>朝いちばんに甲板へ出ると、霧で陸が見えませんでした。晴れていればイギリスの海岸線がうっすら見えるのに、今日は灰色一色。塔の上の暮らしは、だいたい<strong>天気と波の機嫌しだい</strong>です。</p>
+<h2>甲板の朝の仕事</h2>
+<p>まずは旗を揚げるところから。風が強い日は、旗ざおのロープを持つ手に力が入ります。</p>
+<ul><li>旗を揚げる（赤が上、黒が下）</li><li>発電機の音を聞いて、いつもどおりか確かめる</li><li>海況を日誌に書く</li></ul>
+<h3>二本の塔のなか</h3>
+<p>塔の内側は何層にも分かれていて、丸い壁にそって細い階段がつづきます。ひんやりしていて、夏でも上着がいります。</p>
+<table><tr><th>時刻</th><th>海況</th><th>メモ</th></tr><tr><td>06:00</td><td>風力 3</td><td>霧、視界わるし</td></tr><tr><td>09:00</td><td>風力 4</td><td>貨物船が二隻</td></tr><tr><td>12:00</td><td>風力 3</td><td>霧が晴れて陸が見えた</td></tr></table>
+<blockquote>ホンジツ キリ フカシ　リク ミエズ　ミナ ゲンキ</blockquote>
+<hr>
+<p>昼すぎに霧が晴れると、遠くの港へ向かう大きなコンテナ船が、ゆっくり塔の前を横切っていきました。</p></div>
+      <p class="sl-more"><a class="sl-btn" href="permanent.html#more">続きを読む</a></p>
+      
+
+      <footer class="sl-post-foot">
+        <div class="sl-post-foot-l">
+          <ul class="sl-tags" aria-label="タグ"><li><a href="index.html?tag=x">霧</a></li><li><a href="index.html?tag=y">甲板</a></li></ul>
+          <p class="sl-post-links">
+            <a href="permanent.html">この記事のURL</a>
+            <a href="permanent.html#comments">無線 <b>2</b></a>
+          </p>
+        </div>
+        <div class="sl-stamp" aria-hidden="true">
+          <span class="sl-stamp-top">ENTRY PERMITTED</span>
+          <span class="sl-stamp-mid">ROUGHS TOWER</span>
+          <span class="sl-stamp-date">2026.11.30</span>
+        </div>
+      </footer>
+    </article>
+
+    <article class="sl-post" id="entry-23" data-no="23">
+      <div class="sl-post-corner" aria-hidden="true"></div>
+      <header class="sl-post-head">
+        <div class="sl-post-headtext">
+          <p class="sl-post-log">
+            <span class="sl-logno">LOG No.23</span>
+            
+          </p>
+          <h2 class="sl-post-title"><a href="permanent.html">灰色で時間を知る</a></h2>
+          <p class="sl-post-meta">
+            <time>2026.11.22（日）16:15</time>
+            <a class="sl-cat" href="#">海と空</a>
+          </p>
+        </div>
+        <div class="sl-gauge" aria-hidden="true">
+          <p class="sl-gauge-k">本日の海況</p>
+          <p class="sl-gauge-force">FORCE <b class="sl-force"></b></p>
+          <p class="sl-gauge-name"><b class="sl-d sl-d0">静穏</b><b class="sl-d sl-d1">至軽風</b><b class="sl-d sl-d2">軽風</b><b class="sl-d sl-d3">軟風</b><b class="sl-d sl-d4">和風</b><b class="sl-d sl-d5">疾風</b><b class="sl-d sl-d6">雄風</b><b class="sl-d sl-d7">強風</b><b class="sl-d sl-d8">疾強風</b><b class="sl-d sl-d9">大強風</b></p>
+          <div class="sl-gauge-sea">
+            <svg class="sl-gauge-fort" viewBox="0 0 400 300"><use href="#sl-fort"/></svg>
+            <svg class="sl-gauge-wave" viewBox="0 0 800 40" preserveAspectRatio="none"><use href="#sl-wave"/></svg>
+          </div>
+          <div class="sl-gauge-bar"><span></span></div>
+        </div>
+      </header>
+
+      <div class="sl-body"><p>北海の夕方は、空と海の境目がわからなくなるほど同じ色になります。灰色の濃さだけで時間がわかるようになってきました。</p></div>
+      
+      
+
+      <footer class="sl-post-foot">
+        <div class="sl-post-foot-l">
+          <ul class="sl-tags" aria-label="タグ"><li><a href="index.html?tag=x">霧</a></li><li><a href="index.html?tag=y">甲板</a></li></ul>
+          <p class="sl-post-links">
+            <a href="permanent.html">この記事のURL</a>
+            <a href="permanent.html#comments">無線 <b>0</b></a>
+          </p>
+        </div>
+        <div class="sl-stamp" aria-hidden="true">
+          <span class="sl-stamp-top">ENTRY PERMITTED</span>
+          <span class="sl-stamp-mid">ROUGHS TOWER</span>
+          <span class="sl-stamp-date">2026.11.22</span>
+        </div>
+      </footer>
+    </article>
+
+    <article class="sl-post" id="entry-27" data-no="27">
+      <div class="sl-post-corner" aria-hidden="true"></div>
+      <header class="sl-post-head">
+        <div class="sl-post-headtext">
+          <p class="sl-post-log">
+            <span class="sl-logno">LOG No.27</span>
+            
+          </p>
+          <h2 class="sl-post-title"><a href="permanent.html">手すりのカモメ十一羽</a></h2>
+          <p class="sl-post-meta">
+            <time>2026.11.15（日）11:05</time>
+            <a class="sl-cat" href="#">生きもの</a>
+          </p>
+        </div>
+        <div class="sl-gauge" aria-hidden="true">
+          <p class="sl-gauge-k">本日の海況</p>
+          <p class="sl-gauge-force">FORCE <b class="sl-force"></b></p>
+          <p class="sl-gauge-name"><b class="sl-d sl-d0">静穏</b><b class="sl-d sl-d1">至軽風</b><b class="sl-d sl-d2">軽風</b><b class="sl-d sl-d3">軟風</b><b class="sl-d sl-d4">和風</b><b class="sl-d sl-d5">疾風</b><b class="sl-d sl-d6">雄風</b><b class="sl-d sl-d7">強風</b><b class="sl-d sl-d8">疾強風</b><b class="sl-d sl-d9">大強風</b></p>
+          <div class="sl-gauge-sea">
+            <svg class="sl-gauge-fort" viewBox="0 0 400 300"><use href="#sl-fort"/></svg>
+            <svg class="sl-gauge-wave" viewBox="0 0 800 40" preserveAspectRatio="none"><use href="#sl-wave"/></svg>
+          </div>
+          <div class="sl-gauge-bar"><span></span></div>
+        </div>
+      </header>
+
+      <div class="sl-body"><p>甲板の手すりに、カモメが一列に並んでいました。数えたら十一羽。人口よりずっと多いです。</p></div>
+      
+      
+
+      <footer class="sl-post-foot">
+        <div class="sl-post-foot-l">
+          <ul class="sl-tags" aria-label="タグ"><li><a href="index.html?tag=x">霧</a></li><li><a href="index.html?tag=y">甲板</a></li></ul>
+          <p class="sl-post-links">
+            <a href="permanent.html">この記事のURL</a>
+            <a href="permanent.html#comments">無線 <b>1</b></a>
+          </p>
+        </div>
+        <div class="sl-stamp" aria-hidden="true">
+          <span class="sl-stamp-top">ENTRY PERMITTED</span>
+          <span class="sl-stamp-mid">ROUGHS TOWER</span>
+          <span class="sl-stamp-date">2026.11.15</span>
+        </div>
+      </footer>
+    </article>
+
+
+    <nav class="sl-pager" aria-label="ページ移動">
+    
+      
+      <a class="sl-pager-index" href="archives.html">一覧</a>
+      <a class="sl-pager-link sl-next" href="#"><span class="sl-pager-k">NEXT</span>以前の記事</a>
+    
+    
+    </nav>
+
+
+
+
+
+
+
+
+  </div>
+</main>
+
+<!-- ===== 甲板の掲示板（プラグイン置き場） =====
+     検索・カテゴリ・月別アーカイブなどは、管理画面の
+     「プラグインの設定」から追加すると、ここに並びます。 -->
+<section class="sl-side" id="sl-side" aria-label="ブログ内の掲示板">
+  <div class="sl-wrap">
+    <h2 class="sl-sec-title"><span>甲板の掲示板</span></h2>
+
+
+    <p class="sl-side-empty">管理画面の「プラグインの設定」から、検索・カテゴリ・月別アーカイブなどを追加できます。</p>
+
+  </div>
+</section>
+
+<!-- ===== フッター（夜の北海） ===== -->
+<footer class="sl-footer">
+  <div class="sl-footer-ribbon" aria-hidden="true"></div>
+  <div class="sl-wrap">
+    <div class="sl-ads"> </div>
+    <ul class="sl-facts" aria-label="塔のこと">
+      <li><b>1967</b><span>年</span><small>建国を宣言した年</small></li>
+      <li><b>12</b><span>km</span><small>イギリスの海岸から</small></li>
+      <li><b>2</b><span>本</span><small>甲板を支える塔</small></li>
+      <li><b>1</b><span>枚</span><small>赤と黒と白の旗</small></li>
+    </ul>
+    <p class="sl-footer-name"><svg class="sl-footer-flag" aria-hidden="true" viewBox="0 0 30 20"><use href="#sl-flag"/></svg>北海の塔から</p>
+    <ul class="sl-footer-nav">
+      <li><a href="index.html">ホーム</a></li>
+      <li><a href="archives.html">記事一覧</a></li>
+      <li><a href="#sl-side">掲示板</a></li>
+      <li><a href="#">RSS</a></li>
+    </ul>
+    <p class="sl-copy"><small>© 2026 北海の塔から</small></p>
+  </div>
+</footer>
+
+<a class="sl-totop" href="#page-top" aria-label="ページの先頭へ"><svg aria-hidden="true" viewBox="-20 -20 40 40"><use href="#sl-buoy"/></svg></a>
+</body>
+</html>
