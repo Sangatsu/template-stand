@@ -144,7 +144,7 @@
 <!--not_edit_area-->
 <!--not_titlelist_area-->
 <!--topentry-->
-            <article class="sb-thread<!--topentry_isnew--> is-new<!--/topentry_isnew-->" id="entry-<%topentry_no>" data-res="<%topentry_comment_num>" data-date="<%topentry_year>-<%topentry_month>-<%topentry_day>T<%topentry_hour>:<%topentry_minute>:<%topentry_second>">
+            <article class="sb-thread" id="entry-<%topentry_no>" data-res="<%topentry_comment_num>" data-date="<%topentry_year>-<%topentry_month>-<%topentry_day>T<%topentry_hour>:<%topentry_minute>:<%topentry_second>">
               <header class="sb-thread-head">
                 <h2 class="sb-thread-title"><a href="<%topentry_link>"><%topentry_title></a></h2>
                 <p class="sb-thread-meta">[<a href="<%topentry_category_link>"><%topentry_category></a>]<!--topentry_isnew--> <span class="sb-new">新着</span><!--/topentry_isnew--></p>
@@ -346,7 +346,7 @@
       total += res;
       rows.push({ href: '#' + a.id, title: link ? link.textContent : '', res: res, pow: (res / days).toFixed(1),
                   date: (a.getAttribute('data-date') || '').slice(0, 16).replace('T', ' ').replace(/-/g, '/'),
-                  mark: a.classList.contains('is-new') ? 'new' : 'read' });
+                  mark: 'read', el: a });
     });
     if (doc.body.classList.contains('is-permanent')) $$('.sb-pager a').forEach(function (a) {
       rows.push({ href: a.getAttribute('href'), title: a.textContent.replace(/^«\s*|\s*»$/g, ''), res: '', pow: '', date: '', mark: 'none' });
@@ -365,8 +365,17 @@
           tr.classList.add('is-sel');
           if (e.target.nodeName !== 'A') td[2].firstChild.click();
         });
-        body.appendChild(tr);
+        body.appendChild(tr); r.tr = tr;
       });
+      /* 新着の印：FC2 は「新着」をページの読み込み後に差し込むので、少し待ってから何度か見る */
+      var markNew = function () {
+        rows.forEach(function (r) {
+          if (!r.el || !r.tr) return;
+          var isNew = !!r.el.querySelector('.sb-new');
+          r.tr.classList.toggle('is-new', isNew); r.tr.classList.toggle('is-read', !isNew);
+        });
+      };
+      markNew(); window.addEventListener('load', markNew); setTimeout(markNew, 1500); setTimeout(markNew, 4000);
     }
     var st = doc.getElementById('sb-status-res');
     if (st && total) st.textContent = 'このページのレス ' + total;
