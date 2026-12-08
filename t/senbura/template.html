@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><!--not_index_area--><%sub_title> - <!--/not_index_area--><%blog_name></title>
+<meta name="description" content="<%introduction>">
+<link rel="stylesheet" href="<%css_link>">
+<link rel="alternate" type="application/rss+xml" title="RSS" href="<%url>?xml">
+</head>
+<body id="page-top" class="sb<!--index_area--> is-index<!--/index_area--><!--permanent_area--> is-permanent<!--/permanent_area--><!--titlelist_area--> is-titlelist<!--/titlelist_area-->">
+
+<a class="sb-skip" href="#main">本文へ</a>
+
+<div class="sb-app">
+
+  <!-- ===== タイトルバー・メニューバー（飾り） ===== -->
+  <div class="sb-titlebar">
+    <span class="sb-appicon" aria-hidden="true"></span>
+    <span class="sb-titlebar-text"><!--not_index_area--><%sub_title> - <!--/not_index_area--><%blog_name> - 専ブラ</span>
+    <span class="sb-winbtns" aria-hidden="true"><i class="sb-b-min"></i><i class="sb-b-max"></i><i class="sb-b-close"></i></span>
+  </div>
+  <div class="sb-menubar" aria-hidden="true"><span>ファイル(<u>F</u>)</span><span>編集(<u>E</u>)</span><span>表示(<u>V</u>)</span><span>板(<u>B</u>)</span><span>スレッド(<u>T</u>)</span><span>書き込み(<u>W</u>)</span><span>ツール(<u>O</u>)</span><span>ヘルプ(<u>H</u>)</span></div>
+
+  <!-- ===== ツールバー（ふつうのリンク）とアドレス欄 ===== -->
+  <div class="sb-toolbar">
+    <nav class="sb-tools" aria-label="ツールバー">
+      <a href="<%url>" title="板トップ"><span class="sb-ti sb-ti-home" aria-hidden="true"></span><span class="sb-tl">板トップ</span></a>
+      <a href="<%url>archives.html" title="過去ログ倉庫"><span class="sb-ti sb-ti-log" aria-hidden="true"></span><span class="sb-tl">過去ログ</span></a>
+      <a href="<%url>?xml" title="RSS"><span class="sb-ti sb-ti-rss" aria-hidden="true"></span><span class="sb-tl">RSS</span></a>
+      <a href="#sb-write" title="書き込み"><span class="sb-ti sb-ti-write" aria-hidden="true"></span><span class="sb-tl">書き込み</span></a>
+      <a href="#sb-tree" title="板一覧"><span class="sb-ti sb-ti-tree" aria-hidden="true"></span><span class="sb-tl">板一覧</span></a>
+    </nav>
+    <p class="sb-address"><span class="sb-address-label">URL</span><span class="sb-address-box"><%url></span></p>
+  </div>
+
+  <div class="sb-panes">
+
+    <!-- ===== 左：板一覧ツリー（サイドバー） ===== -->
+    <aside class="sb-tree" id="sb-tree" aria-label="板一覧">
+      <div class="sb-tabs sb-tabs-pane" aria-hidden="true"><span class="is-on">板一覧</span><span>お気に入り</span><span>履歴</span></div>
+      <div class="sb-tree-body">
+        <div class="sb-profile">
+          <div class="sb-avatar"><!--myimage--><img src="<%image>" alt="" width="48" height="48" loading="lazy" onerror="this.style.display='none'"><!--/myimage--></div>
+          <div class="sb-profile-text">
+<!--index_area-->
+            <h1 class="sb-blogname"><a href="<%url>"><%blog_name></a></h1>
+<!--/index_area-->
+<!--not_index_area-->
+            <p class="sb-blogname"><a href="<%url>"><%blog_name></a></p>
+<!--/not_index_area-->
+            <p class="sb-owner">板主：<%author_name></p>
+          </div>
+        </div>
+        <div class="sb-intro"><%introduction></div>
+
+        <details class="sb-folder" open>
+          <summary>この板</summary>
+          <nav aria-label="メニュー">
+            <ul class="sb-boards">
+              <li><a href="<%url>">板トップ</a></li>
+              <li><a href="<%url>archives.html">過去ログ倉庫 (<%total_num>)</a></li>
+              <li><a href="<%url>?xml">RSS</a></li>
+              <li><a href="#sb-foot">ローカルルール</a></li>
+            </ul>
+          </nav>
+        </details>
+
+        <!-- ===== プラグイン置き場（フォルダとして並ぶ） ===== -->
+<!--plugin-->
+        <div class="sb-plugins" id="sb-side">
+        <!--plugin_first-->
+          <details class="sb-folder sb-plugin sb-plugin-<%plugin_first_tag>" id="sb-plugin-<%plugin_first_no>" open>
+            <summary style="text-align:<%plugin_first_talign>"><%plugin_first_title></summary>
+            <!--plugin_first_description--><div class="sb-plugin-desc" style="text-align:<%plugin_first_ialign>"><%plugin_first_description></div><!--/plugin_first_description-->
+            <div class="sb-plugin-content" style="text-align:<%plugin_first_align>"><%plugin_first_content></div>
+            <!--plugin_first_description2--><div class="sb-plugin-desc" style="text-align:<%plugin_first_ialign>"><%plugin_first_description2></div><!--/plugin_first_description2-->
+          </details>
+        <!--/plugin_first-->
+        <!--plugin_second-->
+          <details class="sb-folder sb-plugin sb-plugin-<%plugin_second_tag>" id="sb-plugin-<%plugin_second_no>" open>
+            <summary style="text-align:<%plugin_second_talign>"><%plugin_second_title></summary>
+            <!--plugin_second_description--><div class="sb-plugin-desc" style="text-align:<%plugin_second_ialign>"><%plugin_second_description></div><!--/plugin_second_description-->
+            <div class="sb-plugin-content" style="text-align:<%plugin_second_align>"><%plugin_second_content></div>
+            <!--plugin_second_description2--><div class="sb-plugin-desc" style="text-align:<%plugin_second_ialign>"><%plugin_second_description2></div><!--/plugin_second_description2-->
+          </details>
+        <!--/plugin_second-->
+        <!--plugin_third-->
+          <details class="sb-folder sb-plugin sb-plugin-<%plugin_third_tag>" id="sb-plugin-<%plugin_third_no>" open>
+            <summary style="text-align:<%plugin_third_talign>"><%plugin_third_title></summary>
+            <!--plugin_third_description--><div class="sb-plugin-desc" style="text-align:<%plugin_third_ialign>"><%plugin_third_description></div><!--/plugin_third_description-->
+            <div class="sb-plugin-content" style="text-align:<%plugin_third_align>"><%plugin_third_content></div>
+            <!--plugin_third_description2--><div class="sb-plugin-desc" style="text-align:<%plugin_third_ialign>"><%plugin_third_description2></div><!--/plugin_third_description2-->
+          </details>
+        <!--/plugin_third-->
+        </div>
+<!--/plugin-->
+<!--not_plugin-->
+        <details class="sb-folder" id="sb-side" open>
+          <summary>その他の板</summary>
+          <p class="sb-side-empty">管理画面の「プラグインの設定」から、検索・カテゴリ・月別アーカイブなどを追加すると、ここにフォルダとして並びます。</p>
+        </details>
+<!--/not_plugin-->
+      </div>
+    </aside>
+
+    <!-- ===== 右：スレ一覧（上）とスレビュー（下） ===== -->
+    <div class="sb-right">
+
+<!--not_titlelist_area-->
+      <section class="sb-list" aria-label="スレッド一覧">
+        <div class="sb-tabs"><span class="is-on"><span class="sb-tab-ico sb-tab-board" aria-hidden="true"></span><%blog_name></span></div>
+        <div class="sb-list-scroll">
+          <table class="sb-grid sb-list-table">
+            <thead><tr><th scope="col" class="c-mark"><span class="sb-vh">状態</span></th><th scope="col" class="c-no">番号</th><th scope="col" class="c-title">タイトル</th><th scope="col" class="c-num">レス</th><th scope="col" class="c-num">勢い</th><th scope="col" class="c-date">スレ立て</th></tr></thead>
+            <tbody id="sb-list-body">
+              <tr class="sb-list-empty"><td colspan="6">（スレッド一覧はスクリプトで作られます）</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+<!--/not_titlelist_area-->
+
+      <section class="sb-view" aria-label="スレッド表示">
+        <div class="sb-tabs sb-tabs-thread" id="sb-thread-tabs">
+          <span class="is-on"><span class="sb-tab-ico sb-tab-thread" aria-hidden="true"></span><!--index_area--><%blog_name><!--/index_area--><!--not_index_area--><%sub_title><!--/not_index_area--></span>
+        </div>
+
+        <div class="sb-view-scroll" id="sb-view-scroll">
+          <main id="main" class="sb-main">
+
+<!--not_index_area-->
+            <div class="sb-pagehead">
+            <!--permanent_area--><p class="sb-crumb"><a href="<%url>">板トップ</a> ＞ <a href="<%url>archives.html">過去ログ倉庫</a> ＞ このスレ</p><!--/permanent_area-->
+            <!--category_area--><p class="sb-crumb"><a href="<%url>">板トップ</a> ＞ カテゴリ</p><h1 class="sb-pagehead-t">【カテゴリ】<%sub_title></h1><!--/category_area-->
+            <!--date_area--><p class="sb-crumb"><a href="<%url>">板トップ</a> ＞ 過去ログ</p><h1 class="sb-pagehead-t"><%sub_title> のスレッド</h1><!--/date_area-->
+            <!--search_area--><p class="sb-crumb"><a href="<%url>">板トップ</a> ＞ スレタイ検索</p><h1 class="sb-pagehead-t">「<%search_word>」の検索結果</h1><!--/search_area-->
+            <!--tag_area--><p class="sb-crumb"><a href="<%url>">板トップ</a> ＞ タグ</p><h1 class="sb-pagehead-t">タグ「<%tag_word>」のスレッド</h1><!--/tag_area-->
+            <!--titlelist_area--><p class="sb-crumb"><a href="<%url>">板トップ</a> ＞ 過去ログ倉庫</p><!--/titlelist_area-->
+            <!--edit_area--><p class="sb-crumb"><a href="<%url>">板トップ</a> ＞ レスの編集</p><!--/edit_area-->
+            </div>
+<!--/not_index_area-->
+
+<!--not_edit_area-->
+<!--not_titlelist_area-->
+<!--topentry-->
+            <article class="sb-thread<!--topentry_isnew--> is-new<!--/topentry_isnew-->" id="entry-<%topentry_no>" data-res="<%topentry_comment_num>" data-date="<%topentry_year>-<%topentry_month>-<%topentry_day>T<%topentry_hour>:<%topentry_minute>:<%topentry_second>">
+              <header class="sb-thread-head">
+                <h2 class="sb-thread-title"><a href="<%topentry_link>"><%topentry_title></a></h2>
+                <p class="sb-thread-meta">[<a href="<%topentry_category_link>"><%topentry_category></a>]<!--topentry_isnew--> <span class="sb-new">新着</span><!--/topentry_isnew--></p>
+              </header>
+
+              <div class="sb-res sb-res-op">
+                <p class="sb-res-head">
+                  <a class="sb-num" href="<%topentry_link>" title="このレスに返信"></a> ：<span class="sb-name"><%author_name></span><span class="sb-trip sb-trip-op" aria-hidden="true"></span> ：<time class="sb-date" datetime="<%topentry_year>-<%topentry_month>-<%topentry_day>T<%topentry_hour>:<%topentry_minute>:<%topentry_second>"><%topentry_year>/<%topentry_month>/<%topentry_day>(<%topentry_wayoubi>) <%topentry_hour>:<%topentry_minute>:<%topentry_second>.00</time> <span class="sb-id" data-seed="<%author_name>|<%topentry_year><%topentry_month><%topentry_day>"></span>
+                </p>
+                <div class="sb-res-body sb-entry-body"><%topentry_body></div>
+                <!--more_link--><p class="sb-more"><a href="<%topentry_link>#more">続きを読む（全部読む）</a></p><!--/more_link-->
+                <!--more--><div id="more" class="sb-res-body sb-entry-body sb-entry-more"><%topentry_more></div><!--/more-->
+                <div class="sb-entry-foot">
+                  <!--topentry_tag--><p class="sb-tags">タグ: <!--tag_list--><a href="<%url>?tag=<%topentry_tag_list_parsename>"><%topentry_tag_list_name></a> <!--/tag_list--></p><!--/topentry_tag-->
+                  <p class="sb-entry-links"><a href="<%topentry_link>">このスレのURL</a><!--allow_comment--> ・ <a href="<%topentry_link>#comments">レスを読む (<%topentry_comment_num>)</a> ・ <a href="<%topentry_link>#sb-write">書き込む</a><!--/allow_comment--></p>
+                </div>
+              </div>
+            </article>
+<!--/topentry-->
+
+<!--comment_area-->
+            <section class="sb-comments" id="comments" aria-label="コメント">
+            <!--comment-->
+              <article class="sb-res sb-res-reply" id="comment<%comment_no>">
+                <p class="sb-res-head">
+                  <a class="sb-num" href="#sb-write" title="このレスに返信"></a> ：<span class="sb-name sb-name-guest"><%comment_url+name></span><span class="sb-trip"><%comment_trip></span> ：<time class="sb-date"><%comment_year>/<%comment_month>/<%comment_day>(<%comment_wayoubi>) <%comment_hour>:<%comment_minute>:<%comment_second>.00</time> <span class="sb-id" data-seed="<%comment_name>|<%comment_year><%comment_month><%comment_day>"></span>
+                  <!--comment_edit--><a class="sb-edit" href="<%comment_edit_link>">[編集]</a><!--/comment_edit-->
+                </p>
+                <p class="sb-res-subject"><%comment_title></p>
+                <div class="sb-res-body"><%comment_body></div>
+              </article>
+            <!--/comment-->
+              <p class="sb-message" role="status"><%edit_message></p>
+            </section>
+<!--/comment_area-->
+
+            <nav class="sb-pager" aria-label="ページ移動">
+            <!--not_permanent_area-->
+              <!--prevpage--><a class="sb-btn sb-pager-prev" href="<%prevpage_url>">« 新しいスレ</a><!--/prevpage-->
+              <!--nextpage--><a class="sb-btn sb-pager-next" href="<%nextpage_url>">前のスレ »</a><!--/nextpage-->
+            <!--/not_permanent_area-->
+            <!--permanent_area-->
+              <!--preventry--><a class="sb-btn sb-pager-prev" href="<%preventry_url>">« <%preventry_title></a><!--/preventry-->
+              <!--nextentry--><a class="sb-btn sb-pager-next" href="<%nextentry_url>"><%nextentry_title> »</a><!--/nextentry-->
+            <!--/permanent_area-->
+            </nav>
+<!--/not_titlelist_area-->
+
+<!--titlelist_area-->
+            <section class="sb-kako">
+              <h1 class="sb-pagehead-t">過去ログ倉庫</h1>
+              <div class="sb-kako-scroll">
+                <table class="sb-grid sb-kako-table">
+                  <thead><tr><th scope="col" class="c-no">番号</th><th scope="col" class="c-title">タイトル</th><th scope="col" class="c-cat">カテゴリ</th><th scope="col" class="c-date">スレ立て</th></tr></thead>
+                  <tbody>
+                  <!--titlelist-->
+                    <tr><td class="c-no"></td><td class="c-title"><a href="<%titlelist_url>"><%titlelist_title></a></td><td class="c-cat"><%titlelist_category></td><td class="c-date"><%titlelist_year>/<%titlelist_month>/<%titlelist_day></td></tr>
+                  <!--/titlelist-->
+                  </tbody>
+                </table>
+              </div>
+            </section>
+<!--/titlelist_area-->
+<!--/not_edit_area-->
+
+<!--edit_area-->
+            <section class="sb-dialog">
+              <h1 class="sb-dialog-title">レスの編集</h1>
+              <p class="sb-message" role="status"><%edit_message></p>
+              <form action="./" method="post" class="sb-form" id="comment_edit_form">
+                <input type="hidden" name="mode" value="edit">
+                <input type="hidden" name="mode2" value="edited">
+                <input type="hidden" name="edit[rno]" value="<%eno>">
+                <div class="sb-fields">
+                  <label><span>名前</span><input type="text" name="edit[name]" value="<%edit_name>"></label>
+                  <label><span>E-mail</span><input type="text" name="edit[mail]" value="<%edit_mail>"></label>
+                  <label><span>タイトル</span><input type="text" name="edit[title]" value="<%edit_title>"></label>
+                  <label><span>URL</span><input type="text" name="edit[url]" value="<%edit_url>"></label>
+                  <label><span>パスワード</span><input type="password" name="edit[pass]" autocomplete="current-password"></label>
+                </div>
+                <textarea name="edit[body]" rows="6" aria-label="本文"><%edit_body></textarea>
+                <div class="sb-form-foot">
+                  <label class="sb-check"><input type="checkbox" name="edit[himitu]">板主にだけ見せる</label>
+                  <span class="sb-form-btns">
+                    <button type="submit" class="sb-btn sb-btn-main">編集する</button>
+                    <button type="submit" name="edit[delete]" value="削除" formnovalidate class="sb-btn">削除</button>
+                  </span>
+                </div>
+              </form>
+            </section>
+<!--/edit_area-->
+
+          </main>
+
+<!--comment_area-->
+          <!-- ===== 書き込みウィンドウ＝コメント投稿フォーム ===== -->
+          <section class="sb-dialog sb-write" id="sb-write" aria-label="書き込み">
+            <h2 class="sb-dialog-title"><span class="sb-ti sb-ti-write" aria-hidden="true"></span>書き込み － <%sub_title></h2>
+            <form action="./" method="post" name="comment_form" id="comment_form" class="sb-form">
+              <input type="hidden" name="mode" value="regist">
+              <input type="hidden" name="comment[no]" value="<%pno>">
+              <div class="sb-fields">
+                <label><span>名前</span><input type="text" name="comment[name]" autocomplete="name" placeholder="名無しさん"></label>
+                <label><span>E-mail</span><input type="text" inputmode="email" name="comment[mail]" autocomplete="email"></label>
+                <label><span>タイトル</span><input type="text" name="comment[title]"></label>
+                <label><span>URL</span><input type="text" inputmode="url" name="comment[url]" autocomplete="url"></label>
+                <label><span>パスワード</span><input type="password" name="comment[pass]" autocomplete="new-password" placeholder="入れるとトリップが付きます"></label>
+              </div>
+              <textarea name="comment[body]" rows="5" required aria-label="本文" placeholder="レス番号をクリックすると >>1 のように返信先が入ります"></textarea>
+              <div class="sb-form-foot">
+                <!--accept_secret_comment--><label class="sb-check"><input type="checkbox" name="comment[himitu]">板主にだけ見せる</label><!--/accept_secret_comment-->
+                <span class="sb-form-btns">
+                  <button type="submit" class="sb-btn sb-btn-main">書き込む</button>
+                  <button type="reset" class="sb-btn">クリア</button>
+                </span>
+              </div>
+            </form>
+          </section>
+<!--/comment_area-->
+
+          <div class="sb-ads"><%ad> <%ad2></div>
+
+          <footer class="sb-foot" id="sb-foot">
+            <p class="sb-rule"><b>ローカルルール</b>：ここは <%author_name> の個人ブログです。荒らしはスルー、煽りは放置。レスアンカー（&gt;&gt;1 など）にマウスを乗せると、そのレスが浮かびます。</p>
+            <p class="sb-foot-nav"><a href="<%url>">板トップ</a> ・ <a href="<%url>archives.html">過去ログ倉庫</a> ・ <a href="<%url>?xml">RSS</a> ・ <a href="#page-top">ページの上へ</a></p>
+            <p class="sb-copy"><small>&copy; <%now_year> <%author_name> ・ <%blog_name></small></p>
+          </footer>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <p class="sb-statusbar"><span class="sb-status-main" id="sb-status">受信完了</span><span class="sb-status-cell">スレ数 <%total_num></span><span class="sb-status-cell" id="sb-status-res">&nbsp;</span><span class="sb-status-cell sb-status-online" aria-hidden="true">オンライン</span></p>
+</div>
+
+<script>
+/* 専ブラごっこ：レス番号・ID・スレ一覧・レスアンカーのポップアップ（記事やコメントの中身は変えない） */
+(function () {
+  var doc = document;
+  function $$(sel, root) { return Array.prototype.slice.call((root || doc).querySelectorAll(sel)); }
+
+  /* --- ID：名前と日付から8文字を作る（同じ人・同じ日なら同じID） --- */
+  var ABC = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+  function hash(s, len) {
+    var h1 = 0x811c9dc5, h2 = 0x1b873593, out = '';
+    for (var i = 0; i < s.length; i++) {
+      var c = s.charCodeAt(i);
+      h1 = Math.imul(h1 ^ c, 16777619); h2 = Math.imul(h2 ^ c, 2246822519);
+    }
+    for (var j = 0; j < len; j++) {
+      h1 = Math.imul(h1 ^ (h1 >>> 15), 2246822507) ^ h2; h2 = Math.imul(h2 ^ (h2 >>> 13), 3266489909) + j;
+      out += ABC.charAt((h1 >>> 0) % 64);
+    }
+    return out;
+  }
+
+  /* --- レスをスレッドごとにまとめて番号を振る --- */
+  var groups = [], cur = null;
+  $$('.sb-res').forEach(function (r) {
+    if (r.classList.contains('sb-res-op') || !cur) { cur = []; groups.push(cur); }
+    cur.push(r);
+    var n = cur.length;
+    r.setAttribute('data-n', n);
+    if (!r.id) r.id = 'res-' + groups.length + '-' + n;
+    var num = r.querySelector('.sb-num'); if (num) num.textContent = n;
+  });
+  var opName = (doc.querySelector('.sb-res-op .sb-name') || {}).textContent || '';
+  groups.forEach(function (g) {
+    var count = {};
+    g.forEach(function (r) {
+      var el = r.querySelector('.sb-id'); if (!el) return;
+      var id = hash(el.getAttribute('data-seed') || '', 8);
+      el.setAttribute('data-id', id); count[id] = (count[id] || 0) + 1;
+    });
+    var seen = {};
+    g.forEach(function (r) {
+      var el = r.querySelector('.sb-id'); if (!el) return;
+      var id = el.getAttribute('data-id'); seen[id] = (seen[id] || 0) + 1;
+      el.textContent = 'ID:' + id + (count[id] > 1 ? ' (' + seen[id] + '/' + count[id] + ')' : '');
+      if (count[id] >= 3) el.classList.add('is-hot');
+      var nm = r.querySelector('.sb-name-guest');
+      if (nm && opName && nm.textContent.trim() === opName.trim()) nm.insertAdjacentHTML('afterend', '<span class="sb-badge">主</span>');
+    });
+  });
+  /* 板主のトリップ（飾り）と、コメントのトリップに◆を付ける */
+  $$('.sb-trip').forEach(function (t) {
+    var s = t.textContent.trim();
+    if (t.classList.contains('sb-trip-op')) s = hash('trip|' + opName, 10);
+    if (s) t.textContent = ' ◆' + s.replace(/^◆/, ''); else t.remove();
+  });
+
+  /* --- スレ一覧：このページにあるスレから作る --- */
+  var body = doc.getElementById('sb-list-body');
+  if (body) {
+    var rows = [], now = Date.now(), total = 0;
+    $$('.sb-thread').forEach(function (a, i) {
+      var link = a.querySelector('.sb-thread-title a'), res = (parseInt(a.getAttribute('data-res'), 10) || 0) + 1;
+      var t = Date.parse(a.getAttribute('data-date') || ''), days = isNaN(t) ? 1 : Math.max((now - t) / 864e5, 0.04);
+      total += res;
+      rows.push({ href: '#' + a.id, title: link ? link.textContent : '', res: res, pow: (res / days).toFixed(1),
+                  date: (a.getAttribute('data-date') || '').slice(0, 16).replace('T', ' ').replace(/-/g, '/'),
+                  mark: a.classList.contains('is-new') ? 'new' : 'read' });
+    });
+    if (doc.body.classList.contains('is-permanent')) $$('.sb-pager a').forEach(function (a) {
+      rows.push({ href: a.getAttribute('href'), title: a.textContent.replace(/^«\s*|\s*»$/g, ''), res: '', pow: '', date: '', mark: 'none' });
+    });
+    if (rows.length) {
+      body.innerHTML = '';
+      rows.forEach(function (r, i) {
+        var tr = doc.createElement('tr'); tr.className = 'is-' + r.mark + (i === 0 ? ' is-sel' : '');
+        tr.innerHTML = '<td class="c-mark"><span class="sb-mark" aria-hidden="true"></span></td><td class="c-no"></td>' +
+          '<td class="c-title"><a></a></td><td class="c-num"></td><td class="c-num"></td><td class="c-date"></td>';
+        var td = tr.children;
+        td[1].textContent = i + 1; td[2].firstChild.href = r.href; td[2].firstChild.textContent = r.title;
+        td[3].textContent = r.res; td[4].textContent = r.pow; td[5].textContent = r.date;
+        tr.addEventListener('click', function (e) {
+          $$('tr.is-sel', body).forEach(function (x) { x.classList.remove('is-sel'); });
+          tr.classList.add('is-sel');
+          if (e.target.nodeName !== 'A') td[2].firstChild.click();
+        });
+        body.appendChild(tr);
+      });
+    }
+    var st = doc.getElementById('sb-status-res');
+    if (st && total) st.textContent = 'このページのレス ' + total;
+  }
+
+  /* --- 本文の >>1 をアンカーに変える（コメントだけ。リンクやコードの中は触らない） --- */
+  var reAnchor = /(>>|＞＞|≫)([0-9０-９]{1,4})(?:-([0-9０-９]{1,4}))?/g;
+  function toNum(s) { return parseInt(String(s).replace(/[０-９]/g, function (c) { return c.charCodeAt(0) - 0xFEE0; }), 10); }
+  function walk(node, g) {
+    Array.prototype.slice.call(node.childNodes).forEach(function (n) {
+      if (n.nodeType === 3) swap(n, g);
+      else if (n.nodeType === 1 && !/^(A|CODE|PRE|SCRIPT|STYLE|TEXTAREA)$/.test(n.nodeName)) walk(n, g);
+    });
+  }
+  function swap(t, g) {
+    var s = t.nodeValue; reAnchor.lastIndex = 0; if (!reAnchor.test(s)) return;
+    var frag = doc.createDocumentFragment(), last = 0, m; reAnchor.lastIndex = 0;
+    while ((m = reAnchor.exec(s))) {
+      frag.appendChild(doc.createTextNode(s.slice(last, m.index)));
+      var from = toNum(m[2]), to = m[3] ? toNum(m[3]) : from, target = g[from - 1];
+      var a = doc.createElement(target ? 'a' : 'span');
+      a.className = 'sb-anchor'; a.textContent = m[0];
+      if (target) { a.href = '#' + target.id; a.setAttribute('data-from', from); a.setAttribute('data-to', Math.min(to, from + 9)); a._g = g; }
+      frag.appendChild(a); last = m.index + m[0].length;
+    }
+    frag.appendChild(doc.createTextNode(s.slice(last)));
+    t.parentNode.replaceChild(frag, t);
+  }
+  groups.forEach(function (g) { g.forEach(function (r) { if (!r.classList.contains('sb-res-op')) $$('.sb-res-body', r).forEach(function (b) { walk(b, g); }); }); });
+
+  /* --- ポップアップ：アンカーにマウスを乗せるとそのレスが浮かぶ（重ねて開ける） --- */
+  var pops = [];
+  function closeFrom(i) { while (pops.length > i) { var p = pops.pop(); p.remove(); } }
+  function openPop(a) {
+    var g = a._g, from = +a.getAttribute('data-from'), to = +a.getAttribute('data-to');
+    var level = 0, host = a.closest('.sb-popup');
+    if (host) level = pops.indexOf(host) + 1;
+    closeFrom(level);
+    var box = doc.createElement('div'); box.className = 'sb-popup'; box.setAttribute('role', 'tooltip');
+    for (var n = from; n <= to; n++) {
+      var r = g[n - 1]; if (!r) continue;
+      var c = r.cloneNode(true); c.removeAttribute('id'); c.classList.add('sb-res-pop');
+      $$('[id]', c).forEach(function (x) { x.removeAttribute('id'); });
+      $$('.sb-anchor', c).forEach(function (x, k) { var o = $$('.sb-anchor', r)[k]; if (o) x._g = o._g; });
+      box.appendChild(c);
+    }
+    doc.body.appendChild(box);
+    var rc = a.getBoundingClientRect(), w = box.offsetWidth, h = box.offsetHeight;
+    var x = Math.min(rc.left + 8, innerWidth - w - 8), y = rc.top - h - 4;
+    if (y < 4) y = rc.bottom + 4;
+    box.style.left = Math.max(4, x) + 'px'; box.style.top = Math.max(4, y) + 'px';
+    pops.push(box);
+  }
+  var timer;
+  doc.addEventListener('mouseover', function (e) {
+    var a = e.target.closest && e.target.closest('a.sb-anchor');
+    if (a && a._g) { clearTimeout(timer); openPop(a); return; }
+    var inPop = e.target.closest && e.target.closest('.sb-popup');
+    clearTimeout(timer);
+    timer = setTimeout(function () { closeFrom(inPop ? pops.indexOf(inPop) + 1 : 0); }, 350);
+  });
+  doc.addEventListener('scroll', function () { closeFrom(0); }, true);
+
+  /* --- レス番号をクリックすると、書き込み欄に >>番号 を入れる --- */
+  var ta = doc.querySelector('#comment_form textarea');
+  $$('.sb-num').forEach(function (num) {
+    if (!ta) return;
+    num.addEventListener('click', function (e) {
+      if (!doc.body.classList.contains('is-permanent')) return;
+      e.preventDefault();
+      var v = ta.value, add = '>>' + num.textContent + '\n';
+      ta.value = v + (v && !/\n$/.test(v) ? '\n' : '') + add;
+      ta.focus(); ta.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    });
+  });
+
+  var st2 = doc.getElementById('sb-status'); if (st2) st2.textContent = '受信完了 (' + groups.length + 'スレ / ' + $$('.sb-res').length + 'レス)';
+})();
+</script>
+</body>
+</html>
