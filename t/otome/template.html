@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><!--not_index_area--><%sub_title> ｜ <!--/not_index_area--><%blog_name></title>
+<meta name="description" content="<%introduction>">
+<link rel="stylesheet" href="<%css_link>">
+<link rel="alternate" type="application/rss+xml" title="RSS" href="<%url>?xml">
+</head>
+<body id="page-top" class="oz">
+
+<a class="oz-skip" href="#main">本文へ</a>
+
+
+<!-- 舞う花びら（飾り） -->
+<div class="oz-petals" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+<header class="oz-head">
+<!--index_area-->
+  <!-- ===== トップ：タイトル画面 ===== -->
+  <section class="oz-title" aria-label="タイトル">
+    <div class="oz-title-logo">
+      <p class="oz-title-pre">～ Love &amp; Update ～</p>
+      <h1 class="oz-logo"><a href="<%url>"><%blog_name></a></h1>
+      <div class="oz-title-sub"><%introduction></div>
+      <nav class="oz-menu" aria-label="メニュー">
+        <a href="#main"><span>はじめから</span><small>New Game</small></a>
+        <a href="<%url>archives.html" data-oz-continue><span>つづきから</span><small>Continue</small></a>
+        <a href="<%url>archives.html"><span>思い出アルバム</span><small>Album</small></a>
+        <a href="<%url>?xml"><span>おしらせを受け取る</span><small>RSS</small></a>
+      </nav>
+      <p class="oz-title-copy">&copy; <%now_year> <%author_name></p>
+    </div>
+    <div class="oz-title-charas">
+      <button type="button" class="oz-tc oz-tc-3 oz-v3" data-oz-talk="3" aria-label="日向 陽太に話しかける"><span class="oz-pic" aria-hidden="true"></span></button>
+      <button type="button" class="oz-tc oz-tc-2 oz-v2" data-oz-talk="2" aria-label="氷室 怜に話しかける"><span class="oz-pic" aria-hidden="true"></span></button>
+      <button type="button" class="oz-tc oz-tc-1 oz-v1" data-oz-talk="1" aria-label="一ノ瀬 蒼に話しかける"><span class="oz-pic" aria-hidden="true"></span></button>
+    </div>
+  </section>
+<!--/index_area-->
+<!--not_index_area-->
+  <!-- ===== トップ以外：上の帯 ===== -->
+  <div class="oz-bar">
+    <a class="oz-bar-logo" href="<%url>"><%blog_name></a>
+    <nav class="oz-bar-menu" aria-label="メニュー">
+      <a href="<%url>">タイトルへ</a>
+      <a href="<%url>archives.html">思い出アルバム</a>
+      <a href="<%url>?xml">RSS</a>
+    </nav>
+  </div>
+<!--/not_index_area-->
+</header>
+
+<div class="oz-wrap">
+  <main id="main" class="oz-main">
+
+<!--not_index_area-->
+    <div class="oz-pagehead">
+    <!--permanent_area--><p class="oz-crumb"><a href="<%url>">タイトル</a> ／ <a href="<%url>archives.html">思い出アルバム</a> ／ このエピソード</p><!--/permanent_area-->
+    <!--category_area--><p class="oz-crumb"><a href="<%url>">タイトル</a> ／ ルート選択</p><h1 class="oz-pagehead-t"><span>Route</span>「<%sub_title>」ルート</h1><!--/category_area-->
+    <!--date_area--><p class="oz-crumb"><a href="<%url>">タイトル</a> ／ あの日の思い出</p><h1 class="oz-pagehead-t"><span>Memory</span><%sub_title> の思い出</h1><!--/date_area-->
+    <!--search_area--><p class="oz-crumb"><a href="<%url>">タイトル</a> ／ 検索</p><h1 class="oz-pagehead-t"><span>Search</span>「<%search_word>」が出てくる話</h1><!--/search_area-->
+    <!--tag_area--><p class="oz-crumb"><a href="<%url>">タイトル</a> ／ タグ</p><h1 class="oz-pagehead-t"><span>Tag</span>「<%tag_word>」のエピソード</h1><!--/tag_area-->
+    <!--titlelist_area--><p class="oz-crumb"><a href="<%url>">タイトル</a> ／ 思い出アルバム</p><!--/titlelist_area-->
+    <!--edit_area--><p class="oz-crumb"><a href="<%url>">タイトル</a> ／ コメントの編集</p><!--/edit_area-->
+    </div>
+<!--/not_index_area-->
+
+<!--not_edit_area-->
+<!--not_titlelist_area-->
+<!--topentry-->
+    <article class="oz-ep" id="entry-<%topentry_no>" data-oz-no="<%topentry_no>">
+      <header class="oz-ep-head">
+        <p class="oz-ep-no"><span>Episode</span> <%topentry_no><!--topentry_isnew--> <b class="oz-new">NEW</b><!--/topentry_isnew--></p>
+        <h2 class="oz-ep-title"><a href="<%topentry_link>"><%topentry_title></a></h2>
+        <p class="oz-ep-meta"><time datetime="<%topentry_year>-<%topentry_month>-<%topentry_day>T<%topentry_hour>:<%topentry_minute>"><%topentry_year>.<%topentry_month>.<%topentry_day> (<%topentry_wayoubi>) <%topentry_hour>:<%topentry_minute></time><a class="oz-route" href="<%topentry_category_link>"><%topentry_category> ルート</a></p>
+      </header>
+
+      <div class="oz-scene">
+        <div class="oz-stand-wrap">
+          <button type="button" class="oz-stand" data-oz-talk aria-label="話しかける"><span class="oz-pic" aria-hidden="true"></span></button>
+        </div>
+        <div class="oz-window">
+          <p class="oz-plate"><span class="oz-plate-name"></span><small>文：<%author_name></small></p>
+          <div class="oz-body"><%topentry_body></div>
+          <!--more--><div id="more" class="oz-body oz-body-more"><%topentry_more></div><!--/more-->
+          <div class="oz-sys">
+            <!--allow_comment--><a href="<%topentry_link>#comments">LOG</a><!--/allow_comment-->
+            <button type="button" data-oz-save="<%topentry_link>" data-oz-title="<%topentry_title>">SAVE</button>
+            <a href="#page-top">TOP</a>
+          </div>
+          <span class="oz-next" aria-hidden="true">▼</span>
+        </div>
+      </div>
+
+      <footer class="oz-ep-foot">
+        <p class="oz-love"><span class="oz-love-label">好感度</span><span class="oz-hearts" data-oz-love="<%topentry_comment_num>">♥ <%topentry_comment_num></span></p>
+        <!--topentry_tag--><p class="oz-tags"><!--tag_list--><a href="<%url>?tag=<%topentry_tag_list_parsename>">#<%topentry_tag_list_name></a><!--/tag_list--></p><!--/topentry_tag-->
+        <ul class="oz-choices">
+          <!--more_link--><li><a href="<%topentry_link>#more">もっと聞かせて（続きを読む）</a></li><!--/more_link-->
+          <!--allow_comment--><li><a href="<%topentry_link>#comments">想いを伝える（コメント <%topentry_comment_num>）</a></li><!--/allow_comment-->
+        </ul>
+      </footer>
+    </article>
+<!--/topentry-->
+
+    <nav class="oz-pager" aria-label="ページ移動">
+    <!--not_permanent_area-->
+      <!--prevpage--><a href="<%prevpage_url>">← 新しいエピソード</a><!--/prevpage-->
+      <!--nextpage--><a href="<%nextpage_url>">前のエピソード →</a><!--/nextpage-->
+    <!--/not_permanent_area-->
+    <!--permanent_area-->
+      <!--preventry--><a href="<%preventry_url>">← <%preventry_title></a><!--/preventry-->
+      <!--nextentry--><a href="<%nextentry_url>"><%nextentry_title> →</a><!--/nextentry-->
+    <!--/permanent_area-->
+    </nav>
+<!--/not_titlelist_area-->
+
+<!--titlelist_area-->
+    <section class="oz-album">
+      <h1 class="oz-pagehead-t"><span>Album</span>思い出アルバム</h1>
+      <p class="oz-album-n">これまでに集めた思い出は <b><%total_num></b> 枚です。</p>
+      <ul class="oz-album-list">
+      <!--titlelist-->
+        <li><a href="<%titlelist_url>"><span class="oz-album-date"><%titlelist_year>.<%titlelist_month>.<%titlelist_day></span><span class="oz-album-title"><%titlelist_title></span><span class="oz-album-cat"><%titlelist_category> ルート</span></a></li>
+      <!--/titlelist-->
+      </ul>
+    </section>
+<!--/titlelist_area-->
+
+<!--comment_area-->
+    <section class="oz-log" id="comments" aria-label="コメント">
+      <h2 class="oz-sec-t"><span>Backlog</span>みんなの想い</h2>
+    <!--comment-->
+      <article class="oz-line" id="comment<%comment_no>">
+        <p class="oz-line-who"><span class="oz-line-name"><%comment_url+name></span><time><%comment_year>.<%comment_month>.<%comment_day> <%comment_hour>:<%comment_minute></time><!--comment_edit--><a class="oz-line-edit" href="<%comment_edit_link>">編集</a><!--/comment_edit--></p>
+        <h3 class="oz-line-title"><%comment_title></h3>
+        <div class="oz-line-body"><%comment_body></div>
+      </article>
+    <!--/comment-->
+      <p class="oz-message" role="status"><%edit_message></p>
+
+      <form action="./" method="post" name="comment_form" id="comment_form" class="oz-form">
+        <h2 class="oz-sec-t"><span>Choice</span>想いを伝える</h2>
+        <input type="hidden" name="mode" value="regist">
+        <input type="hidden" name="comment[no]" value="<%pno>">
+        <div class="oz-fields">
+          <label>名前<input type="text" name="comment[name]" autocomplete="name"></label>
+          <label>件名<input type="text" name="comment[title]"></label>
+          <label>メール<input type="text" inputmode="email" name="comment[mail]" autocomplete="email"></label>
+          <label>URL<input type="text" inputmode="url" name="comment[url]" autocomplete="url"></label>
+          <label class="oz-wide">本文<textarea name="comment[body]" rows="5" required></textarea></label>
+          <label>パスワード<input type="password" name="comment[pass]" autocomplete="new-password"></label>
+          <!--accept_secret_comment--><label class="oz-check"><input type="checkbox" name="comment[himitu]">ふたりだけの秘密にする（管理者にだけ表示）</label><!--/accept_secret_comment-->
+        </div>
+        <p class="oz-form-send"><button type="submit">♥ 想いを伝える</button></p>
+      </form>
+    </section>
+<!--/comment_area-->
+<!--/not_edit_area-->
+
+<!--edit_area-->
+    <section class="oz-log">
+      <h1 class="oz-pagehead-t"><span>Edit</span>コメントの編集</h1>
+      <p class="oz-message" role="status"><%edit_message></p>
+      <form action="./" method="post" class="oz-form" id="comment_edit_form">
+        <input type="hidden" name="mode" value="edit">
+        <input type="hidden" name="mode2" value="edited">
+        <input type="hidden" name="edit[rno]" value="<%eno>">
+        <div class="oz-fields">
+          <label>名前<input type="text" name="edit[name]" value="<%edit_name>"></label>
+          <label>件名<input type="text" name="edit[title]" value="<%edit_title>"></label>
+          <label>メール<input type="text" name="edit[mail]" value="<%edit_mail>"></label>
+          <label>URL<input type="text" name="edit[url]" value="<%edit_url>"></label>
+          <label class="oz-wide">本文<textarea name="edit[body]" rows="5"><%edit_body></textarea></label>
+          <label>パスワード<input type="password" name="edit[pass]" autocomplete="current-password"></label>
+          <label class="oz-check"><input type="checkbox" name="edit[himitu]">ふたりだけの秘密にする（管理者にだけ表示）</label>
+        </div>
+        <p class="oz-form-send"><button type="submit" name="edit[delete]" value="削除" formnovalidate class="oz-btn-sub">削除</button> <button type="submit">編集する</button></p>
+      </form>
+    </section>
+<!--/edit_area-->
+  </main>
+
+  <!-- ===== サイドバー ===== -->
+  <aside class="oz-side" aria-label="サイドバー">
+    <section class="oz-panel oz-cast">
+      <h2 class="oz-panel-t">攻略対象</h2>
+      <ul class="oz-cast-list">
+        <li class="oz-v1"><span class="oz-pic oz-face" aria-hidden="true"></span><p><b>一ノ瀬 蒼</b><small>転校生・ミステリアス</small></p></li>
+        <li class="oz-v2"><span class="oz-pic oz-face" aria-hidden="true"></span><p><b>氷室 怜</b><small>図書委員・クール</small></p></li>
+        <li class="oz-v3"><span class="oz-pic oz-face" aria-hidden="true"></span><p><b>日向 陽太</b><small>後輩・わんこ</small></p></li>
+      </ul>
+      <p class="oz-cast-note">エピソード番号の末尾で、読み上げてくれる人が変わります。立ち絵を押すと話しかけられます。</p>
+    </section>
+
+    <section class="oz-panel oz-me">
+      <h2 class="oz-panel-t">ヒロイン（書いている人）</h2>
+      <p class="oz-me-img"><!--myimage--><img src="<%image>" alt="" width="72" height="72" loading="lazy" onerror="this.style.display='none'"><!--/myimage--></p>
+      <p class="oz-me-name"><%author_name></p>
+      <p class="oz-me-save" data-oz-saveslot>セーブデータはありません</p>
+    </section>
+
+<!--plugin-->
+    <!--plugin_first-->
+    <section class="oz-panel oz-plugin oz-plugin-<%plugin_first_tag>" id="oz-plugin-<%plugin_first_no>">
+      <h2 class="oz-panel-t" style="text-align:<%plugin_first_talign>"><%plugin_first_title></h2>
+      <!--plugin_first_description--><div class="oz-plugin-desc" style="text-align:<%plugin_first_ialign>"><%plugin_first_description></div><!--/plugin_first_description-->
+      <div class="oz-plugin-content" style="text-align:<%plugin_first_align>"><%plugin_first_content></div>
+      <!--plugin_first_description2--><div class="oz-plugin-desc" style="text-align:<%plugin_first_ialign>"><%plugin_first_description2></div><!--/plugin_first_description2-->
+    </section>
+    <!--/plugin_first-->
+    <!--plugin_second-->
+    <section class="oz-panel oz-plugin oz-plugin-<%plugin_second_tag>" id="oz-plugin-<%plugin_second_no>">
+      <h2 class="oz-panel-t" style="text-align:<%plugin_second_talign>"><%plugin_second_title></h2>
+      <!--plugin_second_description--><div class="oz-plugin-desc" style="text-align:<%plugin_second_ialign>"><%plugin_second_description></div><!--/plugin_second_description-->
+      <div class="oz-plugin-content" style="text-align:<%plugin_second_align>"><%plugin_second_content></div>
+      <!--plugin_second_description2--><div class="oz-plugin-desc" style="text-align:<%plugin_second_ialign>"><%plugin_second_description2></div><!--/plugin_second_description2-->
+    </section>
+    <!--/plugin_second-->
+    <!--plugin_third-->
+    <section class="oz-panel oz-plugin oz-plugin-<%plugin_third_tag>" id="oz-plugin-<%plugin_third_no>">
+      <h2 class="oz-panel-t" style="text-align:<%plugin_third_talign>"><%plugin_third_title></h2>
+      <!--plugin_third_description--><div class="oz-plugin-desc" style="text-align:<%plugin_third_ialign>"><%plugin_third_description></div><!--/plugin_third_description-->
+      <div class="oz-plugin-content" style="text-align:<%plugin_third_align>"><%plugin_third_content></div>
+      <!--plugin_third_description2--><div class="oz-plugin-desc" style="text-align:<%plugin_third_ialign>"><%plugin_third_description2></div><!--/plugin_third_description2-->
+    </section>
+    <!--/plugin_third-->
+<!--/plugin-->
+<!--not_plugin-->
+    <section class="oz-panel">
+      <h2 class="oz-panel-t">メニュー</h2>
+      <p class="oz-plugin-desc">管理画面の「プラグインの設定」から、検索・カテゴリ・最新記事・月別アーカイブなどを追加すると、ここに並びます。</p>
+    </section>
+<!--/not_plugin-->
+  </aside>
+</div>
+
+<footer class="oz-foot">
+  <div class="oz-ads"><%ad> <%ad2></div>
+  <p class="oz-fin">～ To be continued ～</p>
+  <p class="oz-copy"><small>&copy; <%now_year> <%author_name> ・ <a href="<%url>"><%blog_name></a> ・ <a href="#page-top">タイトルへ戻る</a></small></p>
+</footer>
+
+<p class="oz-toast" id="oz-toast" role="status" aria-live="polite"></p>
+
+<script>
+(function () {
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var KEY = 'oz-save';
+  function toast(msg) {
+    var t = document.getElementById('oz-toast'); if (!t) return;
+    t.textContent = msg; t.classList.add('is-on');
+    clearTimeout(toast.t); toast.t = setTimeout(function () { t.classList.remove('is-on'); }, 2200);
+  }
+
+  /* 好感度：コメント数をハート5つで表す */
+  var hs = document.querySelectorAll('[data-oz-love]');
+  for (var i = 0; i < hs.length; i++) {
+    var n = parseInt(hs[i].getAttribute('data-oz-love'), 10) || 0, s = '';
+    for (var j = 0; j < 5; j++) s += '<i class="' + (j < n ? 'is-on' : '') + '">♥</i>';
+    hs[i].innerHTML = s + '<small>' + (n >= 5 ? 'MAX' : n + ' / 5') + '</small>';
+    hs[i].setAttribute('aria-label', 'コメント ' + n + ' 件');
+  }
+
+  /* 立ち絵を押すと、ひとことしゃべる */
+  var LINES = {
+    1: ['……君か。また、来たんだね。', 'この記事、君にだけ見せるつもりだったのに。', '片目を隠してる理由？ ……最後まで読んだら、教えてあげる。', '明日も、ここで待ってる。更新、するから。'],
+    2: ['……別に、君のために更新したわけじゃない。', '三行目に誤字。……べつに全部読んだわけじゃない。', 'この本より、君のブログのほうが続きが気になる。……今のは忘れろ。', 'RSSに登録しておけ。……見逃されると、困る。'],
+    3: ['先輩！ 新しい記事、読んでくれました？', 'へへ、通知オンにしてるの、先輩だけっすよ！', '先輩、いま笑いました？ 俺のこと見て笑いました？', '先輩のブログ、毎日見に来ちゃいました……！']
+  };
+  function variant(el) {
+    var t = el.getAttribute('data-oz-talk');
+    if (t) return +t;
+    var ep = el.closest('[data-oz-no]');
+    var d = ep ? +(String(ep.getAttribute('data-oz-no')).slice(-1)) : 1;
+    return d === 0 ? 1 : ((d - 1) % 3) + 1;
+  }
+  var said = {};
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-oz-talk]'); if (!b) return;
+    var v = variant(b), list = LINES[v];
+    said[v] = ((said[v] === undefined ? -1 : said[v]) + 1) % list.length;
+    var bub = b.parentNode.querySelector('.oz-bubble');
+    if (!bub) { bub = document.createElement('p'); bub.className = 'oz-bubble'; b.parentNode.appendChild(bub); }
+    if (b.classList.contains('oz-tc')) bub.setAttribute('data-for', v);
+    bub.textContent = list[said[v]];
+    bub.classList.remove('is-on'); void bub.offsetWidth; bub.classList.add('is-on');
+    b.classList.add('is-blush');
+    clearTimeout(b._t); b._t = setTimeout(function () { b.classList.remove('is-blush'); bub.classList.remove('is-on'); }, 3200);
+    if (!reduce) {
+      var r = b.getBoundingClientRect();
+      for (var k = 0; k < 7; k++) {
+        var h = document.createElement('span'); h.className = 'oz-pop'; h.textContent = '♥';
+        h.style.left = (r.left + r.width * (.3 + Math.random() * .4)) + 'px';
+        h.style.top = (r.top + r.height * .35) + 'px';
+        h.style.setProperty('--dx', (Math.random() * 160 - 80) + 'px');
+        h.style.setProperty('--dy', (-60 - Math.random() * 110) + 'px');
+        h.style.animationDelay = (k * 40) + 'ms';
+        document.body.appendChild(h);
+        setTimeout((function (x) { return function () { x.remove(); }; })(h), 1400);
+      }
+    }
+  });
+
+  /* セーブ／つづきから（見ている人のブラウザにだけ覚える） */
+  function load() { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } }
+  function showSave() {
+    var d = load(), slot = document.querySelector('[data-oz-saveslot]');
+    if (d && slot) {
+      slot.innerHTML = '';
+      var a = document.createElement('a'); a.href = d.url; a.textContent = d.title;
+      slot.appendChild(document.createTextNode('セーブ：')); slot.appendChild(a);
+      var tm = document.createElement('small'); tm.textContent = d.at; slot.appendChild(tm);
+    }
+    var c = document.querySelector('[data-oz-continue]');
+    if (d && c) c.href = d.url;
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-oz-save]'); if (!b) return;
+    var now = new Date(), p = function (x) { return (x < 10 ? '0' : '') + x; };
+    var d = { url: b.getAttribute('data-oz-save'), title: b.getAttribute('data-oz-title'),
+              at: now.getFullYear() + '.' + p(now.getMonth() + 1) + '.' + p(now.getDate()) + ' ' + p(now.getHours()) + ':' + p(now.getMinutes()) };
+    try { localStorage.setItem(KEY, JSON.stringify(d)); toast('セーブしました。「つづきから」でここに戻れます'); }
+    catch (er) { toast('このブラウザではセーブできませんでした'); }
+    showSave();
+  });
+  showSave();
+})();
+</script>
+</body>
+</html>
