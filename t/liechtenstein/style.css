@@ -1,0 +1,426 @@
+@charset "utf-8";
+/* =========================================================
+   谷間の公国（liechtenstein） — FC2ブログ用テンプレート
+   モチーフ：アルプスとライン川にはさまれた「リヒテンシュタイン公国」
+   青と赤の旗に金の冠、丘の上の白い城、切手の国
+   ========================================================= */
+@import url("https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Zen+Old+Mincho:wght@700;900&family=Cinzel:wght@500;700&display=swap");
+
+:root {
+  /* 旗 */
+  --lf-blue: #002b7f;      /* 上の青 */
+  --lf-red: #ce1126;       /* 下の赤 */
+  --lf-gold: #ffd83d;      /* 冠の金 */
+  --lf-gold-d: #b88a12;
+  /* 空と山 */
+  --lf-sky-top: #7fb3e3;   /* 高い空 */
+  --lf-sky-low: #e8f2f8;   /* 山ぎわ */
+  --lf-mt-far: #8fa6c4;    /* 遠い山 */
+  --lf-mt-mid: #5d7d8f;    /* 近い山 */
+  --lf-hill: #6f9a4e;      /* 丘の緑 */
+  --lf-valley: #8cb35a;    /* 谷の牧草 */
+  --lf-rhine: #4e9cc4;     /* ライン川 */
+  /* 城 */
+  --lf-wall: #f6f2e8;      /* 白い壁 */
+  --lf-roof: #b4442f;      /* 赤い屋根 */
+  --lf-rock: #7d7a6c;      /* 岩 */
+  /* 紙面 */
+  --lf-paper: #f4efe3;     /* ページの地 */
+  --lf-card: #fffdf8;      /* 記事の地 */
+  --lf-ink: #1b2340;       /* 文字（青みの墨） */
+  --lf-muted: #5f6680;
+  --lf-pm: #2a3550;        /* 消印のインク */
+  --lf-font: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+  --lf-mincho: "Zen Old Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --lf-latin: "Cinzel", "Zen Old Mincho", "Times New Roman", serif;
+}
+
+/* ---------- 基本 ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body.lf {
+  margin: 0;
+  font-family: var(--lf-font);
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1.95;
+  color: var(--lf-ink);
+  background-color: var(--lf-paper);
+  /* 便箋の細かな地紋 */
+  background-image:
+    linear-gradient(45deg, rgba(0, 43, 127, .025) 25%, transparent 25% 75%, rgba(0, 43, 127, .025) 75%),
+    linear-gradient(45deg, rgba(0, 43, 127, .025) 25%, transparent 25% 75%, rgba(0, 43, 127, .025) 75%);
+  background-size: 18px 18px;
+  background-position: 0 0, 9px 9px;
+  overflow-x: hidden;
+}
+.lf a { color: var(--lf-blue); text-underline-offset: .2em; }
+.lf a:hover { color: var(--lf-red); }
+.lf img { max-width: 100%; height: auto; }
+.lf-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+.lf-skip { position: absolute; left: -999px; top: 0; background: var(--lf-blue); color: #fff; padding: .5em 1em; z-index: 100; }
+.lf-skip:focus { left: 8px; top: 8px; }
+.lf-wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+.lf-narrow { max-width: 820px; }
+
+/* ---------- 冠・旗・城の塗り ---------- */
+.lf-crown-g { fill: var(--lf-gold); }
+.lf-crown-d { fill: none; stroke: var(--lf-gold-d); stroke-width: 1.2; }
+.lf-crown-j { fill: var(--lf-red); }
+.lf-f-blue { fill: var(--lf-blue); }
+.lf-f-red { fill: var(--lf-red); }
+.lf-c-rock { fill: var(--lf-rock); }
+.lf-c-wall { fill: var(--lf-wall); }
+.lf-c-shade { fill: rgba(60, 60, 80, .16); }
+.lf-c-roof { fill: var(--lf-roof); }
+.lf-c-win { fill: #3a4360; }
+.lf-c-pole { fill: none; stroke: #3b3b3b; stroke-width: 2; }
+.lf-edel-p { fill: #f8f6ee; stroke: #c9c3ad; stroke-width: .6; }
+.lf-edel-c { fill: #e7d98a; }
+
+/* ---------- ヘッダー（アルプスの谷） ---------- */
+.lf-header {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--lf-sky-top) 0%, #b5d4ee 45%, var(--lf-sky-low) 78%);
+}
+/* 上端の旗の帯（青｜赤） */
+.lf-ribbon, .lf-footer-ribbon { height: 12px; background: linear-gradient(180deg, var(--lf-blue) 0 50%, var(--lf-red) 50% 100%); }
+
+.lf-bar { position: relative; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 0 12px; }
+.lf-logo { display: inline-flex; align-items: center; gap: 10px; color: var(--lf-ink) !important; text-decoration: none; }
+.lf-logo-flag { width: 38px; height: 23px; box-shadow: 0 1px 2px rgba(0, 0, 0, .25); }
+.lf-logo-name { font-family: var(--lf-mincho); font-weight: 900; font-size: 1.12rem; letter-spacing: .06em; }
+.lf-gnav ul { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.lf-gnav a {
+  display: block; padding: .28em 1em; font-size: .88rem; font-weight: 700; text-decoration: none;
+  color: var(--lf-blue); background: rgba(255, 255, 255, .7); border-radius: 999px; border: 1.5px solid rgba(0, 43, 127, .25);
+}
+.lf-gnav a:hover { background: var(--lf-blue); color: #fff; }
+
+.lf-hero { position: relative; z-index: 2; }
+.lf-hero-text { max-width: 600px; padding: 34px 0 290px; }
+.lf-kicker { margin: 0 0 .8em; font-family: var(--lf-latin); font-weight: 700; font-size: .86rem; letter-spacing: .16em; color: #24406e; display: flex; align-items: center; gap: .8em; flex-wrap: wrap; }
+.lf-kicker-tag { background: var(--lf-blue); color: var(--lf-gold); padding: .05em .7em; letter-spacing: .2em; border-bottom: 3px solid var(--lf-red); }
+.lf-hero-title { margin: 0; font-family: var(--lf-mincho); font-weight: 900; font-size: clamp(2.2rem, 5.2vw, 3.8rem); line-height: 1.2; letter-spacing: .04em; color: var(--lf-blue); text-shadow: 0 2px 0 rgba(255, 255, 255, .6); }
+.lf-hero-lead { margin: .9em 0 0; max-width: 32em; font-size: 1.02rem; color: #1f2b4a; text-shadow: 0 1px 0 rgba(255, 255, 255, .6); }
+.lf-motto { margin: 1.3em 0 0; font-family: var(--lf-latin); font-weight: 700; font-size: 1rem; letter-spacing: .14em; color: var(--lf-red); line-height: 1.3; }
+.lf-motto small { display: block; font-family: var(--lf-font); font-size: .76rem; letter-spacing: .3em; color: var(--lf-muted); }
+
+.lf-hero-sub .lf-hero-text { padding: 26px 0 200px; }
+.lf-hero-pt { margin: 0; font-family: var(--lf-mincho); font-weight: 900; font-size: clamp(1.5rem, 3.4vw, 2.3rem); line-height: 1.3; color: var(--lf-blue); }
+p.lf-hero-pt { font-size: 1.15rem; color: #24406e; }
+
+/* 景色 */
+.lf-scene { position: absolute; left: 0; right: 0; bottom: 0; height: 300px; z-index: 1; pointer-events: none; }
+.lf-hero-sub ~ .lf-scene { height: 240px; }
+.lf-land { position: absolute; left: 0; bottom: 0; width: 100%; height: 100%; }
+.lf-mt-far { fill: var(--lf-mt-far); }
+.lf-snow { fill: #fbfdff; }
+.lf-mt-mid { fill: var(--lf-mt-mid); }
+.lf-hill { fill: var(--lf-hill); }
+.lf-vine { fill: none; stroke: #4f7a35; stroke-width: 2.4; stroke-dasharray: 3 4; stroke-linecap: round; }
+.lf-valley { fill: var(--lf-valley); }
+.lf-rhine { fill: var(--lf-rhine); }
+.lf-rhine-glint { fill: none; stroke: rgba(255, 255, 255, .8); stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 30 70; animation: lf-glint 6s linear infinite; }
+@keyframes lf-glint { to { stroke-dashoffset: -200; } }
+.lf-scene-flag { transform-box: fill-box; transform-origin: left center; animation: lf-flap 2.8s ease-in-out infinite; }
+@keyframes lf-flap {
+  0%, 100% { transform: skewY(0deg) scaleX(1); }
+  30% { transform: skewY(-7deg) scaleX(.92); }
+  60% { transform: skewY(4deg) scaleX(.97); }
+}
+.lf-cloud { position: absolute; height: 36px; border-radius: 40px; background: rgba(255, 255, 255, .85); filter: blur(1px); }
+.lf-cloud::before, .lf-cloud::after { content: ""; position: absolute; border-radius: 50%; background: inherit; }
+.lf-cloud::before { width: 50%; height: 170%; left: 16%; bottom: 20%; }
+.lf-cloud::after { width: 34%; height: 130%; right: 14%; bottom: 25%; }
+.lf-cloud-1 { width: 140px; top: 10px; left: 58%; animation: lf-drift 70s linear infinite; }
+.lf-cloud-2 { width: 90px; top: 60px; left: 84%; opacity: .8; animation: lf-drift 90s linear -30s infinite; }
+@keyframes lf-drift { from { transform: translateX(-40vw); } to { transform: translateX(30vw); } }
+.lf-hero-sub ~ .lf-scene .lf-cloud { display: none; }
+.lf-scene-label {
+  position: absolute; left: max(24px, calc((100% - 1120px) / 2 + 24px)); bottom: 46px; padding: .2em .8em .3em; line-height: 1.4;
+  font-family: var(--lf-latin); font-weight: 700; font-size: .9rem; letter-spacing: .2em; color: var(--lf-blue);
+  background: rgba(255, 253, 248, .86); border-left: 4px solid var(--lf-red); text-align: left;
+}
+.lf-scene-label small { display: block; font-family: var(--lf-font); font-size: .7rem; letter-spacing: .1em; color: var(--lf-muted); font-weight: 700; }
+.lf-hero-sub ~ .lf-scene .lf-scene-label { display: none; }
+
+/* ---------- パンくず ---------- */
+.lf-crumb { background: var(--lf-blue); color: #c8d2ea; font-size: .82rem; border-bottom: 4px solid var(--lf-red); }
+.lf-crumb ol { list-style: none; display: flex; flex-wrap: wrap; gap: .2em .6em; padding-top: .5em; padding-bottom: .6em; margin-top: 0; margin-bottom: 0; }
+.lf-crumb li + li::before { content: "›"; margin-right: .6em; color: var(--lf-gold); }
+.lf-crumb a { color: #fff; }
+
+/* ---------- 記事 ---------- */
+.lf-main { padding: 46px 0 30px; }
+.lf-post {
+  position: relative; margin: 0 0 48px; padding: 34px 40px 28px; background: var(--lf-card);
+  border: 1px solid #d9d0b9; border-radius: 4px;
+  box-shadow: 0 1px 0 #fff inset, 0 14px 30px -18px rgba(27, 35, 64, .45);
+}
+/* 封筒のふち（青と赤の斜線） */
+.lf-post::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 8px; border-radius: 4px 4px 0 0;
+  background: repeating-linear-gradient(135deg, var(--lf-red) 0 14px, #fff 14px 22px, var(--lf-blue) 22px 36px, #fff 36px 44px);
+}
+
+.lf-post-head { display: flex; gap: 26px; justify-content: space-between; align-items: flex-start; padding-bottom: 20px; margin-bottom: 24px; border-bottom: 1px solid #ddd3bb; }
+.lf-post-headtext { min-width: 0; flex: 1; padding-top: 6px; }
+.lf-post-no { margin: 0 0 .3em; display: flex; gap: .6em; align-items: center; flex-wrap: wrap; }
+.lf-no { font-family: var(--lf-latin); font-weight: 700; font-size: .86rem; letter-spacing: .14em; color: var(--lf-muted); }
+.lf-new { font-family: var(--lf-latin); font-weight: 700; font-size: .72rem; letter-spacing: .14em; padding: .05em .6em; background: var(--lf-red); color: #fff; border-radius: 2px; }
+.lf-post-title { margin: 0; font-family: var(--lf-mincho); font-size: clamp(1.4rem, 3vw, 1.85rem); line-height: 1.45; font-weight: 900; }
+.lf-post-title a { color: var(--lf-ink); text-decoration: none; }
+.lf-post-title a:hover { color: var(--lf-red); }
+.lf-post-meta { margin: .6em 0 0; display: flex; flex-wrap: wrap; gap: .4em 1em; align-items: center; font-size: .86rem; color: var(--lf-muted); }
+.lf-post-meta time { letter-spacing: .04em; }
+.lf-cat { padding: .05em .9em; border-radius: 999px; background: var(--lf-blue); color: #fff !important; text-decoration: none; font-weight: 700; font-size: .78rem; }
+.lf-cat:hover { background: var(--lf-red); }
+
+/* 切手（記事番号の末尾＝図柄・額面・色） */
+.lf-post { --st: #2a4f9e; }
+.lf-post[data-no$="1"] { --st: #b8262e; } .lf-post[data-no$="2"] { --st: #2f7a54; } .lf-post[data-no$="3"] { --st: #74418a; }
+.lf-post[data-no$="4"] { --st: #c06a22; } .lf-post[data-no$="5"] { --st: #24798c; } .lf-post[data-no$="6"] { --st: #87582c; }
+.lf-post[data-no$="7"] { --st: #4b5a6b; } .lf-post[data-no$="8"] { --st: #952a66; } .lf-post[data-no$="9"] { --st: #66751c; }
+.lf-d { display: none; font-weight: inherit; }
+.lf-post[data-no$="0"] .lf-d0, .lf-post[data-no$="1"] .lf-d1, .lf-post[data-no$="2"] .lf-d2,
+.lf-post[data-no$="3"] .lf-d3, .lf-post[data-no$="4"] .lf-d4, .lf-post[data-no$="5"] .lf-d5,
+.lf-post[data-no$="6"] .lf-d6, .lf-post[data-no$="7"] .lf-d7, .lf-post[data-no$="8"] .lf-d8,
+.lf-post[data-no$="9"] .lf-d9 { display: inline; }
+
+.lf-stampbox { position: relative; flex: 0 0 auto; width: 168px; height: 168px; margin: -8px -6px 0 0; }
+.lf-stamp {
+  /* ふちのミシン目：12px ごとの穴 */
+  position: absolute; right: 0; top: 0; width: 132px; height: 156px; padding: 7px;
+  background: radial-gradient(circle, transparent 3.2px, #fffefa 3.7px) -6px -6px / 12px 12px;
+  filter: drop-shadow(0 2px 2px rgba(27, 35, 64, .3));
+  transform: rotate(3deg);
+}
+.lf-stamp-in { height: 100%; display: flex; flex-direction: column; padding: 5px 6px 4px; background: var(--st); color: #fff; }
+.lf-stamp-country { margin: 0; font-family: var(--lf-latin); font-weight: 700; font-size: .58rem; letter-spacing: .08em; line-height: 1.3; text-align: center; }
+.lf-stamp-art { display: block; width: 100%; height: auto; margin: 3px 0 2px; border: 1px solid rgba(255, 255, 255, .7); }
+.lf-sa-sky { fill: rgba(255, 255, 255, .16); }
+.lf-sa-mt { fill: rgba(255, 255, 255, .38); }
+.lf-sa-snow { fill: #fff; }
+.lf-sa-hill { fill: rgba(0, 0, 0, .22); }
+.lf-sa-line { fill: none; stroke: rgba(255, 255, 255, .7); stroke-width: 1; }
+.lf-stamp-art .lf-c-wall { fill: #fff; }
+.lf-stamp-art .lf-c-roof { fill: rgba(255, 255, 255, .55); }
+.lf-stamp-art .lf-c-rock { fill: rgba(0, 0, 0, .25); }
+.lf-stamp-art .lf-c-win { fill: var(--st); }
+.lf-stamp-foot { margin: auto 0 0; display: flex; justify-content: space-between; align-items: flex-end; gap: 4px; line-height: 1.15; }
+.lf-stamp-name { font-size: .56rem; font-weight: 700; letter-spacing: .02em; }
+.lf-stamp-val { font-family: var(--lf-latin); font-weight: 700; font-size: 1.15rem; letter-spacing: -.02em; }
+/* 消印 */
+.lf-postmark {
+  position: absolute; left: -4px; bottom: -6px; width: 82px; height: 82px; border-radius: 50%;
+  border: 2px solid var(--lf-pm); color: var(--lf-pm); opacity: .72; mix-blend-mode: multiply;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.2;
+  transform: rotate(-14deg); font-family: var(--lf-latin); font-weight: 700;
+  box-shadow: inset 0 0 0 5px transparent, inset 0 0 0 6px var(--lf-pm);
+}
+.lf-pm-top { font-size: .58rem; letter-spacing: .06em; }
+.lf-pm-date { font-size: .6rem; padding: 1px 4px; margin-top: 2px; border-top: 1px solid currentColor; border-bottom: 1px solid currentColor; letter-spacing: 0; }
+.lf-cancel {
+  position: absolute; left: 66px; bottom: 18px; width: 92px; height: 30px; opacity: .6; mix-blend-mode: multiply; transform: rotate(-14deg);
+  background: repeating-linear-gradient(180deg, transparent 0 4px, var(--lf-pm) 4px 6px);
+  -webkit-mask: linear-gradient(90deg, #000 60%, transparent);
+  mask: linear-gradient(90deg, #000 60%, transparent);
+}
+
+/* 本文 */
+.lf-body { overflow-wrap: anywhere; }
+.lf-body > :first-child { margin-top: 0; }
+.lf-body p { margin: 0 0 1.3em; }
+.lf-body h2 {
+  position: relative; margin: 2em 0 .9em; padding: .45em .9em .45em 2.6em; font-family: var(--lf-mincho); font-size: 1.28rem; line-height: 1.5;
+  background: var(--lf-blue); color: #fff; border-bottom: 4px solid var(--lf-red); border-radius: 2px;
+}
+.lf-body h2::before {
+  content: ""; position: absolute; left: .7em; top: 50%; width: 1.3em; height: 1.15em; transform: translateY(-55%);
+  background: var(--lf-gold);
+  clip-path: polygon(12% 72%, 5% 22%, 28% 44%, 50% 6%, 72% 44%, 95% 22%, 88% 72%, 88% 100%, 12% 100%);
+}
+.lf-body h3 { margin: 1.8em 0 .7em; padding: .1em 0 .1em .8em; font-size: 1.12rem; border-left: 6px solid var(--lf-red); box-shadow: -12px 0 0 -6px var(--lf-blue); }
+.lf-body h4 { margin: 1.6em 0 .6em; font-size: 1rem; border-bottom: 2px dotted var(--lf-blue); }
+.lf-body ul, .lf-body ol { margin: 0 0 1.3em; padding-left: 1.5em; }
+.lf-body ul li::marker { content: "◆ "; color: var(--lf-blue); font-size: .8em; }
+.lf-body blockquote {
+  /* 絵葉書の裏面 */
+  position: relative; margin: 1.6em 0; padding: 2.2em 1.4em 1em 1.6em; background: #fffaf0; border: 1px solid #d8cdb0; border-radius: 3px;
+  font-family: var(--lf-mincho); color: #3a3a4a; line-height: 2;
+  background-image: repeating-linear-gradient(180deg, transparent 0 calc(2em - 1px), rgba(0, 43, 127, .14) calc(2em - 1px) 2em);
+  background-origin: content-box; background-clip: content-box;
+  box-shadow: 3px 3px 0 rgba(27, 35, 64, .08);
+}
+.lf-body blockquote::before { content: "POSTKARTE"; position: absolute; left: 1.9em; top: .8em; line-height: 1; font: 700 .66rem var(--lf-latin); letter-spacing: .3em; color: var(--lf-red); }
+.lf-body blockquote p:last-child { margin-bottom: 0; }
+.lf-body table { width: 100%; margin: 0 0 1.4em; border-collapse: collapse; font-size: .92rem; display: block; overflow-x: auto; }
+.lf-body th, .lf-body td { padding: .5em .8em; border: 1px solid #c9c0a8; text-align: left; }
+.lf-body th { background: var(--lf-blue); color: #fff; border-bottom: 3px solid var(--lf-red); }
+.lf-body tr:nth-child(even) td { background: #f7f2e6; }
+.lf-body strong { background: linear-gradient(transparent 62%, rgba(255, 216, 61, .55) 62%); }
+.lf-body hr { height: 8px; margin: 2.2em 0; border: 0; background: linear-gradient(180deg, var(--lf-blue) 0 50%, var(--lf-red) 50%); width: 120px; margin-left: auto; margin-right: auto; border-radius: 2px; }
+.lf-body code { padding: .1em .35em; background: #ebe5d6; font-size: .9em; }
+.lf-body pre { padding: 1em; background: var(--lf-ink); color: #e9ecf6; overflow-x: auto; }
+.lf-body pre code { background: none; padding: 0; }
+.lf-body img { border: 6px solid #fff; box-shadow: 0 2px 8px rgba(27, 35, 64, .25); }
+.lf-body-more { margin-top: 1.4em; padding-top: 1.4em; border-top: 1px dashed #c9c0a8; }
+
+.lf-more { margin: 1.4em 0 0; text-align: center; }
+.lf-btn {
+  display: inline-block; padding: .6em 1.9em; border: 2px solid var(--lf-blue); border-radius: 999px; background: #fff; color: var(--lf-blue) !important;
+  font: 700 .95rem var(--lf-font); letter-spacing: .06em; text-decoration: none; cursor: pointer; transition: background .15s, color .15s;
+}
+.lf-btn:hover { background: var(--lf-blue); color: #fff !important; }
+.lf-btn-fill { background: var(--lf-red); border-color: var(--lf-red); color: #fff !important; }
+.lf-btn-fill:hover { background: var(--lf-blue); border-color: var(--lf-blue); }
+
+.lf-post-foot { margin-top: 26px; padding-top: 16px; border-top: 1px solid #ddd3bb; }
+.lf-tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0 0 .6em; padding: 0; }
+.lf-tags a { display: block; padding: .05em .8em; font-size: .8rem; background: #ece4d0; color: var(--lf-ink); text-decoration: none; border-radius: 999px; }
+.lf-tags a::before { content: "#"; color: var(--lf-red); margin-right: .15em; }
+.lf-post-links { margin: 0; display: flex; flex-wrap: wrap; gap: .3em 1.2em; font-size: .85rem; }
+
+/* ページ送り */
+.lf-pager { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 0 0 40px; }
+.lf-pager-link { flex: 1; max-width: 40%; padding: .7em 1.1em; background: var(--lf-card); border: 1px solid #d0c6ad; border-radius: 4px; color: var(--lf-ink) !important; text-decoration: none; font-size: .88rem; line-height: 1.5; }
+.lf-pager-link:hover { border-color: var(--lf-blue); background: #fff; }
+.lf-pager-k { display: block; font-family: var(--lf-latin); font-weight: 700; font-size: .7rem; letter-spacing: .2em; color: var(--lf-red); }
+.lf-next { text-align: right; margin-left: auto; }
+.lf-pager-index { padding: .45em 1.3em; background: var(--lf-blue); color: #fff !important; text-decoration: none; font-weight: 700; font-size: .88rem; border-radius: 999px; }
+
+/* 見出し（セクション） */
+.lf-sec-title { margin: 0 0 22px; font-family: var(--lf-mincho); font-size: 1.35rem; font-weight: 900; color: var(--lf-blue); display: flex; align-items: center; gap: .7em; }
+.lf-sec-title::before { content: ""; flex: 0 0 auto; width: 34px; height: 21px; background: linear-gradient(180deg, var(--lf-blue) 0 50%, var(--lf-red) 50%); box-shadow: 0 1px 2px rgba(0, 0, 0, .25); }
+.lf-sec-title::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--lf-blue), transparent); }
+
+/* 記事一覧 */
+.lf-list { margin-bottom: 40px; }
+.lf-list ol { list-style: none; margin: 0; padding: 0; background: var(--lf-card); border: 1px solid #d9d0b9; border-radius: 4px; }
+.lf-list li + li { border-top: 1px dashed #d0c6ad; }
+.lf-list a { display: grid; grid-template-columns: 7em 8em 1fr; gap: 1em; align-items: baseline; padding: .8em 1.2em; text-decoration: none; color: var(--lf-ink); }
+.lf-list a:hover { background: #fbf6ea; }
+.lf-list time { color: var(--lf-muted); letter-spacing: .04em; }
+.lf-list-c { font-size: .78rem; font-weight: 700; color: var(--lf-red); }
+.lf-list-t { font-weight: 700; }
+
+/* ---------- 届いた絵葉書（コメント） ---------- */
+.lf-comments { margin-bottom: 40px; }
+.lf-comment-list { display: grid; gap: 16px; margin-bottom: 22px; }
+.lf-comment {
+  position: relative; padding: 16px 22px 16px; background: #fffaf0; border: 1px solid #d8cdb0; border-radius: 3px;
+}
+.lf-comment::after { /* 小さな切手 */
+  content: ""; position: absolute; right: 16px; top: 14px; width: 30px; height: 36px;
+  background: radial-gradient(circle, transparent 1.6px, #fff 2px) -3px -3px / 6px 6px, var(--lf-blue);
+  box-shadow: inset 0 0 0 3px #fff, inset 0 -14px 0 3px var(--lf-red);
+  transform: rotate(4deg);
+}
+.lf-comment-title { margin: 0; padding-right: 54px; font-family: var(--lf-mincho); font-size: 1.02rem; }
+.lf-comment-meta { margin: .2em 0 .5em; font-size: .8rem; color: var(--lf-muted); }
+.lf-comment-edit { margin-left: .6em; }
+.lf-comment-body { font-size: .95rem; padding-right: 54px; }
+.lf-message:empty { display: none; }
+.lf-message { padding: .6em 1em; background: #fff4cc; border: 1px solid #e2c36a; }
+
+.lf-form { padding: 26px 28px; background: var(--lf-card); border: 1px solid #d9d0b9; border-radius: 4px; box-shadow: 0 14px 30px -18px rgba(27, 35, 64, .45); position: relative; }
+.lf-form::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 8px; border-radius: 4px 4px 0 0; background: repeating-linear-gradient(135deg, var(--lf-red) 0 14px, #fff 14px 22px, var(--lf-blue) 22px 36px, #fff 36px 44px); }
+.lf-form-title { margin: 0 0 .3em; font-family: var(--lf-mincho); font-size: 1.25rem; font-weight: 900; }
+.lf-form-k { display: block; font-family: var(--lf-latin); font-size: .72rem; letter-spacing: .3em; color: var(--lf-red); }
+.lf-form-note { margin: 0 0 1em; font-size: .82rem; color: var(--lf-muted); }
+.lf-req { display: inline-block; padding: 0 .45em; font-size: .7rem; line-height: 1.6; background: var(--lf-red); color: #fff; vertical-align: .1em; border-radius: 2px; }
+.lf-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 18px; }
+.lf-form-grid p { margin: 0 0 .6em; }
+.lf-form-wide { grid-column: 1 / -1; }
+.lf-form label { display: block; font-size: .85rem; font-weight: 700; margin-bottom: .2em; }
+.lf-form input[type="text"], .lf-form input[type="password"], .lf-form textarea {
+  width: 100%; padding: .55em .75em; border: 1px solid #b9b09a; border-radius: 3px; background: #fff; font: 500 1rem var(--lf-font); color: var(--lf-ink);
+}
+.lf-form textarea { background-image: repeating-linear-gradient(180deg, transparent 0 1.9em, rgba(0, 43, 127, .1) 1.9em calc(1.9em + 1px)); line-height: 1.9; }
+.lf-form input:focus, .lf-form textarea:focus { outline: 3px solid rgba(0, 43, 127, .25); border-color: var(--lf-blue); }
+.lf-form-check { align-self: end; }
+.lf-check { display: inline-flex !important; gap: .5em; align-items: center; font-weight: 500 !important; }
+.lf-check input { width: 1.1em; height: 1.1em; accent-color: var(--lf-blue); }
+.lf-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 1em; }
+
+/* ---------- 村役場の掲示板（プラグイン） ---------- */
+.lf-side { padding: 46px 0 56px; background: #e9e1cd; border-top: 1px solid #d0c6ad; }
+.lf-plugins { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 22px; }
+.lf-plugin { background: var(--lf-card); border: 1px solid #d0c6ad; border-radius: 4px; overflow: hidden; }
+.lf-plugin-title { margin: 0; padding: .55em 1em; font-family: var(--lf-mincho); font-size: .98rem; background: var(--lf-blue); color: #fff; border-bottom: 3px solid var(--lf-red); }
+.lf-plugin-title span::before { content: "♛"; margin-right: .45em; color: var(--lf-gold); }
+.lf-plugin-body { padding: 14px 18px 18px; font-size: .9rem; }
+.lf-plugin-desc { margin-bottom: .6em; color: var(--lf-muted); font-size: .85rem; }
+.lf-plugin ul { list-style: none; margin: 0; padding: 0; }
+.lf-plugin li { padding: .35em 0; border-bottom: 1px dashed #d6ccb3; }
+.lf-plugin li:last-child { border-bottom: 0; }
+.lf-plugin li a { color: var(--lf-ink); text-decoration: none; }
+.lf-plugin li a:hover { color: var(--lf-red); }
+.lf-plugin input[type="text"], .lf-plugin select { width: 100%; max-width: 100%; padding: .45em .7em; border: 1px solid #b9b09a; border-radius: 3px; background: #fff; font: 500 .95rem var(--lf-font); }
+.lf-plugin input[type="submit"], .lf-plugin button { margin-top: .5em; padding: .3em 1.3em; border: 0; border-radius: 999px; background: var(--lf-blue); color: #fff; font: 700 .85rem var(--lf-font); cursor: pointer; }
+.lf-plugin table { width: 100%; border-collapse: collapse; }
+.lf-plugin td, .lf-plugin th { padding: .2em; text-align: center; }
+.lf-side-empty { margin: 0; padding: 1.2em 1.4em; background: var(--lf-card); border: 1px dashed #b9b09a; border-radius: 4px; }
+
+/* ---------- フッター（夜の谷） ---------- */
+.lf-footer {
+  position: relative; color: #c6cde4; text-align: center; padding-bottom: 36px;
+  background:
+    radial-gradient(1.5px 1.5px at 12% 30%, #fff, transparent), radial-gradient(1px 1px at 28% 18%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 47% 40%, #fff, transparent), radial-gradient(1px 1px at 66% 22%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 83% 34%, #fff, transparent), radial-gradient(1px 1px at 92% 14%, #fff, transparent),
+    linear-gradient(180deg, #0c1a45, #070d24);
+}
+.lf-footer-ribbon { margin-bottom: 40px; }
+.lf-ads:empty { display: none; }
+.lf-ads { margin-bottom: 28px; }
+.lf-facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; list-style: none; margin: 0 0 34px; padding: 0; }
+.lf-facts li { padding: 16px 8px 14px; border: 1px solid rgba(255, 216, 61, .35); border-radius: 4px; }
+.lf-facts b { font-family: var(--lf-latin); font-size: 2.1rem; color: var(--lf-gold); line-height: 1.1; }
+.lf-facts span { margin-left: .2em; font-size: .85rem; }
+.lf-facts small { display: block; margin-top: .2em; font-size: .76rem; color: #8f9abf; }
+.lf-footer-name { display: inline-flex; align-items: center; gap: .6em; margin: 0 0 .8em; font-family: var(--lf-mincho); font-weight: 900; font-size: 1.12rem; color: #fff; }
+.lf-footer-flag { width: 32px; height: 19px; }
+.lf-footer-nav { display: flex; justify-content: center; flex-wrap: wrap; gap: .3em 1.4em; list-style: none; margin: 0 0 1em; padding: 0; font-size: .88rem; }
+.lf-footer a { color: #e8ecf8; }
+.lf-copy { margin: 0; color: #7d88ad; font-family: var(--lf-latin); letter-spacing: .08em; }
+
+/* 上へ（冠） */
+.lf-totop {
+  position: fixed; right: 18px; bottom: 18px; z-index: 50; display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%;
+  background: var(--lf-blue); box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--lf-red), 0 6px 12px rgba(0, 0, 0, .3);
+}
+.lf-totop svg { width: 30px; height: 26px; transition: transform .3s; }
+.lf-totop:hover svg { transform: translateY(-4px); }
+
+/* ---------- 画面幅 ---------- */
+@media (max-width: 900px) {
+  .lf-hero-text { padding-bottom: 250px; }
+  .lf-scene { height: 260px; }
+}
+@media (max-width: 720px) {
+  .lf-wrap { padding: 0 16px; }
+  .lf-bar { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .lf-hero-text { padding: 12px 0 200px; }
+  .lf-scene { height: 210px; }
+  .lf-hero-sub ~ .lf-scene { height: 170px; }
+  .lf-hero-sub .lf-hero-text { padding: 12px 0 150px; }
+  .lf-land { width: 1000px; left: auto; right: -520px; }
+  .lf-scene-label { display: none; }
+  .lf-post { padding: 26px 18px 24px; }
+  .lf-post-head { flex-direction: column-reverse; gap: 10px; }
+  .lf-stampbox { align-self: flex-end; width: 160px; height: 160px; margin: -6px 0 0; }
+  .lf-form { padding: 22px 16px; }
+  .lf-form-grid { grid-template-columns: 1fr; }
+  .lf-list a { grid-template-columns: 1fr; gap: 0; }
+  .lf-facts { grid-template-columns: 1fr 1fr; }
+  .lf-pager-link { max-width: none; }
+  .lf-pager { flex-wrap: wrap; }
+  .lf-pager-index { order: 3; width: 100%; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+}

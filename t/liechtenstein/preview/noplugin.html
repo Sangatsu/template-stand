@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>谷間の公国だより</title>
+<meta name="description" content="スイスとオーストリアにはさまれた、アルプスの小さな公国から。丘の上の城と、ライン川と、郵便局の切手のこと。">
+<link rel="stylesheet" href="../style.css">
+<link rel="alternate" type="application/rss+xml" title="RSS" href="#">
+</head>
+<body id="page-top" class="lf">
+
+<!-- ===== 絵の型（ページ内で使い回す） ===== -->
+<svg class="lf-defs" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- 公爵の冠 -->
+    <symbol id="lf-crown" viewBox="0 0 32 28">
+      <path class="lf-crown-g" d="M4 20L2 8L9 13L16 4L23 13L30 8L28 20Z"/>
+      <rect class="lf-crown-g" x="4" y="21" width="24" height="5" rx="1"/>
+      <path class="lf-crown-d" d="M4 21H28M9 13L10 20M23 13L22 20M16 4V20"/>
+      <circle class="lf-crown-g" cx="16" cy="3" r="2.2"/>
+      <circle class="lf-crown-j" cx="10" cy="23.5" r="1.2"/><circle class="lf-crown-j" cx="16" cy="23.5" r="1.2"/><circle class="lf-crown-j" cx="22" cy="23.5" r="1.2"/>
+    </symbol>
+
+    <!-- 旗（上が青、下が赤、左上に冠） -->
+    <symbol id="lf-flag" viewBox="0 0 30 18">
+      <rect width="30" height="9" class="lf-f-blue"/>
+      <rect y="9" width="30" height="9" class="lf-f-red"/>
+      <use href="#lf-crown" x="3.5" y="1.6" width="7" height="6"/>
+    </symbol>
+
+    <!-- 丘の上の城（白い壁・赤い屋根・四角い主塔・丸い稜堡） -->
+    <symbol id="lf-castle" viewBox="0 0 220 130">
+      <path class="lf-c-rock" d="M0 130C20 112 34 104 52 100L70 92H178L196 100C206 106 214 116 220 130Z"/>
+      <!-- 丸い稜堡（左） -->
+      <path class="lf-c-wall" d="M44 96V70A20 8 0 0 1 84 70V96Z"/>
+      <path class="lf-c-shade" d="M72 96V70A20 8 0 0 0 84 70V96Z"/>
+      <path class="lf-c-roof" d="M42 71Q64 46 86 71A22 7 0 0 1 42 71Z"/>
+      <!-- 長い館 -->
+      <rect class="lf-c-wall" x="78" y="56" width="104" height="40"/>
+      <path class="lf-c-roof" d="M74 58L94 38H168L186 58Z"/>
+      <!-- 主塔 -->
+      <rect class="lf-c-wall" x="114" y="20" width="34" height="76"/>
+      <rect class="lf-c-shade" x="138" y="20" width="10" height="76"/>
+      <path class="lf-c-roof" d="M110 22L131 2L152 22Z"/>
+      <!-- 窓 -->
+      <g class="lf-c-win">
+        <rect x="124" y="32" width="5" height="8"/><rect x="134" y="32" width="5" height="8"/>
+        <rect x="90" y="66" width="5" height="7"/><rect x="102" y="66" width="5" height="7"/>
+        <rect x="156" y="66" width="5" height="7"/><rect x="168" y="66" width="5" height="7"/>
+        <rect x="56" y="78" width="4" height="6"/><rect x="66" y="78" width="4" height="6"/>
+        <rect x="124" y="60" width="5" height="8"/><rect x="134" y="60" width="5" height="8"/>
+      </g>
+      <!-- 旗ざお -->
+      <path class="lf-c-pole" d="M131 2V-14"/>
+    </symbol>
+
+    <!-- 切手の図柄（山と城を一色で） -->
+    <symbol id="lf-stampart" viewBox="0 0 100 70">
+      <path class="lf-sa-sky" d="M0 0H100V70H0Z"/>
+      <path class="lf-sa-mt" d="M0 46L18 22L28 32L44 12L58 30L70 20L100 44V70H0Z"/>
+      <path class="lf-sa-snow" d="M38 19.5L44 12L50 20L46 18L42 21ZM14 27L18 22L22 26L18 25.5Z"/>
+      <path class="lf-sa-hill" d="M0 70V58Q30 46 60 52T100 54V70Z"/>
+      <g transform="translate(46 34) scale(.2)"><use href="#lf-castle" width="220" height="130"/></g>
+      <path class="lf-sa-line" d="M0 64Q25 60 50 64T100 64"/>
+    </symbol>
+
+    <!-- エーデルワイス -->
+    <symbol id="lf-edel" viewBox="-20 -20 40 40">
+      <g class="lf-edel-p">
+        <path d="M0-3C-3-10-2-17 0-18C2-17 3-10 0-3Z"/>
+        <path d="M0-3C-3-10-2-17 0-18C2-17 3-10 0-3Z" transform="rotate(51)"/>
+        <path d="M0-3C-3-10-2-17 0-18C2-17 3-10 0-3Z" transform="rotate(103)"/>
+        <path d="M0-3C-3-10-2-17 0-18C2-17 3-10 0-3Z" transform="rotate(154)"/>
+        <path d="M0-3C-3-10-2-17 0-18C2-17 3-10 0-3Z" transform="rotate(206)"/>
+        <path d="M0-3C-3-10-2-17 0-18C2-17 3-10 0-3Z" transform="rotate(257)"/>
+        <path d="M0-3C-3-10-2-17 0-18C2-17 3-10 0-3Z" transform="rotate(309)"/>
+      </g>
+      <g class="lf-edel-c"><circle r="3.4"/><circle cx="-3" cy="2" r="2"/><circle cx="3" cy="2" r="2"/><circle cy="-3" r="2"/></g>
+    </symbol>
+  </defs>
+</svg>
+
+<a class="lf-skip" href="#main">本文へ</a>
+
+<!-- ===== ヘッダー（アルプスとライン川の谷） ===== -->
+<header class="lf-header">
+  <div class="lf-ribbon" aria-hidden="true"></div>
+  <div class="lf-wrap">
+    <div class="lf-bar">
+      <a class="lf-logo" href="index.html">
+        <svg class="lf-logo-flag" aria-hidden="true" viewBox="0 0 30 18"><use href="#lf-flag"/></svg>
+        <span class="lf-logo-name">谷間の公国だより</span>
+      </a>
+      <nav class="lf-gnav" aria-label="案内">
+        <ul>
+          <li><a href="index.html">ホーム</a></li>
+          <li><a href="archives.html">記事一覧</a></li>
+          <li><a href="#lf-side">掲示板</a></li>
+          <li><a href="#">RSS</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+
+  <div class="lf-wrap lf-hero">
+    <div class="lf-hero-text">
+      <p class="lf-kicker"><span class="lf-kicker-tag">FÜRSTENTUM</span>47°08′N　9°31′E</p>
+      <h1 class="lf-hero-title">谷間の公国だより</h1>
+      <p class="lf-hero-lead">スイスとオーストリアにはさまれた、アルプスの小さな公国から。丘の上の城と、ライン川と、郵便局の切手のこと。</p>
+      <p class="lf-motto" aria-hidden="true">FÜR GOTT, FÜRST UND VATERLAND<small>神と、公と、祖国のために</small></p>
+    </div>
+  </div>
+
+
+
+  <!-- 景色（山・城・ライン川） -->
+  <div class="lf-scene" aria-hidden="true">
+    <div class="lf-cloud lf-cloud-1"></div>
+    <div class="lf-cloud lf-cloud-2"></div>
+    <svg class="lf-land" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice">
+      <path class="lf-mt-far" d="M0 170L70 120L120 150L190 80L250 130L320 60L390 120L450 95L520 140L600 70L680 130L740 100L820 150L900 75L960 115L1030 60L1100 120L1160 95L1200 110V300H0Z"/>
+      <path class="lf-snow" d="M175 95L190 80L206 96L196 92L186 99ZM305 75L320 60L337 76L327 72L317 80ZM586 84L600 70L615 85L605 81L594 88ZM886 89L900 75L915 89L905 85L895 92ZM1016 74L1030 60L1046 75L1036 71L1025 78Z"/>
+      <path class="lf-mt-mid" d="M0 210L90 160L160 190L250 140L340 185L420 150L500 195L580 170L650 205L740 165L830 200L920 150L1010 190L1100 160L1200 185V300H0Z"/>
+      <path class="lf-hill" d="M0 250Q120 220 260 238T540 236Q700 224 820 196Q880 182 940 184Q1040 188 1110 214Q1160 230 1200 232V300H0Z"/>
+      <g class="lf-vine">
+        <path d="M790 222L860 198M800 232L880 206M812 242L900 214M826 252L920 222M842 262L940 232"/>
+      </g>
+      <g class="lf-scene-castle"><use href="#lf-castle" x="846" y="72" width="234" height="138"/></g>
+      <path class="lf-c-pole" d="M985.5 75V50"/>
+      <g class="lf-scene-flag"><rect x="986" y="50" width="22" height="7" class="lf-f-blue"/><rect x="986" y="57" width="22" height="7" class="lf-f-red"/></g>
+      <g class="lf-scene-edel"><use href="#lf-edel" x="120" y="230" width="22" height="22"/><use href="#lf-edel" x="150" y="240" width="16" height="16"/><use href="#lf-edel" x="420" y="236" width="18" height="18"/></g>
+      <path class="lf-valley" d="M0 272Q300 258 600 266T1200 262V300H0Z"/>
+      <path class="lf-rhine" d="M0 284Q200 276 420 282T820 280T1200 278V292Q900 296 600 293T0 296Z"/>
+      <path class="lf-rhine-glint" d="M60 286H110M300 282H340M520 286H580M760 282H800M980 283H1040M1120 281H1160"/>
+    </svg>
+    <span class="lf-scene-label">VADUZ<small>首都・人口約5,700人</small></span>
+  </div>
+</header>
+
+<!-- ===== パンくず ===== -->
+<nav class="lf-crumb" aria-label="パンくずリスト">
+  <ol class="lf-wrap lf-narrow">
+    <li><a href="index.html">ホーム</a></li>
+
+  </ol>
+</nav>
+
+<main id="main" class="lf-main">
+  <div class="lf-wrap lf-narrow">
+
+
+
+
+    <article class="lf-post" id="entry-30" data-no="30">
+      <header class="lf-post-head">
+        <div class="lf-post-headtext">
+          <p class="lf-post-no">
+            <span class="lf-no">BRIEF Nr.30</span>
+            <span class="lf-new">NEU</span>
+          </p>
+          <h2 class="lf-post-title"><a href="permanent.html">丘の上の城と、郵便局の切手</a></h2>
+          <p class="lf-post-meta">
+            <time>2026.12.06（日）08:20</time>
+            <a class="lf-cat" href="#">谷の暮らし</a>
+          </p>
+        </div>
+        <!-- 切手（記事番号の末尾で図柄名・額面・色が変わる） -->
+        <div class="lf-stampbox" aria-hidden="true">
+          <div class="lf-stamp">
+            <div class="lf-stamp-in">
+              <p class="lf-stamp-country">LIECHTENSTEIN</p>
+              <svg class="lf-stamp-art" viewBox="0 0 100 70"><use href="#lf-stampart"/></svg>
+              <p class="lf-stamp-foot">
+                <span class="lf-stamp-name"><b class="lf-d lf-d0">ファドゥーツ城</b><b class="lf-d lf-d1">ライン川</b><b class="lf-d lf-d2">三姉妹山</b><b class="lf-d lf-d3">ぶどう畑</b><b class="lf-d lf-d4">エーデルワイス</b><b class="lf-d lf-d5">マルブンの雪</b><b class="lf-d lf-d6">牛の山下り</b><b class="lf-d lf-d7">郵便バス</b><b class="lf-d lf-d8">公の冠</b><b class="lf-d lf-d9">グーテンベルク城</b></span>
+                <span class="lf-stamp-val"><b class="lf-d lf-d0">0.10</b><b class="lf-d lf-d1">0.20</b><b class="lf-d lf-d2">0.50</b><b class="lf-d lf-d3">0.80</b><b class="lf-d lf-d4">1.00</b><b class="lf-d lf-d5">1.20</b><b class="lf-d lf-d6">1.50</b><b class="lf-d lf-d7">1.80</b><b class="lf-d lf-d8">2.00</b><b class="lf-d lf-d9">2.50</b></span>
+              </p>
+            </div>
+          </div>
+          <div class="lf-postmark">
+            <span class="lf-pm-top">9490 VADUZ</span>
+            <span class="lf-pm-date">06.12.2026</span>
+          </div>
+          <div class="lf-cancel"></div>
+        </div>
+      </header>
+
+      <div class="lf-body"><p>朝、窓を開けると、谷の向こうのスイス側の山にもう雪が降りていました。ファドゥーツの町から見上げると、丘の上の城の白い壁が<strong>朝日でいちばん先に明るくなる</strong>のがわかります。</p>
+<h2>城の下の坂道</h2>
+<p>城は今も公のご一家が暮らす住まいなので、中には入れません。それでも坂道をのぼって、すぐそばまで歩いていくことはできます。</p>
+<ul><li>町の中心から歩いて30分ほど</li><li>途中にぶどう畑があって、秋は収穫の人でにぎやか</li><li>のぼりきると、ライン川の谷が一望できる</li></ul>
+<h3>郵便局で切手を買う</h3>
+<p>帰りに郵便局へ寄って、新しい切手を何枚か買いました。この国の切手は図柄がきれいで、集めている人が世界中にいるそうです。</p>
+<table><tr><th>図柄</th><th>額面</th><th>メモ</th></tr><tr><td>ファドゥーツ城</td><td>1.00 CHF</td><td>いちばん人気</td></tr><tr><td>エーデルワイス</td><td>1.20 CHF</td><td>絵葉書用に</td></tr><tr><td>三姉妹山</td><td>2.00 CHF</td><td>外国あて</td></tr></table>
+<blockquote>谷はもう冬じたくです。こちらの山の雪が、そちらに届くころにはきっと溶けているでしょうね。</blockquote>
+<hr>
+<p>夕方、川の向こうのスイスの町に灯りがともって、国境がどこにあるのかわからなくなりました。</p></div>
+      <p class="lf-more"><a class="lf-btn" href="permanent.html#more">続きを読む</a></p>
+      
+
+      <footer class="lf-post-foot">
+        <ul class="lf-tags" aria-label="タグ"><li><a href="index.html?tag=x">ファドゥーツ</a></li><li><a href="index.html?tag=y">切手</a></li></ul>
+        <p class="lf-post-links">
+          <a href="permanent.html">この記事のURL</a>
+          <a href="permanent.html#comments">絵葉書 <b>2</b></a>
+        </p>
+      </footer>
+    </article>
+
+    <article class="lf-post" id="entry-21" data-no="21">
+      <header class="lf-post-head">
+        <div class="lf-post-headtext">
+          <p class="lf-post-no">
+            <span class="lf-no">BRIEF Nr.21</span>
+            
+          </p>
+          <h2 class="lf-post-title"><a href="permanent.html">自転車で国を縦断する</a></h2>
+          <p class="lf-post-meta">
+            <time>2026.11.28（土）17:05</time>
+            <a class="lf-cat" href="#">ライン川</a>
+          </p>
+        </div>
+        <!-- 切手（記事番号の末尾で図柄名・額面・色が変わる） -->
+        <div class="lf-stampbox" aria-hidden="true">
+          <div class="lf-stamp">
+            <div class="lf-stamp-in">
+              <p class="lf-stamp-country">LIECHTENSTEIN</p>
+              <svg class="lf-stamp-art" viewBox="0 0 100 70"><use href="#lf-stampart"/></svg>
+              <p class="lf-stamp-foot">
+                <span class="lf-stamp-name"><b class="lf-d lf-d0">ファドゥーツ城</b><b class="lf-d lf-d1">ライン川</b><b class="lf-d lf-d2">三姉妹山</b><b class="lf-d lf-d3">ぶどう畑</b><b class="lf-d lf-d4">エーデルワイス</b><b class="lf-d lf-d5">マルブンの雪</b><b class="lf-d lf-d6">牛の山下り</b><b class="lf-d lf-d7">郵便バス</b><b class="lf-d lf-d8">公の冠</b><b class="lf-d lf-d9">グーテンベルク城</b></span>
+                <span class="lf-stamp-val"><b class="lf-d lf-d0">0.10</b><b class="lf-d lf-d1">0.20</b><b class="lf-d lf-d2">0.50</b><b class="lf-d lf-d3">0.80</b><b class="lf-d lf-d4">1.00</b><b class="lf-d lf-d5">1.20</b><b class="lf-d lf-d6">1.50</b><b class="lf-d lf-d7">1.80</b><b class="lf-d lf-d8">2.00</b><b class="lf-d lf-d9">2.50</b></span>
+              </p>
+            </div>
+          </div>
+          <div class="lf-postmark">
+            <span class="lf-pm-top">9490 VADUZ</span>
+            <span class="lf-pm-date">28.11.2026</span>
+          </div>
+          <div class="lf-cancel"></div>
+        </div>
+      </header>
+
+      <div class="lf-body"><p>ライン川の土手を自転車で北へ走ると、半日で国の端から端まで行けてしまいます。帰りは向かい風でした。</p></div>
+      
+      
+
+      <footer class="lf-post-foot">
+        <ul class="lf-tags" aria-label="タグ"><li><a href="index.html?tag=x">ファドゥーツ</a></li><li><a href="index.html?tag=y">切手</a></li></ul>
+        <p class="lf-post-links">
+          <a href="permanent.html">この記事のURL</a>
+          <a href="permanent.html#comments">絵葉書 <b>0</b></a>
+        </p>
+      </footer>
+    </article>
+
+    <article class="lf-post" id="entry-16" data-no="16">
+      <header class="lf-post-head">
+        <div class="lf-post-headtext">
+          <p class="lf-post-no">
+            <span class="lf-no">BRIEF Nr.16</span>
+            
+          </p>
+          <h2 class="lf-post-title"><a href="permanent.html">花を飾った牛が山から下りてきた</a></h2>
+          <p class="lf-post-meta">
+            <time>2026.09.27（日）11:40</time>
+            <a class="lf-cat" href="#">村の行事</a>
+          </p>
+        </div>
+        <!-- 切手（記事番号の末尾で図柄名・額面・色が変わる） -->
+        <div class="lf-stampbox" aria-hidden="true">
+          <div class="lf-stamp">
+            <div class="lf-stamp-in">
+              <p class="lf-stamp-country">LIECHTENSTEIN</p>
+              <svg class="lf-stamp-art" viewBox="0 0 100 70"><use href="#lf-stampart"/></svg>
+              <p class="lf-stamp-foot">
+                <span class="lf-stamp-name"><b class="lf-d lf-d0">ファドゥーツ城</b><b class="lf-d lf-d1">ライン川</b><b class="lf-d lf-d2">三姉妹山</b><b class="lf-d lf-d3">ぶどう畑</b><b class="lf-d lf-d4">エーデルワイス</b><b class="lf-d lf-d5">マルブンの雪</b><b class="lf-d lf-d6">牛の山下り</b><b class="lf-d lf-d7">郵便バス</b><b class="lf-d lf-d8">公の冠</b><b class="lf-d lf-d9">グーテンベルク城</b></span>
+                <span class="lf-stamp-val"><b class="lf-d lf-d0">0.10</b><b class="lf-d lf-d1">0.20</b><b class="lf-d lf-d2">0.50</b><b class="lf-d lf-d3">0.80</b><b class="lf-d lf-d4">1.00</b><b class="lf-d lf-d5">1.20</b><b class="lf-d lf-d6">1.50</b><b class="lf-d lf-d7">1.80</b><b class="lf-d lf-d8">2.00</b><b class="lf-d lf-d9">2.50</b></span>
+              </p>
+            </div>
+          </div>
+          <div class="lf-postmark">
+            <span class="lf-pm-top">9490 VADUZ</span>
+            <span class="lf-pm-date">27.09.2026</span>
+          </div>
+          <div class="lf-cancel"></div>
+        </div>
+      </header>
+
+      <div class="lf-body"><p>九月の終わり、花で飾った牛たちが山の牧場から村へ下りてきました。鐘の音が谷じゅうに響いて、みんな外に出て見ていました。</p></div>
+      
+      
+
+      <footer class="lf-post-foot">
+        <ul class="lf-tags" aria-label="タグ"><li><a href="index.html?tag=x">ファドゥーツ</a></li><li><a href="index.html?tag=y">切手</a></li></ul>
+        <p class="lf-post-links">
+          <a href="permanent.html">この記事のURL</a>
+          <a href="permanent.html#comments">絵葉書 <b>1</b></a>
+        </p>
+      </footer>
+    </article>
+
+
+    <nav class="lf-pager" aria-label="ページ移動">
+    
+      
+      <a class="lf-pager-index" href="archives.html">一覧</a>
+      <a class="lf-pager-link lf-next" href="#"><span class="lf-pager-k">NEXT</span>以前の記事</a>
+    
+    
+    </nav>
+
+
+
+
+
+
+
+
+  </div>
+</main>
+
+<!-- ===== 村役場の掲示板（プラグイン置き場） =====
+     検索・カテゴリ・月別アーカイブなどは、管理画面の
+     「プラグインの設定」から追加すると、ここに並びます。 -->
+<section class="lf-side" id="lf-side" aria-label="ブログ内の掲示板">
+  <div class="lf-wrap">
+    <h2 class="lf-sec-title"><span>村役場の掲示板</span></h2>
+
+
+    <p class="lf-side-empty">管理画面の「プラグインの設定」から、検索・カテゴリ・月別アーカイブなどを追加できます。</p>
+
+  </div>
+</section>
+
+<!-- ===== フッター（夜の谷） ===== -->
+<footer class="lf-footer">
+  <div class="lf-footer-ribbon" aria-hidden="true"></div>
+  <div class="lf-wrap">
+    <div class="lf-ads"> </div>
+    <ul class="lf-facts" aria-label="公国のこと">
+      <li><b>160</b><span>km²</span><small>国の広さ</small></li>
+      <li><b>11</b><span>村</span><small>国をつくる自治体</small></li>
+      <li><b>25</b><span>km</span><small>南北の長さ</small></li>
+      <li><b>1868</b><span>年</span><small>軍隊をなくした年</small></li>
+    </ul>
+    <p class="lf-footer-name"><svg class="lf-footer-flag" aria-hidden="true" viewBox="0 0 30 18"><use href="#lf-flag"/></svg>谷間の公国だより</p>
+    <ul class="lf-footer-nav">
+      <li><a href="index.html">ホーム</a></li>
+      <li><a href="archives.html">記事一覧</a></li>
+      <li><a href="#lf-side">掲示板</a></li>
+      <li><a href="#">RSS</a></li>
+    </ul>
+    <p class="lf-copy"><small>© 2026 谷間の公国だより</small></p>
+  </div>
+</footer>
+
+<a class="lf-totop" href="#page-top" aria-label="ページの先頭へ"><svg aria-hidden="true" viewBox="0 0 32 28"><use href="#lf-crown"/></svg></a>
+</body>
+</html>
