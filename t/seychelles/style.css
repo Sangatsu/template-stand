@@ -1,0 +1,452 @@
+@charset "utf-8";
+/* =========================================================
+   百十五の島（seychelles） — FC2ブログ用テンプレート
+   モチーフ：インド洋の島国「セーシェル共和国」
+   五色の放射の旗、花崗岩の巨岩とターコイズのラグーン、椰子とゾウガメ
+   ========================================================= */
+@import url("https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Kaisei+Decol:wght@700&family=Fraunces:opsz,wght@9..144,600;9..144,800&display=swap");
+
+:root {
+  /* 旗 */
+  --sy-blue: #003f87;
+  --sy-yellow: #fcd856;
+  --sy-red: #d62828;
+  --sy-white: #ffffff;
+  --sy-green: #007a3d;
+  /* 海と空 */
+  --sy-sky-top: #5ec4e8;    /* 高い空 */
+  --sy-sky-low: #e6f7f6;    /* 水平線ぎわ */
+  --sy-deep: #0d6f9c;       /* 沖の海 */
+  --sy-mid: #1aa6b7;        /* 中ほど */
+  --sy-lagoon: #6fe0d2;     /* 浅瀬のラグーン */
+  --sy-isle: #2f7d5a;       /* 沖の島 */
+  --sy-sand: #fbf3e2;       /* 白い砂 */
+  /* 花崗岩 */
+  --sy-rock-hi: #d8b4a6;    /* 日の当たる面（桃色がかった灰） */
+  --sy-rock-lo: #8f6e66;    /* 影 */
+  /* 紙面 */
+  --sy-paper: #f8f1e3;      /* ページの地（砂浜） */
+  --sy-card: #fffdf8;       /* 記事の地 */
+  --sy-ink: #10364a;        /* 文字（深い海の色） */
+  --sy-muted: #557080;
+  --sy-teal: #0f8a94;       /* リンク・飾り */
+  --sy-wood: #9a6b43;       /* 立て札の木 */
+  --sy-font: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+  --sy-deco: "Kaisei Decol", "Zen Maru Gothic", "Yu Mincho", serif;
+  --sy-latin: "Fraunces", "Georgia", serif;
+}
+
+/* ---------- 基本 ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body.sy {
+  margin: 0;
+  font-family: var(--sy-font);
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1.95;
+  color: var(--sy-ink);
+  background-color: var(--sy-paper);
+  /* 砂の粒 */
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(154, 107, 67, .08) 1px, transparent 1.5px),
+    radial-gradient(circle at 70% 80%, rgba(154, 107, 67, .06) 1px, transparent 1.5px);
+  background-size: 23px 23px, 31px 31px;
+  overflow-x: hidden;
+}
+.sy a { color: var(--sy-teal); text-underline-offset: .2em; }
+.sy a:hover { color: var(--sy-red); }
+.sy img { max-width: 100%; height: auto; }
+.sy-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+.sy-skip { position: absolute; left: -999px; top: 0; background: var(--sy-blue); color: #fff; padding: .5em 1em; z-index: 100; }
+.sy-skip:focus { left: 8px; top: 8px; }
+.sy-wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+.sy-narrow { max-width: 820px; }
+
+/* ---------- 絵の塗り ---------- */
+.sy-f-blue { fill: var(--sy-blue); }
+.sy-f-yellow { fill: var(--sy-yellow); }
+.sy-f-red { fill: var(--sy-red); }
+.sy-f-white { fill: var(--sy-white); }
+.sy-f-green { fill: var(--sy-green); }
+.sy-coco-shell { fill: #5a3524; }
+.sy-coco-line { fill: none; stroke: #2d1810; stroke-width: 1.6; }
+.sy-coco-hi { fill: none; stroke: rgba(255, 255, 255, .35); stroke-width: 1.6; stroke-linecap: round; }
+.sy-tt-skin { fill: #8b8a72; }
+.sy-tt-shell { fill: #6b5a3e; }
+.sy-tt-plate { fill: none; stroke: #3f321f; stroke-width: 1.6; stroke-linejoin: round; }
+.sy-tt-eye { fill: #1d1d1d; }
+.sy-bt-cork { fill: #b98a58; }
+.sy-bt-glass { fill: rgba(111, 224, 210, .45); stroke: #1aa6b7; stroke-width: 1.4; }
+.sy-bt-paper { fill: #fff6dd; stroke: #c8a868; stroke-width: .8; }
+.sy-bt-hi { fill: none; stroke: rgba(255, 255, 255, .8); stroke-width: 1.4; stroke-linecap: round; }
+.sy-palm-trunk { fill: #8a6a45; }
+.sy-palm-ring { fill: none; stroke: #6a4f31; stroke-width: 2; stroke-linecap: round; }
+.sy-palm-leaves { fill: #1f7a46; }
+.sy-palm-leaves path:nth-child(odd) { fill: #2c9156; }
+.sy-palm-nut { fill: #6b4a24; }
+
+/* ---------- ヘッダー（花崗岩の浜） ---------- */
+.sy-header {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--sy-sky-top) 0%, #9fdcef 40%, var(--sy-sky-low) 64%);
+}
+/* 上端の帯（旗の五色） */
+.sy-ribbon {
+  height: 10px;
+  background: linear-gradient(90deg, var(--sy-blue) 0 20%, var(--sy-yellow) 20% 40%, var(--sy-red) 40% 60%, var(--sy-white) 60% 80%, var(--sy-green) 80%);
+}
+
+.sy-bar { position: relative; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 0 12px; }
+.sy-logo { display: inline-flex; align-items: center; gap: 10px; color: var(--sy-ink) !important; text-decoration: none; }
+.sy-logo-flag { width: 42px; height: 21px; box-shadow: 0 1px 3px rgba(0, 0, 0, .25); }
+.sy-logo-name { font-family: var(--sy-deco); font-weight: 700; font-size: 1.12rem; letter-spacing: .06em; }
+.sy-gnav ul { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.sy-gnav a {
+  display: block; padding: .28em 1.05em; font-size: .88rem; font-weight: 700; text-decoration: none;
+  color: var(--sy-ink); background: rgba(255, 255, 255, .72); border-radius: 999px; border: 1.5px solid rgba(255, 255, 255, .9);
+}
+.sy-gnav a:hover { background: var(--sy-teal); border-color: var(--sy-teal); color: #fff; }
+
+.sy-hero { position: relative; z-index: 2; }
+.sy-hero-text { max-width: 600px; padding: 30px 0 300px; }
+.sy-kicker { margin: 0 0 .8em; font-family: var(--sy-latin); font-weight: 800; font-size: .86rem; letter-spacing: .16em; color: #12506a; display: flex; align-items: center; gap: .8em; flex-wrap: wrap; }
+.sy-kicker-tag { background: var(--sy-yellow); color: var(--sy-blue); padding: .1em .8em; letter-spacing: .2em; border-radius: 999px; box-shadow: 0 2px 0 var(--sy-red); }
+.sy-hero-title { margin: 0; font-family: var(--sy-deco); font-weight: 700; font-size: clamp(2.2rem, 5.4vw, 3.9rem); line-height: 1.2; letter-spacing: .03em; color: #0b3f5c; text-shadow: 0 2px 0 rgba(255, 255, 255, .6); }
+.sy-hero-lead { margin: .9em 0 0; max-width: 32em; font-size: 1.02rem; color: #134a60; text-shadow: 0 1px 0 rgba(255, 255, 255, .6); }
+.sy-motto { margin: 1.2em 0 0; font-family: var(--sy-latin); font-weight: 600; font-style: italic; font-size: 1rem; letter-spacing: .14em; color: var(--sy-blue); line-height: 1.3; }
+.sy-motto small { display: block; font-family: var(--sy-font); font-style: normal; font-size: .76rem; letter-spacing: .26em; color: var(--sy-muted); font-weight: 700; }
+
+.sy-hero-sub .sy-hero-text { padding: 24px 0 220px; }
+.sy-hero-pt { margin: 0; font-family: var(--sy-deco); font-weight: 700; font-size: clamp(1.5rem, 3.4vw, 2.3rem); line-height: 1.3; color: #0b3f5c; }
+p.sy-hero-pt { font-size: 1.15rem; color: #12506a; }
+
+/* 景色 */
+.sy-scene { position: absolute; left: 0; right: 0; bottom: 0; height: 320px; z-index: 1; pointer-events: none; }
+.sy-hero-sub ~ .sy-scene { height: 250px; }
+.sy-land { position: absolute; left: 0; bottom: 0; width: 100%; height: 100%; }
+.sy-st-deep { stop-color: var(--sy-deep); }
+.sy-st-mid { stop-color: var(--sy-mid); }
+.sy-st-lagoon { stop-color: var(--sy-lagoon); }
+.sy-st-rock-hi { stop-color: var(--sy-rock-hi); }
+.sy-st-rock-lo { stop-color: var(--sy-rock-lo); }
+.sy-isle-far { fill: #6fa597; opacity: .75; }
+.sy-isle { fill: var(--sy-isle); }
+.sy-reef { fill: none; stroke: rgba(255, 255, 255, .75); stroke-width: 2.4; stroke-dasharray: 14 10 40 12; }
+.sy-glint { fill: none; stroke: rgba(255, 255, 255, .85); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 26 74; animation: sy-glint 7s linear infinite; }
+@keyframes sy-glint { to { stroke-dashoffset: -200; } }
+.sy-sand { fill: var(--sy-sand); }
+.sy-wave-wet { fill: rgba(232, 218, 190, .9); }
+.sy-foam { fill: none; stroke: #fff; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 60 8 20 8; }
+.sy-wave { animation: sy-lap 6s ease-in-out infinite; }
+@keyframes sy-lap {
+  0%, 100% { transform: translateY(-6px); opacity: .95; }
+  50% { transform: translateY(5px); opacity: .75; }
+}
+.sy-groove { fill: none; stroke: rgba(90, 60, 55, .38); stroke-width: 3; stroke-linecap: round; }
+.sy-palm-sway { transform-box: fill-box; transform-origin: 30% 100%; animation: sy-sway 5s ease-in-out infinite; }
+.sy-palm-2 { animation-duration: 6.5s; animation-delay: -2s; }
+@keyframes sy-sway { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(1.6deg); } }
+
+.sy-sun {
+  position: absolute; right: 30%; top: -10px; width: 86px; height: 86px; border-radius: 50%;
+  background: radial-gradient(circle, #fffbe0 0 45%, rgba(255, 246, 190, .6) 55%, transparent 72%);
+}
+.sy-hero-sub ~ .sy-scene .sy-sun { display: none; }
+.sy-tern { position: absolute; top: 30px; left: 54%; width: 34px; fill: #fff; filter: drop-shadow(0 1px 1px rgba(0, 60, 90, .25)); animation: sy-fly 26s linear infinite; }
+@keyframes sy-fly {
+  0% { transform: translate(-40vw, 30px) scaleY(1); }
+  25% { transform: translate(-20vw, 10px) scaleY(.6); }
+  50% { transform: translate(0, 24px) scaleY(1); }
+  75% { transform: translate(20vw, 4px) scaleY(.6); }
+  100% { transform: translate(40vw, 20px) scaleY(1); }
+}
+.sy-hero-sub ~ .sy-scene .sy-tern { display: none; }
+.sy-scene-label {
+  position: absolute; left: max(24px, calc((100% - 1120px) / 2 + 24px)); bottom: 26px; padding: .25em .9em .3em; line-height: 1.4;
+  font-family: var(--sy-latin); font-weight: 800; font-size: .9rem; letter-spacing: .2em; color: var(--sy-blue);
+  background: rgba(255, 253, 248, .9); border-radius: 6px; border-left: 5px solid var(--sy-yellow); text-align: left;
+}
+.sy-scene-label small { display: block; font-family: var(--sy-font); font-size: .7rem; letter-spacing: .1em; color: var(--sy-muted); font-weight: 700; }
+.sy-hero-sub ~ .sy-scene .sy-scene-label { display: none; }
+
+/* ---------- パンくず ---------- */
+.sy-crumb { background: var(--sy-teal); color: #d6f3f2; font-size: .82rem; }
+.sy-crumb ol { list-style: none; display: flex; flex-wrap: wrap; gap: .2em .6em; padding-top: .5em; padding-bottom: .55em; margin-top: 0; margin-bottom: 0; }
+.sy-crumb li + li::before { content: "›"; margin-right: .6em; color: var(--sy-yellow); }
+.sy-crumb a { color: #fff; }
+
+/* ---------- 記事 ---------- */
+.sy-main { padding: 46px 0 30px; }
+.sy-post {
+  position: relative; margin: 0 0 52px; padding: 34px 40px 28px; background: var(--sy-card);
+  border-radius: 18px;
+  box-shadow: 0 0 0 1px rgba(16, 54, 74, .08), 0 18px 34px -22px rgba(16, 54, 74, .55);
+  --is: #0f8a94;
+}
+/* 上端の波打ちぎわ（島の色） */
+.sy-post::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 14px; border-radius: 18px 18px 0 0;
+  background:
+    radial-gradient(12px 8px at 12px 14px, var(--sy-card) 98%, transparent) 0 0 / 24px 14px repeat-x,
+    linear-gradient(90deg, var(--is), color-mix(in srgb, var(--is) 55%, #6fe0d2));
+}
+
+/* 島（記事番号の末尾＝島の名前・ひとこと・色） */
+.sy-post[data-no$="1"] { --is: #2f7d5a; } .sy-post[data-no$="2"] { --is: #c76b3e; } .sy-post[data-no$="3"] { --is: #5b6f8f; }
+.sy-post[data-no$="4"] { --is: #7a6a3a; } .sy-post[data-no$="5"] { --is: #d29a1c; } .sy-post[data-no$="6"] { --is: #b8414a; }
+.sy-post[data-no$="7"] { --is: #3e8f7d; } .sy-post[data-no$="8"] { --is: #8a5a9a; } .sy-post[data-no$="9"] { --is: #1f5e8c; }
+.sy-d { display: none; font-weight: inherit; }
+.sy-post[data-no$="0"] .sy-d0, .sy-post[data-no$="1"] .sy-d1, .sy-post[data-no$="2"] .sy-d2,
+.sy-post[data-no$="3"] .sy-d3, .sy-post[data-no$="4"] .sy-d4, .sy-post[data-no$="5"] .sy-d5,
+.sy-post[data-no$="6"] .sy-d6, .sy-post[data-no$="7"] .sy-d7, .sy-post[data-no$="8"] .sy-d8,
+.sy-post[data-no$="9"] .sy-d9 { display: inline; }
+
+.sy-post-head { display: flex; gap: 24px; justify-content: space-between; align-items: flex-start; padding-bottom: 20px; margin-bottom: 24px; border-bottom: 2px dotted #cfe3e0; }
+.sy-post-headtext { min-width: 0; flex: 1; padding-top: 6px; }
+.sy-post-no { margin: 0 0 .3em; display: flex; gap: .6em; align-items: center; flex-wrap: wrap; }
+.sy-no { font-family: var(--sy-latin); font-weight: 800; font-size: .86rem; letter-spacing: .14em; color: var(--sy-muted); }
+.sy-new { font-family: var(--sy-latin); font-weight: 800; font-size: .7rem; letter-spacing: .14em; padding: .05em .7em; background: var(--sy-red); color: #fff; border-radius: 999px; }
+.sy-post-title { margin: 0; font-family: var(--sy-deco); font-size: clamp(1.4rem, 3vw, 1.85rem); line-height: 1.45; font-weight: 700; }
+.sy-post-title a { color: var(--sy-ink); text-decoration: none; }
+.sy-post-title a:hover { color: var(--sy-teal); }
+.sy-post-meta { margin: .6em 0 0; display: flex; flex-wrap: wrap; gap: .4em 1em; align-items: center; font-size: .86rem; color: var(--sy-muted); }
+.sy-post-meta time { letter-spacing: .04em; }
+.sy-cat { padding: .05em .95em; border-radius: 999px; background: var(--sy-teal); color: #fff !important; text-decoration: none; font-weight: 700; font-size: .78rem; }
+.sy-cat:hover { background: var(--sy-red); }
+
+/* 浜の立て札 */
+.sy-sign { position: relative; flex: 0 0 auto; width: 176px; padding-bottom: 26px; margin: -4px -6px 0 0; transform: rotate(2.5deg); }
+.sy-sign-board {
+  position: relative; z-index: 1; padding: 8px 12px 9px; text-align: center; line-height: 1.3; color: #fff;
+  border-radius: 6px 26px 26px 6px;
+  background:
+    repeating-linear-gradient(180deg, rgba(0, 0, 0, 0) 0 9px, rgba(0, 0, 0, .08) 9px 10px),
+    linear-gradient(180deg, color-mix(in srgb, var(--is) 80%, #fff), var(--is));
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .35), 0 3px 0 rgba(0, 0, 0, .18);
+}
+.sy-sign-k { margin: 0; font-family: var(--sy-latin); font-weight: 800; font-size: .56rem; letter-spacing: .3em; opacity: .85; }
+.sy-sign-name { margin: 1px 0 0; font-family: var(--sy-latin); font-weight: 800; font-size: 1.32rem; letter-spacing: .02em; text-shadow: 0 1px 0 rgba(0, 0, 0, .2); }
+.sy-sign-ja { margin: 0; font-size: .74rem; font-weight: 700; }
+.sy-sign-note { margin: 4px 0 0; padding-top: 4px; border-top: 1px dashed rgba(255, 255, 255, .6); font-size: .66rem; font-weight: 700; }
+.sy-sign-post {
+  position: absolute; left: calc(50% - 6px); top: 30px; bottom: 0; width: 12px; border-radius: 2px;
+  background: linear-gradient(90deg, #7a5233, var(--sy-wood) 50%, #6b4529);
+}
+.sy-sign-post::after { /* 砂に刺さった足もと */
+  content: ""; position: absolute; left: -24px; right: -24px; bottom: -4px; height: 10px; border-radius: 50%;
+  background: radial-gradient(ellipse at center, #eadbb8 0 55%, transparent 70%);
+}
+
+/* 本文 */
+.sy-body { overflow-wrap: anywhere; }
+.sy-body > :first-child { margin-top: 0; }
+.sy-body p { margin: 0 0 1.3em; }
+.sy-body h2 {
+  position: relative; margin: 2em 0 .9em; padding: .5em 1em .5em 3.4em; font-family: var(--sy-deco); font-size: 1.26rem; line-height: 1.5;
+  background: linear-gradient(90deg, var(--sy-deep), var(--sy-mid)); color: #fff; border-radius: 12px;
+}
+.sy-body h2::before { /* 小さな旗 */
+  content: ""; position: absolute; left: .8em; top: 50%; width: 2em; height: 1em; transform: translateY(-50%); border-radius: 2px;
+  background: conic-gradient(from 0deg at 0 100%, var(--sy-blue) 0 33.69deg, var(--sy-yellow) 0 53.13deg, var(--sy-red) 0 71.57deg, var(--sy-white) 0 80.54deg, var(--sy-green) 0 90deg, transparent 0);
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .8);
+}
+.sy-body h3 { margin: 1.8em 0 .7em; padding: .1em 0 .1em .9em; font-size: 1.12rem; border-left: 6px solid var(--sy-lagoon); box-shadow: -12px 0 0 -6px var(--sy-yellow); }
+.sy-body h4 { margin: 1.6em 0 .6em; font-size: 1rem; border-bottom: 2px dotted var(--sy-teal); }
+.sy-body ul, .sy-body ol { margin: 0 0 1.3em; padding-left: 1.5em; }
+.sy-body ul li::marker { content: "● "; color: var(--sy-mid); font-size: .8em; }
+.sy-body blockquote {
+  /* 浅瀬のなかの言葉 */
+  position: relative; margin: 1.6em 0; padding: 1.2em 1.4em 1.1em 3.4em; border-radius: 14px;
+  background: linear-gradient(135deg, #e3f8f4, #c8efe8); color: #134a60; line-height: 2;
+}
+.sy-body blockquote::before {
+  /* ココ・デ・メール */
+  content: ""; position: absolute; left: .9em; top: 1em; width: 1.8em; height: 1.8em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%235a3524' d='M20 6C11 4 4 10 4 20C4 30 11 36 20 34C29 36 36 30 36 20C36 10 29 4 20 6Z'/%3E%3Cpath fill='none' stroke='%232d1810' stroke-width='1.6' d='M20 7C17 14 17 26 20 33'/%3E%3Cpath fill='none' stroke='%23ffffff' stroke-opacity='.35' stroke-width='1.6' stroke-linecap='round' d='M9 15C10 11 13 9 16 9M25 9C28 9 30 11 31 14'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.sy-body blockquote::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; border-radius: 0 0 14px 14px; background: radial-gradient(8px 5px at 8px 6px, rgba(255, 255, 255, .9) 98%, transparent) 0 0 / 16px 6px repeat-x; }
+.sy-body blockquote p:last-child { margin-bottom: 0; }
+.sy-body table { width: 100%; margin: 0 0 1.4em; border-collapse: collapse; font-size: .92rem; display: block; overflow-x: auto; }
+.sy-body th, .sy-body td { padding: .5em .8em; border: 1px solid #cfe3e0; text-align: left; }
+.sy-body th { background: var(--sy-teal); color: #fff; }
+.sy-body tr:nth-child(even) td { background: #f2fbf9; }
+.sy-body strong { background: linear-gradient(transparent 60%, rgba(252, 216, 86, .6) 60%); }
+.sy-body hr {
+  height: 12px; margin: 2.2em auto; border: 0; width: 180px;
+  background: radial-gradient(circle, var(--sy-mid) 0 3px, transparent 3.5px) 0 50% / 20px 12px repeat-x;
+}
+.sy-body code { padding: .1em .35em; background: #e8f3f1; font-size: .9em; border-radius: 4px; }
+.sy-body pre { padding: 1em; background: var(--sy-ink); color: #e4f6f4; overflow-x: auto; border-radius: 10px; }
+.sy-body pre code { background: none; padding: 0; }
+.sy-body img { border-radius: 12px; box-shadow: 0 4px 12px rgba(16, 54, 74, .22); }
+.sy-body-more { margin-top: 1.4em; padding-top: 1.4em; border-top: 2px dotted #cfe3e0; }
+
+.sy-more { margin: 1.4em 0 0; text-align: center; }
+.sy-btn {
+  display: inline-block; padding: .6em 1.9em; border: 2px solid var(--sy-teal); border-radius: 999px; background: #fff; color: var(--sy-teal) !important;
+  font: 700 .95rem var(--sy-font); letter-spacing: .06em; text-decoration: none; cursor: pointer; transition: background .15s, color .15s;
+}
+.sy-btn:hover { background: var(--sy-teal); color: #fff !important; }
+.sy-btn-fill { background: var(--sy-blue); border-color: var(--sy-blue); color: #fff !important; }
+.sy-btn-fill:hover { background: var(--sy-teal); border-color: var(--sy-teal); }
+
+.sy-post-foot { margin-top: 26px; padding-top: 16px; border-top: 2px dotted #cfe3e0; }
+.sy-tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0 0 .6em; padding: 0; }
+.sy-tags a { display: block; padding: .05em .85em; font-size: .8rem; background: #e3f4f1; color: var(--sy-ink); text-decoration: none; border-radius: 999px; }
+.sy-tags a::before { content: "#"; color: var(--sy-teal); margin-right: .15em; }
+.sy-post-links { margin: 0; display: flex; flex-wrap: wrap; gap: .3em 1.2em; font-size: .85rem; }
+
+/* ページ送り */
+.sy-pager { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 0 0 40px; }
+.sy-pager-link { flex: 1; max-width: 40%; padding: .7em 1.1em; background: var(--sy-card); border-radius: 14px; box-shadow: 0 0 0 1px rgba(16, 54, 74, .1); color: var(--sy-ink) !important; text-decoration: none; font-size: .88rem; line-height: 1.5; }
+.sy-pager-link:hover { box-shadow: 0 0 0 2px var(--sy-teal); }
+.sy-pager-k { display: block; font-family: var(--sy-latin); font-weight: 800; font-size: .7rem; letter-spacing: .2em; color: var(--sy-teal); }
+.sy-next { text-align: right; margin-left: auto; }
+.sy-pager-index { padding: .45em 1.3em; background: var(--sy-blue); color: #fff !important; text-decoration: none; font-weight: 700; font-size: .88rem; border-radius: 999px; }
+
+/* 見出し（セクション） */
+.sy-sec-title { margin: 0 0 22px; font-family: var(--sy-deco); font-size: 1.35rem; font-weight: 700; color: #0b3f5c; display: flex; align-items: center; gap: .7em; }
+.sy-sec-title::before {
+  content: ""; flex: 0 0 auto; width: 40px; height: 20px; border-radius: 2px; box-shadow: 0 1px 2px rgba(0, 0, 0, .25);
+  background: conic-gradient(from 0deg at 0 100%, var(--sy-blue) 0 33.69deg, var(--sy-yellow) 0 53.13deg, var(--sy-red) 0 71.57deg, var(--sy-white) 0 80.54deg, var(--sy-green) 0 90deg, transparent 0);
+}
+.sy-sec-title::after { content: ""; flex: 1; height: 8px; background: radial-gradient(circle, var(--sy-mid) 0 2px, transparent 2.5px) 0 50% / 12px 8px repeat-x; opacity: .6; }
+
+/* 記事一覧 */
+.sy-list { margin-bottom: 40px; }
+.sy-list ol { list-style: none; margin: 0; padding: 6px 0; background: var(--sy-card); border-radius: 18px; box-shadow: 0 0 0 1px rgba(16, 54, 74, .08), 0 18px 34px -24px rgba(16, 54, 74, .5); }
+.sy-list li + li { border-top: 2px dotted #e0ece9; }
+.sy-list a { display: grid; grid-template-columns: 7em 8em 1fr; gap: 1em; align-items: baseline; padding: .8em 1.3em; text-decoration: none; color: var(--sy-ink); }
+.sy-list a:hover { background: #f0faf8; }
+.sy-list time { color: var(--sy-muted); letter-spacing: .04em; }
+.sy-list-c { font-size: .78rem; font-weight: 700; color: var(--sy-teal); }
+.sy-list-t { font-weight: 700; }
+
+/* ---------- 瓶の手紙（コメント） ---------- */
+.sy-comments { margin-bottom: 40px; }
+.sy-comment-list { display: grid; gap: 16px; margin-bottom: 22px; }
+.sy-comment {
+  position: relative; padding: 16px 22px 16px 70px; background: #fffaf0; border-radius: 14px;
+  box-shadow: 0 0 0 1px rgba(154, 107, 67, .18);
+}
+.sy-comment-bottle { position: absolute; left: 22px; top: 16px; width: 28px; height: 46px; transform: rotate(-18deg); }
+.sy-comment-title { margin: 0; font-family: var(--sy-deco); font-size: 1.02rem; }
+.sy-comment-meta { margin: .2em 0 .5em; font-size: .8rem; color: var(--sy-muted); }
+.sy-comment-edit { margin-left: .6em; }
+.sy-comment-body { font-size: .95rem; }
+.sy-message:empty { display: none; }
+.sy-message { padding: .6em 1em; background: #fff4cc; border: 1px solid #e2c36a; border-radius: 8px; }
+
+.sy-form { position: relative; padding: 30px 28px 26px; background: var(--sy-card); border-radius: 18px; box-shadow: 0 0 0 1px rgba(16, 54, 74, .08), 0 18px 34px -22px rgba(16, 54, 74, .55); overflow: hidden; }
+.sy-form::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 14px;
+  background: radial-gradient(12px 8px at 12px 14px, var(--sy-card) 98%, transparent) 0 0 / 24px 14px repeat-x, linear-gradient(90deg, var(--sy-deep), var(--sy-lagoon));
+}
+.sy-form-title { margin: 0 0 .3em; font-family: var(--sy-deco); font-size: 1.25rem; font-weight: 700; }
+.sy-form-k { display: block; font-family: var(--sy-latin); font-size: .72rem; letter-spacing: .3em; color: var(--sy-teal); }
+.sy-form-note { margin: 0 0 1em; font-size: .82rem; color: var(--sy-muted); }
+.sy-req { display: inline-block; padding: 0 .5em; font-size: .7rem; line-height: 1.6; background: var(--sy-red); color: #fff; vertical-align: .1em; border-radius: 999px; }
+.sy-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 18px; }
+.sy-form-grid p { margin: 0 0 .6em; }
+.sy-form-wide { grid-column: 1 / -1; }
+.sy-form label { display: block; font-size: .85rem; font-weight: 700; margin-bottom: .2em; }
+.sy-form input[type="text"], .sy-form input[type="password"], .sy-form textarea {
+  width: 100%; padding: .55em .8em; border: 1.5px solid #c4dcd8; border-radius: 10px; background: #fff; font: 500 1rem var(--sy-font); color: var(--sy-ink);
+}
+.sy-form input:focus, .sy-form textarea:focus { outline: 3px solid rgba(26, 166, 183, .25); border-color: var(--sy-mid); }
+.sy-form-check { align-self: end; }
+.sy-check { display: inline-flex !important; gap: .5em; align-items: center; font-weight: 500 !important; }
+.sy-check input { width: 1.1em; height: 1.1em; accent-color: var(--sy-teal); }
+.sy-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 1em; }
+
+/* ---------- ヴィクトリアの市場（プラグイン） ---------- */
+.sy-side { padding: 46px 0 56px; background: #eef7f2; border-top: 1px solid #d3e7e0; }
+.sy-plugins { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 22px; }
+.sy-plugin { background: var(--sy-card); border-radius: 16px; overflow: hidden; box-shadow: 0 0 0 1px rgba(16, 54, 74, .08); }
+.sy-plugin-title {
+  margin: 0; padding: .9em 1em .55em; font-family: var(--sy-deco); font-size: .98rem; color: #fff; position: relative;
+  /* 市場の日よけ（旗の色の縞） */
+  background:
+    radial-gradient(9px 6px at 9px 0, var(--sy-card) 98%, transparent) 0 100% / 18px 6px repeat-x,
+    linear-gradient(var(--sy-teal), var(--sy-teal));
+}
+.sy-plugin-title::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 6px;
+  background: linear-gradient(90deg, var(--sy-blue) 0 20%, var(--sy-yellow) 20% 40%, var(--sy-red) 40% 60%, var(--sy-white) 60% 80%, var(--sy-green) 80%);
+}
+.sy-plugin-body { padding: 14px 18px 18px; font-size: .9rem; }
+.sy-plugin-desc { margin-bottom: .6em; color: var(--sy-muted); font-size: .85rem; }
+.sy-plugin ul { list-style: none; margin: 0; padding: 0; }
+.sy-plugin li { padding: .35em 0; border-bottom: 2px dotted #e0ece9; }
+.sy-plugin li:last-child { border-bottom: 0; }
+.sy-plugin li a { color: var(--sy-ink); text-decoration: none; }
+.sy-plugin li a:hover { color: var(--sy-teal); }
+.sy-plugin input[type="text"], .sy-plugin select { width: 100%; max-width: 100%; padding: .45em .8em; border: 1.5px solid #c4dcd8; border-radius: 10px; background: #fff; font: 500 .95rem var(--sy-font); }
+.sy-plugin input[type="submit"], .sy-plugin button { margin-top: .5em; padding: .3em 1.3em; border: 0; border-radius: 999px; background: var(--sy-blue); color: #fff; font: 700 .85rem var(--sy-font); cursor: pointer; }
+.sy-plugin table { width: 100%; border-collapse: collapse; }
+.sy-plugin td, .sy-plugin th { padding: .2em; text-align: center; }
+.sy-side-empty { margin: 0; padding: 1.2em 1.4em; background: var(--sy-card); border: 2px dashed #b9d6d0; border-radius: 14px; }
+
+/* ---------- フッター（夜のインド洋） ---------- */
+.sy-footer {
+  position: relative; color: #bfe0e4; text-align: center; padding-bottom: 36px;
+  background:
+    radial-gradient(1.5px 1.5px at 12% 30%, #fff, transparent), radial-gradient(1px 1px at 28% 18%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 47% 44%, #fff, transparent), radial-gradient(1px 1px at 66% 22%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 83% 34%, #fff, transparent), radial-gradient(1px 1px at 92% 14%, #fff, transparent),
+    radial-gradient(22px 22px at 93% 46px, #fff8d8 40%, transparent 72%),
+    linear-gradient(180deg, #08324a, #041a29);
+}
+.sy-footer-wave { height: 22px; margin-bottom: 40px; background: radial-gradient(18px 14px at 18px 0, #eef7f2 98%, transparent) 0 0 / 36px 22px repeat-x; }
+.sy-ads:empty { display: none; }
+.sy-ads { margin-bottom: 28px; }
+.sy-facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; list-style: none; margin: 0 0 34px; padding: 0; }
+.sy-facts li { padding: 16px 8px 14px; border: 1px solid rgba(111, 224, 210, .35); border-radius: 14px; }
+.sy-facts b { font-family: var(--sy-latin); font-weight: 800; font-size: 2.1rem; color: var(--sy-yellow); line-height: 1.1; }
+.sy-facts span { margin-left: .2em; font-size: .85rem; }
+.sy-facts small { display: block; margin-top: .2em; font-size: .76rem; color: #86b3bb; }
+.sy-footer-name { display: inline-flex; align-items: center; gap: .6em; margin: 0 0 .8em; font-family: var(--sy-deco); font-weight: 700; font-size: 1.12rem; color: #fff; }
+.sy-footer-flag { width: 36px; height: 18px; }
+.sy-footer-nav { display: flex; justify-content: center; flex-wrap: wrap; gap: .3em 1.4em; list-style: none; margin: 0 0 1em; padding: 0; font-size: .88rem; }
+.sy-footer a { color: #e3f6f5; }
+.sy-copy { margin: 0; color: #6e98a4; font-family: var(--sy-latin); letter-spacing: .08em; }
+
+/* 上へ（ゾウガメ） */
+.sy-totop {
+  position: fixed; right: 18px; bottom: 18px; z-index: 50; display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%;
+  background: var(--sy-sand); box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--sy-teal), 0 6px 12px rgba(0, 0, 0, .25);
+}
+.sy-totop svg { width: 44px; height: 28px; transition: transform .6s; }
+.sy-totop:hover svg { transform: translate(2px, -3px) rotate(-6deg); }
+
+/* ---------- 画面幅 ---------- */
+@media (max-width: 900px) {
+  .sy-hero-text { padding-bottom: 260px; }
+  .sy-scene { height: 280px; }
+}
+@media (max-width: 720px) {
+  .sy-wrap { padding: 0 16px; }
+  .sy-bar { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .sy-hero-text { padding: 12px 0 210px; }
+  .sy-scene { height: 220px; }
+  .sy-hero-sub ~ .sy-scene { height: 180px; }
+  .sy-hero-sub .sy-hero-text { padding: 12px 0 160px; }
+  .sy-land { width: 1000px; left: auto; right: -60px; }
+  .sy-scene-label { display: none; }
+  .sy-post { padding: 28px 18px 24px; }
+  .sy-post-head { flex-direction: column-reverse; gap: 10px; }
+  .sy-sign { align-self: flex-end; margin: -6px 0 0; }
+  .sy-form { padding: 26px 16px 22px; }
+  .sy-form-grid { grid-template-columns: 1fr; }
+  .sy-list a { grid-template-columns: 1fr; gap: 0; }
+  .sy-facts { grid-template-columns: 1fr 1fr; }
+  .sy-pager-link { max-width: none; }
+  .sy-pager { flex-wrap: wrap; }
+  .sy-pager-index { order: 3; width: 100%; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+}
