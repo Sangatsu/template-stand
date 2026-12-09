@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><!--not_index_area--><%sub_title>｜<!--/not_index_area--><%blog_name></title>
+<meta name="description" content="<%introduction>">
+<link rel="stylesheet" href="<%css_link>">
+<link rel="alternate" type="application/rss+xml" title="RSS" href="<%url>?xml">
+</head>
+<body id="page-top" class="ib">
+
+<a class="ib-skip" href="#main">本文へ</a>
+
+<!-- ===== いちばん上の白いバー ===== -->
+<div class="ib-globalbar">
+  <div class="ib-globalbar-in">
+    <a class="ib-mark" href="<%url>"><span class="ib-mark-icon" aria-hidden="true"></span>ブログ</a>
+    <nav class="ib-globalbar-nav" aria-label="ブログのメニュー">
+      <a href="<%url>archives.html">記事一覧</a>
+      <a href="<%url>?xml">RSS</a>
+      <button type="button" class="ib-follow ib-follow-sm" data-ib-follow aria-pressed="false"><span class="ib-follow-label">フォローする</span></button>
+    </nav>
+  </div>
+</div>
+
+<div class="ib-frame">
+
+  <!-- ===== ブログのヘッダー（着せかえの絵の部分） ===== -->
+  <header class="ib-header">
+    <div class="ib-header-in">
+<!--index_area-->
+      <h1 class="ib-blogname"><a href="<%url>"><%blog_name></a></h1>
+<!--/index_area-->
+<!--not_index_area-->
+      <p class="ib-blogname"><a href="<%url>"><%blog_name></a></p>
+<!--/not_index_area-->
+      <p class="ib-desc"><%introduction></p>
+    </div>
+    <span class="ib-header-deco" aria-hidden="true"></span>
+  </header>
+
+  <nav class="ib-tabs" aria-label="ブログ内の移動">
+    <a href="<%url>">ブログトップ</a>
+    <a href="<%url>archives.html">記事一覧</a>
+    <a href="<%url>?xml">RSS</a>
+  </nav>
+
+  <div class="ib-wrap">
+    <main id="main" class="ib-main">
+
+<!--not_index_area-->
+      <div class="ib-pagehead">
+      <!--category_area--><p class="ib-crumb"><a href="<%url>">ブログトップ</a> › テーマ</p><h1 class="ib-pagehead-t">テーマ：<%sub_title></h1><!--/category_area-->
+      <!--date_area--><p class="ib-crumb"><a href="<%url>">ブログトップ</a> › 月別</p><h1 class="ib-pagehead-t"><%sub_title> の記事</h1><!--/date_area-->
+      <!--search_area--><p class="ib-crumb"><a href="<%url>">ブログトップ</a> › 検索</p><h1 class="ib-pagehead-t">「<%search_word>」の検索結果</h1><!--/search_area-->
+      <!--tag_area--><p class="ib-crumb"><a href="<%url>">ブログトップ</a> › ハッシュタグ</p><h1 class="ib-pagehead-t">#<%tag_word></h1><!--/tag_area-->
+      <!--edit_area--><p class="ib-crumb"><a href="<%url>">ブログトップ</a> › コメントの編集</p><!--/edit_area-->
+      </div>
+<!--/not_index_area-->
+
+<!--not_edit_area-->
+<!--not_titlelist_area-->
+<!--topentry-->
+      <article class="ib-entry" id="entry-<%topentry_no>" data-no="<%topentry_no>">
+        <header class="ib-entry-head">
+          <h2 class="ib-entry-title"><a href="<%topentry_link>"><%topentry_title></a><!--topentry_isnew--> <span class="ib-new">NEW!</span><!--/topentry_isnew--></h2>
+          <p class="ib-entry-meta">
+            <time datetime="<%topentry_year>-<%topentry_month>-<%topentry_day>T<%topentry_hour>:<%topentry_minute>"><%topentry_year>-<%topentry_month>-<%topentry_day> <%topentry_hour>:<%topentry_minute>:00</time>
+            <span class="ib-theme">テーマ：<a href="<%topentry_category_link>"><%topentry_category></a></span>
+          </p>
+        </header>
+
+        <div class="ib-body"><%topentry_body></div>
+        <!--more_link--><p class="ib-more"><a href="<%topentry_link>#more">続きをみる</a></p><!--/more_link-->
+        <!--more--><div id="more" class="ib-body ib-body-more"><%topentry_more></div><!--/more-->
+
+        <!--topentry_tag--><p class="ib-hashtags"><!--tag_list--><a class="ib-hashtag" href="<%url>?tag=<%topentry_tag_list_parsename>">#<%topentry_tag_list_name></a><!--/tag_list--></p><!--/topentry_tag-->
+
+        <footer class="ib-entry-foot">
+          <!-- いいね！：押すとハートが赤くなって数が1増える（このブラウザにだけ残る飾り） -->
+          <button type="button" class="ib-like" data-ib-like aria-pressed="false">
+            <span class="ib-like-heart" aria-hidden="true"></span><span class="ib-like-label">いいね！</span><span class="ib-like-count" data-ib-like-count>-</span>
+          </button>
+          <!--allow_comment--><a class="ib-foot-btn" href="<%topentry_link>#comments"><span class="ib-ico ib-ico-cm" aria-hidden="true"></span>コメント<span class="ib-foot-num"><%topentry_comment_num></span></a><!--/allow_comment-->
+          <button type="button" class="ib-foot-btn" data-ib-copy="<%topentry_link>"><span class="ib-ico ib-ico-link" aria-hidden="true"></span>URLコピー</button>
+          <button type="button" class="ib-foot-btn" data-ib-share="<%topentry_link>" data-title="<%topentry_title>" hidden><span class="ib-ico ib-ico-share" aria-hidden="true"></span>シェア</button>
+        </footer>
+      </article>
+<!--/topentry-->
+
+<!--permanent_area-->
+      <!-- 記事の下の「フォローする」 -->
+      <section class="ib-followbox">
+        <div class="ib-followbox-dp"><!--myimage--><img src="<%image>" alt="" width="60" height="60" loading="lazy" onerror="this.style.display='none'"><!--/myimage--></div>
+        <div class="ib-followbox-text">
+          <p class="ib-followbox-lead">ブログの更新を見逃さないように</p>
+          <p class="ib-followbox-name"><%blog_name></p>
+        </div>
+        <button type="button" class="ib-follow" data-ib-follow aria-pressed="false"><span class="ib-follow-label">フォローする</span></button>
+      </section>
+<!--/permanent_area-->
+
+      <nav class="ib-pager" aria-label="ページ移動">
+      <!--not_permanent_area-->
+        <!--prevpage--><a class="ib-pager-prev" href="<%prevpage_url>">‹ 前ページ</a><!--/prevpage-->
+        <!--nextpage--><a class="ib-pager-next" href="<%nextpage_url>">次ページ ›</a><!--/nextpage-->
+      <!--/not_permanent_area-->
+      <!--permanent_area-->
+        <!--preventry--><a class="ib-pager-prev" href="<%preventry_url>"><span class="ib-pager-k">‹ 次の記事</span><span class="ib-pager-t"><%preventry_title></span></a><!--/preventry-->
+        <!--nextentry--><a class="ib-pager-next" href="<%nextentry_url>"><span class="ib-pager-k">前の記事 ›</span><span class="ib-pager-t"><%nextentry_title></span></a><!--/nextentry-->
+      <!--/permanent_area-->
+      </nav>
+<!--/not_titlelist_area-->
+
+<!--titlelist_area-->
+      <section class="ib-archive">
+        <h1 class="ib-pagehead-t">記事一覧</h1>
+        <ul class="ib-archive-list">
+        <!--titlelist-->
+          <li>
+            <a class="ib-archive-title" href="<%titlelist_url>"><%titlelist_title></a>
+            <span class="ib-archive-meta"><time><%titlelist_year>-<%titlelist_month>-<%titlelist_day></time> ・ テーマ：<%titlelist_category></span>
+          </li>
+        <!--/titlelist-->
+        </ul>
+      </section>
+<!--/titlelist_area-->
+
+<!--comment_area-->
+      <section class="ib-comments" id="comments">
+        <h2 class="ib-comments-t">コメント</h2>
+        <ul class="ib-comment-list">
+        <!--comment-->
+          <li class="ib-comment" id="comment<%comment_no>">
+            <span class="ib-comment-icon" aria-hidden="true"></span>
+            <div class="ib-comment-main">
+              <p class="ib-comment-meta"><span class="ib-comment-name"><%comment_url+name></span> <time><%comment_year>-<%comment_month>-<%comment_day> <%comment_hour>:<%comment_minute></time>
+              <!--comment_edit--><a class="ib-comment-edit" href="<%comment_edit_link>">編集</a><!--/comment_edit--></p>
+              <p class="ib-comment-title"><%comment_title></p>
+              <div class="ib-comment-body"><%comment_body></div>
+            </div>
+          </li>
+        <!--/comment-->
+        </ul>
+        <p class="ib-message" role="status"><%edit_message></p>
+
+        <details class="ib-comment-write">
+          <summary class="ib-comment-open">コメントする</summary>
+          <form action="./" method="post" name="comment_form" id="comment_form" class="ib-form">
+            <input type="hidden" name="mode" value="regist">
+            <input type="hidden" name="comment[no]" value="<%pno>">
+            <div class="ib-fields">
+              <label>名前<input type="text" name="comment[name]" autocomplete="name"></label>
+              <label>タイトル<input type="text" name="comment[title]"></label>
+              <label>メール<input type="text" inputmode="email" name="comment[mail]" autocomplete="email"></label>
+              <label>URL<input type="text" inputmode="url" name="comment[url]" autocomplete="url"></label>
+              <label>パスワード<input type="password" name="comment[pass]" autocomplete="new-password"></label>
+            </div>
+            <label class="ib-textarea">コメント<textarea name="comment[body]" rows="5" required></textarea></label>
+            <!--accept_secret_comment--><p class="ib-form-opt"><label class="ib-check"><input type="checkbox" name="comment[himitu]">管理者にだけ表示する</label></p><!--/accept_secret_comment-->
+            <p class="ib-form-send"><button type="submit" class="ib-btn ib-btn-primary">投稿する</button></p>
+          </form>
+        </details>
+      </section>
+<!--/comment_area-->
+<!--/not_edit_area-->
+
+<!--edit_area-->
+      <section class="ib-comments">
+        <h1 class="ib-pagehead-t">コメントの編集</h1>
+        <p class="ib-message" role="status"><%edit_message></p>
+        <form action="./" method="post" class="ib-form" id="comment_edit_form">
+          <input type="hidden" name="mode" value="edit">
+          <input type="hidden" name="mode2" value="edited">
+          <input type="hidden" name="edit[rno]" value="<%eno>">
+          <div class="ib-fields">
+            <label>名前<input type="text" name="edit[name]" value="<%edit_name>"></label>
+            <label>タイトル<input type="text" name="edit[title]" value="<%edit_title>"></label>
+            <label>メール<input type="text" name="edit[mail]" value="<%edit_mail>"></label>
+            <label>URL<input type="text" name="edit[url]" value="<%edit_url>"></label>
+            <label>パスワード<input type="password" name="edit[pass]" autocomplete="current-password"></label>
+          </div>
+          <label class="ib-textarea">コメント<textarea name="edit[body]" rows="5"><%edit_body></textarea></label>
+          <p class="ib-form-opt"><label class="ib-check"><input type="checkbox" name="edit[himitu]">管理者にだけ表示する</label></p>
+          <p class="ib-form-send">
+            <button type="submit" class="ib-btn ib-btn-primary">編集する</button>
+            <button type="submit" name="edit[delete]" value="削除" formnovalidate class="ib-btn">削除する</button>
+          </p>
+        </form>
+      </section>
+<!--/edit_area-->
+
+    </main>
+
+    <!-- ===== サイドバー ===== -->
+    <aside class="ib-side" aria-label="サイドバー">
+
+      <section class="ib-module ib-profile">
+        <h2 class="ib-module-t">プロフィール</h2>
+        <div class="ib-profile-body">
+          <div class="ib-profile-dp"><!--myimage--><img src="<%image>" alt="" width="96" height="96" loading="lazy" onerror="this.style.display='none'"><!--/myimage--></div>
+          <p class="ib-profile-name"><%author_name></p>
+          <p class="ib-profile-intro"><%introduction></p>
+          <button type="button" class="ib-follow ib-follow-wide" data-ib-follow aria-pressed="false"><span class="ib-follow-label">フォローする</span></button>
+          <p class="ib-profile-stats"><span><b data-ib-follower-count>-</b>フォロワー</span><span><b><%total_num></b>記事</span></p>
+        </div>
+      </section>
+
+      <section class="ib-module ib-recent">
+        <h2 class="ib-module-t">最新の記事</h2>
+        <ul class="ib-recent-list">
+        <!--recent-->
+          <li><a href="<%recent_link>"><span class="ib-recent-t"><%recent_title></span><time class="ib-recent-d"><%recent_year>-<%recent_month>-<%recent_day></time></a></li>
+        <!--/recent-->
+        </ul>
+        <p class="ib-module-more"><a href="<%url>archives.html">記事一覧をみる ›</a></p>
+      </section>
+
+<!--plugin-->
+      <!--plugin_first-->
+      <section class="ib-module ib-plugin ib-plugin-<%plugin_first_tag>" id="ib-plugin-<%plugin_first_no>">
+        <h2 class="ib-module-t" style="text-align:<%plugin_first_talign>"><%plugin_first_title></h2>
+        <!--plugin_first_description--><div class="ib-plugin-desc" style="text-align:<%plugin_first_ialign>"><%plugin_first_description></div><!--/plugin_first_description-->
+        <div class="ib-plugin-content" style="text-align:<%plugin_first_align>"><%plugin_first_content></div>
+        <!--plugin_first_description2--><div class="ib-plugin-desc" style="text-align:<%plugin_first_ialign>"><%plugin_first_description2></div><!--/plugin_first_description2-->
+      </section>
+      <!--/plugin_first-->
+      <!--plugin_second-->
+      <section class="ib-module ib-plugin ib-plugin-<%plugin_second_tag>" id="ib-plugin-<%plugin_second_no>">
+        <h2 class="ib-module-t" style="text-align:<%plugin_second_talign>"><%plugin_second_title></h2>
+        <!--plugin_second_description--><div class="ib-plugin-desc" style="text-align:<%plugin_second_ialign>"><%plugin_second_description></div><!--/plugin_second_description-->
+        <div class="ib-plugin-content" style="text-align:<%plugin_second_align>"><%plugin_second_content></div>
+        <!--plugin_second_description2--><div class="ib-plugin-desc" style="text-align:<%plugin_second_ialign>"><%plugin_second_description2></div><!--/plugin_second_description2-->
+      </section>
+      <!--/plugin_second-->
+      <!--plugin_third-->
+      <section class="ib-module ib-plugin ib-plugin-<%plugin_third_tag>" id="ib-plugin-<%plugin_third_no>">
+        <h2 class="ib-module-t" style="text-align:<%plugin_third_talign>"><%plugin_third_title></h2>
+        <!--plugin_third_description--><div class="ib-plugin-desc" style="text-align:<%plugin_third_ialign>"><%plugin_third_description></div><!--/plugin_third_description-->
+        <div class="ib-plugin-content" style="text-align:<%plugin_third_align>"><%plugin_third_content></div>
+        <!--plugin_third_description2--><div class="ib-plugin-desc" style="text-align:<%plugin_third_ialign>"><%plugin_third_description2></div><!--/plugin_third_description2-->
+      </section>
+      <!--/plugin_third-->
+<!--/plugin-->
+<!--not_plugin-->
+      <section class="ib-module">
+        <h2 class="ib-module-t">テーマ・アーカイブ</h2>
+        <p class="ib-side-empty">管理画面の「プラグインの設定」から、検索・カテゴリ・月別アーカイブなどを追加すると、ここに並びます。</p>
+      </section>
+<!--/not_plugin-->
+    </aside>
+  </div>
+
+  <!-- ===== フッター ===== -->
+  <footer class="ib-foot">
+    <div class="ib-ads"><%ad> <%ad2></div>
+    <p class="ib-foot-nav"><a href="<%url>">ブログトップ</a> ・ <a href="<%url>archives.html">記事一覧</a> ・ <a href="<%url>?xml">RSS</a> ・ <a href="#page-top">ページの上へ</a></p>
+    <p class="ib-copy"><small>&copy; <%now_year> <%author_name> ・ <%blog_name></small></p>
+  </footer>
+</div>
+
+<p class="ib-toast" role="status" aria-live="polite"></p>
+
+<script>
+(function () {
+  var ls = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+             set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+  var toastEl = document.querySelector('.ib-toast'), toastTimer;
+  function toast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg; toastEl.classList.add('is-on');
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { toastEl.classList.remove('is-on'); }, 2200);
+  }
+
+  /* フォローする：押すと「フォロー中」に変わり、フォロワーが1人増える（このブラウザにだけ覚える飾り） */
+  var fkey = 'ib-follow:' + location.host + location.pathname.split('/').slice(0, 2).join('/');
+  var base = parseInt('<%total_num>', 10) || 0;
+  base = Math.max(5, Math.round(base * 2.3) + 11);
+  function paintFollow() {
+    var on = ls.get(fkey) === '1';
+    var btns = document.querySelectorAll('[data-ib-follow]');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+      btns[i].classList.toggle('is-on', on);
+      btns[i].querySelector('.ib-follow-label').textContent = on ? 'フォロー中' : 'フォローする';
+    }
+    var c = document.querySelectorAll('[data-ib-follower-count]');
+    for (var j = 0; j < c.length; j++) c[j].textContent = base + (on ? 1 : 0);
+  }
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-ib-follow]');
+    if (!b) return;
+    var on = ls.get(fkey) === '1';
+    ls.set(fkey, on ? '0' : '1'); paintFollow();
+    toast(on ? 'フォローをやめました' : 'フォローしました');
+  });
+  paintFollow();
+
+  /* いいね！：記事番号から「もうついている数」を決め、押すとハートが赤くなって1増える */
+  var likes = document.querySelectorAll('[data-ib-like]');
+  for (var s = 0; s < likes.length; s++) (function (btn) {
+    var entry = btn.closest('.ib-entry'), no = +(entry && entry.getAttribute('data-no')) || 0;
+    var lkey = 'ib-like:' + location.host + ':' + no;
+    var given = (no * 13 + 7) % 47 + 3;
+    var num = btn.querySelector('[data-ib-like-count]');
+    function paint() {
+      var on = ls.get(lkey) === '1';
+      btn.classList.toggle('is-on', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      num.textContent = given + (on ? 1 : 0);
+    }
+    btn.addEventListener('click', function () {
+      var on = ls.get(lkey) === '1';
+      ls.set(lkey, on ? '0' : '1'); paint();
+      if (!on) { btn.classList.remove('is-pop'); void btn.offsetWidth; btn.classList.add('is-pop'); }
+    });
+    paint();
+  })(likes[s]);
+
+  /* URLコピー／シェア */
+  function abs(u) { try { return new URL(u, location.href).href; } catch (e) { return u; } }
+  var copies = document.querySelectorAll('[data-ib-copy]');
+  for (var c = 0; c < copies.length; c++) copies[c].addEventListener('click', function () {
+    var u = abs(this.getAttribute('data-ib-copy'));
+    if (navigator.clipboard) navigator.clipboard.writeText(u).then(function () { toast('URLをコピーしました'); }, function () { toast(u); });
+    else toast(u);
+  });
+  if (navigator.share) {
+    var shares = document.querySelectorAll('[data-ib-share]');
+    for (var h = 0; h < shares.length; h++) {
+      shares[h].hidden = false;
+      shares[h].addEventListener('click', function () {
+        navigator.share({ title: this.getAttribute('data-title'), url: abs(this.getAttribute('data-ib-share')) }).catch(function () {});
+      });
+    }
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,332 @@
+@charset "utf-8";
+/* =========================================================
+   いいね！ください（iine） — FC2ブログ用テンプレート
+   緑のアクセント、着せかえふうのヘッダー、右のプロフィール、
+   記事の下の「いいね！」と「フォローする」。
+   日本の大手ブログサービスでよく見る、おなじみの並びふう。
+   ========================================================= */
+
+:root {
+  --bg: #f4f4f2;          /* ページのまわり */
+  --paper: #fff;          /* 記事とサイドバーの地 */
+  --ink: #333;            /* 文字 */
+  --ink-soft: #888;       /* 日付・補足 */
+  --line: #e2e2e0;        /* 区切り線 */
+  --green: #3a9e48;       /* テーマカラー（ボタン・見出しの印） */
+  --green-dark: #2c7d38;
+  --green-pale: #eaf6ea;
+  --link: #2f7fba;        /* リンク */
+  --link-hover: #e0662d;
+  --heart: #ef5a6f;       /* いいね！のハート */
+  --header-h: 210px;      /* ヘッダーの高さ */
+  --font: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", Meiryo, sans-serif;
+  --mono: ui-monospace, Menlo, Consolas, monospace;
+
+  /* ヘッダーの絵（自作の SVG：鉢植えと葉っぱ） */
+  --i-deco: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 180'%3E%3Cpath d='M100 120C98 90 92 66 70 44' fill='none' stroke='%236bb36f' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M101 120c2-34 10-58 34-80' fill='none' stroke='%236bb36f' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M100 120V70' fill='none' stroke='%236bb36f' stroke-width='4' stroke-linecap='round'/%3E%3Cellipse cx='60' cy='38' rx='22' ry='12' transform='rotate(-35 60 38)' fill='%238fd08f'/%3E%3Cellipse cx='145' cy='34' rx='22' ry='12' transform='rotate(30 145 34)' fill='%2380c783'/%3E%3Cellipse cx='86' cy='74' rx='16' ry='9' transform='rotate(40 86 74)' fill='%23a6dca4'/%3E%3Cellipse cx='120' cy='66' rx='16' ry='9' transform='rotate(-40 120 66)' fill='%2399d698'/%3E%3Cpath d='M100 52c-6-10-20-6-14 6 4 7 14 12 14 12s10-5 14-12c6-12-8-16-14-6z' fill='%23ef7b8c'/%3E%3Cpath d='M66 118h68l-8 52H74z' fill='%23e9a46f'/%3E%3Crect x='60' y='112' width='80' height='14' rx='4' fill='%23d98a52'/%3E%3C/svg%3E");
+  /* アイコン（すべて自作の SVG） */
+  --i-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='7' fill='%233a9e48'/%3E%3Cpath d='M12 17.5s-5.5-3.4-5.5-7.1A2.9 2.9 0 0 1 12 9a2.9 2.9 0 0 1 5.5 1.4c0 3.7-5.5 7.1-5.5 7.1z' fill='%23fff'/%3E%3C/svg%3E");
+  --i-heart: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 17s-7-4.3-7-9.3A3.8 3.8 0 0 1 10 5.6a3.8 3.8 0 0 1 7 2.1c0 5-7 9.3-7 9.3z' fill='none' stroke='%23999' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --i-heart-on: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 17s-7-4.3-7-9.3A3.8 3.8 0 0 1 10 5.6a3.8 3.8 0 0 1 7 2.1c0 5-7 9.3-7 9.3z' fill='%23ef5a6f' stroke='%23ef5a6f' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --i-cm: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2.5 3h11v7.5H7L4 13v-2.5H2.5z' fill='none' stroke='%23888' stroke-width='1.3' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --i-link: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M6.8 9.2a3 3 0 0 0 4.3 0l2.2-2.2a3 3 0 0 0-4.3-4.3l-1 1M9.2 6.8a3 3 0 0 0-4.3 0L2.7 9a3 3 0 0 0 4.3 4.3l1-1' fill='none' stroke='%23888' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E");
+  --i-share: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 10V2M5 5l3-3 3 3M3 8v5.5h10V8' fill='none' stroke='%23888' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --i-person: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%23dfeee0'/%3E%3Ccircle cx='20' cy='15' r='7' fill='%23a9cfac'/%3E%3Cpath d='M6 40c0-9 6-14 14-14s14 5 14 14z' fill='%23a9cfac'/%3E%3C/svg%3E");
+}
+
+/* ---------- 土台 ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body.ib {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.8 var(--font);
+  overflow-wrap: anywhere;
+}
+a { color: var(--link); text-decoration: none; }
+a:hover { color: var(--link-hover); text-decoration: underline; }
+img { max-width: 100%; height: auto; }
+:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+button { font: inherit; cursor: pointer; }
+
+.ib-skip { position: absolute; left: -9999px; }
+.ib-skip:focus { left: 8px; top: 8px; z-index: 100; background: #fff; padding: 4px 10px; }
+
+.ib-ico { display: inline-block; width: 1.05em; height: 1.05em; margin-right: .3em; vertical-align: -.15em; background: center / contain no-repeat; }
+.ib-ico-cm { background-image: var(--i-cm); }
+.ib-ico-link { background-image: var(--i-link); }
+.ib-ico-share { background-image: var(--i-share); }
+
+/* ---------- いちばん上の白いバー ---------- */
+.ib-globalbar { background: #fff; border-bottom: 1px solid var(--line); }
+.ib-globalbar-in {
+  max-width: 980px; margin: 0 auto; padding: 0 14px; height: 46px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.ib-mark { display: flex; align-items: center; gap: 7px; font-weight: 800; font-size: 17px; color: var(--green); letter-spacing: .04em; }
+.ib-mark:hover { color: var(--green-dark); text-decoration: none; }
+.ib-mark-icon { width: 24px; height: 24px; background: var(--i-mark) center / contain no-repeat; }
+.ib-globalbar-nav { display: flex; align-items: center; gap: 16px; font-size: 13px; }
+.ib-globalbar-nav a { color: #666; }
+
+/* ---------- フォローするボタン ---------- */
+.ib-follow {
+  display: inline-flex; align-items: center; justify-content: center; gap: .3em;
+  padding: .5em 1.4em; border: 1px solid var(--green); border-radius: 999px;
+  background: var(--green); color: #fff; font-weight: 700; font-size: 14px; line-height: 1.3;
+  transition: background .15s, color .15s;
+}
+.ib-follow:hover { background: var(--green-dark); border-color: var(--green-dark); }
+.ib-follow::before { content: "+"; font-weight: 800; }
+.ib-follow.is-on { background: #fff; color: var(--green); }
+.ib-follow.is-on::before { content: "✓"; }
+.ib-follow.is-on:hover { background: var(--green-pale); }
+.ib-follow-sm { padding: .3em 1em; font-size: 12px; }
+.ib-follow-wide { width: 100%; padding: .65em 1em; }
+
+/* ---------- 枠 ---------- */
+.ib-frame { max-width: 980px; margin: 0 auto; padding: 16px 14px 0; }
+
+/* ---------- ヘッダー（着せかえの絵） ---------- */
+.ib-header {
+  position: relative; overflow: hidden;
+  min-height: var(--header-h);
+  border-radius: 6px 6px 0 0;
+  background:
+    radial-gradient(circle at 12% 30%, rgba(255,255,255,.55) 0 22px, transparent 23px),
+    radial-gradient(circle at 30% 85%, rgba(255,255,255,.45) 0 14px, transparent 15px),
+    radial-gradient(circle at 62% 18%, rgba(255,255,255,.5) 0 10px, transparent 11px),
+    repeating-linear-gradient(0deg, rgba(122,190,120,.13) 0 14px, transparent 14px 28px),
+    repeating-linear-gradient(90deg, rgba(122,190,120,.13) 0 14px, transparent 14px 28px),
+    #f3faee;
+  display: flex; align-items: center;
+}
+.ib-header-in { position: relative; z-index: 1; padding: 28px 36px; max-width: 72%; }
+.ib-blogname { margin: 0; font-size: 30px; font-weight: 800; line-height: 1.35; letter-spacing: .02em; }
+.ib-blogname a { color: #2f5133; text-shadow: 0 2px 0 #fff, 0 -2px 0 #fff, 2px 0 0 #fff, -2px 0 0 #fff; }
+.ib-blogname a:hover { color: var(--green-dark); text-decoration: none; }
+.ib-desc {
+  display: inline-block; margin: 10px 0 0; padding: 3px 12px;
+  background: rgba(255,255,255,.85); border-radius: 999px; font-size: 13px; color: #556;
+}
+.ib-header-deco {
+  position: absolute; right: 34px; bottom: -6px; width: 200px; height: 180px;
+  background: var(--i-deco) center bottom / contain no-repeat;
+}
+
+/* ---------- タブ ---------- */
+.ib-tabs {
+  display: flex; gap: 0; background: var(--green); border-radius: 0 0 6px 6px;
+  font-size: 14px; font-weight: 700; overflow-x: auto;
+}
+.ib-tabs a { color: #fff; padding: 10px 22px; white-space: nowrap; border-right: 1px solid rgba(255,255,255,.25); }
+.ib-tabs a:hover { background: var(--green-dark); text-decoration: none; color: #fff; }
+
+/* ---------- 2カラム ---------- */
+.ib-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 20px; margin-top: 20px; align-items: start; }
+
+/* ---------- 一覧ページの見出し ---------- */
+.ib-pagehead:empty { display: none; }
+.ib-pagehead { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 14px 24px; margin-bottom: 16px; }
+.ib-crumb { margin: 0; font-size: 12px; color: var(--ink-soft); }
+.ib-pagehead-t { margin: 2px 0 0; font-size: 19px; }
+
+/* ---------- 記事 ---------- */
+.ib-entry { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 26px 32px 18px; margin-bottom: 18px; }
+.ib-entry-title { margin: 0; font-size: 21px; line-height: 1.5; font-weight: 700; }
+.ib-entry-title a { color: var(--ink); }
+.ib-entry-title a:hover { color: var(--link-hover); }
+.ib-new { display: inline-block; vertical-align: .2em; margin-left: .3em; padding: 0 .45em; font-size: 11px; font-weight: 700; color: #fff; background: #e9546b; border-radius: 3px; }
+.ib-entry-meta { margin: 8px 0 0; padding-bottom: 14px; border-bottom: 1px dotted #ccc; font-size: 13px; color: var(--ink-soft); display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.ib-theme a { color: var(--link); }
+
+.ib-body { margin-top: 20px; font-size: 16px; line-height: 1.95; }
+.ib-body > :first-child { margin-top: 0; }
+.ib-body p { margin: 0 0 1.2em; }
+.ib-body h2 { margin: 1.8em 0 .8em; padding: .35em .7em; font-size: 18px; border-left: 5px solid var(--green); background: var(--green-pale); }
+.ib-body h3 { margin: 1.6em 0 .6em; padding-bottom: .25em; font-size: 17px; border-bottom: 2px solid var(--green); }
+.ib-body ul, .ib-body ol { padding-left: 1.5em; }
+.ib-body blockquote { margin: 1.2em 0; padding: .8em 1.2em; background: #f7f7f5; border-left: 4px solid #ccc; color: #555; }
+.ib-body code { font-family: var(--mono); font-size: .9em; background: #f2f2f0; padding: .1em .35em; border-radius: 3px; }
+.ib-body pre { overflow-x: auto; padding: 1em; background: #2d2f33; color: #eee; border-radius: 4px; }
+.ib-body pre code { background: none; padding: 0; color: inherit; }
+.ib-body img { border-radius: 4px; }
+.ib-body-more { border-top: 1px dashed var(--line); padding-top: 1.2em; }
+
+.ib-more { margin: 0 0 1em; }
+.ib-more a {
+  display: block; text-align: center; padding: .7em; border: 1px solid var(--green); border-radius: 999px;
+  color: var(--green); font-weight: 700;
+}
+.ib-more a:hover { background: var(--green-pale); text-decoration: none; }
+
+.ib-hashtags { margin: 0 0 12px; display: flex; flex-wrap: wrap; gap: 6px; }
+.ib-hashtag { font-size: 13px; padding: 2px 10px; border-radius: 999px; background: #f0f3f6; color: var(--link); }
+.ib-hashtag:hover { text-decoration: none; background: #e4ebf2; }
+
+/* ---------- 記事の下（いいね！・コメント） ---------- */
+.ib-entry-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 14px; border-top: 1px solid var(--line); }
+.ib-like {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 16px 6px 12px; border: 1px solid #ccc; border-radius: 999px; background: #fff;
+  font-size: 14px; font-weight: 700; color: #666;
+}
+.ib-like:hover { border-color: var(--heart); color: var(--heart); }
+.ib-like-heart { width: 20px; height: 20px; background: var(--i-heart) center / contain no-repeat; }
+.ib-like-count { min-width: 1.5em; padding-left: 8px; border-left: 1px solid #ddd; font-weight: 400; color: #888; }
+.ib-like.is-on { border-color: var(--heart); color: var(--heart); background: #fff5f6; }
+.ib-like.is-on .ib-like-heart { background-image: var(--i-heart-on); }
+.ib-like.is-on .ib-like-count { color: var(--heart); border-left-color: #f6c3cb; }
+.ib-like.is-pop .ib-like-heart { animation: ib-pop .45s ease-out; }
+@keyframes ib-pop { 0% { transform: scale(1); } 35% { transform: scale(1.5); } 70% { transform: scale(.9); } 100% { transform: scale(1); } }
+
+.ib-foot-btn {
+  display: inline-flex; align-items: center; padding: 6px 12px; border: 0; border-radius: 999px;
+  background: transparent; font-size: 13px; color: #777;
+}
+.ib-foot-btn:hover { background: #f2f2f0; color: #444; text-decoration: none; }
+.ib-foot-num { margin-left: .35em; }
+.ib-foot-num::before { content: "("; }
+.ib-foot-num::after { content: ")"; }
+
+/* ---------- 記事の下のフォロー箱 ---------- */
+.ib-followbox {
+  display: flex; align-items: center; gap: 16px; margin-bottom: 18px; padding: 16px 22px;
+  background: var(--paper); border: 2px solid var(--green); border-radius: 8px;
+}
+.ib-followbox-dp { flex: none; width: 60px; height: 60px; border-radius: 50%; overflow: hidden; background: var(--i-person) center / cover; }
+.ib-followbox-dp img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ib-followbox-text { flex: 1; min-width: 0; }
+.ib-followbox-lead { margin: 0; font-size: 12px; color: var(--ink-soft); }
+.ib-followbox-name { margin: 0; font-weight: 700; font-size: 16px; }
+
+/* ---------- ページ移動 ---------- */
+.ib-pager { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+.ib-pager:empty { display: none; }
+.ib-pager a {
+  flex: 0 1 48%; display: block; padding: 12px 18px; background: var(--paper);
+  border: 1px solid var(--line); border-radius: 6px; color: var(--ink); font-size: 14px;
+}
+.ib-pager a:hover { border-color: var(--green); text-decoration: none; }
+.ib-pager-next { margin-left: auto; text-align: right; }
+.ib-pager-k { display: block; font-size: 12px; color: var(--green); font-weight: 700; }
+.ib-pager-t { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---------- 記事一覧 ---------- */
+.ib-archive { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 20px 28px; margin-bottom: 18px; }
+.ib-archive-list { list-style: none; margin: 10px 0 0; padding: 0; }
+.ib-archive-list li { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.ib-archive-title { display: block; font-weight: 700; color: var(--ink); }
+.ib-archive-meta { font-size: 12px; color: var(--ink-soft); }
+
+/* ---------- コメント ---------- */
+.ib-comments { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 20px 28px; margin-bottom: 18px; }
+.ib-comments-t { margin: 0 0 8px; font-size: 16px; padding-left: 10px; border-left: 4px solid var(--green); }
+.ib-comment-list { list-style: none; margin: 0; padding: 0; }
+.ib-comment { display: flex; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.ib-comment-icon { flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--i-person) center / cover; }
+.ib-comment-main { flex: 1; min-width: 0; }
+.ib-comment-meta { margin: 0; font-size: 12px; color: var(--ink-soft); }
+.ib-comment-name { font-weight: 700; color: var(--ink); font-size: 14px; margin-right: .5em; }
+.ib-comment-edit { margin-left: .6em; }
+.ib-comment-title { margin: 2px 0 0; font-weight: 700; font-size: 14px; }
+.ib-comment-title:empty { display: none; }
+.ib-comment-body { font-size: 14px; }
+.ib-message:empty { display: none; }
+.ib-message { padding: .6em 1em; background: var(--green-pale); border-radius: 4px; }
+
+.ib-comment-write { margin-top: 14px; }
+.ib-comment-open {
+  display: block; list-style: none; text-align: center; padding: .7em; border-radius: 999px;
+  background: var(--green); color: #fff; font-weight: 700; cursor: pointer;
+}
+.ib-comment-open::-webkit-details-marker { display: none; }
+.ib-comment-open:hover { background: var(--green-dark); }
+.ib-comment-write[open] .ib-comment-open { background: #fff; color: var(--green); border: 1px solid var(--green); }
+
+.ib-form { margin-top: 14px; }
+.ib-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; }
+.ib-form label { display: block; font-size: 13px; color: #555; }
+.ib-form input[type=text], .ib-form input[type=password], .ib-form textarea {
+  display: block; width: 100%; margin-top: 3px; padding: .5em .7em; font: inherit; font-size: 15px;
+  border: 1px solid #ccc; border-radius: 4px; background: #fff;
+}
+.ib-form input:focus, .ib-form textarea:focus { border-color: var(--green); outline: none; box-shadow: 0 0 0 3px var(--green-pale); }
+.ib-textarea { margin-top: 10px; }
+.ib-form-opt { margin: 8px 0 0; }
+.ib-check { display: inline-flex !important; align-items: center; gap: .4em; }
+.ib-form-send { margin: 14px 0 0; display: flex; gap: 10px; justify-content: center; }
+.ib-btn { padding: .6em 2em; border: 1px solid #ccc; border-radius: 999px; background: #fff; font-weight: 700; color: #555; }
+.ib-btn-primary { background: var(--green); border-color: var(--green); color: #fff; }
+.ib-btn-primary:hover { background: var(--green-dark); }
+
+/* ---------- サイドバー ---------- */
+.ib-module { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; margin-bottom: 16px; overflow: hidden; }
+.ib-module-t { margin: 0; padding: 9px 16px; font-size: 14px; font-weight: 700; border-bottom: 1px solid var(--line); background: #fafaf8; }
+.ib-module-t::before { content: ""; display: inline-block; width: 4px; height: 1em; margin-right: 8px; vertical-align: -.12em; background: var(--green); border-radius: 2px; }
+.ib-module > :not(.ib-module-t) { padding-left: 16px; padding-right: 16px; }
+.ib-side-empty { font-size: 13px; color: var(--ink-soft); }
+
+.ib-profile-body { padding: 18px 16px 16px; text-align: center; }
+.ib-profile-dp { width: 96px; height: 96px; margin: 0 auto; border-radius: 50%; overflow: hidden; background: var(--i-person) center / cover; border: 3px solid var(--green-pale); }
+.ib-profile-dp img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ib-profile-name { margin: 10px 0 0; font-weight: 700; font-size: 17px; }
+.ib-profile-intro { margin: 4px 0 14px; font-size: 13px; color: #666; line-height: 1.6; }
+.ib-profile-stats { display: flex; justify-content: center; gap: 22px; margin: 12px 0 0; font-size: 12px; color: var(--ink-soft); }
+.ib-profile-stats b { display: block; font-size: 17px; color: var(--ink); }
+
+.ib-recent-list { list-style: none; margin: 0; padding: 0 !important; }
+.ib-recent-list li { border-bottom: 1px solid var(--line); }
+.ib-recent-list a { display: block; padding: 9px 16px; color: var(--ink); font-size: 14px; line-height: 1.5; }
+.ib-recent-list a:hover { background: #f7faf6; text-decoration: none; }
+.ib-recent-t { display: block; }
+.ib-recent-d { display: block; font-size: 11px; color: var(--ink-soft); }
+.ib-module-more { margin: 0; padding-top: 8px; padding-bottom: 10px; text-align: right; font-size: 13px; }
+
+.ib-plugin-content { font-size: 14px; padding-top: 8px; padding-bottom: 10px; }
+.ib-plugin-content ul { list-style: none; margin: 0; padding: 0; }
+.ib-plugin-content li { padding: 5px 0; border-bottom: 1px dotted var(--line); }
+.ib-plugin-content li:last-child { border-bottom: 0; }
+.ib-plugin-content input[type=text] { width: 100%; padding: .4em .6em; border: 1px solid #ccc; border-radius: 4px; font: inherit; margin-bottom: 6px; }
+.ib-plugin-content input[type=submit] { padding: .35em 1.4em; border: 0; border-radius: 999px; background: var(--green); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.ib-plugin-desc { font-size: 13px; color: #666; padding-top: 6px; }
+
+/* ---------- フッター ---------- */
+.ib-foot { margin-top: 10px; padding: 18px 0 28px; text-align: center; font-size: 13px; color: var(--ink-soft); border-top: 1px solid var(--line); }
+.ib-ads:empty { display: none; }
+.ib-foot-nav { margin: 0 0 4px; }
+.ib-copy { margin: 0; }
+
+/* ---------- トースト ---------- */
+.ib-toast {
+  position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); margin: 0;
+  padding: .6em 1.4em; border-radius: 999px; background: rgba(40,40,40,.92); color: #fff; font-size: 14px;
+  opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; z-index: 50;
+}
+.ib-toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- スマホ ---------- */
+@media (max-width: 800px) {
+  .ib-wrap { grid-template-columns: 1fr; }
+  .ib-frame { padding: 0; }
+  .ib-header { border-radius: 0; min-height: 150px; }
+  .ib-header-in { padding: 20px 18px; max-width: 100%; }
+  .ib-blogname { font-size: 22px; }
+  .ib-header-deco { width: 120px; height: 108px; right: 8px; opacity: .55; }
+  .ib-tabs { border-radius: 0; }
+  .ib-tabs a { padding: 9px 16px; }
+  .ib-wrap { margin-top: 12px; gap: 12px; }
+  .ib-entry, .ib-comments, .ib-archive, .ib-pagehead { border-radius: 0; border-left: 0; border-right: 0; padding-left: 16px; padding-right: 16px; }
+  .ib-entry-title { font-size: 19px; }
+  .ib-followbox { margin-left: 10px; margin-right: 10px; flex-wrap: wrap; }
+  .ib-pager { padding: 0 10px; }
+  .ib-side { padding: 0 10px; }
+  .ib-fields { grid-template-columns: 1fr; }
+  .ib-globalbar-nav a { display: none; }
+  .ib-foot { padding-left: 10px; padding-right: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ib-like.is-pop .ib-like-heart { animation: none; }
+  .ib-toast { transition: none; }
+}
