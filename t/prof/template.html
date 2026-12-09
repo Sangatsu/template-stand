@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><!--not_index_area--><%sub_title> ｜ <!--/not_index_area--><%blog_name></title>
+<meta name="description" content="<%introduction>">
+<link rel="stylesheet" href="<%css_link>">
+<link rel="alternate" type="application/rss+xml" title="RSS" href="<%url>?xml">
+<script>try{var t=localStorage.getItem('pf-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+</head>
+<body id="page-top" class="pf">
+
+<a class="pf-skip" href="#main">本文へ</a>
+
+<!-- ===== PCで見たときだけ、左に出る「ｹｰﾀｲで見てね」 ===== -->
+<aside class="pf-qr" aria-label="携帯でも見てね（飾り）">
+  <p class="pf-qr-cap">ｹｰﾀｲからも<br>見てね(*´∀`*)</p>
+  <div class="pf-qr-code" aria-hidden="true"></div>
+  <p class="pf-qr-note">※この四角は飾りです。読み取れません</p>
+</aside>
+
+<!-- ===== ガラケーの画面（ページ全体） ===== -->
+<div class="pf-phone">
+
+  <!-- 画面の一番上：アンテナ・時計・電池 -->
+  <div class="pf-status" aria-hidden="true">
+    <span class="pf-ant"><i></i><i></i><i></i></span><span class="pf-3g">3G</span>
+    <span class="pf-clock" id="pf-clock">23:05</span>
+    <span class="pf-batt"><i></i><i></i><i></i></span>
+  </div>
+
+  <!-- ===== ヘッダー ===== -->
+  <header class="pf-header">
+    <div class="pf-ticker" aria-hidden="true"><span>☆ﾟ+.ようこそ<%blog_name>へ.+ﾟ☆ 　ｹﾞｽﾄﾌﾞｯｸにｶｷｺしてくれたら絶対ｶｷｺ返しするょ♪ 　足あと残してってね(ﾉ´∀`)ﾉ 　荒らしはｽﾙｰでお願いします..</span></div>
+<!--index_area-->
+    <h1 class="pf-title"><a href="<%url>"><span class="pf-deco">♡</span><%blog_name><span class="pf-deco">♡</span></a></h1>
+<!--/index_area-->
+<!--not_index_area-->
+    <p class="pf-title"><a href="<%url>"><span class="pf-deco">♡</span><%blog_name><span class="pf-deco">♡</span></a></p>
+<!--/not_index_area-->
+    <p class="pf-access" aria-label="アクセス数（飾り）">今日<b>12</b> 昨日<b>48</b> 合計<b>10,234</b></p>
+  </header>
+
+  <!-- ===== 数字キーのメニュー ===== -->
+  <nav class="pf-menu" aria-label="メニュー">
+    <ul>
+      <li><a href="<%url>#pf-prof" accesskey="1"><span class="pf-key">1</span>ﾌﾟﾛﾌ</a></li>
+      <li><a href="<%url>#pf-diary" accesskey="2"><span class="pf-key">2</span>日記</a></li>
+      <li><a href="<%url>archives.html" accesskey="3"><span class="pf-key">3</span>日記一覧</a></li>
+      <li><a href="#pf-foot" accesskey="4"><span class="pf-key">4</span>足あと</a></li>
+      <li><a href="#pf-side" accesskey="5"><span class="pf-key">5</span>ﾒﾆｭｰ</a></li>
+      <li><a href="#pf-links" accesskey="6"><span class="pf-key">6</span>ﾘﾝｸ</a></li>
+    </ul>
+  </nav>
+
+  <main id="main" class="pf-main">
+
+<!--index_area-->
+    <!-- ===== プロフィール（トップだけ） ===== -->
+    <section class="pf-prof" id="pf-prof">
+      <h2 class="pf-bar">ﾌﾟﾛﾌｨｰﾙ</h2>
+      <!--myimage--><p class="pf-photo"><img src="<%image>" alt="" width="96" height="96" onerror="this.parentNode.style.display='none'"></p><!--/myimage-->
+      <dl class="pf-qa">
+        <dt>名前</dt><dd><%author_name></dd>
+        <dt>ﾆｯｸﾈｰﾑ</dt><dd>なな/ななちん</dd>
+        <dt>性別</dt><dd>ひみつ☆</dd>
+        <dt>誕生日</dt><dd>4/27</dd>
+        <dt>星座</dt><dd>おうし座</dd>
+        <dt>血液型</dt><dd>O型</dd>
+        <dt>住んでるとこ</dt><dd>関東のどこか</dd>
+        <dt>趣味</dt><dd>ｶﾗｵｹ/ﾌﾟﾘ/写ﾒ/ﾃﾞｺﾒ集め</dd>
+        <dt>好きな音楽</dt><dd>ｱｹﾞｱｹﾞな曲ならなんでも♪</dd>
+        <dt>ﾏｲﾌﾞｰﾑ</dt><dd>ﾌﾞﾛｸﾞの更新</dd>
+        <dt>ﾁｬｰﾑﾎﾟｲﾝﾄ</dt><dd>八重歯</dd>
+        <dt>今ほしいもの</dt><dd>新しいｹｰﾀｲ(ｽﾗｲﾄﾞのやつ)</dd>
+        <dt>一言</dt><dd class="pf-qa-intro"><%introduction></dd>
+      </dl>
+      <p class="pf-total">日記の数：<b><%total_num></b>件</p>
+    </section>
+
+    <!-- ===== 足あと（あなたのブラウザの中だけで数える） ===== -->
+    <section class="pf-foot" id="pf-foot">
+      <h2 class="pf-bar">足あと</h2>
+      <p class="pf-foot-lead">見たよ～の印に、足あと残してってね♪</p>
+      <p class="pf-foot-act"><button type="button" class="pf-btn" id="pf-foot-btn">足あとﾍﾟﾀｯ</button></p>
+      <p class="pf-foot-res" id="pf-foot-res" role="status" aria-live="polite">まだ足あとはないょ</p>
+      <p class="pf-foot-note">※回数はあなたのﾌﾞﾗｳｻﾞの中だけで数えています</p>
+    </section>
+
+    <h2 class="pf-bar" id="pf-diary">日記</h2>
+<!--/index_area-->
+
+<!--not_index_area-->
+    <div class="pf-pagehead">
+    <!--permanent_area--><p class="pf-crumb"><a href="<%url>">TOP</a> &gt; <a href="<%url>archives.html">日記一覧</a> &gt; 日記</p><!--/permanent_area-->
+    <!--category_area--><p class="pf-crumb"><a href="<%url>">TOP</a> &gt; ｶﾃｺﾞﾘ</p><h1 class="pf-bar">【<%sub_title>】</h1><!--/category_area-->
+    <!--date_area--><p class="pf-crumb"><a href="<%url>">TOP</a> &gt; 過去の日記</p><h1 class="pf-bar">【<%sub_title>】</h1><!--/date_area-->
+    <!--search_area--><p class="pf-crumb"><a href="<%url>">TOP</a> &gt; 検索</p><h1 class="pf-bar">「<%search_word>」の検索結果</h1><!--/search_area-->
+    <!--tag_area--><p class="pf-crumb"><a href="<%url>">TOP</a> &gt; ﾀｸﾞ</p><h1 class="pf-bar">ﾀｸﾞ：<%tag_word></h1><!--/tag_area-->
+    <!--titlelist_area--><p class="pf-crumb"><a href="<%url>">TOP</a> &gt; 日記一覧</p><!--/titlelist_area-->
+    <!--edit_area--><p class="pf-crumb"><a href="<%url>">TOP</a> &gt; ｶｷｺの編集</p><!--/edit_area-->
+    </div>
+<!--/not_index_area-->
+
+<!--not_edit_area-->
+<!--not_titlelist_area-->
+
+<!--topentry-->
+    <article class="pf-entry" id="entry-<%topentry_no>">
+      <header class="pf-entry-head">
+        <p class="pf-entry-date"><%topentry_month>/<%topentry_day>(<%topentry_wayoubi>) <%topentry_hour>:<%topentry_minute><!--topentry_isnew--> <span class="pf-new">NEW</span><!--/topentry_isnew--></p>
+        <h2 class="pf-entry-title"><a href="<%topentry_link>"><%topentry_title></a></h2>
+      </header>
+      <div class="pf-entry-body"><%topentry_body></div>
+      <!--more_link--><p class="pf-more"><a href="<%topentry_link>#more">続きを見る→</a></p><!--/more_link-->
+      <!--more--><div id="more" class="pf-entry-body pf-entry-more"><%topentry_more></div><!--/more-->
+      <footer class="pf-entry-foot">
+        <!--topentry_tag--><p class="pf-tags">ﾀｸﾞ：<!--tag_list--><a href="<%url>?tag=<%topentry_tag_list_parsename>">#<%topentry_tag_list_name></a> <!--/tag_list--></p><!--/topentry_tag-->
+        <p class="pf-entry-links">
+          [<a href="<%topentry_category_link>"><%topentry_category></a>]
+          <!--allow_comment--><a href="<%topentry_link>#comments">ｶｷｺ(<%topentry_comment_num>)</a><!--/allow_comment-->
+        </p>
+      </footer>
+    </article>
+<!--/topentry-->
+
+    <nav class="pf-pager" aria-label="ページ移動">
+    <!--not_permanent_area-->
+      <!--prevpage--><a href="<%prevpage_url>" accesskey="7"><span class="pf-key">7</span>新しい日記</a><!--/prevpage-->
+      <!--nextpage--><a href="<%nextpage_url>" accesskey="9"><span class="pf-key">9</span>前の日記</a><!--/nextpage-->
+    <!--/not_permanent_area-->
+    <!--permanent_area-->
+      <!--preventry--><a href="<%preventry_url>" accesskey="7"><span class="pf-key">7</span><%preventry_title></a><!--/preventry-->
+      <!--nextentry--><a href="<%nextentry_url>" accesskey="9"><span class="pf-key">9</span><%nextentry_title></a><!--/nextentry-->
+    <!--/permanent_area-->
+    </nav>
+<!--/not_titlelist_area-->
+
+<!--titlelist_area-->
+    <section class="pf-list">
+      <h1 class="pf-bar">日記一覧</h1>
+      <ul class="pf-list-items">
+      <!--titlelist-->
+        <li><span class="pf-list-date"><%titlelist_year>/<%titlelist_month>/<%titlelist_day></span><a href="<%titlelist_url>"><%titlelist_title></a><span class="pf-list-cat">[<%titlelist_category>]</span></li>
+      <!--/titlelist-->
+      </ul>
+    </section>
+<!--/titlelist_area-->
+
+<!--comment_area-->
+    <!-- ===== コメント＝ゲストブック ===== -->
+    <section class="pf-gb" id="comments">
+      <h2 class="pf-bar">ｹﾞｽﾄﾌﾞｯｸ</h2>
+      <div class="pf-gb-list">
+      <!--comment-->
+        <article class="pf-gb-item" id="comment<%comment_no>">
+          <header class="pf-gb-head">
+            <span class="pf-gb-name"><%comment_url+name></span>
+            <time class="pf-gb-date"><%comment_month>/<%comment_day> <%comment_hour>:<%comment_minute></time>
+          </header>
+          <h3 class="pf-gb-title"><%comment_title></h3>
+          <div class="pf-gb-body"><%comment_body></div>
+          <!--comment_edit--><p class="pf-gb-edit"><a href="<%comment_edit_link>">編集</a></p><!--/comment_edit-->
+        </article>
+      <!--/comment-->
+      </div>
+      <p class="pf-message" role="status"><%edit_message></p>
+
+      <form action="./" method="post" name="comment_form" id="comment_form" class="pf-form">
+        <h3 class="pf-form-title">ｶｷｺする</h3>
+        <input type="hidden" name="mode" value="regist">
+        <input type="hidden" name="comment[no]" value="<%pno>">
+        <p><label for="pf-f-name">名前</label><input type="text" id="pf-f-name" name="comment[name]" autocomplete="name"></p>
+        <p><label for="pf-f-title">ﾀｲﾄﾙ</label><input type="text" id="pf-f-title" name="comment[title]"></p>
+        <p><label for="pf-f-mail">ﾒｱﾄﾞ</label><input type="text" id="pf-f-mail" inputmode="email" name="comment[mail]" autocomplete="email"></p>
+        <p><label for="pf-f-url">HP</label><input type="text" id="pf-f-url" inputmode="url" name="comment[url]" autocomplete="url" placeholder="http://"></p>
+        <p><label for="pf-f-body">本文<span class="pf-req">*</span></label><textarea id="pf-f-body" name="comment[body]" rows="5" required></textarea></p>
+        <p><label for="pf-f-pass">ﾊﾟｽ</label><input type="password" id="pf-f-pass" name="comment[pass]" autocomplete="new-password"></p>
+        <!--accept_secret_comment--><p class="pf-check"><label><input type="checkbox" name="comment[himitu]">ﾅｲｼｮでｶｷｺ(管理人だけ見れる)</label></p><!--/accept_secret_comment-->
+        <p class="pf-actions"><button type="submit" class="pf-btn">ｶｷｺ</button></p>
+      </form>
+    </section>
+<!--/comment_area-->
+<!--/not_edit_area-->
+
+<!--edit_area-->
+    <section class="pf-gb">
+      <h1 class="pf-bar">ｶｷｺの編集</h1>
+      <p class="pf-message" role="status"><%edit_message></p>
+      <form action="./" method="post" class="pf-form" id="comment_edit_form">
+        <input type="hidden" name="mode" value="edit">
+        <input type="hidden" name="mode2" value="edited">
+        <input type="hidden" name="edit[rno]" value="<%eno>">
+        <p><label for="pf-e-name">名前</label><input type="text" id="pf-e-name" name="edit[name]" value="<%edit_name>"></p>
+        <p><label for="pf-e-title">ﾀｲﾄﾙ</label><input type="text" id="pf-e-title" name="edit[title]" value="<%edit_title>"></p>
+        <p><label for="pf-e-mail">ﾒｱﾄﾞ</label><input type="text" id="pf-e-mail" name="edit[mail]" value="<%edit_mail>"></p>
+        <p><label for="pf-e-url">HP</label><input type="text" id="pf-e-url" name="edit[url]" value="<%edit_url>"></p>
+        <p><label for="pf-e-body">本文</label><textarea id="pf-e-body" name="edit[body]" rows="5"><%edit_body></textarea></p>
+        <p><label for="pf-e-pass">ﾊﾟｽ</label><input type="password" id="pf-e-pass" name="edit[pass]" autocomplete="current-password"></p>
+        <p class="pf-check"><label><input type="checkbox" name="edit[himitu]">ﾅｲｼｮでｶｷｺ(管理人だけ見れる)</label></p>
+        <p class="pf-actions">
+          <button type="submit" class="pf-btn">編集する</button>
+          <button type="submit" name="edit[delete]" value="削除" formnovalidate class="pf-btn">削除する</button>
+        </p>
+      </form>
+    </section>
+<!--/edit_area-->
+
+    <!-- ===== プラグイン置き場 ===== -->
+<!--plugin-->
+    <div class="pf-side" id="pf-side">
+    <!--plugin_first-->
+      <section class="pf-plugin pf-plugin-<%plugin_first_tag>" id="pf-plugin-<%plugin_first_no>">
+        <h2 class="pf-bar" style="text-align:<%plugin_first_talign>"><%plugin_first_title></h2>
+        <!--plugin_first_description--><div class="pf-plugin-desc" style="text-align:<%plugin_first_ialign>"><%plugin_first_description></div><!--/plugin_first_description-->
+        <div class="pf-plugin-content" style="text-align:<%plugin_first_align>"><%plugin_first_content></div>
+        <!--plugin_first_description2--><div class="pf-plugin-desc" style="text-align:<%plugin_first_ialign>"><%plugin_first_description2></div><!--/plugin_first_description2-->
+      </section>
+    <!--/plugin_first-->
+    <!--plugin_second-->
+      <section class="pf-plugin pf-plugin-<%plugin_second_tag>" id="pf-plugin-<%plugin_second_no>">
+        <h2 class="pf-bar" style="text-align:<%plugin_second_talign>"><%plugin_second_title></h2>
+        <!--plugin_second_description--><div class="pf-plugin-desc" style="text-align:<%plugin_second_ialign>"><%plugin_second_description></div><!--/plugin_second_description-->
+        <div class="pf-plugin-content" style="text-align:<%plugin_second_align>"><%plugin_second_content></div>
+        <!--plugin_second_description2--><div class="pf-plugin-desc" style="text-align:<%plugin_second_ialign>"><%plugin_second_description2></div><!--/plugin_second_description2-->
+      </section>
+    <!--/plugin_second-->
+    <!--plugin_third-->
+      <section class="pf-plugin pf-plugin-<%plugin_third_tag>" id="pf-plugin-<%plugin_third_no>">
+        <h2 class="pf-bar" style="text-align:<%plugin_third_talign>"><%plugin_third_title></h2>
+        <!--plugin_third_description--><div class="pf-plugin-desc" style="text-align:<%plugin_third_ialign>"><%plugin_third_description></div><!--/plugin_third_description-->
+        <div class="pf-plugin-content" style="text-align:<%plugin_third_align>"><%plugin_third_content></div>
+        <!--plugin_third_description2--><div class="pf-plugin-desc" style="text-align:<%plugin_third_ialign>"><%plugin_third_description2></div><!--/plugin_third_description2-->
+      </section>
+    <!--/plugin_third-->
+    </div>
+<!--/plugin-->
+<!--not_plugin-->
+    <section class="pf-side" id="pf-side">
+      <h2 class="pf-bar">ﾒﾆｭｰ</h2>
+      <p class="pf-side-empty">管理画面の「ﾌﾟﾗｸﾞｲﾝの設定」から、検索・ｶﾃｺﾞﾘ・月別ｱｰｶｲﾌﾞなどを追加すると、ここに並ぶょ。</p>
+    </section>
+<!--/not_plugin-->
+
+    <!-- ===== リンク ===== -->
+    <section class="pf-links" id="pf-links">
+      <h2 class="pf-bar">ﾘﾝｸ</h2>
+      <ul class="pf-link-list">
+        <li><a href="<%url>?xml">RSS(更新ﾁｪｯｸ)</a></li>
+        <li><a href="<%url>archives.html">日記一覧</a></li>
+      </ul>
+      <p class="pf-sougo">相互ﾘﾝｸ大歓迎☆ ｹﾞｽﾄﾌﾞｯｸで言ってね</p>
+    </section>
+
+    <!-- ===== 着せ替え ===== -->
+    <section class="pf-kisekae" aria-labelledby="pf-kisekae-t">
+      <h2 class="pf-bar" id="pf-kisekae-t">着せ替え</h2>
+      <p class="pf-kisekae-btns">
+        <button type="button" class="pf-swatch" data-theme="pink" aria-label="ピンク">ﾋﾟﾝｸ</button>
+        <button type="button" class="pf-swatch" data-theme="aqua" aria-label="水色">ﾐｽﾞｲﾛ</button>
+        <button type="button" class="pf-swatch" data-theme="gal" aria-label="黒×ヒョウ柄">ｸﾛ×ﾋｮｳ</button>
+      </p>
+    </section>
+
+  </main>
+
+  <!-- ===== フッター ===== -->
+  <footer class="pf-footer">
+    <div class="pf-ads"><span class="pf-pr">PR</span><%ad> <%ad2></div>
+    <p class="pf-footer-nav"><a href="#page-top" accesskey="0"><span class="pf-key">0</span>ﾍﾟｰｼﾞTOP</a> <a href="<%url>" accesskey="#"><span class="pf-key">#</span>ﾎｰﾑ</a></p>
+    <p class="pf-copy"><small>(C)<%now_year> <%author_name></small></p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var ls = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+             set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+
+  // 画面上の時計（見ている人の時刻）
+  var clock = document.getElementById('pf-clock');
+  function tick() {
+    var d = new Date();
+    clock.textContent = d.getHours() + ':' + ('0' + d.getMinutes()).slice(-2);
+  }
+  if (clock) { tick(); setInterval(tick, 15000); }
+
+  // 足あと
+  var btn = document.getElementById('pf-foot-btn'), res = document.getElementById('pf-foot-res');
+  function showFoot(n, fresh) {
+    if (!res) return;
+    if (!n) { res.textContent = 'まだ足あとはないょ'; return; }
+    res.textContent = (fresh ? 'ﾍﾟﾀｯ!! ' : '') + 'あなたの足あと：' + n + '回目' + (n % 100 === 0 ? ' ｷﾘ番ｹﾞｯﾄ!!' : '') + ' ありがと(*´∀`*)';
+    if (fresh) { res.classList.remove('is-pop'); void res.offsetWidth; res.classList.add('is-pop'); }
+  }
+  if (btn) {
+    showFoot(parseInt(ls.get('pf-foot') || '0', 10), false);
+    btn.addEventListener('click', function () {
+      var n = parseInt(ls.get('pf-foot') || '0', 10) + 1;
+      ls.set('pf-foot', String(n));
+      showFoot(n, true);
+    });
+  }
+
+  // 着せ替え
+  var root = document.documentElement, sw = document.querySelectorAll('.pf-swatch');
+  function mark() {
+    var cur = root.getAttribute('data-theme') || 'pink';
+    for (var i = 0; i < sw.length; i++) sw[i].setAttribute('aria-pressed', sw[i].getAttribute('data-theme') === cur ? 'true' : 'false');
+  }
+  for (var i = 0; i < sw.length; i++) {
+    sw[i].addEventListener('click', function () {
+      var t = this.getAttribute('data-theme');
+      root.setAttribute('data-theme', t);
+      ls.set('pf-theme', t);
+      mark();
+    });
+  }
+  mark();
+})();
+</script>
+</body>
+</html>
