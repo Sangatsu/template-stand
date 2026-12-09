@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><!--not_index_area--><%sub_title>: <!--/not_index_area--><%blog_name></title>
+<meta name="description" content="<%introduction>">
+<link rel="stylesheet" href="<%css_link>">
+<link rel="alternate" type="application/rss+xml" title="RSS" href="<%url>?xml">
+</head>
+<body id="page-top" class="sb">
+
+<a class="sb-skip" href="#main">本文へ</a>
+
+<!-- ===== いちばん上の細いバー ===== -->
+<div class="sb-servicebar">
+  <div class="sb-servicebar-in">
+    <a class="sb-mark" href="<%url>"><span class="sb-mark-icon" aria-hidden="true"></span>ブログ</a>
+    <form class="sb-topsearch" action="<%url>" method="get" role="search">
+      <input type="text" name="q" placeholder="このブログ内を検索" aria-label="このブログ内を検索">
+      <button type="submit">検索</button>
+    </form>
+    <nav class="sb-servicebar-nav" aria-label="ブログのメニュー">
+      <a href="<%url>archives.html">記事一覧</a>
+      <a href="<%url>?xml">このブログを購読</a>
+    </nav>
+  </div>
+</div>
+
+<div class="sb-frame">
+
+  <!-- ===== ヘッダー ===== -->
+  <header class="sb-header">
+<!--index_area-->
+    <h1 class="sb-blogname"><a href="<%url>"><%blog_name></a></h1>
+<!--/index_area-->
+<!--not_index_area-->
+    <p class="sb-blogname"><a href="<%url>"><%blog_name></a></p>
+<!--/not_index_area-->
+    <p class="sb-desc"><%introduction></p>
+    <span class="sb-header-deco" aria-hidden="true"></span>
+  </header>
+
+  <div class="sb-cols">
+
+    <!-- ===== まんなか（記事） ===== -->
+    <main id="main" class="sb-main">
+
+<!--not_index_area-->
+      <div class="sb-pagehead">
+      <!--category_area--><h1 class="sb-pagehead-t">「<%sub_title>」の記事一覧</h1><!--/category_area-->
+      <!--date_area--><h1 class="sb-pagehead-t"><%sub_title> の記事一覧</h1><!--/date_area-->
+      <!--search_area--><h1 class="sb-pagehead-t">「<%search_word>」の検索結果</h1><!--/search_area-->
+      <!--tag_area--><h1 class="sb-pagehead-t">タグ「<%tag_word>」の記事</h1><!--/tag_area-->
+      </div>
+<!--/not_index_area-->
+
+<!--not_edit_area-->
+<!--not_titlelist_area-->
+<!--topentry-->
+      <article class="sb-entry" id="entry-<%topentry_no>" data-no="<%topentry_no>">
+        <p class="sb-date"><time datetime="<%topentry_year>-<%topentry_month>-<%topentry_day>"><%topentry_year>年<%topentry_month>月<%topentry_day>日</time></p>
+        <h2 class="sb-entry-title"><a href="<%topentry_link>"><%topentry_title></a><!--topentry_isnew--> <span class="sb-new">NEW</span><!--/topentry_isnew--></h2>
+
+        <div class="sb-body"><%topentry_body></div>
+        <!--more_link--><p class="sb-more"><a href="<%topentry_link>#more">続きを読む</a></p><!--/more_link-->
+        <!--more--><div id="more" class="sb-body sb-body-more"><%topentry_more></div><!--/more-->
+
+        <!--topentry_tag--><p class="sb-tags">タグ：<!--tag_list--><a href="<%url>?tag=<%topentry_tag_list_parsename>"><%topentry_tag_list_name></a><!--/tag_list--></p><!--/topentry_tag-->
+
+        <p class="sb-posted">posted by <%author_name> at <%topentry_hour>:<%topentry_minute><span class="sb-sep">|</span><!--allow_comment--><a href="<%topentry_link>#comments">Comment(<%topentry_comment_num>)</a><span class="sb-sep">|</span><!--/allow_comment--><a href="<%topentry_link>#trackback" data-sb-tb>TrackBack(<%topentry_tb_num>)</a><span class="sb-sep">|</span><a href="<%topentry_category_link>"><%topentry_category></a></p>
+        <p class="sb-share">
+          <button type="button" class="sb-mini" data-sb-copy="<%topentry_link>">この記事のURLをコピー</button>
+          <button type="button" class="sb-mini" data-sb-share="<%topentry_link>" data-title="<%topentry_title>" hidden>共有する</button>
+        </p>
+      </article>
+<!--/topentry-->
+
+      <nav class="sb-pager" aria-label="ページ移動">
+      <!--not_permanent_area-->
+        <!--prevpage--><a class="sb-pager-prev" href="<%prevpage_url>">&laquo; 新しい記事へ</a><!--/prevpage-->
+        <!--nextpage--><a class="sb-pager-next" href="<%nextpage_url>">過去の記事へ &raquo;</a><!--/nextpage-->
+      <!--/not_permanent_area-->
+      <!--permanent_area-->
+        <!--preventry--><a class="sb-pager-prev" href="<%preventry_url>">&laquo; <%preventry_title></a><!--/preventry-->
+        <a class="sb-pager-home" href="<%url>">トップへ</a>
+        <!--nextentry--><a class="sb-pager-next" href="<%nextentry_url>"><%nextentry_title> &raquo;</a><!--/nextentry-->
+      <!--/permanent_area-->
+      </nav>
+<!--/not_titlelist_area-->
+
+<!--titlelist_area-->
+      <section class="sb-box sb-archive">
+        <h1 class="sb-pagehead-t">記事一覧</h1>
+        <ul class="sb-archive-list">
+        <!--titlelist-->
+          <li><time><%titlelist_year>/<%titlelist_month>/<%titlelist_day></time> <a href="<%titlelist_url>"><%titlelist_title></a> <span class="sb-archive-cat">[<%titlelist_category>]</span></li>
+        <!--/titlelist-->
+        </ul>
+      </section>
+<!--/titlelist_area-->
+
+<!--comment_area-->
+      <section class="sb-box sb-comments" id="comments">
+        <h2 class="sb-box-t">この記事へのコメント</h2>
+        <dl class="sb-comment-list">
+        <!--comment-->
+          <dt id="comment<%comment_no>" class="sb-comment-title"><%comment_title></dt>
+          <dd class="sb-comment">
+            <div class="sb-comment-body"><%comment_body></div>
+            <p class="sb-comment-meta">Posted by <%comment_url+name> at <%comment_year>年<%comment_month>月<%comment_day>日 <%comment_hour>:<%comment_minute><!--comment_edit--> <a href="<%comment_edit_link>">[編集]</a><!--/comment_edit--></p>
+          </dd>
+        <!--/comment-->
+        </dl>
+        <p class="sb-message" role="status"><%edit_message></p>
+      </section>
+
+      <section class="sb-box sb-write" id="comment-form">
+        <h2 class="sb-box-t">コメントを書く</h2>
+        <form action="./" method="post" name="comment_form" id="comment_form" class="sb-form">
+          <input type="hidden" name="mode" value="regist">
+          <input type="hidden" name="comment[no]" value="<%pno>">
+          <table class="sb-form-table">
+            <tr><th scope="row"><label for="sb-c-name">お名前</label></th><td><input id="sb-c-name" type="text" name="comment[name]" autocomplete="name"></td></tr>
+            <tr><th scope="row"><label for="sb-c-title">タイトル</label></th><td><input id="sb-c-title" type="text" name="comment[title]"></td></tr>
+            <tr><th scope="row"><label for="sb-c-mail">メールアドレス</label></th><td><input id="sb-c-mail" type="text" inputmode="email" name="comment[mail]" autocomplete="email"></td></tr>
+            <tr><th scope="row"><label for="sb-c-url">ホームページアドレス</label></th><td><input id="sb-c-url" type="text" inputmode="url" name="comment[url]" autocomplete="url"></td></tr>
+            <tr><th scope="row"><label for="sb-c-pass">パスワード</label></th><td><input id="sb-c-pass" type="password" name="comment[pass]" autocomplete="new-password"></td></tr>
+            <tr><th scope="row"><label for="sb-c-body">コメント</label></th><td><textarea id="sb-c-body" name="comment[body]" rows="6" required></textarea></td></tr>
+          </table>
+          <!--accept_secret_comment--><p class="sb-form-opt"><label><input type="checkbox" name="comment[himitu]"> 管理者にだけ表示を許可する</label></p><!--/accept_secret_comment-->
+          <p class="sb-form-send"><button type="submit" class="sb-btn">書き込む</button></p>
+        </form>
+      </section>
+<!--/comment_area-->
+
+<!--trackback_area-->
+      <section class="sb-box sb-trackback" id="trackback">
+        <h2 class="sb-box-t">この記事へのトラックバック</h2>
+        <p class="sb-tb-url">トラックバックURL：<input type="text" readonly value="<%trackback_url>" aria-label="トラックバックURL" onclick="this.select()"></p>
+        <ul class="sb-tb-list">
+        <!--trackback-->
+          <li><a href="<%tb_url>"><%tb_title></a><span class="sb-tb-from"> from <%tb_blog_name> (<%tb_year>/<%tb_month>/<%tb_day> <%tb_hour>:<%tb_minute>)</span><p><%tb_excerpt></p></li>
+        <!--/trackback-->
+        </ul>
+      </section>
+<!--/trackback_area-->
+<!--/not_edit_area-->
+
+<!--edit_area-->
+      <section class="sb-box sb-write">
+        <h1 class="sb-box-t">コメントの編集</h1>
+        <p class="sb-message" role="status"><%edit_message></p>
+        <form action="./" method="post" class="sb-form" id="comment_edit_form">
+          <input type="hidden" name="mode" value="edit">
+          <input type="hidden" name="mode2" value="edited">
+          <input type="hidden" name="edit[rno]" value="<%eno>">
+          <table class="sb-form-table">
+            <tr><th scope="row"><label for="sb-e-name">お名前</label></th><td><input id="sb-e-name" type="text" name="edit[name]" value="<%edit_name>"></td></tr>
+            <tr><th scope="row"><label for="sb-e-title">タイトル</label></th><td><input id="sb-e-title" type="text" name="edit[title]" value="<%edit_title>"></td></tr>
+            <tr><th scope="row"><label for="sb-e-mail">メールアドレス</label></th><td><input id="sb-e-mail" type="text" name="edit[mail]" value="<%edit_mail>"></td></tr>
+            <tr><th scope="row"><label for="sb-e-url">ホームページアドレス</label></th><td><input id="sb-e-url" type="text" name="edit[url]" value="<%edit_url>"></td></tr>
+            <tr><th scope="row"><label for="sb-e-pass">パスワード</label></th><td><input id="sb-e-pass" type="password" name="edit[pass]" autocomplete="current-password"></td></tr>
+            <tr><th scope="row"><label for="sb-e-body">コメント</label></th><td><textarea id="sb-e-body" name="edit[body]" rows="6"><%edit_body></textarea></td></tr>
+          </table>
+          <p class="sb-form-opt"><label><input type="checkbox" name="edit[himitu]"> 管理者にだけ表示を許可する</label></p>
+          <p class="sb-form-send">
+            <button type="submit" class="sb-btn">編集する</button>
+            <button type="submit" name="edit[delete]" value="削除" formnovalidate class="sb-btn sb-btn-sub">削除する</button>
+          </p>
+        </form>
+      </section>
+<!--/edit_area-->
+
+    </main>
+
+    <!-- ===== 左のサイドバー ===== -->
+    <aside class="sb-side sb-side-l" aria-label="カレンダーと最近の記事">
+
+      <section class="sb-module sb-calendar">
+        <h2 class="sb-module-t" data-sb-cal-title>カレンダー</h2>
+        <div class="sb-module-c" data-sb-cal>
+          <p class="sb-side-note">（スクリプトが動くと、ここに最新の記事の月のカレンダーが出ます）</p>
+        </div>
+      </section>
+
+      <section class="sb-module">
+        <h2 class="sb-module-t">最近の記事</h2>
+        <ul class="sb-module-c sb-list" data-sb-recent>
+        <!--recent-->
+          <li data-y="<%recent_year>" data-m="<%recent_month>" data-d="<%recent_day>"><a href="<%recent_link>"><%recent_title></a></li>
+        <!--/recent-->
+        </ul>
+      </section>
+
+      <section class="sb-module">
+        <h2 class="sb-module-t">最近のコメント</h2>
+        <ul class="sb-module-c sb-list sb-rcomment">
+        <!--rcomment-->
+          <li><a href="<%rcomment_link>#comment<%rcomment_no>"><%rcomment_etitle></a> <span class="sb-rcomment-by">by <%rcomment_name></span> <span class="sb-rcomment-d">(<%rcomment_month>/<%rcomment_day>)</span></li>
+        <!--/rcomment-->
+        </ul>
+      </section>
+
+    </aside>
+
+    <!-- ===== 右のサイドバー ===== -->
+    <aside class="sb-side sb-side-r" aria-label="プロフィールとプラグイン">
+
+      <section class="sb-module sb-profile">
+        <h2 class="sb-module-t">プロフィール</h2>
+        <div class="sb-module-c">
+          <div class="sb-profile-dp"><!--myimage--><img src="<%image>" alt="" width="80" height="80" loading="lazy" onerror="this.style.display='none'"><!--/myimage--></div>
+          <p class="sb-profile-name">名前：<%author_name></p>
+          <p class="sb-profile-intro"><%introduction></p>
+        </div>
+      </section>
+
+<!--plugin-->
+      <!--plugin_first-->
+      <section class="sb-module sb-plugin sb-plugin-<%plugin_first_tag>" id="sb-plugin-<%plugin_first_no>">
+        <h2 class="sb-module-t" style="text-align:<%plugin_first_talign>"><%plugin_first_title></h2>
+        <div class="sb-module-c">
+          <!--plugin_first_description--><div class="sb-plugin-desc" style="text-align:<%plugin_first_ialign>"><%plugin_first_description></div><!--/plugin_first_description-->
+          <div class="sb-plugin-content" style="text-align:<%plugin_first_align>"><%plugin_first_content></div>
+          <!--plugin_first_description2--><div class="sb-plugin-desc" style="text-align:<%plugin_first_ialign>"><%plugin_first_description2></div><!--/plugin_first_description2-->
+        </div>
+      </section>
+      <!--/plugin_first-->
+      <!--plugin_second-->
+      <section class="sb-module sb-plugin sb-plugin-<%plugin_second_tag>" id="sb-plugin-<%plugin_second_no>">
+        <h2 class="sb-module-t" style="text-align:<%plugin_second_talign>"><%plugin_second_title></h2>
+        <div class="sb-module-c">
+          <!--plugin_second_description--><div class="sb-plugin-desc" style="text-align:<%plugin_second_ialign>"><%plugin_second_description></div><!--/plugin_second_description-->
+          <div class="sb-plugin-content" style="text-align:<%plugin_second_align>"><%plugin_second_content></div>
+          <!--plugin_second_description2--><div class="sb-plugin-desc" style="text-align:<%plugin_second_ialign>"><%plugin_second_description2></div><!--/plugin_second_description2-->
+        </div>
+      </section>
+      <!--/plugin_second-->
+      <!--plugin_third-->
+      <section class="sb-module sb-plugin sb-plugin-<%plugin_third_tag>" id="sb-plugin-<%plugin_third_no>">
+        <h2 class="sb-module-t" style="text-align:<%plugin_third_talign>"><%plugin_third_title></h2>
+        <div class="sb-module-c">
+          <!--plugin_third_description--><div class="sb-plugin-desc" style="text-align:<%plugin_third_ialign>"><%plugin_third_description></div><!--/plugin_third_description-->
+          <div class="sb-plugin-content" style="text-align:<%plugin_third_align>"><%plugin_third_content></div>
+          <!--plugin_third_description2--><div class="sb-plugin-desc" style="text-align:<%plugin_third_ialign>"><%plugin_third_description2></div><!--/plugin_third_description2-->
+        </div>
+      </section>
+      <!--/plugin_third-->
+<!--/plugin-->
+<!--not_plugin-->
+      <section class="sb-module">
+        <h2 class="sb-module-t">カテゴリ・過去ログ</h2>
+        <p class="sb-module-c sb-side-note">管理画面の「プラグインの設定」で、検索・カテゴリ・月別アーカイブなどを追加すると、ここに並びます。</p>
+      </section>
+<!--/not_plugin-->
+
+      <section class="sb-module sb-feed">
+        <h2 class="sb-module-t">RSSフィード</h2>
+        <ul class="sb-module-c sb-list">
+          <li><a href="<%url>?xml"><span class="sb-feed-icon" aria-hidden="true"></span>RSS 2.0</a></li>
+          <li><a href="<%url>archives.html">すべての記事のタイトル</a></li>
+        </ul>
+      </section>
+    </aside>
+
+  </div>
+
+  <!-- ===== フッター ===== -->
+  <footer class="sb-foot">
+    <div class="sb-ads"><%ad> <%ad2></div>
+    <p class="sb-foot-nav"><a href="#page-top">▲このページの上へ</a></p>
+    <p class="sb-copy"><small><%blog_name> &copy; <%now_year> <%author_name></small></p>
+  </footer>
+</div>
+
+<p class="sb-toast" role="status" aria-live="polite"></p>
+
+<script>
+(function () {
+  var toastEl = document.querySelector('.sb-toast'), toastTimer;
+  function toast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg; toastEl.classList.add('is-on');
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { toastEl.classList.remove('is-on'); }, 2400);
+  }
+
+  /* カレンダー：「最近の記事」のうち、いちばん新しい記事の月を描く。記事のある日はリンクになる */
+  var cal = document.querySelector('[data-sb-cal]');
+  var items = document.querySelectorAll('[data-sb-recent] li[data-y]');
+  if (cal) {
+    var posts = {}, y, m;
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i], iy = +it.getAttribute('data-y'), im = +it.getAttribute('data-m'), id = +it.getAttribute('data-d');
+      if (!iy || !im || !id) continue;
+      if (y === undefined) { y = iy; m = im; }
+      if (iy === y && im === m && !posts[id]) {
+        var a = it.querySelector('a');
+        posts[id] = { href: a ? a.getAttribute('href') : '#', title: a ? a.textContent : '' };
+      }
+    }
+    var now = new Date();
+    if (y === undefined) { y = now.getFullYear(); m = now.getMonth() + 1; }
+    var title = document.querySelector('[data-sb-cal-title]');
+    if (title) title.textContent = y + '年' + m + '月';
+    var first = new Date(y, m - 1, 1).getDay(), days = new Date(y, m, 0).getDate();
+    var wk = ['日', '月', '火', '水', '木', '金', '土'];
+    var h = '<table class="sb-cal"><thead><tr>';
+    for (var w = 0; w < 7; w++) h += '<th scope="col" class="w' + w + '">' + wk[w] + '</th>';
+    h += '</tr></thead><tbody><tr>';
+    for (var b = 0; b < first; b++) h += '<td></td>';
+    for (var d = 1; d <= days; d++) {
+      var dow = (first + d - 1) % 7;
+      var cls = 'w' + dow + (y === now.getFullYear() && m === now.getMonth() + 1 && d === now.getDate() ? ' is-today' : '');
+      var p = posts[d];
+      h += '<td class="' + cls + '">' + (p ? '<a href="' + p.href.replace(/"/g, '&quot;') + '" title="' + p.title.replace(/"/g, '&quot;') + '">' + d + '</a>' : d) + '</td>';
+      if (dow === 6 && d < days) h += '</tr><tr>';
+    }
+    for (var e = (first + days) % 7; e && e < 7; e++) h += '<td></td>';
+    h += '</tr></tbody></table>';
+    cal.innerHTML = h;
+  }
+
+  /* TrackBack(0)：数が0のときに押すと、ひとこと出る（リンク先へは移動しない） */
+  var tbs = document.querySelectorAll('[data-sb-tb]');
+  for (var t = 0; t < tbs.length; t++) tbs[t].addEventListener('click', function (ev) {
+    if (/\(0\)/.test(this.textContent) && !document.getElementById('trackback')) {
+      ev.preventDefault();
+      toast('トラックバックは、今日もどこからも届いていません');
+    }
+  });
+
+  /* URLコピー／共有 */
+  function abs(u) { try { return new URL(u, location.href).href; } catch (e) { return u; } }
+  var copies = document.querySelectorAll('[data-sb-copy]');
+  for (var c = 0; c < copies.length; c++) copies[c].addEventListener('click', function () {
+    var u = abs(this.getAttribute('data-sb-copy'));
+    if (navigator.clipboard) navigator.clipboard.writeText(u).then(function () { toast('URLをコピーしました'); }, function () { toast(u); });
+    else toast(u);
+  });
+  if (navigator.share) {
+    var shares = document.querySelectorAll('[data-sb-share]');
+    for (var s = 0; s < shares.length; s++) {
+      shares[s].hidden = false;
+      shares[s].addEventListener('click', function () {
+        navigator.share({ title: this.getAttribute('data-title'), url: abs(this.getAttribute('data-sb-share')) }).catch(function () {});
+      });
+    }
+  }
+})();
+</script>
+</body>
+</html>
