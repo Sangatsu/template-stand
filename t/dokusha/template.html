@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><!--not_index_area--><%sub_title> - <!--/not_index_area--><%blog_name></title>
+<meta name="description" content="<%introduction>">
+<link rel="stylesheet" href="<%css_link>">
+<link rel="alternate" type="application/rss+xml" title="RSS" href="<%url>?xml">
+</head>
+<body id="page-top" class="dk">
+
+<a class="dk-skip" href="#main">本文へ</a>
+
+<!-- ===== いちばん上の細いバー ===== -->
+<div class="dk-globalbar">
+  <div class="dk-globalbar-in">
+    <a class="dk-mark" href="<%url>"><span class="dk-mark-icon" aria-hidden="true"></span>ブログ</a>
+    <nav class="dk-globalbar-nav" aria-label="ブログのメニュー">
+      <a href="<%url>archives.html">記事一覧</a>
+      <a href="<%url>?xml">購読</a>
+      <button type="button" class="dk-reader-btn dk-reader-btn-sm" data-dk-reader aria-pressed="false"><span class="dk-reader-label">読者になる</span></button>
+    </nav>
+  </div>
+</div>
+
+<!-- ===== ブログのタイトル ===== -->
+<header class="dk-header">
+  <div class="dk-header-in">
+<!--index_area-->
+    <h1 class="dk-blogname"><a href="<%url>"><%blog_name></a></h1>
+<!--/index_area-->
+<!--not_index_area-->
+    <p class="dk-blogname"><a href="<%url>"><%blog_name></a></p>
+<!--/not_index_area-->
+    <p class="dk-desc"><%introduction></p>
+  </div>
+</header>
+
+<div class="dk-wrap">
+  <main id="main" class="dk-main">
+
+<!--not_index_area-->
+    <div class="dk-pagehead">
+    <!--category_area--><p class="dk-crumb"><a href="<%url>">トップ</a> › カテゴリー</p><h1 class="dk-pagehead-t"><%sub_title></h1><!--/category_area-->
+    <!--date_area--><p class="dk-crumb"><a href="<%url>">トップ</a> › 月別アーカイブ</p><h1 class="dk-pagehead-t"><%sub_title> の記事</h1><!--/date_area-->
+    <!--search_area--><p class="dk-crumb"><a href="<%url>">トップ</a> › 検索</p><h1 class="dk-pagehead-t">「<%search_word>」の検索結果</h1><!--/search_area-->
+    <!--tag_area--><p class="dk-crumb"><a href="<%url>">トップ</a> › タグ</p><h1 class="dk-pagehead-t"><%tag_word></h1><!--/tag_area-->
+    <!--edit_area--><p class="dk-crumb"><a href="<%url>">トップ</a> › コメントの編集</p><!--/edit_area-->
+    </div>
+<!--/not_index_area-->
+
+<!--not_edit_area-->
+<!--not_titlelist_area-->
+<!--topentry-->
+    <article class="dk-entry" id="entry-<%topentry_no>" data-no="<%topentry_no>">
+      <header class="dk-entry-head">
+        <p class="dk-entry-date"><a href="<%topentry_link>"><time datetime="<%topentry_year>-<%topentry_month>-<%topentry_day>"><span class="dk-ico dk-ico-cal" aria-hidden="true"></span><%topentry_year>-<%topentry_month>-<%topentry_day></time></a><!--topentry_isnew--> <span class="dk-new">NEW</span><!--/topentry_isnew--></p>
+        <h2 class="dk-entry-title"><a href="<%topentry_link>"><%topentry_title></a></h2>
+        <p class="dk-entry-cats"><a class="dk-cat" href="<%topentry_category_link>"><%topentry_category></a><!--topentry_tag--><!--tag_list--><a class="dk-cat dk-tag" href="<%url>?tag=<%topentry_tag_list_parsename>"><%topentry_tag_list_name></a><!--/tag_list--><!--/topentry_tag--></p>
+      </header>
+
+      <div class="dk-body"><%topentry_body></div>
+      <!--more_link--><p class="dk-more"><a href="<%topentry_link>#more">続きを読む</a></p><!--/more_link-->
+      <!--more--><div id="more" class="dk-body dk-body-more"><%topentry_more></div><!--/more-->
+
+      <footer class="dk-entry-foot">
+        <p class="dk-byline">
+          <span class="dk-byline-who"><span class="dk-ico dk-ico-pen" aria-hidden="true"></span><%author_name></span>
+          <a href="<%topentry_link>"><time><%topentry_hour>:<%topentry_minute></time></a>
+          <!--allow_comment--><a class="dk-byline-cm" href="<%topentry_link>#comments">コメント (<%topentry_comment_num>)</a><!--/allow_comment-->
+        </p>
+
+        <!-- スター：押すと黄色い星がひとつ増える（このブラウザにだけ残る飾り） -->
+        <div class="dk-stars" data-dk-stars>
+          <button type="button" class="dk-star-add" aria-label="この記事にスターをつける"><span aria-hidden="true">☆+</span></button>
+          <span class="dk-star-list" aria-live="polite"></span>
+        </div>
+
+        <div class="dk-share">
+          <button type="button" class="dk-share-btn" data-dk-copy="<%topentry_link>"><span class="dk-ico dk-ico-link" aria-hidden="true"></span>URLをコピー</button>
+          <button type="button" class="dk-share-btn" data-dk-share="<%topentry_link>" data-title="<%topentry_title>" hidden><span class="dk-ico dk-ico-share" aria-hidden="true"></span>シェアする</button>
+          <a class="dk-share-btn" href="<%url>?xml"><span class="dk-ico dk-ico-rss" aria-hidden="true"></span>購読</a>
+        </div>
+      </footer>
+    </article>
+<!--/topentry-->
+
+<!--permanent_area-->
+    <!-- 記事の下の「読者になる」 -->
+    <section class="dk-subscribe">
+      <div class="dk-subscribe-dp"><!--myimage--><img src="<%image>" alt="" width="56" height="56" loading="lazy" onerror="this.style.display='none'"><!--/myimage--></div>
+      <div class="dk-subscribe-text">
+        <p class="dk-subscribe-name"><%blog_name></p>
+        <p class="dk-subscribe-note">更新されたら、すぐに読めます</p>
+      </div>
+      <button type="button" class="dk-reader-btn" data-dk-reader aria-pressed="false"><span class="dk-reader-label">読者になる</span></button>
+    </section>
+<!--/permanent_area-->
+
+    <nav class="dk-pager" aria-label="ページ移動">
+    <!--not_permanent_area-->
+      <!--prevpage--><a class="dk-pager-prev" href="<%prevpage_url>">« 前のページ</a><!--/prevpage-->
+      <!--nextpage--><a class="dk-pager-next" href="<%nextpage_url>">次のページ »</a><!--/nextpage-->
+    <!--/not_permanent_area-->
+    <!--permanent_area-->
+      <!--preventry--><a class="dk-pager-prev" href="<%preventry_url>"><span class="dk-pager-k">« 次の記事</span><span class="dk-pager-t"><%preventry_title></span></a><!--/preventry-->
+      <!--nextentry--><a class="dk-pager-next" href="<%nextentry_url>"><span class="dk-pager-k">前の記事 »</span><span class="dk-pager-t"><%nextentry_title></span></a><!--/nextentry-->
+    <!--/permanent_area-->
+    </nav>
+<!--/not_titlelist_area-->
+
+<!--titlelist_area-->
+    <section class="dk-archive">
+      <h1 class="dk-pagehead-t">記事一覧</h1>
+      <ul class="dk-archive-list">
+      <!--titlelist-->
+        <li>
+          <time class="dk-archive-date"><%titlelist_year>-<%titlelist_month>-<%titlelist_day></time>
+          <a class="dk-archive-title" href="<%titlelist_url>"><%titlelist_title></a>
+          <span class="dk-cat"><%titlelist_category></span>
+        </li>
+      <!--/titlelist-->
+      </ul>
+    </section>
+<!--/titlelist_area-->
+
+<!--comment_area-->
+    <section class="dk-comments" id="comments">
+      <h2 class="dk-comments-t">コメント</h2>
+      <ul class="dk-comment-list">
+      <!--comment-->
+        <li class="dk-comment" id="comment<%comment_no>">
+          <span class="dk-comment-icon" aria-hidden="true"></span>
+          <div class="dk-comment-main">
+            <p class="dk-comment-meta"><span class="dk-comment-name"><%comment_url+name></span> <time><%comment_year>-<%comment_month>-<%comment_day> <%comment_hour>:<%comment_minute></time>
+            <!--comment_edit--><a class="dk-comment-edit" href="<%comment_edit_link>">編集</a><!--/comment_edit--></p>
+            <p class="dk-comment-title"><%comment_title></p>
+            <div class="dk-comment-body"><%comment_body></div>
+          </div>
+        </li>
+      <!--/comment-->
+      </ul>
+      <p class="dk-message" role="status"><%edit_message></p>
+
+      <details class="dk-comment-write">
+        <summary class="dk-comment-open"><span class="dk-ico dk-ico-pen" aria-hidden="true"></span>コメントを書く</summary>
+        <form action="./" method="post" name="comment_form" id="comment_form" class="dk-form">
+          <input type="hidden" name="mode" value="regist">
+          <input type="hidden" name="comment[no]" value="<%pno>">
+          <div class="dk-fields">
+            <label>名前<input type="text" name="comment[name]" autocomplete="name"></label>
+            <label>タイトル<input type="text" name="comment[title]"></label>
+            <label>メール<input type="text" inputmode="email" name="comment[mail]" autocomplete="email"></label>
+            <label>URL<input type="text" inputmode="url" name="comment[url]" autocomplete="url"></label>
+            <label>パスワード<input type="password" name="comment[pass]" autocomplete="new-password"></label>
+          </div>
+          <label class="dk-textarea">コメント<textarea name="comment[body]" rows="5" required></textarea></label>
+          <!--accept_secret_comment--><p class="dk-form-opt"><label class="dk-check"><input type="checkbox" name="comment[himitu]">管理者にだけ表示する</label></p><!--/accept_secret_comment-->
+          <p class="dk-form-send"><button type="submit" class="dk-btn dk-btn-primary">投稿する</button></p>
+        </form>
+      </details>
+    </section>
+<!--/comment_area-->
+<!--/not_edit_area-->
+
+<!--edit_area-->
+    <section class="dk-comments">
+      <h1 class="dk-pagehead-t">コメントの編集</h1>
+      <p class="dk-message" role="status"><%edit_message></p>
+      <form action="./" method="post" class="dk-form" id="comment_edit_form">
+        <input type="hidden" name="mode" value="edit">
+        <input type="hidden" name="mode2" value="edited">
+        <input type="hidden" name="edit[rno]" value="<%eno>">
+        <div class="dk-fields">
+          <label>名前<input type="text" name="edit[name]" value="<%edit_name>"></label>
+          <label>タイトル<input type="text" name="edit[title]" value="<%edit_title>"></label>
+          <label>メール<input type="text" name="edit[mail]" value="<%edit_mail>"></label>
+          <label>URL<input type="text" name="edit[url]" value="<%edit_url>"></label>
+          <label>パスワード<input type="password" name="edit[pass]" autocomplete="current-password"></label>
+        </div>
+        <label class="dk-textarea">コメント<textarea name="edit[body]" rows="5"><%edit_body></textarea></label>
+        <p class="dk-form-opt"><label class="dk-check"><input type="checkbox" name="edit[himitu]">管理者にだけ表示する</label></p>
+        <p class="dk-form-send">
+          <button type="submit" class="dk-btn dk-btn-primary">編集する</button>
+          <button type="submit" name="edit[delete]" value="削除" formnovalidate class="dk-btn">削除する</button>
+        </p>
+      </form>
+    </section>
+<!--/edit_area-->
+
+  </main>
+
+  <!-- ===== サイドバー ===== -->
+  <aside class="dk-side" id="dk-side" aria-label="サイドバー">
+
+    <section class="dk-module dk-profile">
+      <h2 class="dk-module-t">プロフィール</h2>
+      <div class="dk-profile-dp"><!--myimage--><img src="<%image>" alt="" width="64" height="64" loading="lazy" onerror="this.style.display='none'"><!--/myimage--></div>
+      <p class="dk-profile-id">id:<%author_name></p>
+      <p class="dk-profile-readers"><span data-dk-reader-count>-</span>人の読者</p>
+      <button type="button" class="dk-reader-btn" data-dk-reader aria-pressed="false"><span class="dk-reader-label">読者になる</span></button>
+      <p class="dk-profile-links"><a href="<%url>archives.html">記事一覧 (<%total_num>)</a> ・ <a href="<%url>?xml">RSS</a></p>
+    </section>
+
+<!--plugin-->
+    <!--plugin_first-->
+    <section class="dk-module dk-plugin dk-plugin-<%plugin_first_tag>" id="dk-plugin-<%plugin_first_no>">
+      <h2 class="dk-module-t" style="text-align:<%plugin_first_talign>"><%plugin_first_title></h2>
+      <!--plugin_first_description--><div class="dk-plugin-desc" style="text-align:<%plugin_first_ialign>"><%plugin_first_description></div><!--/plugin_first_description-->
+      <div class="dk-plugin-content" style="text-align:<%plugin_first_align>"><%plugin_first_content></div>
+      <!--plugin_first_description2--><div class="dk-plugin-desc" style="text-align:<%plugin_first_ialign>"><%plugin_first_description2></div><!--/plugin_first_description2-->
+    </section>
+    <!--/plugin_first-->
+    <!--plugin_second-->
+    <section class="dk-module dk-plugin dk-plugin-<%plugin_second_tag>" id="dk-plugin-<%plugin_second_no>">
+      <h2 class="dk-module-t" style="text-align:<%plugin_second_talign>"><%plugin_second_title></h2>
+      <!--plugin_second_description--><div class="dk-plugin-desc" style="text-align:<%plugin_second_ialign>"><%plugin_second_description></div><!--/plugin_second_description-->
+      <div class="dk-plugin-content" style="text-align:<%plugin_second_align>"><%plugin_second_content></div>
+      <!--plugin_second_description2--><div class="dk-plugin-desc" style="text-align:<%plugin_second_ialign>"><%plugin_second_description2></div><!--/plugin_second_description2-->
+    </section>
+    <!--/plugin_second-->
+    <!--plugin_third-->
+    <section class="dk-module dk-plugin dk-plugin-<%plugin_third_tag>" id="dk-plugin-<%plugin_third_no>">
+      <h2 class="dk-module-t" style="text-align:<%plugin_third_talign>"><%plugin_third_title></h2>
+      <!--plugin_third_description--><div class="dk-plugin-desc" style="text-align:<%plugin_third_ialign>"><%plugin_third_description></div><!--/plugin_third_description-->
+      <div class="dk-plugin-content" style="text-align:<%plugin_third_align>"><%plugin_third_content></div>
+      <!--plugin_third_description2--><div class="dk-plugin-desc" style="text-align:<%plugin_third_ialign>"><%plugin_third_description2></div><!--/plugin_third_description2-->
+    </section>
+    <!--/plugin_third-->
+<!--/plugin-->
+<!--not_plugin-->
+    <section class="dk-module">
+      <h2 class="dk-module-t">モジュール</h2>
+      <p class="dk-side-empty">管理画面の「プラグインの設定」から、検索・カテゴリ・月別アーカイブなどを追加すると、ここに並びます。</p>
+    </section>
+<!--/not_plugin-->
+  </aside>
+</div>
+
+<!-- ===== フッター ===== -->
+<footer class="dk-foot">
+  <div class="dk-ads"><%ad> <%ad2></div>
+  <p class="dk-foot-nav"><a href="<%url>">トップ</a> ・ <a href="<%url>archives.html">記事一覧</a> ・ <a href="<%url>?xml">RSS</a> ・ <a href="#page-top">ページの上へ</a></p>
+  <p class="dk-copy"><small>&copy; <%now_year> <%author_name> ・ <%blog_name></small></p>
+</footer>
+
+<p class="dk-toast" role="status" aria-live="polite"></p>
+
+<script>
+(function () {
+  var ls = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+             set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+  var toastEl = document.querySelector('.dk-toast'), toastTimer;
+  function toast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg; toastEl.classList.add('is-on');
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { toastEl.classList.remove('is-on'); }, 2200);
+  }
+
+  /* 読者になる：押すと「読者です」に変わる（このブラウザにだけ覚える飾り） */
+  var key = 'dk-reader:' + location.host + location.pathname.split('/').slice(0, 2).join('/');
+  var base = parseInt('<%total_num>', 10) || 0;
+  base = Math.max(3, Math.round(base * 1.6) + 4);
+  function paintReader() {
+    var on = ls.get(key) === '1';
+    var btns = document.querySelectorAll('[data-dk-reader]');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+      btns[i].classList.toggle('is-on', on);
+      btns[i].querySelector('.dk-reader-label').textContent = on ? '読者です' : '読者になる';
+    }
+    var c = document.querySelectorAll('[data-dk-reader-count]');
+    for (var j = 0; j < c.length; j++) c[j].textContent = base + (on ? 1 : 0);
+  }
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-dk-reader]');
+    if (!b) return;
+    var on = ls.get(key) === '1';
+    ls.set(key, on ? '0' : '1'); paintReader();
+    toast(on ? '読者をやめました' : '読者になりました');
+  });
+  paintReader();
+
+  /* スター：記事番号から「もうついている星」の数を決め、押すたびに1つ足す */
+  var whos = ['通りすがり', 'となりの人', 'むかしの読者', 'ねこ', '常連さん', 'あなた'];
+  var boxes = document.querySelectorAll('[data-dk-stars]');
+  for (var s = 0; s < boxes.length; s++) (function (box) {
+    var entry = box.closest('.dk-entry'), no = +(entry && entry.getAttribute('data-no')) || 0;
+    var list = box.querySelector('.dk-star-list'), skey = 'dk-star:' + location.host + ':' + no;
+    var given = (no * 7 + 3) % 9, mine = +(ls.get(skey) || 0);
+    function star(who, pop) {
+      var e = document.createElement('span');
+      e.className = 'dk-star' + (pop ? ' is-pop' : ''); e.title = who; e.setAttribute('aria-hidden', 'true');
+      list.appendChild(e);
+    }
+    for (var k = 0; k < given; k++) star(whos[(no + k) % 5], false);
+    for (var m = 0; m < Math.min(mine, 30); m++) star('あなた', false);
+    function label() { list.setAttribute('aria-label', 'スター ' + (given + mine) + '個'); }
+    label();
+    box.querySelector('.dk-star-add').addEventListener('click', function () {
+      mine++; ls.set(skey, mine); if (mine <= 30) star('あなた', true); label();
+    });
+  })(boxes[s]);
+
+  /* URLをコピー／シェアする */
+  function abs(u) { try { return new URL(u, location.href).href; } catch (e) { return u; } }
+  var copies = document.querySelectorAll('[data-dk-copy]');
+  for (var c = 0; c < copies.length; c++) copies[c].addEventListener('click', function () {
+    var u = abs(this.getAttribute('data-dk-copy'));
+    if (navigator.clipboard) navigator.clipboard.writeText(u).then(function () { toast('URLをコピーしました'); }, function () { toast(u); });
+    else toast(u);
+  });
+  if (navigator.share) {
+    var shares = document.querySelectorAll('[data-dk-share]');
+    for (var h = 0; h < shares.length; h++) {
+      shares[h].hidden = false;
+      shares[h].addEventListener('click', function () {
+        navigator.share({ title: this.getAttribute('data-title'), url: abs(this.getAttribute('data-dk-share')) }).catch(function () {});
+      });
+    }
+  }
+})();
+</script>
+</body>
+</html>
