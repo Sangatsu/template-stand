@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><!--not_index_area--><%sub_title> ｜ <!--/not_index_area--><%blog_name></title>
+<link rel="stylesheet" href="<%css_link>">
+<link rel="alternate" type="application/rss+xml" title="RSS" href="<%url>?xml">
+</head>
+<body id="page-top" class="gc-corner">
+
+<!-- ===== ヘッダー：ブログ名と、カプセルがたまった自販機 ===== -->
+<header class="gc-head">
+  <div class="gc-head-label">
+    <p class="gc-kicker">CAPSULE TOY ／ 開封の記録（開封できたとは言っていない）</p>
+    <h1 class="gc-blog-title"><a href="<%url>"><%blog_name></a></h1>
+    <p class="gc-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></p>
+    <div class="gc-intro"><%introduction></div>
+  </div>
+
+  <figure class="gc-machine" aria-label="カプセルトイの機械">
+    <div class="gc-mc-top">
+      <p class="gc-mc-title">なにが出るかな<b>全10種</b></p>
+    </div>
+    <!-- ドームの中のカプセル。style の --c が色 -->
+    <div class="gc-dome" aria-hidden="true">
+      <i class="gc-ball" style="--c:#e2412f"></i><i class="gc-ball" style="--c:#2f6fd6"></i><i class="gc-ball" style="--c:#f5c518"></i><i class="gc-ball" style="--c:#3aa76d"></i><i class="gc-ball" style="--c:#f07fb0"></i><i class="gc-ball" style="--c:#f08a24"></i><i class="gc-ball" style="--c:#8a5cd1"></i>
+      <i class="gc-ball" style="--c:#5cc6e8"></i><i class="gc-ball" style="--c:#f7f3ea"></i><i class="gc-ball" style="--c:#e2412f"></i><i class="gc-ball" style="--c:#3aa76d"></i><i class="gc-ball" style="--c:#f5c518"></i><i class="gc-ball" style="--c:#2f6fd6"></i><i class="gc-ball" style="--c:#f07fb0"></i>
+      <i class="gc-ball" style="--c:#f08a24"></i><i class="gc-ball" style="--c:#5cc6e8"></i><i class="gc-ball" style="--c:#c9a227"></i><i class="gc-ball" style="--c:#8a5cd1"></i><i class="gc-ball" style="--c:#e2412f"></i><i class="gc-ball" style="--c:#f7f3ea"></i>
+      <i class="gc-ball" style="--c:#2f6fd6"></i><i class="gc-ball" style="--c:#f5c518"></i><i class="gc-ball" style="--c:#f07fb0"></i><i class="gc-ball" style="--c:#3aa76d"></i>
+    </div>
+    <div class="gc-mc-body">
+      <p class="gc-price">1回<b>200</b>円</p>
+      <p class="gc-coin" aria-hidden="true"><i></i></p>
+      <button type="button" class="gc-handle" aria-label="ハンドルを回す"><i></i></button>
+      <p class="gc-chute" aria-hidden="true"><i class="gc-ball gc-out" style="--c:#f07fb0"></i></p>
+    </div>
+    <figcaption class="gc-mc-cap">開いたカプセル <b class="gc-opened">0</b> 個</figcaption>
+  </figure>
+</header>
+
+<div class="gc-wrap">
+<main id="main" class="gc-main">
+
+<!--not_edit_area-->
+<!--not_titlelist_area-->
+  <!--category_area--><p class="gc-filter">カテゴリ「<%sub_title>」のカプセル</p><!--/category_area-->
+  <!--date_area--><p class="gc-filter"><%sub_title> に回したカプセル</p><!--/date_area-->
+  <!--search_area--><p class="gc-filter">「<%search_word>」が入っていそうなカプセル</p><!--/search_area-->
+  <!--tag_area--><p class="gc-filter">#<%tag_word></p><!--/tag_area-->
+
+<!--topentry-->
+  <article class="gc-entry" id="entry-<%topentry_no>" data-no="<%topentry_no>" data-date="<%topentry_year>-<%topentry_month>-<%topentry_day>">
+    <header class="gc-entry-head">
+      <!-- この記事のカプセル。押すと開けようとする（なかなか開かない） -->
+      <button type="button" class="gc-capsule" aria-label="このカプセルを開けようとする">
+        <i class="gc-half gc-half-top"><i class="gc-paper"></i></i><i class="gc-half gc-half-bot"></i><i class="gc-prize-pop"></i>
+      </button>
+      <div class="gc-entry-meta">
+        <p class="gc-no">No.<%topentry_no> <span class="gc-state-chip">未開封</span></p>
+        <h2 class="gc-title"><a href="<%topentry_link>"><%topentry_title></a></h2>
+        <p class="gc-sub">
+          <span class="gc-date">回した日 <%topentry_year>.<%topentry_month>.<%topentry_day> <%topentry_hour>:<%topentry_minute></span>
+          <a class="gc-cat" href="<%topentry_category_link>"><%topentry_category></a>
+          <!--topentry_isnew--><span class="gc-new">出たて</span><!--/topentry_isnew-->
+        </p>
+      </div>
+    </header>
+
+    <!-- 開けようとした記録（JavaScriptが動かす） -->
+    <div class="gc-gauge">
+      <p class="gc-tries">挑戦 <b class="gc-tries-num">0</b> 回</p>
+      <p class="gc-gap">すきま <b class="gc-gap-num">0.000</b> mm</p>
+      <p class="gc-hard">固さ：<b>ふつうに固い</b></p>
+      <p class="gc-bar" aria-hidden="true"><i></i></p>
+      <p class="gc-say" role="status" aria-live="polite">カプセルを押すと、開けようとします。</p>
+    </div>
+
+    <div class="gc-body"><%topentry_body></div>
+
+    <!--more_link--><p class="gc-more"><a href="<%topentry_link>#more">つづきをこじ開ける <span aria-hidden="true">→</span></a></p><!--/more_link-->
+    <!--more--><div id="more" class="gc-more-body"><p class="gc-more-mark">― 中に入っていた小さな紙 ―</p><div class="gc-body"><%topentry_more></div></div><!--/more-->
+
+    <footer class="gc-entry-foot">
+      <!--topentry_tag--><span class="gc-tags"><!--tag_list--><a href="<%url>?tag=<%topentry_tag_list_parsename>">#<%topentry_tag_list_name></a><!--/tag_list--></span><!--/topentry_tag-->
+      <a class="gc-permalink" href="<%topentry_link>">このカプセル ↗</a>
+      <!--allow_comment--><a class="gc-count" href="<%topentry_link>#comments">となりで回した人 <b><%topentry_comment_num></b></a><!--/allow_comment-->
+    </footer>
+  </article>
+<!--/topentry-->
+
+  <nav class="gc-pager" aria-label="ページ移動">
+  <!--not_permanent_area-->
+    <!--prevpage--><a class="gc-chip gc-chip-prev" href="<%prevpage_url>"><small>← あとで回した</small>前のページ</a><!--/prevpage-->
+    <!--nextpage--><a class="gc-chip gc-chip-next" href="<%nextpage_url>"><small>前に回した →</small>次のページ</a><!--/nextpage-->
+  <!--/not_permanent_area-->
+  <!--permanent_area-->
+    <!--preventry--><a class="gc-chip gc-chip-prev" href="<%preventry_url>"><small>← 新しい記事</small><%preventry_title></a><!--/preventry-->
+    <!--nextentry--><a class="gc-chip gc-chip-next" href="<%nextentry_url>"><small>古い記事 →</small><%nextentry_title></a><!--/nextentry-->
+  <!--/permanent_area-->
+  </nav>
+<!--/not_titlelist_area-->
+
+<!--titlelist_area-->
+  <section class="gc-entry gc-list">
+    <h2 class="gc-title">回したカプセルの一覧</h2>
+    <ol class="gc-list-items">
+    <!--titlelist-->
+      <li><a href="<%titlelist_url>"><span class="gc-list-dot" aria-hidden="true"></span><span class="gc-list-d"><%titlelist_year>.<%titlelist_month>.<%titlelist_day></span><span class="gc-list-t"><%titlelist_title></span><span class="gc-list-c"><%titlelist_category></span></a></li>
+    <!--/titlelist-->
+    </ol>
+  </section>
+<!--/titlelist_area-->
+
+<!--comment_area-->
+  <section class="gc-neighbors" id="comments">
+    <h2 class="gc-section-title">となりで回した人</h2>
+    <!--comment-->
+      <article class="gc-neighbor" id="comment<%comment_no>" data-no="<%comment_no>">
+        <span class="gc-ball gc-neighbor-ball" aria-hidden="true"></span>
+        <div class="gc-neighbor-text">
+          <h3 class="gc-neighbor-title"><%comment_title></h3>
+          <div class="gc-neighbor-body"><%comment_body></div>
+          <p class="gc-neighbor-from"><%comment_url+name> <small><%comment_year>/<%comment_month>/<%comment_day> <%comment_hour>:<%comment_minute></small>
+          <!--comment_edit--><a class="gc-neighbor-edit" href="<%comment_edit_link>">回しなおす</a><!--/comment_edit--></p>
+        </div>
+      </article>
+    <!--/comment-->
+    <p class="gc-message" role="status"><%edit_message></p>
+
+    <form action="./" method="post" name="comment_form" id="comment_form" class="gc-form">
+      <h3 class="gc-form-title">となりで回す</h3>
+      <input type="hidden" name="mode" value="regist">
+      <input type="hidden" name="comment[no]" value="<%pno>">
+      <label>お名前<input type="text" name="comment[name]" autocomplete="name"></label>
+      <label>件名<input type="text" name="comment[title]"></label>
+      <label>メール<input type="text" inputmode="email" name="comment[mail]" autocomplete="email"></label>
+      <label>URL<input type="text" inputmode="url" name="comment[url]" autocomplete="url"></label>
+      <label class="gc-wide">本文<textarea name="comment[body]" rows="6" required></textarea></label>
+      <label>パスワード<input type="password" name="comment[pass]" autocomplete="new-password"></label>
+      <!--accept_secret_comment--><label class="gc-check"><input type="checkbox" name="comment[himitu]">管理者にだけ見せる（ポケットにしまう）</label><!--/accept_secret_comment-->
+      <div class="gc-wide gc-actions">
+        <button type="submit" class="gc-btn">ガチャッと回す</button>
+      </div>
+    </form>
+  </section>
+<!--/comment_area-->
+<!--/not_edit_area-->
+
+<!--edit_area-->
+  <section class="gc-neighbors">
+    <h2 class="gc-section-title">回しなおす</h2>
+    <p class="gc-message" role="status"><%edit_message></p>
+    <form action="<%url>" method="post" class="gc-form">
+      <input type="hidden" name="mode" value="edit">
+      <input type="hidden" name="mode2" value="edited">
+      <input type="hidden" name="edit[rno]" value="<%eno>">
+      <label>お名前<input type="text" name="edit[name]" value="<%edit_name>"></label>
+      <label>件名<input type="text" name="edit[title]" value="<%edit_title>"></label>
+      <label>メール<input type="text" name="edit[mail]" value="<%edit_mail>"></label>
+      <label>URL<input type="text" name="edit[url]" value="<%edit_url>"></label>
+      <label class="gc-wide">本文<textarea name="edit[body]" rows="6"><%edit_body></textarea></label>
+      <label>パスワード<input type="password" name="edit[pass]" autocomplete="current-password"></label>
+      <fieldset class="gc-wide"><legend>公開設定（毎回選んでください）</legend>
+        <label class="gc-check"><input type="radio" name="edit[himitu]" value="0" required>みんなに見せる</label>
+        <label class="gc-check"><input type="radio" name="edit[himitu]" value="1" required>管理者にだけ見せる</label>
+      </fieldset>
+      <div class="gc-wide gc-actions">
+        <button type="submit" class="gc-btn">回しなおす</button>
+        <button type="submit" name="edit[delete]" value="削除" formnovalidate class="gc-btn gc-btn-bin">回収ボックスへ（削除）</button>
+      </div>
+    </form>
+  </section>
+<!--/edit_area-->
+</main>
+
+<!-- ===== サイドバー：戦績 と プラグイン ===== -->
+<aside class="gc-side" aria-label="サイドバー">
+  <section class="gc-record">
+    <h2 class="gc-record-head">戦績</h2>
+    <!--myimage--><img class="gc-record-img" src="<%image>" alt="" width="64" height="64"><!--/myimage-->
+    <dl>
+      <dt>回した人</dt><dd><%author_name></dd>
+      <dt>回した数</dt><dd><%total_num> 個</dd>
+      <dt>開いた数</dt><dd><b class="gc-zero gc-opened">0</b> 個<small>（いまのところ）</small></dd>
+      <dt>親指</dt><dd class="gc-thumb">まだ平気</dd>
+      <dt>いちばん開きかけた</dt><dd class="gc-best">—</dd>
+    </dl>
+    <h3 class="gc-lineup-head">ラインナップ<small>開けたぶんだけ見える</small></h3>
+    <ol class="gc-lineup" aria-label="ラインナップ"></ol>
+  </section>
+
+  <!--plugin-->
+  <!--plugin_first-->
+  <section class="gc-card" id="plugin-<%plugin_first_no>" data-tag="<%plugin_first_tag>">
+    <h2 style="text-align:<%plugin_first_talign>"><%plugin_first_title></h2>
+    <!--plugin_first_description--><div style="text-align:<%plugin_first_ialign>"><%plugin_first_description></div><!--/plugin_first_description-->
+    <div class="gc-card-body" style="text-align:<%plugin_first_align>"><%plugin_first_content></div>
+    <!--plugin_first_description2--><div style="text-align:<%plugin_first_ialign>"><%plugin_first_description2></div><!--/plugin_first_description2-->
+  </section>
+  <!--/plugin_first-->
+  <!--plugin_second-->
+  <section class="gc-card" id="plugin-<%plugin_second_no>" data-tag="<%plugin_second_tag>">
+    <h2 style="text-align:<%plugin_second_talign>"><%plugin_second_title></h2>
+    <!--plugin_second_description--><div style="text-align:<%plugin_second_ialign>"><%plugin_second_description></div><!--/plugin_second_description-->
+    <div class="gc-card-body" style="text-align:<%plugin_second_align>"><%plugin_second_content></div>
+    <!--plugin_second_description2--><div style="text-align:<%plugin_second_ialign>"><%plugin_second_description2></div><!--/plugin_second_description2-->
+  </section>
+  <!--/plugin_second-->
+  <!--plugin_third-->
+  <section class="gc-card" id="plugin-<%plugin_third_no>" data-tag="<%plugin_third_tag>">
+    <h2 style="text-align:<%plugin_third_talign>"><%plugin_third_title></h2>
+    <!--plugin_third_description--><div style="text-align:<%plugin_third_ialign>"><%plugin_third_description></div><!--/plugin_third_description-->
+    <div class="gc-card-body" style="text-align:<%plugin_third_align>"><%plugin_third_content></div>
+    <!--plugin_third_description2--><div style="text-align:<%plugin_third_ialign>"><%plugin_third_description2></div><!--/plugin_third_description2-->
+  </section>
+  <!--/plugin_third-->
+  <!--/plugin-->
+  <!--not_plugin-->
+  <section class="gc-card gc-card-empty">
+    <h2>まだ何も出てきていません</h2>
+    <p>管理画面の「プラグインの設定」で追加すると、ここに並びます。</p>
+  </section>
+  <!--/not_plugin-->
+</aside>
+</div><!-- /gc-wrap -->
+
+<footer class="gc-footer">
+  <p class="gc-ads"><%ad> <%ad2></p>
+  <p>© <%now_year> <a href="<%url>"><%blog_name></a> ・ <a href="#page-top">↑ 上へ</a></p>
+  <p class="gc-credit">theme: ぜんぜん開かない ／ 記事のカプセルを押すと、開けようとします</p>
+</footer>
+
+<script>
+/* ぜんぜん開かない ――
+   1) 記事ごとに、記事番号の末尾で決まる色のカプセルが付く
+   2) カプセルを押すと開けようとして、すきまが 0.005mm だけ広がる（このブラウザに保存）
+   3) 記事の日付から時間がたつほど固くなり、開くまでの回数が増える
+   4) 本当に開いたら中身が出て、サイドバーのラインナップに載る */
+(function () {
+  var PRIZES = [   /* [中身, カプセルの色] 記事番号の末尾で決まる */
+    ["ミニチュアの食パン", "#f5c518"], ["ちいさな信号機", "#e2412f"], ["謎の動物のキーホルダー", "#3aa76d"],
+    ["ミニチュアのしょうゆ差し", "#f08a24"], ["光らない光る玉", "#5cc6e8"], ["ちいさな消火器", "#2f6fd6"],
+    ["ねこのような何か", "#f07fb0"], ["ミニチュアの土鍋", "#8a5cd1"], ["シークレット（たぶん）", "#c9a227"],
+    ["説明書だけ", "#f7f3ea"]
+  ];
+  var PER_TRY = 0.005;  /* 1回で広がるすきま（mm） */
+  var OPEN_AT = 1.0;    /* このすきまで開く（固さの倍率をかける） */
+  var STATES = [        /* [何日たったら, 固さ, 倍率] */
+    [0, "ふつうに固い", 1], [30, "かなり固い", 1.5], [180, "びくともしない", 2],
+    [365, "つなぎ目が見当たらない", 3], [730, "もはや一個の玉", 5]
+  ];
+  var SAY = [
+    "つなぎ目に爪をかけた。すべった。", "両手でひねった。手のひらが赤い。", "爪が入らない。",
+    "パキッ、と鳴った。気のせいだった。", "ちょっと動いた。気がする。", "スプーンの柄を差しこんでみる。入らない。",
+    "輪ゴムを巻いてひねる。輪ゴムが切れた。", "となりの子は一瞬で開けていた。", "そっと置いて、深呼吸。",
+    "机の角で…それはやめておこう。", "ぬるま湯につけた気持ちになる。", "振ってみる。中でカラカラいう。"
+  ];
+  var THUMB = [[0, "まだ平気"], [30, "ちょっと赤い"], [150, "じんじんする"], [500, "ぼろぼろ"]];
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+  function allTries() {   /* このブラウザで開けようとした回数・開いた中身（ページにない記事も含む） */
+    var t = 0, open = {};
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k.indexOf("gc-try-") === 0) t += parseInt(localStorage.getItem(k), 10) || 0;
+        if (k.indexOf("gc-open-") === 0) open[localStorage.getItem(k)] = 1;
+      }
+    } catch (e) {}
+    return { tries: t, open: open };
+  }
+  function updateRecord() {
+    var a = allTries(), n = Object.keys(a.open).length;
+    document.querySelectorAll(".gc-opened").forEach(function (b) { b.textContent = n; });
+    var th = THUMB[0];
+    THUMB.forEach(function (s) { if (a.tries >= s[0]) th = s; });
+    var te = document.querySelector(".gc-thumb");
+    if (te) te.textContent = th[1] + "（通算 " + a.tries + " 回）";
+    var be = document.querySelector(".gc-best"), best = null;
+    Object.keys(ratios).forEach(function (k) { if (ratios[k] > 0 && (!best || ratios[k] > best.r)) best = { r: ratios[k], no: k }; });
+    if (be) be.textContent = best ? "No." + best.no + "（あと " + Math.max(1, Math.round((1 - best.r) * 100)) + "%）" : "まだどれも、びくともしない";
+    var ol = document.querySelector(".gc-lineup");
+    if (ol) {
+      ol.innerHTML = "";
+      PRIZES.forEach(function (p, i) {
+        var li = document.createElement("li"), got = a.open[i];
+        li.style.setProperty("--c", p[1]);
+        li.className = got ? "is-got" : "";
+        li.textContent = got ? p[0] : "？";
+        li.title = got ? p[0] : "まだ開けていない";
+        ol.appendChild(li);
+      });
+    }
+  }
+
+  var ratios = {};   /* 記事番号 → 開きそう度（開いたものは -1） */
+  document.querySelectorAll(".gc-entry[data-no]").forEach(function (en) {
+    var no = parseInt(en.getAttribute("data-no"), 10) || 0;
+    var pi = no % 10, pz = PRIZES[pi];
+    var tries = parseInt(store("gc-try-" + no), 10) || 0;
+    var cap = en.querySelector(".gc-capsule");
+    var say = en.querySelector(".gc-say");
+    en.style.setProperty("--c", pz[1]);
+    if (pi === 9) cap.classList.add("is-white");
+
+    /* 回してからの日数で固さを決める */
+    var d = new Date(en.getAttribute("data-date").replace(/-/g, "/"));
+    var age = isNaN(d) ? 0 : Math.floor((Date.now() - d) / 864e5);
+    var st = STATES[0];
+    STATES.forEach(function (s) { if (age >= s[0]) st = s; });
+    var need = OPEN_AT * st[2];
+    en.querySelector(".gc-hard b").textContent = st[1];
+    cap.classList.toggle("is-old", st[2] >= 3);
+
+    function gap() { return Math.min(need, tries * PER_TRY); }
+    function isOpen() { return gap() >= need; }
+    function show() {
+      var g = gap();
+      en.querySelector(".gc-tries-num").textContent = tries;
+      en.querySelector(".gc-gap-num").textContent = g.toFixed(3);
+      en.querySelector(".gc-bar i").style.width = (g / need * 100) + "%";
+      var open = isOpen();
+      cap.classList.toggle("is-open", open);
+      en.classList.toggle("is-opened", open);
+      en.querySelector(".gc-state-chip").textContent = open ? "開いた！" : "未開封";
+      en.querySelector(".gc-prize-pop").textContent = open ? pz[0] : "";
+      if (open) say.textContent = "開いた！ 中身は「" + pz[0] + "」。" + (pi === 9 ? "……説明書だけ。" : "");
+      ratios[no] = open ? -1 : g / need;
+    }
+    show();
+    cap.addEventListener("click", function () {
+      if (isOpen()) { say.textContent = "もう開いている。閉めようとしたら、こんどは閉まらない。"; return; }
+      tries++;
+      store("gc-try-" + no, tries);
+      if (isOpen()) { store("gc-open-" + no, pi); cap.classList.add("is-pop"); }
+      else {
+        say.textContent = SAY[Math.floor(Math.random() * SAY.length)];
+        cap.classList.remove("is-try"); void cap.offsetWidth; cap.classList.add("is-try");
+      }
+      show();
+      updateRecord();
+    });
+  });
+  updateRecord();
+
+  /* ヘッダーのハンドル：回すと取り出し口にカプセルがひとつ出る（開かない） */
+  var hd = document.querySelector(".gc-handle"), out = document.querySelector(".gc-out"), turn = 0;
+  if (hd && out) hd.addEventListener("click", function () {
+    turn++;
+    hd.style.setProperty("--turn", turn * 360 + "deg");
+    out.style.setProperty("--c", PRIZES[Math.floor(Math.random() * 10)][1]);
+    out.classList.remove("is-drop"); void out.offsetWidth; out.classList.add("is-drop");
+  });
+
+  /* となりで回した人（コメント）はコメント番号で色を変える */
+  document.querySelectorAll(".gc-neighbor").forEach(function (s) {
+    var n = parseInt(s.getAttribute("data-no"), 10) || 0;
+    s.style.setProperty("--c", PRIZES[(n * 3 + 1) % 10][1]);
+  });
+  /* 一覧の色の点 */
+  document.querySelectorAll(".gc-list-dot").forEach(function (d, i) { d.style.setProperty("--c", PRIZES[(i * 3) % 10][1]); });
+})();
+</script>
+</body>
+</html>
