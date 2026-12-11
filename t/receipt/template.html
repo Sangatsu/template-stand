@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><!--not_index_area--><%sub_title> ｜ <!--/not_index_area--><%blog_name></title>
+<link rel="stylesheet" href="<%css_link>">
+<link rel="alternate" type="application/rss+xml" title="RSS" href="<%url>?xml">
+</head>
+<body id="page-top" class="rc-tray">
+
+<!-- いつの間にか溜まったレシートの山（JavaScriptが描く。ページを開くたびに1枚増える） -->
+<div id="rc-pile" class="rc-pile" aria-hidden="true"></div>
+
+<!-- ===== ヘッダー：レシートプリンタから出てきた、お店の名前 ===== -->
+<header class="rc-head">
+  <div class="rc-printer" aria-hidden="true">
+    <span class="rc-printer-led"></span>
+    <span class="rc-printer-name">RECEIPT PRINTER</span>
+    <span class="rc-printer-slot"></span>
+  </div>
+  <div class="rc-head-roll">
+    <div class="rc-receipt rc-head-paper">
+      <p class="rc-stars" aria-hidden="true">＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊</p>
+      <h1 class="rc-blog-title"><a href="<%url>"><%blog_name></a></h1>
+      <div class="rc-intro"><%introduction></div>
+      <p class="rc-row rc-ink rc-small"><span>営業時間</span><i></i><span>いつでも</span></p>
+      <p class="rc-row rc-ink rc-small"><span>定休日</span><i></i><span>気分しだい</span></p>
+      <p class="rc-row rc-ink rc-small"><span>登録番号</span><i></i><span>T0000000000000</span></p>
+      <p class="rc-stars" aria-hidden="true">＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊</p>
+    </div>
+  </div>
+</header>
+
+<div class="rc-wrap">
+<main id="main" class="rc-main">
+
+<!--not_edit_area-->
+<!--not_titlelist_area-->
+  <!--category_area--><p class="rc-label">部門「<%sub_title>」のレシート</p><!--/category_area-->
+  <!--date_area--><p class="rc-label"><%sub_title> 発行分</p><!--/date_area-->
+  <!--search_area--><p class="rc-label">「<%search_word>」が印字されたレシート</p><!--/search_area-->
+  <!--tag_area--><p class="rc-label">#<%tag_word></p><!--/tag_area-->
+
+<!--topentry-->
+  <article class="rc-receipt rc-entry" id="entry-<%topentry_no>" data-date="<%topentry_year>/<%topentry_month>/<%topentry_day>">
+    <header class="rc-entry-head rc-ink">
+      <p class="rc-shop"><%blog_name></p>
+      <p class="rc-center rc-small">毎度ご来店ありがとうございます</p>
+      <p class="rc-row"><span><%topentry_year>年<%topentry_month>月<%topentry_day>日(<%topentry_youbi>)</span><span><%topentry_hour>:<%topentry_minute></span></p>
+      <p class="rc-row"><span>No.<%topentry_no></span><span>レジ01　責:<%author_name></span></p>
+    </header>
+    <hr>
+    <!--topentry_isnew--><p class="rc-new">★ 本日の新着 ★</p><!--/topentry_isnew-->
+    <h2 class="rc-title"><a href="<%topentry_link>"><%topentry_title></a></h2>
+    <p class="rc-row rc-ink"><span>部門</span><i></i><a href="<%topentry_category_link>"><%topentry_category></a></p>
+    <hr>
+
+    <div class="rc-body"><%topentry_body></div>
+
+    <!--more_link--><p class="rc-more"><a href="<%topentry_link>#more">― 明細のつづきを見る ―</a></p><!--/more_link-->
+    <!--more--><div id="more" class="rc-more-body"><p class="rc-center rc-ink">― 追記（別紙）―</p><div class="rc-body"><%topentry_more></div></div><!--/more-->
+
+    <hr>
+    <footer class="rc-entry-foot rc-ink">
+      <!--topentry_tag--><ul class="rc-items"><!--tag_list--><li class="rc-row"><a href="<%url>?tag=<%topentry_tag_list_parsename>">#<%topentry_tag_list_name></a><i></i><span>¥0</span></li><!--/tag_list--></ul><!--/topentry_tag-->
+      <p class="rc-row"><span>小計</span><i></i><span>¥0</span></p>
+      <p class="rc-row rc-sum"><span>合計</span><i></i><span>¥0</span></p>
+      <p class="rc-row"><span>お預り</span><i></i><span>お時間</span></p>
+      <p class="rc-row"><span>お釣り</span><i></i><span>ございません</span></p>
+      <!--allow_comment--><p class="rc-row"><a href="<%topentry_link>#comments">お客様の声</a><i></i><span><%topentry_comment_num>件</span></p><!--/allow_comment-->
+      <p class="rc-barcode" data-code="<%topentry_no>" aria-hidden="true"></p>
+      <p class="rc-center rc-small">このレシートの控えは <a href="<%topentry_link>">こちら</a></p>
+      <p class="rc-center rc-small">またのご来店をお待ちしております</p>
+    </footer>
+    <p class="rc-faded-note">※感熱紙のため、印字が薄くなっています</p>
+  </article>
+<!--/topentry-->
+
+  <nav class="rc-pager" aria-label="ページ移動">
+  <!--not_permanent_area-->
+    <!--prevpage--><a class="rc-stub rc-stub-prev" href="<%prevpage_url>"><small>← 新しいレシート</small>前のページ</a><!--/prevpage-->
+    <!--nextpage--><a class="rc-stub rc-stub-next" href="<%nextpage_url>"><small>古いレシート →</small>次のページ</a><!--/nextpage-->
+  <!--/not_permanent_area-->
+  <!--permanent_area-->
+    <!--preventry--><a class="rc-stub rc-stub-prev" href="<%preventry_url>"><small>← 新しいレシート</small><%preventry_title></a><!--/preventry-->
+    <!--nextentry--><a class="rc-stub rc-stub-next" href="<%nextentry_url>"><small>古いレシート →</small><%nextentry_title></a><!--/nextentry-->
+  <!--/permanent_area-->
+  </nav>
+<!--/not_titlelist_area-->
+
+<!--titlelist_area-->
+  <section class="rc-receipt rc-list">
+    <p class="rc-shop"><%blog_name></p>
+    <h2 class="rc-center rc-list-title">お買上げ明細書</h2>
+    <hr>
+    <ol class="rc-list-items">
+    <!--titlelist-->
+      <li><a href="<%titlelist_url>"><span class="rc-list-d"><%titlelist_year>/<%titlelist_month>/<%titlelist_day></span><span class="rc-list-t"><%titlelist_title></span><span class="rc-list-c"><%titlelist_category></span></a></li>
+    <!--/titlelist-->
+    </ol>
+    <hr>
+    <p class="rc-row rc-sum rc-ink"><span>合計</span><i></i><span><%total_num>点</span></p>
+  </section>
+<!--/titlelist_area-->
+
+<!--comment_area-->
+  <section class="rc-voices" id="comments">
+    <h2 class="rc-label">お客様の声</h2>
+    <div class="rc-voice-grid">
+    <!--comment-->
+      <article class="rc-receipt rc-voice" id="comment<%comment_no>">
+        <p class="rc-row rc-ink rc-small"><span>お客様控え</span><span>No.<%comment_no></span></p>
+        <hr>
+        <h3 class="rc-voice-title"><%comment_title></h3>
+        <div class="rc-voice-body"><%comment_body></div>
+        <hr>
+        <p class="rc-voice-from"><%comment_url+name></p>
+        <p class="rc-row rc-ink rc-small"><span><%comment_year>/<%comment_month>/<%comment_day></span><span><%comment_hour>:<%comment_minute></span></p>
+        <!--comment_edit--><a class="rc-voice-edit" href="<%comment_edit_link>">訂正伝票を書く</a><!--/comment_edit-->
+      </article>
+    <!--/comment-->
+    </div>
+    <p class="rc-message" role="status"><%edit_message></p>
+
+    <form action="./" method="post" name="comment_form" id="comment_form" class="rc-receipt rc-form">
+      <h3 class="rc-center rc-form-title">ご意見カード</h3>
+      <hr>
+      <input type="hidden" name="mode" value="regist">
+      <input type="hidden" name="comment[no]" value="<%pno>">
+      <label>お名前<input type="text" name="comment[name]" autocomplete="name"></label>
+      <label>件名<input type="text" name="comment[title]"></label>
+      <label>メール<input type="text" inputmode="email" name="comment[mail]" autocomplete="email"></label>
+      <label>URL<input type="text" inputmode="url" name="comment[url]" autocomplete="url"></label>
+      <label class="rc-wide">ご意見・ご感想<textarea name="comment[body]" rows="6" required></textarea></label>
+      <label>パスワード<input type="password" name="comment[pass]" autocomplete="new-password"></label>
+      <!--accept_secret_comment--><label class="rc-check"><input type="checkbox" name="comment[himitu]">店長にだけ見せる</label><!--/accept_secret_comment-->
+      <div class="rc-wide rc-actions">
+        <button type="submit" class="rc-btn">この内容で発行する</button>
+      </div>
+    </form>
+  </section>
+<!--/comment_area-->
+<!--/not_edit_area-->
+
+<!--edit_area-->
+  <section class="rc-voices">
+    <h2 class="rc-label">訂正伝票</h2>
+    <p class="rc-message" role="status"><%edit_message></p>
+    <form action="<%url>" method="post" class="rc-receipt rc-form rc-form-red">
+      <h3 class="rc-center rc-form-title">訂 正 伝 票</h3>
+      <hr>
+      <input type="hidden" name="mode" value="edit">
+      <input type="hidden" name="mode2" value="edited">
+      <input type="hidden" name="edit[rno]" value="<%eno>">
+      <label>お名前<input type="text" name="edit[name]" value="<%edit_name>"></label>
+      <label>件名<input type="text" name="edit[title]" value="<%edit_title>"></label>
+      <label>メール<input type="text" name="edit[mail]" value="<%edit_mail>"></label>
+      <label>URL<input type="text" name="edit[url]" value="<%edit_url>"></label>
+      <label class="rc-wide">ご意見・ご感想<textarea name="edit[body]" rows="6"><%edit_body></textarea></label>
+      <label>パスワード<input type="password" name="edit[pass]" autocomplete="current-password"></label>
+      <fieldset class="rc-wide"><legend>公開設定（毎回選んでください）</legend>
+        <label class="rc-check"><input type="radio" name="edit[himitu]" value="0" required>みんなに見せる</label>
+        <label class="rc-check"><input type="radio" name="edit[himitu]" value="1" required>店長にだけ見せる</label>
+      </fieldset>
+      <div class="rc-wide rc-actions">
+        <button type="submit" class="rc-btn">訂正して発行する</button>
+        <button type="submit" name="edit[delete]" value="削除" formnovalidate class="rc-btn rc-btn-void">取り消す（削除）</button>
+      </div>
+    </form>
+  </section>
+<!--/edit_area-->
+</main>
+
+<!-- ===== サイドバー：財布の中 と プラグイン ===== -->
+<aside class="rc-side" aria-label="サイドバー">
+  <section class="rc-wallet">
+    <h2 class="rc-wallet-head">財布の中</h2>
+    <svg class="rc-wallet-svg" viewBox="0 0 240 170" aria-hidden="true">
+      <g class="rc-wallet-all">
+        <!-- はみ出したレシート（枚数に合わせてJavaScriptが足す） -->
+        <g id="rc-wallet-slips"></g>
+        <!-- 二つ折りの財布（自作の絵） -->
+        <rect x="18" y="62" width="204" height="100" rx="14" fill="#6b4226"/>
+        <rect x="18" y="62" width="204" height="100" rx="14" fill="none" stroke="#4a2c18" stroke-width="2"/>
+        <rect x="26" y="70" width="188" height="84" rx="9" fill="none" stroke="#c99a6a" stroke-width="1.6" stroke-dasharray="5 4"/>
+        <path d="M18 104 h204" stroke="#4a2c18" stroke-width="2" opacity=".55"/>
+        <rect x="150" y="96" width="62" height="26" rx="6" fill="#7d4f2e" stroke="#4a2c18" stroke-width="1.5"/>
+        <circle cx="198" cy="109" r="5" fill="#d8b06a" stroke="#8a6a32" stroke-width="1.5"/>
+        <rect x="30" y="74" width="10" height="76" rx="5" fill="#fff" opacity=".1"/>
+      </g>
+    </svg>
+    <dl class="rc-wallet-stat">
+      <dt>レシート</dt><dd><b data-rc="count">0</b> 枚</dd>
+      <dt>合計</dt><dd>¥<b data-rc="sum">0</b></dd>
+    </dl>
+    <ol class="rc-wallet-log" data-rc="log"></ol>
+    <button type="button" class="rc-btn rc-btn-wallet" data-rc="clear">財布を整理する</button>
+    <p class="rc-wallet-note" data-rc="note">ページを開くたびに、1枚ずつ増えます。</p>
+  </section>
+
+  <!--plugin-->
+  <!--plugin_first-->
+  <section class="rc-receipt rc-card" id="plugin-<%plugin_first_no>" data-tag="<%plugin_first_tag>">
+    <h2 style="text-align:<%plugin_first_talign>"><%plugin_first_title></h2>
+    <!--plugin_first_description--><div style="text-align:<%plugin_first_ialign>"><%plugin_first_description></div><!--/plugin_first_description-->
+    <div class="rc-card-body" style="text-align:<%plugin_first_align>"><%plugin_first_content></div>
+    <!--plugin_first_description2--><div style="text-align:<%plugin_first_ialign>"><%plugin_first_description2></div><!--/plugin_first_description2-->
+  </section>
+  <!--/plugin_first-->
+  <!--plugin_second-->
+  <section class="rc-receipt rc-card" id="plugin-<%plugin_second_no>" data-tag="<%plugin_second_tag>">
+    <h2 style="text-align:<%plugin_second_talign>"><%plugin_second_title></h2>
+    <!--plugin_second_description--><div style="text-align:<%plugin_second_ialign>"><%plugin_second_description></div><!--/plugin_second_description-->
+    <div class="rc-card-body" style="text-align:<%plugin_second_align>"><%plugin_second_content></div>
+    <!--plugin_second_description2--><div style="text-align:<%plugin_second_ialign>"><%plugin_second_description2></div><!--/plugin_second_description2-->
+  </section>
+  <!--/plugin_second-->
+  <!--plugin_third-->
+  <section class="rc-receipt rc-card" id="plugin-<%plugin_third_no>" data-tag="<%plugin_third_tag>">
+    <h2 style="text-align:<%plugin_third_talign>"><%plugin_third_title></h2>
+    <!--plugin_third_description--><div style="text-align:<%plugin_third_ialign>"><%plugin_third_description></div><!--/plugin_third_description-->
+    <div class="rc-card-body" style="text-align:<%plugin_third_align>"><%plugin_third_content></div>
+    <!--plugin_third_description2--><div style="text-align:<%plugin_third_ialign>"><%plugin_third_description2></div><!--/plugin_third_description2-->
+  </section>
+  <!--/plugin_third-->
+  <!--/plugin-->
+  <!--not_plugin-->
+  <section class="rc-receipt rc-card rc-card-empty">
+    <h2>レシートがありません</h2>
+    <p>管理画面の「プラグインの設定」で追加すると、ここに小さなレシートが並びます。</p>
+  </section>
+  <!--/not_plugin-->
+</aside>
+</div><!-- /rc-wrap -->
+
+<footer class="rc-footer">
+  <p class="rc-ads"><%ad> <%ad2></p>
+  <p>© <%now_year> <a href="<%url>"><%blog_name></a> ・ <a href="#page-top">↑ 上へ</a></p>
+  <p class="rc-credit">theme: いつの間にかレシート ／ ページを開くたびに、財布のレシートが1枚増えます</p>
+</footer>
+
+<script>
+/* いつの間にかレシート ――
+   1) ページを開くたびに、どこかのお店のレシートが1枚、財布に増える（このブラウザの中だけに保存）
+   2) 増えたレシートは、背景の山と、財布からはみ出した紙になる。「財布を整理する」で捨てられる
+   3) 記事のレシートは、書いた日から時間がたつほど感熱紙の印字が薄くなり、紙が黄ばむ
+   4) 記事番号から、それらしいバーコードを描く */
+(function () {
+  var KEY = "rc-receipts", DAY = 864e5, MAX_KEEP = 300, MAX_PILE = 120, FADE_DAYS = 365;
+  var SHOPS = [["コンビニ", 120, 980], ["スーパー", 780, 4200], ["ドラッグストア", 300, 2600], ["100円ショップ", 110, 1100],
+               ["本屋", 660, 3300], ["ホームセンター", 400, 5800], ["喫茶店", 450, 1200], ["駅の売店", 130, 600],
+               ["パン屋", 280, 1500], ["クリーニング", 400, 1800], ["定食屋", 750, 1300], ["文房具店", 150, 900]];
+
+  function rng(seed) {             /* 決まった並びの乱数（山の位置が毎回動かないように） */
+    return function () {
+      seed = seed + 0x6D2B79F5 | 0;
+      var t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  function make(seed, date) {
+    var r = rng(seed), s = SHOPS[r() * SHOPS.length | 0];
+    var yen = Math.round((s[1] + r() * (s[2] - s[1])) / 10) * 10 + (r() < .5 ? r() * 9 | 0 : 0);
+    return { d: (date.getMonth() + 1) + "/" + date.getDate(), s: s[0], y: yen };
+  }
+  function load() { try { var a = JSON.parse(localStorage.getItem(KEY)); return Array.isArray(a) ? a : null; } catch (e) { return null; } }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(list.slice(-MAX_KEEP))); } catch (e) {} }
+  function yen(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+
+  var now = new Date(), list = load();
+  if (!list) {                     /* はじめて来た人の財布にも、前から何枚か入っている */
+    list = [];
+    for (var k = 0; k < 14; k++) list.push(make(1000 + k, new Date(now - (42 - k * 3) * DAY)));
+  }
+  list.push(make(now.getTime() & 0xffffff, now));   /* 今回の1枚。いつの間にか */
+  list = list.slice(-MAX_KEEP);
+  save();
+
+  /* --- 背景のレシートの山 --- */
+  var pile = document.getElementById("rc-pile");
+  function drawPile() {
+    pile.innerHTML = "";
+    var n = Math.min(list.length, MAX_PILE);
+    for (var i = 0; i < n; i++) {
+      var r = rng(i * 7919 + 13), el = document.createElement("i"), ball = r() < .22, side = r();
+      var x = side < .42 ? r() * 15 : side < .84 ? 85 + r() * 15 : r() * 100;
+      var w = ball ? 30 + r() * 22 : 56 + r() * 40, h = ball ? w * (.82 + r() * .18) : w * (1.5 + r() * 1.4);
+      el.className = ball ? "rc-bit is-ball" : "rc-bit";
+      el.style.cssText = "left:" + x.toFixed(2) + "vw;top:" + (r() * 98).toFixed(2) + "vh;width:" + w.toFixed(0) + "px;height:" + h.toFixed(0) +
+        "px;--rot:" + ((r() - .5) * 80).toFixed(1) + "deg;--ink:" + (.12 + r() * .4).toFixed(2) + ";--tint:" + (r() * 60).toFixed(0) + "%";
+      pile.appendChild(el);
+    }
+  }
+
+  /* --- 財布 --- */
+  var $ = function (n) { return document.querySelector('[data-rc="' + n + '"]'); };
+  var svgNS = "http://www.w3.org/2000/svg";
+  function drawWallet(note) {
+    var slips = document.getElementById("rc-wallet-slips"), svg = document.querySelector(".rc-wallet-svg");
+    if (!slips || !$("count")) return;
+    var sum = 0; list.forEach(function (x) { sum += x.y; });
+    $("count").textContent = list.length;
+    $("sum").textContent = yen(sum);
+    $("log").innerHTML = list.slice(-3).reverse().map(function (x, i) {
+      return "<li><span>" + x.d + "</span><span>" + x.s + "</span><span>¥" + yen(x.y) + "</span>" + (i === 0 && !note ? "<em>いつの間にか</em>" : "") + "</li>";
+    }).join("");
+    slips.innerHTML = "";
+    var n = Math.min(list.length, 12);
+    for (var i = 0; i < n; i++) {
+      var r = rng(i * 131 + 7), x = 34 + r() * 150, stick = 18 + r() * 34 + Math.min(list.length, 60) * .35, a = (r() - .5) * 26;
+      var g = document.createElementNS(svgNS, "g");
+      g.setAttribute("transform", "rotate(" + a.toFixed(1) + " " + (x + 17).toFixed(1) + " 100)");
+      g.innerHTML = '<rect x="' + x.toFixed(1) + '" y="' + (64 - stick).toFixed(1) + '" width="34" height="' + (stick + 30).toFixed(1) + '" fill="#fbfaf4" stroke="#cfcabb" stroke-width=".8"/>' +
+        [6, 11, 16].map(function (dy, j) { return '<rect x="' + (x + 5).toFixed(1) + '" y="' + (64 - stick + dy).toFixed(1) + '" width="' + (j === 1 ? 24 : 16) + '" height="1.6" fill="#8d8a80" opacity="' + (.35 + r() * .4).toFixed(2) + '"/>'; }).join("");
+      slips.appendChild(g);
+    }
+    svg.style.setProperty("--bulge", (1 + Math.min(list.length, 100) / 220).toFixed(3));
+    $("note").textContent = note || (list.length >= 100 ? "財布が閉まりません。" :
+      list.length >= 30 ? "そろそろ整理したほうがいいかもしれません。" : "ページを開くたびに、1枚ずつ増えます。");
+  }
+  var clearBtn = $("clear");
+  if (clearBtn) clearBtn.addEventListener("click", function () {
+    if (!list.length) return;
+    list = []; save();
+    Array.prototype.forEach.call(pile.children, function (el, i) { el.style.transitionDelay = (i % 30) * 25 + "ms"; el.classList.add("is-tossed"); });
+    document.querySelector(".rc-wallet").classList.add("is-tidy");
+    setTimeout(function () {
+      drawPile(); drawWallet("すっきりしました。でも、いつの間にかまた溜まります。");
+      document.querySelector(".rc-wallet").classList.remove("is-tidy");
+    }, 1100);
+  });
+
+  /* --- 感熱紙の色あせ（記事を書いた日からの日数） --- */
+  document.querySelectorAll(".rc-entry[data-date]").forEach(function (el) {
+    var p = el.getAttribute("data-date").split(/\D+/), t = new Date(+p[0], +p[1] - 1, +p[2]);
+    var days = (now - t) / DAY;
+    if (!(days > 0)) return;
+    var age = Math.min(1, days / FADE_DAYS);
+    el.style.setProperty("--age", age.toFixed(3));
+    if (age >= .4) el.classList.add("is-faded");
+  });
+
+  /* --- バーコード（記事番号から。読み取っても何も出ません） --- */
+  var L = ["3211", "2221", "2122", "1411", "1132", "1231", "1114", "1312", "1213", "3112"];
+  document.querySelectorAll(".rc-barcode").forEach(function (b) {
+    var code = "49" + ("0000000000" + (b.getAttribute("data-code") || "0").replace(/\D/g, "")).slice(-10), seq = "111", x = 0, rects = "";
+    for (var i = 0; i < 12; i++) { seq += L[+code[i]]; if (i === 5) seq += "11111"; }
+    seq += "111";
+    /* 左半分は「白・黒・白・黒」、右半分は「黒・白・黒・白」の順に幅を読む */
+    for (var j = 0, bar = true; j < seq.length; j++) {
+      if (j === 3) bar = false;                       /* 左の数字は白から */
+      if (j === 3 + 24) bar = false;                  /* 中央のしきり */
+      if (j === 3 + 24 + 5) bar = true;               /* 右の数字は黒から */
+      var w = +seq[j];
+      if (bar) rects += '<rect x="' + x + '" width="' + w + '" height="1"/>';
+      x += w; bar = !bar;
+    }
+    b.innerHTML = '<svg viewBox="0 0 ' + x + ' 1" preserveAspectRatio="none">' + rects + "</svg><span>" + code.slice(0, 1) + " " + code.slice(1, 7) + " " + code.slice(7) + "</span>";
+  });
+
+  drawPile();
+  drawWallet();
+})();
+</script>
+</body>
+</html>

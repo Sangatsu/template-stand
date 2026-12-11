@@ -1,0 +1,351 @@
+@charset "utf-8";
+/* =========================================================
+   いつの間にかレシート（receipt） — FC2ブログ用テンプレート
+   記事は感熱紙のレシート。背景には、いつの間にか溜まったレシートの山
+   ========================================================= */
+
+:root {
+  --tray: #39424a;          /* 背景（会計トレーのような、くすんだ紺灰） */
+  --tray-dk: #2c343b;
+  --paper: #fbfaf4;         /* 感熱紙 */
+  --paper-old: #ece2c2;     /* 黄ばんだ感熱紙 */
+  --paper-edge: #d9d5c8;
+  --ink: #2a2926;           /* 印字 */
+  --ink-soft: #6f6b62;
+  --rule: #a19d92;          /* 点線の区切り */
+  --red: #c8333b;           /* 赤い印字（合計・新着・訂正伝票） */
+  --leather: #6b4226;       /* 財布 */
+  --mono: "BIZ UDGothic", "MS Gothic", "Osaka-Mono", "Noto Sans Mono CJK JP", "Hiragino Kaku Gothic ProN", monospace;
+  --gothic: "BIZ UDPGothic", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Yu Gothic", Meiryo, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--ink);
+  font: 16px/1.85 var(--gothic);
+  background:
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, .045) 1px, transparent 1.6px) 0 0/9px 9px,
+    radial-gradient(ellipse 70% 60% at 50% 35%, #414b54, transparent 75%),
+    linear-gradient(var(--tray), var(--tray-dk));
+  background-attachment: fixed;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+a { color: var(--ink); text-decoration-style: dotted; text-underline-offset: 3px; }
+a:hover { color: var(--red); text-decoration-style: solid; }
+img { max-width: 100%; height: auto; }
+
+/* =========================================================
+   いつの間にか溜まったレシートの山（背景）
+   ========================================================= */
+.rc-pile { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; filter: drop-shadow(0 4px 5px rgba(0, 0, 0, .35)); }
+.rc-bit {
+  position: absolute;
+  transform: translate(-50%, -50%) rotate(var(--rot, 0deg));
+  padding: 12px 9px 18px;
+  /* 印字の行（かすれ具合は1枚ずつ違う） と 紙 */
+  background:
+    linear-gradient(90deg, transparent 62%, color-mix(in srgb, var(--paper), var(--paper-old) var(--tint, 0%)) 62% 100%) content-box,
+    repeating-linear-gradient(180deg, transparent 0 6px, rgba(40, 38, 34, var(--ink, .3)) 6px 7.5px, transparent 7.5px 11px) content-box,
+    color-mix(in srgb, var(--paper), var(--paper-old) var(--tint, 0%));
+  background-size: 100% 22px, 100% 100%, 100% 100%;
+  clip-path: polygon(0 0, 100% 0, 100% 98%, 92% 100%, 84% 98%, 76% 100%, 68% 98%, 60% 100%, 52% 98%, 44% 100%, 36% 98%, 28% 100%, 20% 98%, 12% 100%, 4% 98%, 0 100%);
+  transition: transform .9s cubic-bezier(.5, -.3, .7, .3), opacity .9s;
+}
+/* くしゃくしゃに丸めたもの */
+.rc-bit.is-ball {
+  padding: 0; clip-path: none;
+  border-radius: 46% 54% 50% 48% / 52% 46% 54% 48%;
+  background:
+    linear-gradient(118deg, transparent 44%, rgba(0, 0, 0, .14) 47%, transparent 50%),
+    linear-gradient(32deg, transparent 52%, rgba(0, 0, 0, .12) 55%, transparent 58%),
+    linear-gradient(200deg, transparent 30%, rgba(0, 0, 0, .1) 33%, transparent 36%),
+    radial-gradient(circle at 32% 30%, #fffef9, #e9e5d9 55%, #bdb8aa);
+  box-shadow: inset -3px -4px 8px rgba(0, 0, 0, .12);
+}
+.rc-bit.is-tossed { transform: translate(-50%, 120vh) rotate(calc(var(--rot, 0deg) * 4)); opacity: 0; }
+
+/* =========================================================
+   レシートの紙（共通）
+   上下のぎざぎざは mask で切る
+   ========================================================= */
+.rc-receipt {
+  --pp: color-mix(in srgb, var(--paper), var(--paper-old) calc(var(--age, 0) * 70%));
+  position: relative;
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, .035), transparent 6% 94%, rgba(0, 0, 0, .035)),
+    var(--pp);
+  padding: 26px 30px 28px;
+  margin: 14px 0 26px;
+  filter: drop-shadow(0 8px 10px rgba(0, 0, 0, .35));
+}
+.rc-receipt::before, .rc-receipt::after {
+  content: ""; position: absolute; left: 0; right: 0; height: 8px; background: var(--pp);
+}
+.rc-receipt::before {
+  top: -8px;
+  -webkit-mask: conic-gradient(from 135deg at top, #000 90deg, #0000 0) 0 0/14px 100%;
+          mask: conic-gradient(from 135deg at top, #000 90deg, #0000 0) 0 0/14px 100%;
+}
+.rc-receipt::after {
+  bottom: -8px;
+  -webkit-mask: conic-gradient(from -45deg at bottom, #000 90deg, #0000 0) 0 0/14px 100%;
+          mask: conic-gradient(from -45deg at bottom, #000 90deg, #0000 0) 0 0/14px 100%;
+}
+.rc-receipt hr { border: 0; border-top: 2px dashed var(--rule); margin: 14px 0; opacity: .8; }
+.rc-receipt p { margin: 0; }
+
+/* 印字の部品 */
+.rc-ink { opacity: calc(1 - var(--age, 0) * .62); font-family: var(--mono); }
+.rc-small { font-size: 13px; }
+.rc-center { text-align: center; }
+.rc-row { display: flex; align-items: baseline; gap: .6em; font-family: var(--mono); }
+.rc-row > :last-child { margin-left: auto; text-align: right; }
+.rc-row > i { flex: 1; border-bottom: 2px dotted rgba(60, 58, 52, .35); transform: translateY(-.3em); min-width: 1em; }
+.rc-stars { font-family: var(--mono); text-align: center; letter-spacing: -.05em; color: var(--ink-soft); overflow: hidden; white-space: nowrap; }
+
+/* =========================================================
+   ヘッダー：レシートプリンタ
+   ========================================================= */
+.rc-head { position: relative; z-index: 2; max-width: 520px; margin: 0 auto; padding: 34px 20px 4px; }
+.rc-printer {
+  position: relative; z-index: 2;
+  height: 62px; border-radius: 16px 16px 8px 8px;
+  background: linear-gradient(180deg, #4b5259, #23282d 70%, #1a1e22);
+  box-shadow: 0 10px 18px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .18);
+}
+.rc-printer-led {
+  position: absolute; left: 22px; top: 18px; width: 8px; height: 8px; border-radius: 50%;
+  background: #5fe07c; box-shadow: 0 0 8px #5fe07c;
+  animation: rc-blink 2.4s steps(1) infinite;
+}
+.rc-printer-name { position: absolute; left: 40px; top: 11px; font: 700 11px/1.9 var(--mono); letter-spacing: .3em; color: #9aa3ab; }
+.rc-printer-slot {
+  position: absolute; left: 24px; right: 24px; bottom: 10px; height: 7px; border-radius: 4px;
+  background: #050607; box-shadow: inset 0 2px 3px #000, 0 1px 0 rgba(255, 255, 255, .12);
+}
+/* 紙はスロットの下から出てくる */
+.rc-head-roll { margin: -14px 34px 0; padding: 0 0 20px; overflow: hidden; }
+.rc-head-paper {
+  margin: 0; padding-top: 28px; text-align: center;
+  animation: rc-print 1.7s steps(17, end) both;
+}
+.rc-head-paper::before { display: none; }
+.rc-blog-title { margin: 10px 0 6px; font: 900 clamp(26px, 4.6vw, 38px)/1.25 var(--gothic); letter-spacing: .06em; }
+.rc-blog-title a { text-decoration: none; }
+.rc-blog-title a:hover { color: var(--ink); }
+.rc-intro { font-size: 14px; line-height: 1.75; color: var(--ink-soft); margin: 0 0 12px; }
+.rc-head-paper .rc-row { text-align: left; }
+
+@keyframes rc-print { from { transform: translateY(-100%); } to { transform: translateY(0); } }
+@keyframes rc-blink { 0%, 86% { opacity: 1; } 87%, 92% { opacity: .2; } 93% { opacity: 1; } }
+
+/* =========================================================
+   レイアウト
+   ========================================================= */
+.rc-wrap {
+  position: relative; z-index: 1;
+  max-width: 1000px; margin: 0 auto; padding: 18px 24px 40px;
+  display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 40px; align-items: start;
+}
+.rc-main { min-width: 0; }
+
+/* 一覧の見出し（カテゴリ・日付・検索・タグ・コメント） */
+.rc-label {
+  display: inline-block; margin: 0 0 6px; padding: 3px 14px;
+  font: 700 14px/1.8 var(--mono); color: #e8e6de; letter-spacing: .08em;
+  border: 2px dashed rgba(232, 230, 222, .5); border-radius: 4px;
+}
+
+/* =========================================================
+   記事のレシート
+   ========================================================= */
+.rc-entry { max-width: 640px; margin: 22px auto 44px; }
+.rc-main > .rc-entry:nth-of-type(odd)  { transform: rotate(-.35deg); }
+.rc-main > .rc-entry:nth-of-type(even) { transform: rotate(.3deg); }
+.rc-entry-head { font-size: 14px; line-height: 1.7; }
+.rc-shop { text-align: center; font: 900 20px/1.4 var(--gothic); letter-spacing: .12em; margin-bottom: 2px !important; }
+.rc-new { text-align: center; color: var(--red); font: 700 14px/1.6 var(--mono); letter-spacing: .1em; margin-bottom: 4px !important; }
+.rc-title { margin: 4px 0 8px; font: 800 22px/1.5 var(--gothic); }
+.rc-title a { text-decoration: none; }
+.rc-entry > .rc-row { font-size: 14px; }
+
+/* 本文 */
+.rc-body { font-size: 16px; line-height: 1.95; overflow-wrap: anywhere; }
+.rc-body > :first-child { margin-top: 0; }
+.rc-body p { margin: 0 0 1.1em; }
+.rc-body h2, .rc-body h3, .rc-body h4 { font-family: var(--mono); line-height: 1.5; margin: 1.6em 0 .6em; }
+.rc-body h2 { font-size: 18px; text-align: center; padding: 4px 0; border-top: 3px double var(--ink); border-bottom: 3px double var(--ink); }
+.rc-body h3 { font-size: 16px; }
+.rc-body h3::before { content: "＊ "; color: var(--ink-soft); }
+.rc-body ul, .rc-body ol { padding-left: 1.4em; margin: 0 0 1.1em; }
+.rc-body ul { list-style: "・"; }
+.rc-body blockquote {
+  margin: 1.2em 0; padding: 10px 16px; font-family: var(--mono); font-size: 15px;
+  border: 2px dotted var(--rule); border-radius: 4px; background: rgba(0, 0, 0, .025);
+}
+.rc-body table { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 14px; margin: 0 0 1.2em; }
+.rc-body th, .rc-body td { padding: 5px 6px; border-bottom: 1px dashed var(--rule); text-align: left; }
+.rc-body th { border-bottom: 2px solid var(--ink); }
+.rc-body hr { margin: 1.4em 0; }
+.rc-body strong { background: linear-gradient(transparent 62%, rgba(200, 51, 59, .18) 62%); }
+/* 感熱紙なので写真は白黒。触れると色が戻る */
+.rc-body img { filter: grayscale(1) contrast(1.08); transition: filter .4s; }
+.rc-body img:hover { filter: none; }
+
+.rc-more { text-align: center; margin: 10px 0 0 !important; font: 700 14px/1.8 var(--mono); }
+.rc-more-body { margin-top: 20px; padding-top: 14px; border-top: 2px dashed var(--rule); }
+
+/* 合計まわり */
+.rc-entry-foot { font-size: 14px; line-height: 1.9; }
+.rc-items { list-style: none; margin: 0 0 6px; padding: 0 0 6px; border-bottom: 1px dashed var(--rule); }
+.rc-sum { font: 900 20px/1.7 var(--mono) !important; color: var(--red); }
+.rc-sum > i { border-color: rgba(200, 51, 59, .4); }
+
+/* バーコード */
+.rc-barcode { margin: 16px auto 6px !important; width: min(260px, 100%); text-align: center; }
+.rc-barcode svg { display: block; width: 100%; height: 54px; fill: var(--ink); }
+.rc-barcode span { display: block; font: 13px/1.5 var(--mono); letter-spacing: .28em; }
+.rc-barcode:empty { height: 54px; background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 4px, var(--ink) 4px 5px, transparent 5px 8px); }
+
+/* 色あせの注意書き（古い記事だけ） */
+.rc-faded-note { display: none; margin-top: 12px !important; text-align: center; font: 12px/1.6 var(--mono); color: var(--ink-soft); }
+.rc-entry.is-faded .rc-faded-note { display: block; }
+
+/* =========================================================
+   ページ送り（ちぎった半券）
+   ========================================================= */
+.rc-pager { display: flex; justify-content: space-between; gap: 18px; max-width: 640px; margin: 0 auto 30px; }
+.rc-pager:empty { display: none; }
+.rc-stub {
+  display: block; max-width: 48%; padding: 10px 16px; text-decoration: none;
+  background: var(--paper); font: 700 14px/1.6 var(--gothic);
+  box-shadow: 0 5px 10px rgba(0, 0, 0, .35);
+  clip-path: polygon(0 4px, 4% 0, 8% 4px, 12% 0, 16% 4px, 20% 0, 24% 4px, 28% 0, 32% 4px, 36% 0, 40% 4px, 44% 0, 48% 4px, 52% 0, 56% 4px, 60% 0, 64% 4px, 68% 0, 72% 4px, 76% 0, 80% 4px, 84% 0, 88% 4px, 92% 0, 96% 4px, 100% 0, 100% 100%, 0 100%);
+  transition: transform .2s;
+}
+.rc-stub small { display: block; font: 12px/1.6 var(--mono); color: var(--ink-soft); }
+.rc-stub-prev { transform: rotate(-1.5deg); }
+.rc-stub-next { margin-left: auto; text-align: right; transform: rotate(1.2deg); }
+.rc-stub:hover { transform: rotate(0) translateY(-3px); color: var(--ink); }
+
+/* =========================================================
+   記事一覧（お買上げ明細書）
+   ========================================================= */
+.rc-list { max-width: 640px; margin: 22px auto 40px; }
+.rc-list-title { margin: 4px 0 0; font: 800 18px/1.6 var(--mono); letter-spacing: .3em; }
+.rc-list-items { list-style: none; margin: 0; padding: 0; font-family: var(--mono); font-size: 14px; }
+.rc-list-items a { display: grid; grid-template-columns: 6.5em minmax(0, 1fr) auto; gap: 10px; padding: 7px 0; text-decoration: none; border-bottom: 1px dotted var(--rule); }
+.rc-list-d { color: var(--ink-soft); }
+.rc-list-t { font-family: var(--gothic); font-weight: 700; }
+.rc-list-c { color: var(--ink-soft); font-size: 12px; }
+.rc-list-items a:hover .rc-list-t { color: var(--red); }
+
+/* =========================================================
+   コメント（お客様の声）とフォーム
+   ========================================================= */
+.rc-voices { max-width: 640px; margin: 10px auto 30px; }
+.rc-voice-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 6px 22px; }
+.rc-voice { padding: 18px 20px 20px; font-size: 15px; }
+.rc-voice:nth-child(odd)  { transform: rotate(.8deg); }
+.rc-voice:nth-child(even) { transform: rotate(-.7deg); }
+.rc-voice hr { margin: 10px 0; }
+.rc-voice-title { margin: 0 0 6px; font: 700 16px/1.5 var(--gothic); }
+.rc-voice-body { line-height: 1.8; overflow-wrap: anywhere; }
+.rc-voice-from { font-weight: 700; }
+.rc-voice-edit { display: inline-block; margin-top: 6px; font: 12px/1.6 var(--mono); color: var(--red); }
+.rc-message:empty { display: none; }
+.rc-message { color: #ffd4d6; font-weight: 700; }
+
+.rc-form { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; max-width: 520px; margin: 26px auto; font-family: var(--mono); }
+.rc-form > hr, .rc-form-title { grid-column: 1 / -1; }
+.rc-form-title { margin: 0; font: 800 18px/1.6 var(--mono); letter-spacing: .25em; }
+.rc-form label { display: flex; flex-direction: column; gap: 2px; font-size: 13px; color: var(--ink-soft); }
+.rc-form .rc-wide, .rc-form fieldset { grid-column: 1 / -1; }
+.rc-form input[type="text"], .rc-form input[type="password"], .rc-form textarea {
+  font: 15px/1.6 var(--gothic); color: var(--ink);
+  padding: 6px 8px; border: 0; border-bottom: 2px dashed var(--rule); background: rgba(0, 0, 0, .03);
+}
+.rc-form input:focus, .rc-form textarea:focus { outline: 2px solid var(--ink); outline-offset: 1px; background: #fff; }
+.rc-form textarea { resize: vertical; }
+.rc-form .rc-check { flex-direction: row; align-items: center; gap: 6px; color: var(--ink); }
+.rc-form fieldset { border: 1px dashed var(--rule); padding: 6px 12px 10px; margin: 0; font-size: 13px; }
+.rc-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 6px; }
+.rc-form-red .rc-form-title { color: var(--red); }
+
+.rc-btn {
+  font: 700 15px/1.4 var(--mono); letter-spacing: .08em; cursor: pointer;
+  padding: 10px 22px; color: var(--paper); background: var(--ink);
+  border: 0; border-radius: 4px; box-shadow: 0 3px 0 #000;
+}
+.rc-btn:hover { background: #45433d; }
+.rc-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #000; }
+.rc-btn-void { background: var(--red); box-shadow: 0 3px 0 #7d1c22; }
+.rc-btn-void:hover { background: #a92a31; }
+
+/* =========================================================
+   サイドバー：財布の中
+   ========================================================= */
+.rc-side { min-width: 0; }
+.rc-wallet { color: #e8e6de; margin: 6px 0 30px; text-align: center; }
+.rc-wallet-head { margin: 0 0 4px; font: 700 15px/1.6 var(--mono); letter-spacing: .3em; }
+.rc-wallet-svg { display: block; width: 100%; max-width: 240px; margin: 0 auto; overflow: visible; }
+.rc-wallet-all { transform-origin: 120px 162px; transform: scale(1, var(--bulge, 1)); transition: transform .8s; }
+.rc-wallet.is-tidy .rc-wallet-all { transform: scale(1, .96); }
+#rc-wallet-slips { transition: opacity .6s, transform .6s; }
+.rc-wallet.is-tidy #rc-wallet-slips { opacity: 0; transform: translateY(-40px); }
+.rc-wallet-stat { display: grid; grid-template-columns: auto 1fr; gap: 0 12px; margin: 10px auto 6px; max-width: 220px; font: 14px/1.8 var(--mono); text-align: right; }
+.rc-wallet-stat dt { text-align: left; color: #b9bcbf; }
+.rc-wallet-stat dd { margin: 0; }
+.rc-wallet-stat b { font-size: 20px; color: #fff; }
+.rc-wallet-log { list-style: none; margin: 0 auto 12px; padding: 8px 10px; max-width: 240px; font: 12px/1.8 var(--mono); text-align: left; background: rgba(0, 0, 0, .18); border-radius: 4px; }
+.rc-wallet-log:empty { display: none; }
+.rc-wallet-log li { display: flex; flex-wrap: wrap; gap: 0 8px; }
+.rc-wallet-log li > span:nth-child(2) { flex: 1; }
+.rc-wallet-log em { flex-basis: 100%; font-style: normal; font-size: 11px; color: #ffb3b7; text-align: right; margin-top: -4px; }
+.rc-btn-wallet { background: var(--paper); color: var(--ink); box-shadow: 0 3px 0 #9d9a90; font-size: 13px; padding: 8px 16px; }
+.rc-btn-wallet:hover { background: #fff; }
+.rc-wallet-note { margin: 8px 0 0; font: 12px/1.7 var(--mono); color: #b9bcbf; }
+
+/* プラグイン（小さなレシート） */
+.rc-card { padding: 18px 18px 20px; font-size: 14px; margin: 0 0 30px; }
+.rc-card h2 { margin: 0 0 10px; padding-bottom: 6px; font: 800 15px/1.5 var(--mono); letter-spacing: .1em; border-bottom: 2px dashed var(--rule); }
+.rc-card ul { list-style: none; margin: 0; padding: 0; font-family: var(--mono); }
+.rc-card li { padding: 3px 0; border-bottom: 1px dotted var(--rule); }
+.rc-card li a { text-decoration: none; }
+.rc-card input[type="text"] { width: 100%; max-width: 100%; padding: 5px 7px; font: 14px var(--gothic); border: 0; border-bottom: 2px dashed var(--rule); background: rgba(0, 0, 0, .03); }
+.rc-card input[type="submit"] { margin-top: 6px; padding: 5px 16px; font: 700 13px var(--mono); color: var(--paper); background: var(--ink); border: 0; border-radius: 3px; cursor: pointer; }
+.rc-card-empty p { font-size: 13px; color: var(--ink-soft); }
+
+/* =========================================================
+   フッター
+   ========================================================= */
+.rc-footer { position: relative; z-index: 1; padding: 20px 24px 40px; text-align: center; font: 13px/1.9 var(--mono); color: #c9ccce; }
+.rc-footer a { color: #f1efe8; }
+.rc-footer p { margin: 0; }
+.rc-ads:empty { display: none; }
+.rc-credit { color: #8f969c; font-size: 12px; }
+
+/* =========================================================
+   せまい画面
+   ========================================================= */
+@media (max-width: 900px) {
+  .rc-wrap { grid-template-columns: 1fr; gap: 10px; padding: 10px 14px 30px; }
+  .rc-side { max-width: 640px; width: 100%; margin: 0 auto; }
+  .rc-pile { opacity: .55; }
+}
+@media (max-width: 560px) {
+  .rc-head { padding: 20px 12px 0; }
+  .rc-head-roll { margin: -14px 18px 0; }
+  .rc-receipt { padding: 22px 18px 24px; }
+  .rc-title { font-size: 19px; }
+  .rc-form { grid-template-columns: 1fr; }
+  .rc-list-items a { grid-template-columns: 1fr auto; }
+  .rc-list-d { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rc-head-paper, .rc-printer-led { animation: none; }
+  .rc-bit, .rc-wallet-all, #rc-wallet-slips { transition: none; }
+}
