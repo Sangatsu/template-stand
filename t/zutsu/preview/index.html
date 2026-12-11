@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>こめかみ通信</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="alternate" type="application/rss+xml" title="RSS" href="#">
+</head>
+<body id="page-top" class="zt-page">
+
+<!-- ===== ヘッダー：外箱と、ズキズキしている頭 ===== -->
+<header class="zt-head">
+  <!-- 外箱（自作のSVG。実在の薬とは関係ありません） -->
+  <svg class="zt-box" viewBox="0 0 220 250" aria-hidden="true">
+    <defs>
+      <linearGradient id="ztSide" x1="0" x2="1"><stop offset="0" stop-color="#dfe7ec"/><stop offset="1" stop-color="#c7d3da"/></linearGradient>
+      <linearGradient id="ztTop" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e9eff2"/></linearGradient>
+    </defs>
+    <!-- ふた・側面・正面 -->
+    <path d="M20 40 L60 14 L210 14 L170 40 Z" fill="url(#ztTop)" stroke="#b9c7cf" stroke-width="1.5"/>
+    <path d="M170 40 L210 14 L210 214 L170 240 Z" fill="url(#ztSide)" stroke="#b9c7cf" stroke-width="1.5"/>
+    <rect x="20" y="40" width="150" height="200" fill="#fdfefe" stroke="#b9c7cf" stroke-width="1.5"/>
+    <!-- 正面のデザイン -->
+    <path d="M20 150 C 60 124, 110 176, 170 138 L170 240 L20 240 Z" fill="#2b7f8e"/>
+    <path d="M20 168 C 64 144, 112 192, 170 156" fill="none" stroke="#9fd3d6" stroke-width="5"/>
+    <text x="32" y="64" font-size="10" fill="#5a6b75" font-family="sans-serif" letter-spacing="1">第∞類ブログ品</text>
+    <text x="32" y="104" font-size="30" font-weight="900" fill="#1f3a4d" font-family="sans-serif">頭痛に</text>
+    <text x="34" y="126" font-size="12" fill="#2b7f8e" font-family="sans-serif" letter-spacing="3">ブログ錠</text>
+    <!-- 錠剤のマーク -->
+    <g transform="translate(138 92) rotate(-30)"><rect x="-18" y="-8" width="36" height="16" rx="8" fill="#fff" stroke="#2b7f8e" stroke-width="2"/><path d="M0 -8 v16" stroke="#2b7f8e" stroke-width="2"/><rect x="0" y="-8" width="18" height="16" rx="8" fill="#f08a6c" opacity=".9"/></g>
+    <text x="32" y="222" font-size="13" font-weight="700" fill="#fff" font-family="sans-serif">12錠</text>
+    <text x="158" y="222" text-anchor="end" font-size="9" fill="#d9f0f1" font-family="sans-serif">よく読んでから押す</text>
+    <!-- 側面の文字 -->
+    <text transform="translate(196 200) rotate(-90)" font-size="10" fill="#5a6b75" font-family="sans-serif" letter-spacing="2">効能：だいたいの頭痛</text>
+  </svg>
+
+  <div class="zt-head-main">
+    <p class="zt-kicker"><span>第∞類ブログ品</span> 文字でつくった、飲めない錠剤です</p>
+    <h1 class="zt-blog-title"><a href="index.html">こめかみ通信</a></h1>
+    <div class="zt-intro">気圧に弱い会社員です。頭が痛い日と、痛くない日のことを書いています。</div>
+    <p class="zt-status" aria-live="polite"><span class="zt-status-dot" aria-hidden="true"></span><span class="zt-status-text">ズキズキしています</span></p>
+  </div>
+
+  <!-- ズキズキしている頭。錠剤を押すと、だんだん治まっていく -->
+  <svg class="zt-headache" viewBox="0 0 200 200" aria-hidden="true">
+    <path class="zt-face" d="M112 34 C 70 30, 46 62, 48 96 C 49 116, 58 128, 62 140 L 60 176 L 118 176 L 118 158 C 132 158, 142 156, 144 144 L 146 128 L 156 124 C 158 120, 150 110, 148 104 C 156 70, 148 38, 112 34 Z"/>
+    <path class="zt-hair" d="M48 96 C 40 50, 82 20, 122 30 C 148 36, 158 60, 150 84 C 138 74, 118 70, 104 74 C 92 66, 70 70, 60 96 Z"/>
+    <!-- 閉じた目と、への字の口（治ると笑う） -->
+    <path class="zt-eye" d="M118 102 q8 -6 16 0" />
+    <path class="zt-mouth" d="M126 140 q8 -6 14 0"/>
+    <path class="zt-mouth-ok" d="M126 136 q8 7 14 0"/>
+    <!-- こめかみのズキズキ -->
+    <g class="zt-pain">
+      <polyline points="150,46 162,40 158,52 172,46"/>
+      <polyline points="166,70 180,70 172,78 188,80"/>
+      <polyline points="132,18 140,6 144,20 154,10"/>
+    </g>
+    <!-- 効いてきた印（キラッ） -->
+    <g class="zt-relief"><path d="M170 44 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4 z"/><path d="M146 14 l3 6 l6 3 l-6 3 l-3 6 l-3 -6 l-6 -3 l6 -3 z"/></g>
+  </svg>
+</header>
+
+<div class="zt-wrap">
+<main id="main" class="zt-main">
+
+
+
+  
+  
+  
+  
+
+
+  <article class="zt-insert" id="entry-42" data-no="42" data-date="2026-12-10">
+    <header class="zt-insert-head">
+      <p class="zt-insert-top"><span>添付文書</span><span>No.42</span><span class="zt-new">新発売</span></p>
+      <h2 class="zt-title"><a href="permanent.html">雨の前の日は、だいたいこめかみが痛い</a></h2>
+      <table class="zt-spec">
+        <tr><th>製造</th><td>2026.12.10（Thu） 21:06</td></tr>
+        <tr><th>分類</th><td><a href="#">頭痛日記</a></td></tr>
+        <tr><th>成分</th><td class="zt-tags"><a href="index.html?tag=x">気圧</a><a href="index.html?tag=y">こめかみ</a></td></tr>
+      </table>
+    </header>
+
+    <div class="zt-body"><p>朝からこめかみのあたりがズキズキしていて、仕事が手につきませんでした。気圧のせいだと思います。<strong>雨の前の日は、だいたいこう。</strong></p>
+<h2>きょうの頭痛</h2>
+<ul><li>場所：右のこめかみ（いつもの所）</li><li>始まり：通勤電車の中</li><li>天気：くもり、夜から雨</li></ul>
+<h3>痛さの記録</h3>
+<table><tr><th>時刻</th><th>痛さ</th><th>メモ</th></tr><tr><td>8:30</td><td>★★☆</td><td>電車で気づく</td></tr><tr><td>11:00</td><td>★★★</td><td>ここで1錠</td></tr><tr><td>11:40</td><td>★☆☆</td><td>効いてきた気がする</td></tr></table>
+<blockquote>空腹のときに飲まないこと。おにぎりを半分食べてから。</blockquote>
+<hr>
+<p>午後はすっかり楽になって、溜まっていた仕事を片づけられました。飲むのを我慢しすぎないのが大事、と薬剤師さんに言われたのを思い出しました。</p></div>
+
+    <p class="zt-more"><a href="permanent.html#more">【つづき】をひらく <span aria-hidden="true">▸</span></a></p>
+    
+
+    <!-- この記事のシート（PTP）。押すと1錠出る。4時間に1回、1日3回まで -->
+    <div class="zt-sheet-row">
+      <div class="zt-sheet" role="group" aria-label="この記事の錠剤シート">
+        <button type="button" class="zt-blister" aria-label="1錠押し出す"><i class="zt-tab"></i></button>
+        <button type="button" class="zt-blister" aria-label="1錠押し出す"><i class="zt-tab"></i></button>
+        <button type="button" class="zt-blister" aria-label="1錠押し出す"><i class="zt-tab"></i></button>
+        <button type="button" class="zt-blister" aria-label="1錠押し出す"><i class="zt-tab"></i></button>
+        <button type="button" class="zt-blister" aria-label="1錠押し出す"><i class="zt-tab"></i></button>
+        <button type="button" class="zt-blister" aria-label="1錠押し出す"><i class="zt-tab"></i></button>
+        <span class="zt-sheet-print" aria-hidden="true">こめかみ通信 ・ No.42 ・ こめかみ通信 ・ No.42</span>
+        <span class="zt-expired" aria-hidden="true">使用期限切れ</span>
+      </div>
+      <p class="zt-sheet-note">押すと1錠出ます。<br>4時間あけて、1日3回まで。</p>
+    </div>
+
+    <footer class="zt-insert-foot">
+      <a class="zt-permalink" href="permanent.html">この文書の固定URL</a>
+      <a class="zt-count" href="permanent.html#comments">おくすり手帳 <b>2</b> 件</a>
+    </footer>
+  </article>
+
+  <article class="zt-insert" id="entry-41" data-no="41" data-date="2026-12-06">
+    <header class="zt-insert-head">
+      <p class="zt-insert-top"><span>添付文書</span><span>No.41</span></p>
+      <h2 class="zt-title"><a href="permanent.html">ポーチの中の1シート</a></h2>
+      <table class="zt-spec">
+        <tr><th>製造</th><td>2026.12.06（Sun） 14:38</td></tr>
+        <tr><th>分類</th><td><a href="#">持ちもの</a></td></tr>
+        <tr><th>成分</th><td class="zt-tags"><a href="index.html?tag=x">気圧</a><a href="index.html?tag=y">こめかみ</a></td></tr>
+      </table>
+    </header>
+
+    <div class="zt-body"><p>ポーチの中に、いつも1シート入れています。ないと不安で、あると安心して、結局飲まない日のほうが多い。お守りみたいなものです。</p></div>
+
+    
+    
+
+    <!-- この記事のシート（PTP）。押すと1錠出る。4時間に1回、1日3回まで -->
+    <div class="zt-sheet-row">
+      <div class="zt-sheet" role="group" aria-label="この記事の錠剤シート">
+        <button type="button" class="zt-blister" aria-label="1錠押し出す"><i class="zt-tab"></i></button>
+        <button type="button" class="zt-blister" aria-label="1錠押し出す"><i class="zt-tab"></i></button>
+        <button type="button" class="zt-blister" aria-label="1錠押し出す"><i class="zt-tab"></i></button>
+        <button type="button" class="zt-blister" aria-label="1錠押し出す"><i class="zt-tab"></i></button>
+        <button type="button" class="zt-blister" aria-label="1錠押し出す"><i class="zt-tab"></i></button>
+        <button type="button" class="zt-blister" aria-label="1錠押し出す"><i class="zt-tab"></i></button>
+        <span class="zt-sheet-print" aria-hidden="true">こめかみ通信 ・ No.41 ・ こめかみ通信 ・ No.41</span>
+        <span class="zt-expired" aria-hidden="true">使用期限切れ</span>
+      </div>
+      <p class="zt-sheet-note">押すと1錠出ます。<br>4時間あけて、1日3回まで。</p>
+    </div>
+
+    <footer class="zt-insert-foot">
+      <a class="zt-permalink" href="permanent.html">この文書の固定URL</a>
+      <a class="zt-count" href="permanent.html#comments">おくすり手帳 <b>0</b> 件</a>
+    </footer>
+  </article>
+
+  <article class="zt-insert" id="entry-12" data-no="12" data-date="2023-03-02">
+    <header class="zt-insert-head">
+      <p class="zt-insert-top"><span>添付文書</span><span>No.12</span></p>
+      <h2 class="zt-title"><a href="permanent.html">引き出しの奥から出てきたシート</a></h2>
+      <table class="zt-spec">
+        <tr><th>製造</th><td>2023.03.02（Thu） 22:15</td></tr>
+        <tr><th>分類</th><td><a href="#">持ちもの</a></td></tr>
+        <tr><th>成分</th><td class="zt-tags"><a href="index.html?tag=x">気圧</a><a href="index.html?tag=y">こめかみ</a></td></tr>
+      </table>
+    </header>
+
+    <div class="zt-body"><p>引き出しの奥から、使用期限の切れたシートが出てきました。<strong>期限切れのものは飲まずに処分します。</strong>買い置きは、ほどほどに。</p></div>
+
+    
+    
+
+    <!-- この記事のシート（PTP）。押すと1錠出る。4時間に1回、1日3回まで -->
+    <div class="zt-sheet-row">
+      <div class="zt-sheet" role="group" aria-label="この記事の錠剤シート">
+        <button type="button" class="zt-blister" aria-label="1錠押し出す"><i class="zt-tab"></i></button>
+        <button type="button" class="zt-blister" aria-label="1錠押し出す"><i class="zt-tab"></i></button>
+        <button type="button" class="zt-blister" aria-label="1錠押し出す"><i class="zt-tab"></i></button>
+        <button type="button" class="zt-blister" aria-label="1錠押し出す"><i class="zt-tab"></i></button>
+        <button type="button" class="zt-blister" aria-label="1錠押し出す"><i class="zt-tab"></i></button>
+        <button type="button" class="zt-blister" aria-label="1錠押し出す"><i class="zt-tab"></i></button>
+        <span class="zt-sheet-print" aria-hidden="true">こめかみ通信 ・ No.12 ・ こめかみ通信 ・ No.12</span>
+        <span class="zt-expired" aria-hidden="true">使用期限切れ</span>
+      </div>
+      <p class="zt-sheet-note">押すと1錠出ます。<br>4時間あけて、1日3回まで。</p>
+    </div>
+
+    <footer class="zt-insert-foot">
+      <a class="zt-permalink" href="permanent.html">この文書の固定URL</a>
+      <a class="zt-count" href="permanent.html#comments">おくすり手帳 <b>1</b> 件</a>
+    </footer>
+  </article>
+
+
+  <nav class="zt-pager" aria-label="ページ移動">
+  
+    
+    <a class="zt-pager-btn zt-next" href="#"><small>古いシート ▸</small>次のページ</a>
+  
+  
+  </nav>
+
+
+
+
+
+
+
+
+</main>
+
+<!-- ===== サイドバー：成分表・服用記録・使用上の注意・プラグイン ===== -->
+<aside class="zt-side" aria-label="サイドバー">
+  <section class="zt-card zt-ingredients">
+    <h2>成分・分量</h2>
+    <img class="zt-avatar" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' fill='%23d9eef0'/%3E%3Cg transform='rotate(-30 40 40)'%3E%3Crect x='14' y='30' width='52' height='20' rx='10' fill='%23fff' stroke='%232b7f8e' stroke-width='3'/%3E%3Crect x='40' y='30' width='26' height='20' rx='10' fill='%23f08a6c'/%3E%3C/g%3E%3C/svg%3E" alt="" width="64" height="64">
+    <table>
+      <tr><th>販売名</th><td>こめかみ通信</td></tr>
+      <tr><th>製造販売元</th><td>ずきこ</td></tr>
+      <tr><th>内容量</th><td>42 記事</td></tr>
+      <tr><th>添加物</th><td>雑談、ときどき愚痴</td></tr>
+    </table>
+  </section>
+
+  <section class="zt-card zt-log">
+    <h2>本日の服用</h2>
+    <p class="zt-log-dots" aria-hidden="true"><i></i><i></i><i></i></p>
+    <p class="zt-log-text">まだ飲んでいません</p>
+  </section>
+
+  <section class="zt-card zt-caution">
+    <h2><span aria-hidden="true">⚠</span> 使用上の注意</h2>
+    <p class="zt-caution-sub">してはいけないこと</p>
+    <ol>
+      <li>前に押してから4時間たたないうちに、次の1錠を押さないこと</li>
+      <li>1日3回をこえて押さないこと</li>
+      <li>使用期限の切れたシートは押さないこと</li>
+    </ol>
+    <p class="zt-caution-sub">相談すること</p>
+    <ol start="4">
+      <li>本当に頭が痛いときは、画面を閉じて休み、つづくようなら医師・薬剤師に相談すること</li>
+    </ol>
+  </section>
+
+  
+  
+  <section class="zt-card" id="plugin-1" data-tag="search">
+    <h2 style="text-align:left">検索フォーム</h2>
+    
+    <div class="zt-card-body" style="text-align:left"><form onsubmit="alert('見本ページなので送信はできません。FC2上では送信されます。');return false" action="#" method="get"><p class="plugin-search"><input type="text" size="20" name="q" value="" maxlength="200"><br><input type="submit" value=" 検索 "></p></form></div>
+    
+  </section>
+  
+  <section class="zt-card" id="plugin-2" data-tag="category">
+    <h2 style="text-align:left">カテゴリ</h2>
+    
+    <div class="zt-card-body" style="text-align:left"><ul><li><a href="#">頭痛日記 (28)</a></li><li><a href="#">持ちもの (6)</a></li><li><a href="#">天気 (8)</a></li></ul></div>
+    
+  </section>
+  
+  <section class="zt-card" id="plugin-3" data-tag="archives">
+    <h2 style="text-align:left">月別アーカイブ</h2>
+    
+    <div class="zt-card-body" style="text-align:left"><ul><li><a href="#">2026/12 (3)</a></li><li><a href="#">2026/11 (7)</a></li><li><a href="#">2026/10 (5)</a></li><li><a href="#">2026/09 (9)</a></li></ul></div>
+    
+  </section>
+  
+  
+  
+  
+  
+</aside>
+</div><!-- /zt-wrap -->
+
+<div class="zt-toast" role="status" aria-live="polite"></div>
+
+<footer class="zt-footer">
+  <p class="zt-ads"> </p>
+  <p>© 2026 <a href="index.html">こめかみ通信</a> ・ <a href="#page-top">▲ 上へ</a></p>
+  <p class="zt-credit">theme: 効いてきた気がする ／ これはブログのテンプレートで、薬の情報ではありません。実在の薬とは関係ありません。</p>
+</footer>
+
+<script>
+/* 効いてきた気がする ――
+   1) 記事の下のシートを押すと、1錠押し出される（押した跡はこのブラウザに残る）
+   2) 押すと、ヘッダーの頭のズキズキがだんだん治まって「効いてきた気がする」になる
+   3) 4時間あけないと次の1錠は出ない。1日3回まで。古い記事のシートは使用期限切れ */
+(function () {
+  var INTERVAL = 4 * 60 * 60 * 1000;   /* 服用間隔（4時間） */
+  var MAX_PER_DAY = 3;                  /* 1日の上限 */
+  var KIKU_MS = 30000;                  /* 効いてくるまで（30秒） */
+  var EXPIRE_YEARS = 2;                 /* これより古い記事のシートは期限切れ */
+  var K_DOSE = "zt-doses", K_POP = "zt-popped";
+
+  function get(k, d) { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } }
+  function set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function sameDay(a, b) { a = new Date(a); b = new Date(b); return a.toDateString() === b.toDateString(); }
+  function hm(ms) { var m = Math.ceil(ms / 60000); return (m >= 60 ? Math.floor(m / 60) + "時間" : "") + (m % 60 ? m % 60 + "分" : ""); }
+  function clock(t) { var d = new Date(t); return d.getHours() + ":" + ("0" + d.getMinutes()).slice(-2); }
+
+  var body = document.body;
+  var statusText = document.querySelector(".zt-status-text");
+  var toast = document.querySelector(".zt-toast"), toastTimer;
+  function say(msg) {
+    toast.textContent = msg;
+    toast.classList.add("is-on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove("is-on"); }, 3800);
+  }
+
+  /* 本日の服用 */
+  function todays() { var now = Date.now(); return get(K_DOSE, []).filter(function (t) { return sameDay(t, now); }); }
+  function renderLog() {
+    var t = todays(), dots = document.querySelectorAll(".zt-log-dots i"), txt = document.querySelector(".zt-log-text");
+    dots.forEach(function (d, i) { d.classList.toggle("is-taken", i < t.length); });
+    if (!txt) return;
+    if (!t.length) txt.textContent = "まだ飲んでいません";
+    else if (t.length >= MAX_PER_DAY) txt.textContent = t.length + "回 ／ 今日はもうおしまい";
+    else txt.textContent = t.length + "回 ／ 次は " + clock(t[t.length - 1] + INTERVAL) + " 以降";
+  }
+
+  /* 効き目：最後に飲んでからの時間で、頭の様子が変わる */
+  var kikuTimer;
+  function renderHead() {
+    var all = get(K_DOSE, []), last = all[all.length - 1], since = last ? Date.now() - last : Infinity;
+    clearTimeout(kikuTimer);
+    body.classList.remove("zt-dosed", "zt-kiita");
+    if (since < KIKU_MS) {
+      /* 開き直したときは、途中まで治まったところから続ける */
+      var pain = document.querySelector(".zt-pain");
+      body.style.setProperty("--kiku-ms", "0ms");
+      if (pain) pain.style.opacity = String(1 - since / KIKU_MS);
+      void body.offsetWidth;
+      body.style.setProperty("--kiku-ms", (KIKU_MS - since) + "ms");
+      if (pain) pain.style.opacity = "";
+      body.classList.add("zt-dosed");
+      statusText.textContent = "飲みました。効いてくるまで、おとなしく待っています";
+      kikuTimer = setTimeout(renderHead, KIKU_MS - since);
+    } else if (since < INTERVAL) {
+      body.style.setProperty("--kiku-ms", "0ms");
+      body.classList.add("zt-dosed", "zt-kiita");
+      statusText.textContent = "効いてきた気がする";
+      kikuTimer = setTimeout(renderHead, INTERVAL - since);
+    } else {
+      statusText.textContent = last ? "また、ズキズキしてきました" : "ズキズキしています";
+    }
+  }
+
+  /* シート：押した跡と使用期限 */
+  var popped = get(K_POP, {});
+  document.querySelectorAll(".zt-insert[data-no]").forEach(function (a) {
+    var no = a.getAttribute("data-no"), bl = a.querySelectorAll(".zt-blister");
+    (popped[no] || []).forEach(function (i) { if (bl[i]) bl[i].classList.add("is-empty"); });
+    var p = (a.getAttribute("data-date") || "").split("-");
+    var made = new Date(+p[0], +p[1] - 1, +p[2]), lim = new Date(made);
+    lim.setFullYear(lim.getFullYear() + EXPIRE_YEARS);
+    if (!isNaN(lim) && Date.now() > lim) a.classList.add("is-expired");
+  });
+
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest(".zt-blister");
+    if (!b) return;
+    var a = b.closest(".zt-insert"), no = a.getAttribute("data-no");
+    if (a.classList.contains("is-expired")) { say("使用期限が切れています。古いシートは押さないでください。"); return; }
+    if (b.classList.contains("is-empty")) { say("そこはもう空です。"); return; }
+    var all = get(K_DOSE, []), t = todays(), last = all[all.length - 1];
+    if (t.length >= MAX_PER_DAY) { say("今日はもう" + MAX_PER_DAY + "回押しました。つづく頭痛は、お医者さんへ。"); b.classList.add("is-refuse"); setTimeout(function () { b.classList.remove("is-refuse"); }, 500); return; }
+    if (last && Date.now() - last < INTERVAL) { say("前の1錠から4時間たっていません。あと" + hm(INTERVAL - (Date.now() - last)) + "。"); b.classList.add("is-refuse"); setTimeout(function () { b.classList.remove("is-refuse"); }, 500); return; }
+
+    b.classList.add("is-popping", "is-empty");
+    var i = Array.prototype.indexOf.call(a.querySelectorAll(".zt-blister"), b);
+    popped[no] = (popped[no] || []).concat(i);
+    set(K_POP, popped);
+    all.push(Date.now());
+    set(K_DOSE, all.slice(-20));
+    say("ぷちっ。水かぬるま湯で、どうぞ。");
+    renderLog();
+    renderHead();
+  });
+
+  renderLog();
+  renderHead();
+})();
+</script>
+</body>
+</html>

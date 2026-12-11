@@ -1,0 +1,413 @@
+@charset "utf-8";
+/* =========================================================
+   効いてきた気がする（zutsu） — FC2ブログ用テンプレート
+   頭痛薬の外箱・添付文書・PTPシート・おくすり手帳
+   ========================================================= */
+
+:root {
+  --bg: #eaf1f4;            /* 背景（薬局の棚のような水色がかった白） */
+  --paper: #ffffff;         /* 添付文書の紙 */
+  --ink: #22313b;           /* 文字 */
+  --ink-soft: #5d6e78;
+  --line: #c9d6dd;          /* 罫線 */
+  --teal: #2b7f8e;          /* 外箱の青緑 */
+  --teal-dk: #1f5f6b;
+  --teal-lt: #d9eef0;
+  --navy: #1f3a4d;
+  --pain: #e4572e;          /* ズキズキ */
+  --coral: #f08a6c;
+  --foil: #c3ccd2;          /* PTPシートのアルミ */
+  --techo: #fff8e8;         /* おくすり手帳 */
+  --gothic: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Yu Gothic", Meiryo, sans-serif;
+  --mincho: "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--ink);
+  font: 15.5px/1.9 var(--gothic);
+  /* 背景：うすく錠剤が並んだ柄 */
+  background:
+    radial-gradient(ellipse 9px 5px at 20px 20px, rgba(43, 127, 142, .08) 98%, transparent 100%),
+    radial-gradient(ellipse 9px 5px at 60px 60px, rgba(240, 138, 108, .08) 98%, transparent 100%),
+    var(--bg);
+  background-size: 80px 80px;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+a { color: var(--teal-dk); text-underline-offset: 3px; }
+a:hover { color: var(--pain); }
+img { max-width: 100%; height: auto; }
+
+/* =========================================================
+   ヘッダー
+   ========================================================= */
+.zt-head {
+  max-width: 1120px; margin: 0 auto; padding: 36px 24px 18px;
+  display: grid; grid-template-columns: 170px 1fr 190px; align-items: center; gap: 28px;
+}
+.zt-box { width: 100%; filter: drop-shadow(0 14px 16px rgba(31, 58, 77, .22)); transform: rotate(-4deg); }
+.zt-head-main {
+  position: relative;
+  padding: 26px 30px 22px;
+  background: var(--paper);
+  border-top: 6px solid var(--teal);
+  box-shadow: 0 1px 0 var(--line), 0 12px 28px rgba(31, 58, 77, .12);
+}
+.zt-kicker { margin: 0 0 4px; font-size: 12px; color: var(--ink-soft); letter-spacing: .04em; }
+.zt-kicker span {
+  display: inline-block; margin-right: 8px; padding: 0 8px;
+  border: 1.5px solid var(--pain); color: var(--pain); font-weight: 700; border-radius: 3px;
+}
+.zt-blog-title { margin: 0; font-size: clamp(28px, 4.4vw, 44px); line-height: 1.3; font-weight: 900; letter-spacing: .02em; }
+.zt-blog-title a { color: var(--navy); text-decoration: none; }
+.zt-intro { margin-top: 8px; font-size: 14px; color: var(--ink-soft); }
+.zt-status {
+  display: inline-flex; align-items: center; gap: 8px;
+  margin: 14px 0 0; padding: 3px 14px 3px 10px;
+  font-size: 13px; font-weight: 700; color: var(--pain);
+  background: #fdece6; border-radius: 99px;
+  transition: color .6s, background .6s;
+}
+.zt-status-dot { width: 10px; height: 10px; border-radius: 50%; background: currentColor; animation: zt-throb 1.1s ease-in-out infinite; }
+.zt-kiita .zt-status { color: var(--teal-dk); background: var(--teal-lt); }
+.zt-kiita .zt-status-dot { animation: none; }
+
+/* ズキズキしている頭 */
+.zt-headache { width: 100%; overflow: visible; }
+.zt-face { fill: #fde6d6; stroke: var(--navy); stroke-width: 3; stroke-linejoin: round; }
+.zt-hair { fill: var(--navy); }
+.zt-eye, .zt-mouth, .zt-mouth-ok { fill: none; stroke: var(--navy); stroke-width: 3; stroke-linecap: round; }
+.zt-eye { transform-origin: 126px 100px; transform: scaleY(-1); transition: transform .6s; }
+.zt-mouth-ok { opacity: 0; }
+.zt-pain polyline { fill: none; stroke: var(--pain); stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; }
+.zt-pain { transform-origin: 150px 50px; animation: zt-zuki 1.1s ease-in-out infinite; transition: opacity var(--kiku-ms, 30s) linear; }
+.zt-relief { fill: #f2c14e; opacity: 0; transition: opacity .8s; transform-origin: 165px 40px; }
+/* 飲んだあと：だんだん治まる */
+.zt-dosed .zt-pain { opacity: 0; }
+.zt-kiita .zt-pain { animation: none; }
+.zt-kiita .zt-relief { opacity: 1; animation: zt-twinkle 2.4s ease-in-out infinite; }
+.zt-kiita .zt-eye { transform: scaleY(1); }
+.zt-kiita .zt-mouth { opacity: 0; }
+.zt-kiita .zt-mouth-ok { opacity: 1; }
+.zt-kiita .zt-face { fill: #fde9db; }
+
+@keyframes zt-zuki { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.14) rotate(-3deg); } 30% { transform: scale(.98); } 45% { transform: scale(1.1) rotate(2deg); } }
+@keyframes zt-throb { 0%, 100% { transform: scale(1); opacity: 1; } 20% { transform: scale(1.5); opacity: .7; } }
+@keyframes zt-twinkle { 0%, 100% { transform: scale(1); } 50% { transform: scale(.8); } }
+
+/* =========================================================
+   レイアウト
+   ========================================================= */
+.zt-wrap {
+  max-width: 1120px; margin: 0 auto; padding: 10px 24px 40px;
+  display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 32px; align-items: start;
+}
+.zt-label {
+  display: inline-block; margin: 0 0 16px; padding: 4px 16px;
+  background: var(--navy); color: #fff; font-size: 14px; font-weight: 700; border-radius: 3px;
+}
+
+/* =========================================================
+   記事：添付文書
+   ========================================================= */
+.zt-insert {
+  position: relative;
+  margin: 0 0 34px; padding: 26px 34px 22px;
+  background:
+    /* 折りたたみ跡 */
+    linear-gradient(90deg, transparent calc(33.3% - 1px), rgba(31, 58, 77, .05) 33.3%, transparent calc(33.3% + 2px), transparent calc(66.6% - 1px), rgba(31, 58, 77, .05) 66.6%, transparent calc(66.6% + 2px)),
+    var(--paper);
+  box-shadow: 0 1px 2px rgba(31, 58, 77, .12), 0 10px 24px rgba(31, 58, 77, .08);
+}
+.zt-insert-top {
+  display: flex; gap: 10px; align-items: center;
+  margin: 0 0 6px; padding-bottom: 6px;
+  border-bottom: 3px double var(--ink);
+  font-size: 12px; color: var(--ink-soft); letter-spacing: .1em;
+}
+.zt-insert-top span:first-child { font-weight: 700; color: var(--ink); }
+.zt-new { margin-left: auto; padding: 0 8px; background: var(--pain); color: #fff; font-weight: 700; letter-spacing: .05em; border-radius: 2px; }
+.zt-title { margin: 10px 0 12px; font: 700 clamp(21px, 2.6vw, 26px)/1.45 var(--mincho); }
+.zt-title a { color: var(--ink); text-decoration: none; }
+.zt-title a:hover { color: var(--teal-dk); }
+
+.zt-spec { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 4px; }
+.zt-spec th, .zt-spec td { padding: 4px 10px; border: 1px solid var(--line); text-align: left; vertical-align: top; }
+.zt-spec th { width: 5.5em; background: #f2f6f8; font-weight: 700; white-space: nowrap; }
+.zt-spec th::before { content: "【"; } .zt-spec th::after { content: "】"; }
+.zt-tags a { margin-right: 10px; }
+.zt-tags a::after { content: "（適量）"; font-size: 11px; color: var(--ink-soft); }
+
+/* 本文 */
+.zt-body { margin-top: 18px; overflow-wrap: anywhere; }
+.zt-body p { margin: 0 0 1.1em; }
+.zt-body h2, .zt-body h3, .zt-body h4 { margin: 1.6em 0 .6em; line-height: 1.5; font-size: 16px; }
+.zt-body h2::before, .zt-body h3::before { color: var(--teal); }
+.zt-body h2::before { content: "【"; } .zt-body h2::after { content: "】"; color: var(--teal); }
+.zt-body h3 { padding-left: 10px; border-left: 4px solid var(--teal); font-size: 15px; }
+.zt-body ul, .zt-body ol { padding-left: 1.6em; }
+.zt-body li::marker { color: var(--teal); }
+.zt-body table { border-collapse: collapse; margin: 1em 0; font-size: 14px; }
+.zt-body th, .zt-body td { border: 1px solid var(--line); padding: 4px 12px; }
+.zt-body th { background: #f2f6f8; }
+.zt-body blockquote {
+  margin: 1.2em 0; padding: 10px 16px;
+  background: #fdf1ec; border: 1.5px solid var(--coral); border-radius: 4px; color: #8b3a22;
+}
+.zt-body blockquote::before { content: "⚠ "; font-weight: 700; }
+.zt-body hr { border: 0; border-top: 1px dashed var(--line); margin: 1.8em 0; }
+.zt-body img { border-radius: 2px; }
+
+.zt-more a {
+  display: inline-block; padding: 4px 16px; border: 1.5px solid var(--teal); border-radius: 99px;
+  text-decoration: none; font-size: 14px; font-weight: 700;
+}
+.zt-more a:hover { background: var(--teal); color: #fff; }
+.zt-more-mark { margin: 24px 0 0; font-weight: 700; color: var(--teal-dk); }
+
+/* ---------- PTPシート ---------- */
+.zt-sheet-row { display: flex; align-items: center; gap: 18px; margin: 24px 0 14px; flex-wrap: wrap; }
+.zt-sheet {
+  position: relative;
+  display: grid; grid-template-columns: repeat(6, 46px); gap: 10px;
+  padding: 12px 16px 24px;
+  border-radius: 6px;
+  background:
+    repeating-linear-gradient(120deg, rgba(255, 255, 255, .0) 0 6px, rgba(255, 255, 255, .25) 6px 7px),
+    linear-gradient(160deg, #e6ebee, var(--foil) 45%, #dfe5e9 60%, #b5bfc6);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .6), 0 2px 4px rgba(31, 58, 77, .2);
+}
+/* 1錠ずつ切り離すミシン目 */
+.zt-sheet::before {
+  content: ""; position: absolute; left: 50%; top: 4px; bottom: 4px; border-left: 1px dashed rgba(60, 75, 85, .35);
+}
+.zt-sheet-print {
+  position: absolute; left: 10px; right: 10px; bottom: 3px;
+  font-size: 9.5px; color: var(--teal-dk); white-space: nowrap; overflow: hidden; letter-spacing: .08em; opacity: .8;
+}
+.zt-blister {
+  position: relative; width: 46px; height: 46px; padding: 0; cursor: pointer;
+  border: 0; border-radius: 50%;
+  /* 透明なポケット */
+  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, .95), rgba(255, 255, 255, .45) 40%, rgba(200, 215, 222, .5) 75%, rgba(140, 160, 170, .6));
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .8), 0 2px 3px rgba(31, 58, 77, .3);
+  transition: transform .12s;
+}
+.zt-blister:hover { transform: scale(1.06); }
+.zt-blister:active { transform: scale(.92); }
+.zt-blister:focus-visible { outline: 3px solid var(--pain); outline-offset: 2px; }
+/* 中の錠剤 */
+.zt-tab {
+  position: absolute; inset: 8px; border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #fff, #f4f2ee 60%, #dcd8d0);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .25);
+}
+.zt-tab::after { content: ""; position: absolute; left: 50%; top: 4px; bottom: 4px; border-left: 1.5px solid rgba(0, 0, 0, .14); }
+/* 押し出したあと：やぶれたアルミの穴 */
+.zt-blister.is-empty {
+  background: radial-gradient(circle at 50% 50%, #6d7880 0 30%, #9aa5ad 52%, rgba(200, 210, 216, .4) 70%);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, .4);
+}
+.zt-blister.is-empty::before, .zt-blister.is-empty::after {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 22px; height: 2px; background: #e9eef0;
+  transform: translate(-50%, -50%) rotate(35deg);
+}
+.zt-blister.is-empty::after { transform: translate(-50%, -50%) rotate(-60deg); width: 16px; }
+.zt-blister.is-empty .zt-tab { display: none; }
+.zt-blister.is-popping .zt-tab { display: block; animation: zt-pop .9s cubic-bezier(.2, .7, .4, 1) forwards; z-index: 2; }
+.zt-blister.is-refuse { animation: zt-shake .4s; }
+@keyframes zt-pop {
+  0% { transform: translateY(0) scale(1); }
+  35% { transform: translateY(-60px) rotate(140deg) scale(1.1); opacity: 1; }
+  100% { transform: translateY(-10px) translateX(40px) rotate(320deg) scale(.6); opacity: 0; }
+}
+@keyframes zt-shake { 25% { transform: translateX(-4px); } 50% { transform: translateX(4px); } 75% { transform: translateX(-2px); } }
+
+.zt-sheet-note { margin: 0; font-size: 12px; line-height: 1.6; color: var(--ink-soft); }
+
+/* 使用期限切れ */
+.zt-expired {
+  display: none; position: absolute; left: 50%; top: 50%;
+  padding: 2px 14px; transform: translate(-50%, -50%) rotate(-12deg);
+  border: 3px double var(--pain); border-radius: 4px;
+  color: var(--pain); background: rgba(255, 255, 255, .78);
+  font: 900 20px/1.3 var(--gothic); letter-spacing: .12em; white-space: nowrap; pointer-events: none;
+}
+.is-expired .zt-expired { display: block; }
+.is-expired .zt-blister { filter: sepia(.5) saturate(.6); cursor: not-allowed; }
+.is-expired .zt-tab { background: radial-gradient(circle at 40% 35%, #fbf4e2, #eadfc4 60%, #d1c3a1); }
+
+.zt-insert-foot {
+  display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: flex-end; align-items: center;
+  padding-top: 10px; border-top: 1px solid var(--line); font-size: 13px;
+}
+.zt-insert-foot a { text-decoration: none; }
+.zt-count b { display: inline-block; min-width: 1.6em; padding: 0 6px; margin: 0 2px; background: var(--techo); border: 1px solid #e6c97a; border-radius: 3px; text-align: center; color: var(--ink); }
+
+/* ページ送り */
+.zt-pager { display: flex; justify-content: space-between; gap: 16px; }
+.zt-pager-btn {
+  display: block; max-width: 48%; padding: 10px 18px;
+  background: var(--paper); border-left: 5px solid var(--teal);
+  text-decoration: none; color: var(--ink); font-weight: 700; font-size: 14px;
+  box-shadow: 0 2px 6px rgba(31, 58, 77, .1);
+}
+.zt-pager-btn small { display: block; font-weight: 400; color: var(--ink-soft); font-size: 12px; }
+.zt-next { margin-left: auto; text-align: right; border-left: 0; border-right: 5px solid var(--teal); }
+
+/* 記事一覧 */
+.zt-list-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.zt-list-table th, .zt-list-table td { padding: 7px 10px; border-bottom: 1px solid var(--line); text-align: left; }
+.zt-list-table th { background: #f2f6f8; font-size: 12px; }
+.zt-list-d { white-space: nowrap; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.zt-list-c { white-space: nowrap; font-size: 12px; color: var(--teal-dk); }
+
+/* =========================================================
+   コメント：おくすり手帳
+   ========================================================= */
+.zt-techo {
+  margin: 0 0 34px; padding: 26px 30px 30px;
+  background:
+    linear-gradient(90deg, transparent 52px, rgba(228, 87, 46, .35) 52px 53px, transparent 53px),
+    repeating-linear-gradient(transparent 0 31px, rgba(200, 170, 110, .35) 31px 32px),
+    var(--techo);
+  border-radius: 4px 12px 12px 4px;
+  box-shadow: inset 8px 0 0 #e2c47e, 0 10px 24px rgba(31, 58, 77, .1);
+}
+.zt-techo-title { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin: 0 0 18px 34px; font-size: 22px; color: #7a5a14; }
+.zt-techo-title small { font-size: 13px; font-weight: 400; color: #8a7444; }
+.zt-sticker {
+  position: relative; margin: 0 0 16px 34px; padding: 10px 16px 12px;
+  background: #fff; border: 1px solid #d8dfe3; border-radius: 3px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, .08);
+}
+.zt-sticker:nth-of-type(even) { transform: rotate(.5deg); }
+.zt-sticker:nth-of-type(odd) { transform: rotate(-.4deg); }
+.zt-sticker-head {
+  display: flex; justify-content: space-between; margin: -10px -16px 8px; padding: 3px 16px;
+  background: var(--teal-lt); color: var(--teal-dk); font-size: 12px; font-weight: 700;
+}
+.zt-sticker-title { margin: 0 0 4px; font-size: 15px; }
+.zt-sticker-body { font-size: 14px; }
+.zt-sticker-from { margin: 6px 0 0; font-size: 12px; color: var(--ink-soft); text-align: right; }
+.zt-sticker-edit { font-size: 12px; }
+.zt-message:empty { display: none; }
+.zt-message { margin-left: 34px; color: var(--pain); font-weight: 700; }
+
+.zt-form { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; margin: 24px 0 0 34px; }
+.zt-form-title { grid-column: 1 / -1; margin: 0; font-size: 16px; color: #7a5a14; }
+.zt-form label { display: flex; flex-direction: column; font-size: 13px; font-weight: 700; color: #6b5420; }
+.zt-form input[type=text], .zt-form input[type=password], .zt-form textarea {
+  margin-top: 3px; padding: 7px 10px; font: 15px/1.6 var(--gothic); color: var(--ink);
+  background: #fff; border: 1.5px solid #e0cd9c; border-radius: 4px;
+}
+.zt-form input:focus, .zt-form textarea:focus { outline: none; border-color: var(--teal); box-shadow: 0 0 0 3px var(--teal-lt); }
+.zt-form .zt-check { flex-direction: row; align-items: center; gap: 6px; font-weight: 400; }
+.zt-form fieldset { border: 1px dashed #e0cd9c; border-radius: 4px; display: flex; gap: 16px; flex-wrap: wrap; }
+.zt-form legend { font-size: 13px; font-weight: 700; color: #6b5420; }
+.zt-wide { grid-column: 1 / -1; }
+.zt-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.zt-btn {
+  padding: 9px 28px; border: 0; border-radius: 99px; cursor: pointer;
+  background: var(--teal); color: #fff; font: 700 15px/1.5 var(--gothic);
+  box-shadow: 0 3px 0 var(--teal-dk);
+}
+.zt-btn:hover { background: var(--teal-dk); }
+.zt-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--teal-dk); }
+.zt-btn-del { background: #fff; color: var(--pain); box-shadow: inset 0 0 0 1.5px var(--pain); }
+.zt-btn-del:hover { background: #fdece6; }
+
+/* =========================================================
+   サイドバー
+   ========================================================= */
+.zt-side { display: grid; gap: 22px; font-size: 14px; }
+.zt-card {
+  position: relative; padding: 16px 18px;
+  background: var(--paper); box-shadow: 0 1px 2px rgba(31, 58, 77, .12), 0 6px 16px rgba(31, 58, 77, .06);
+  border-top: 4px solid var(--teal);
+  overflow-wrap: anywhere;
+}
+.zt-card h2 { margin: 0 0 10px; font-size: 15px; color: var(--navy); }
+.zt-card-body ul { margin: 0; padding-left: 1.2em; }
+.zt-card-body li::marker { color: var(--teal); }
+.zt-card-body input[type=text] { width: 100%; padding: 5px 8px; border: 1.5px solid var(--line); border-radius: 4px; font: inherit; }
+.zt-card-body input[type=submit] { margin-top: 6px; padding: 3px 18px; border: 0; border-radius: 99px; background: var(--teal); color: #fff; font: 700 13px/1.6 var(--gothic); cursor: pointer; }
+.zt-card-empty { color: var(--ink-soft); border-top-style: dashed; }
+
+.zt-avatar { position: absolute; right: 14px; top: 12px; width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--teal-lt); object-fit: cover; }
+.zt-ingredients table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.zt-ingredients th, .zt-ingredients td { padding: 5px 6px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.zt-ingredients th { width: 6em; color: var(--ink-soft); font-weight: 400; white-space: nowrap; }
+
+.zt-log { border-top-color: var(--coral); }
+.zt-log-dots { display: flex; gap: 10px; margin: 0 0 6px; }
+.zt-log-dots i {
+  width: 34px; height: 34px; border-radius: 50%;
+  border: 2px dashed var(--line);
+}
+.zt-log-dots i.is-taken {
+  border: 0;
+  background: radial-gradient(circle at 40% 35%, #fff, #f4f2ee 60%, #dcd8d0);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .25), inset 0 0 0 2px #fff;
+  position: relative;
+}
+.zt-log-dots i.is-taken::after { content: "✓"; display: grid; place-items: center; height: 100%; color: var(--teal); font-weight: 900; font-style: normal; }
+.zt-log-text { margin: 0; font-size: 13px; color: var(--ink-soft); }
+
+.zt-caution { border-top-color: var(--pain); background: #fffaf8; }
+.zt-caution h2 { color: var(--pain); }
+.zt-caution-sub { margin: 8px 0 2px; font-weight: 700; font-size: 13px; }
+.zt-caution-sub::before { content: "■"; color: var(--pain); margin-right: 4px; }
+.zt-caution ol { margin: 0; padding-left: 1.6em; font-size: 13px; line-height: 1.7; }
+
+/* =========================================================
+   トースト・フッター
+   ========================================================= */
+.zt-toast {
+  position: fixed; left: 50%; bottom: 24px; z-index: 50;
+  max-width: calc(100% - 32px); padding: 10px 22px;
+  background: var(--navy); color: #fff; font-size: 14px; font-weight: 700; border-radius: 99px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .25);
+  transform: translate(-50%, 140%); opacity: 0; transition: transform .3s, opacity .3s; pointer-events: none;
+}
+.zt-toast.is-on { transform: translate(-50%, 0); opacity: 1; }
+
+.zt-footer {
+  padding: 26px 24px 34px; text-align: center; font-size: 13px; color: var(--ink-soft);
+  border-top: 6px solid var(--teal); background: var(--paper);
+}
+.zt-footer p { margin: 2px 0; }
+.zt-ads:empty { display: none; }
+.zt-credit { font-size: 11.5px; }
+
+/* =========================================================
+   レスポンシブ
+   ========================================================= */
+@media (max-width: 900px) {
+  .zt-head { grid-template-columns: 110px 1fr; gap: 16px; }
+  .zt-headache { position: absolute; right: 18px; top: 12px; width: 90px; }
+  .zt-head { position: relative; padding-top: 52px; }
+  .zt-wrap { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .zt-head { grid-template-columns: 1fr; padding: 84px 14px 10px; }
+  .zt-headache { width: 74px; top: 6px; right: 22px; }
+  .zt-box { display: none; }
+  .zt-head-main { padding: 20px 18px; }
+  .zt-wrap { padding: 8px 12px 30px; }
+  .zt-insert { padding: 20px 18px 18px; }
+  .zt-sheet { grid-template-columns: repeat(6, 36px); gap: 7px; padding: 10px 10px 22px; }
+  .zt-blister { width: 36px; height: 36px; }
+  .zt-tab { inset: 6px; }
+  .zt-techo { padding: 20px 14px 22px 18px; }
+  .zt-techo-title, .zt-sticker, .zt-form, .zt-message { margin-left: 24px; }
+  .zt-form { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zt-pain, .zt-status-dot, .zt-kiita .zt-relief { animation: none; }
+  .zt-blister.is-popping .zt-tab { animation-duration: .01s; }
+}
