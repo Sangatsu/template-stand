@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>それ、検索すると出ます</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="alternate" type="application/rss+xml" title="RSS" href="#">
+</head>
+<body id="page-top" class="ch-page">
+
+<!-- ===== いちばん上：社内ポータルふうの帯 ===== -->
+<div class="ch-topbar">
+  <p class="ch-topbar-in"><span class="ch-topbar-logo" aria-hidden="true">▣</span> 社内ヘルプデスク<small>（非公式）</small><span class="ch-topbar-sep">｜</span>窓口：なんでも係 の席<span class="ch-topbar-right">受付時間：いつでも（こちらの都合は聞かれない）</span></p>
+</div>
+
+<!-- ===== ヘッダー：付箋だらけのモニターと、今日の「ちょっといいですか」 ===== -->
+<header class="ch-head">
+  <!-- モニター（自作のSVG） -->
+  <svg class="ch-monitor" viewBox="0 0 260 210" aria-hidden="true">
+    <rect x="96" y="160" width="68" height="26" fill="#aab3bd"/>
+    <rect x="64" y="184" width="132" height="12" rx="4" fill="#8d97a2"/>
+    <rect x="12" y="14" width="236" height="152" rx="8" fill="#2d333b"/>
+    <rect x="22" y="24" width="216" height="128" rx="2" fill="#f4f6f8"/>
+    <!-- 画面の中：検索窓 -->
+    <rect x="22" y="24" width="216" height="14" fill="#dfe4ea"/>
+    <circle cx="31" cy="31" r="2.5" fill="#e06c5a"/><circle cx="39" cy="31" r="2.5" fill="#e8b84a"/><circle cx="47" cy="31" r="2.5" fill="#6cb36a"/>
+    <text x="130" y="70" text-anchor="middle" font-size="15" font-weight="700" fill="#3c4a5a" font-family="sans-serif" letter-spacing="2">けんさく</text>
+    <rect x="44" y="80" width="172" height="20" rx="10" fill="#fff" stroke="#b9c3ce"/>
+    <rect class="ch-caret" x="58" y="85" width="1.6" height="10" fill="#2f5fa7"/>
+    <text x="64" y="94" font-size="9" fill="#9aa5b1" font-family="sans-serif">ここに入れると、だいたい出ます</text>
+    <!-- 付箋 -->
+    <g transform="translate(2 4) rotate(-8)"><rect width="52" height="46" fill="#ffe37a"/><text x="6" y="18" font-size="9.5" font-weight="700" fill="#5a4a10" font-family="sans-serif">まず</text><text x="6" y="33" font-size="9.5" font-weight="700" fill="#5a4a10" font-family="sans-serif">再起動</text></g>
+    <g transform="translate(206 2) rotate(7)"><rect width="52" height="46" fill="#ffb3c1"/><text x="5" y="17" font-size="8" fill="#6a2a38" font-family="sans-serif">Wi-Fiの</text><text x="5" y="29" font-size="8" fill="#6a2a38" font-family="sans-serif">パスワード</text><text x="5" y="41" font-size="8" fill="#6a2a38" font-family="sans-serif">→総務</text></g>
+    <g transform="translate(196 122) rotate(-5)"><rect width="56" height="40" fill="#a8e0c8"/><text x="5" y="17" font-size="8" fill="#1f5a44" font-family="sans-serif">プリンタは</text><text x="5" y="30" font-size="8" fill="#1f5a44" font-family="sans-serif">紙切れです</text></g>
+    <g transform="translate(6 120) rotate(4)"><rect width="50" height="40" fill="#b9d3ff"/><text x="5" y="17" font-size="8" fill="#203f72" font-family="sans-serif">Ctrl+Z</text><text x="5" y="30" font-size="8" fill="#203f72" font-family="sans-serif">で戻ります</text></g>
+  </svg>
+
+  <div class="ch-head-main">
+    <p class="ch-kicker">パソコンに詳しい人、ということになっている人のブログ</p>
+    <h1 class="ch-blog-title"><a href="index.html">それ、検索すると出ます</a></h1>
+    <div class="ch-intro">パソコンに詳しい人、ということにされている会社員です。今日聞かれたことを書いています。</div>
+    <!-- 見せかけの検索窓（ブログ名が入っている） -->
+    <p class="ch-fake-search" aria-hidden="true"><span class="ch-fake-q">それ、検索すると出ます</span><span class="ch-fake-btn">検索</span></p>
+  </div>
+
+  <!-- 今日の「ちょっといいですか」と、自分の仕事の進み具合 -->
+  <section class="ch-today" aria-label="今日の状況">
+    <p class="ch-today-label">本日の「ちょっといいですか」</p>
+    <p class="ch-today-num"><b class="ch-count">0</b><small>件</small></p>
+    <p class="ch-today-sub">このページを開いた回数で数えています</p>
+    <div class="ch-progress">
+      <p class="ch-progress-label"><span>自分の仕事</span><span class="ch-progress-pct">0%</span></p>
+      <p class="ch-bar"><i class="ch-bar-plan"></i><i class="ch-bar-real"></i></p>
+      <p class="ch-progress-note">本来なら <span class="ch-plan-pct">0%</span> 進んでいるはず</p>
+    </div>
+  </section>
+</header>
+
+<div class="ch-wrap">
+<main id="main" class="ch-main">
+
+
+
+  
+  
+  
+  
+
+
+  <article class="ch-ticket" id="entry-128" data-no="128">
+    <header class="ch-ticket-head">
+      <p class="ch-ticket-top">
+        <span class="ch-ticket-no">#128</span>
+        <span class="ch-status">対応中</span>
+        <span class="ch-new">NEW</span>
+        <span class="ch-prio">優先度：<b>至急</b>（と本人は言っている）</span>
+      </p>
+      <h2 class="ch-title"><a href="permanent.html">画面が横向きになったまま戻らない</a></h2>
+      <dl class="ch-fields">
+        <div><dt>起票</dt><dd>2026/12/10（Thu） 21:06</dd></div>
+        <div><dt>問い合わせ</dt><dd class="ch-asker">となりの席の人</dd></div>
+        <div><dt>分類</dt><dd><a href="#">ちょっといいですか</a></dd></div>
+        <div class="ch-fields-wide"><dt>関連ワード</dt><dd class="ch-tags"><a href="index.html?tag=x">画面の向き</a><a href="index.html?tag=y">何もしてない</a></dd></div>
+      </dl>
+    </header>
+
+    <div class="ch-body"><p>朝いちばんに「ちょっといいですか」。となりの席の人の画面が、ぜんぶ横向きになっていました。<strong>本人いわく「何もしてない」。</strong></p>
+<h2>起きていたこと</h2>
+<ul><li>画面が90度回転している</li><li>マウスを動かすと、思っていない方向に行く</li><li>本人は首をかしげて仕事を続けようとしていた</li></ul>
+<h3>やったこと</h3>
+<table><tr><th>時刻</th><th>内容</th><th>結果</th></tr><tr><td>9:02</td><td>話しかけられる</td><td>自分の仕事が止まる</td></tr><tr><td>9:04</td><td>画面の設定から向きを「横」に戻す</td><td>直る</td></tr><tr><td>9:05</td><td>「何したんですか？」と聞かれる</td><td>説明しても覚えてもらえない</td></tr></table>
+<blockquote>たぶん、キーボードのどこかを肘で押した。検索すると一発で出てきます。</blockquote>
+<hr>
+<p>お礼に飴をもらいました。<kbd>Ctrl</kbd> + <kbd>Z</kbd> も一緒に教えておきました。たぶん明日も来ます。</p></div>
+
+    <p class="ch-more"><a href="permanent.html#more">つづきを読む（たぶん再起動で直る） <span aria-hidden="true">→</span></a></p>
+    
+
+    <!-- 代わりに検索してあげる -->
+    <div class="ch-lookup">
+      <p class="ch-lookup-box"><span class="ch-lookup-q" data-q="画面が横向きになったまま戻らない"></span><i class="ch-lookup-caret" aria-hidden="true"></i></p>
+      <button type="button" class="ch-lookup-btn">代わりに検索してあげる</button>
+      <div class="ch-lookup-result" aria-live="polite">
+        <p class="ch-lookup-stat"></p>
+        <p class="ch-lookup-hit"><span class="ch-lookup-hit-t"></span><small>いちばん上に出てきたページ</small></p>
+        <p class="ch-lookup-time"><span>検索した場合 <b>8秒</b></span><span>聞かれてから解決まで <b class="ch-lookup-real">25分</b></span></p>
+      </div>
+    </div>
+
+    <footer class="ch-ticket-foot">
+      <a class="ch-permalink" href="permanent.html">このチケットの固定URL</a>
+      <a class="ch-count-link" href="permanent.html#comments">返信 <b>2</b> 件</a>
+    </footer>
+  </article>
+
+  <article class="ch-ticket" id="entry-127" data-no="127">
+    <header class="ch-ticket-head">
+      <p class="ch-ticket-top">
+        <span class="ch-ticket-no">#127</span>
+        <span class="ch-status">対応中</span>
+        
+        <span class="ch-prio">優先度：<b>至急</b>（と本人は言っている）</span>
+      </p>
+      <h2 class="ch-title"><a href="permanent.html">インターネットが壊れた（壊れていない）</a></h2>
+      <dl class="ch-fields">
+        <div><dt>起票</dt><dd>2026/12/08（Tue） 12:38</dd></div>
+        <div><dt>問い合わせ</dt><dd class="ch-asker">となりの席の人</dd></div>
+        <div><dt>分類</dt><dd><a href="#">ちょっといいですか</a></dd></div>
+        <div class="ch-fields-wide"><dt>関連ワード</dt><dd class="ch-tags"><a href="index.html?tag=x">画面の向き</a><a href="index.html?tag=y">何もしてない</a></dd></div>
+      </dl>
+    </header>
+
+    <div class="ch-body"><p>「インターネットが壊れた」と言われて見に行ったら、Wi-Fiのアイコンに×がついていました。押したらつながりました。<strong>所要時間3秒、往復の移動2分。</strong></p></div>
+
+    
+    
+
+    <!-- 代わりに検索してあげる -->
+    <div class="ch-lookup">
+      <p class="ch-lookup-box"><span class="ch-lookup-q" data-q="インターネットが壊れた（壊れていない）"></span><i class="ch-lookup-caret" aria-hidden="true"></i></p>
+      <button type="button" class="ch-lookup-btn">代わりに検索してあげる</button>
+      <div class="ch-lookup-result" aria-live="polite">
+        <p class="ch-lookup-stat"></p>
+        <p class="ch-lookup-hit"><span class="ch-lookup-hit-t"></span><small>いちばん上に出てきたページ</small></p>
+        <p class="ch-lookup-time"><span>検索した場合 <b>8秒</b></span><span>聞かれてから解決まで <b class="ch-lookup-real">25分</b></span></p>
+      </div>
+    </div>
+
+    <footer class="ch-ticket-foot">
+      <a class="ch-permalink" href="permanent.html">このチケットの固定URL</a>
+      <a class="ch-count-link" href="permanent.html#comments">返信 <b>0</b> 件</a>
+    </footer>
+  </article>
+
+  <article class="ch-ticket" id="entry-124" data-no="124">
+    <header class="ch-ticket-head">
+      <p class="ch-ticket-top">
+        <span class="ch-ticket-no">#124</span>
+        <span class="ch-status">対応中</span>
+        
+        <span class="ch-prio">優先度：<b>至急</b>（と本人は言っている）</span>
+      </p>
+      <h2 class="ch-title"><a href="permanent.html">プリンタが動かないと言われた</a></h2>
+      <dl class="ch-fields">
+        <div><dt>起票</dt><dd>2026/12/02（Wed） 18:15</dd></div>
+        <div><dt>問い合わせ</dt><dd class="ch-asker">となりの席の人</dd></div>
+        <div><dt>分類</dt><dd><a href="#">プリンタ</a></dd></div>
+        <div class="ch-fields-wide"><dt>関連ワード</dt><dd class="ch-tags"><a href="index.html?tag=x">画面の向き</a><a href="index.html?tag=y">何もしてない</a></dd></div>
+      </dl>
+    </header>
+
+    <div class="ch-body"><p>プリンタが動かないと部長から。紙が入っていませんでした。補充して、何事もなかったように席に戻りました。</p></div>
+
+    
+    
+
+    <!-- 代わりに検索してあげる -->
+    <div class="ch-lookup">
+      <p class="ch-lookup-box"><span class="ch-lookup-q" data-q="プリンタが動かないと言われた"></span><i class="ch-lookup-caret" aria-hidden="true"></i></p>
+      <button type="button" class="ch-lookup-btn">代わりに検索してあげる</button>
+      <div class="ch-lookup-result" aria-live="polite">
+        <p class="ch-lookup-stat"></p>
+        <p class="ch-lookup-hit"><span class="ch-lookup-hit-t"></span><small>いちばん上に出てきたページ</small></p>
+        <p class="ch-lookup-time"><span>検索した場合 <b>8秒</b></span><span>聞かれてから解決まで <b class="ch-lookup-real">25分</b></span></p>
+      </div>
+    </div>
+
+    <footer class="ch-ticket-foot">
+      <a class="ch-permalink" href="permanent.html">このチケットの固定URL</a>
+      <a class="ch-count-link" href="permanent.html#comments">返信 <b>1</b> 件</a>
+    </footer>
+  </article>
+
+
+  <nav class="ch-pager" aria-label="ページ移動">
+  
+    
+    <a class="ch-pager-btn ch-next" href="#"><small>古いチケット →</small>次のページ</a>
+  
+  
+  </nav>
+
+
+
+
+
+
+
+
+</main>
+
+<!-- ===== サイドバー：担当者・おねがい・よくある質問・プラグイン ===== -->
+<aside class="ch-side" aria-label="サイドバー">
+  <section class="ch-card ch-staff">
+    <h2>担当者</h2>
+    <div class="ch-staff-row">
+      <img class="ch-avatar" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' fill='%23e6eefa'/%3E%3Crect x='14' y='18' width='52' height='34' rx='3' fill='%232d333b'/%3E%3Crect x='18' y='22' width='44' height='26' fill='%23f4f6f8'/%3E%3Crect x='34' y='52' width='12' height='8' fill='%23aab3bd'/%3E%3Crect x='26' y='60' width='28' height='4' rx='2' fill='%238d97a2'/%3E%3Crect x='44' y='14' width='18' height='16' fill='%23ffe37a' transform='rotate(8 53 22)'/%3E%3C/svg%3E" alt="" width="56" height="56">
+      <div>
+        <p class="ch-staff-name">なんでも係</p>
+        <p class="ch-staff-role">本業：別にある<br>兼：PC係（だれにも任命されていない）</p>
+      </div>
+    </div>
+    <table>
+      <tr><th>対応チケット</th><td>128 件</td></tr>
+      <tr><th>いちばん多い原因</th><td>電源</td></tr>
+      <tr><th>お礼</th><td>ときどき缶コーヒー</td></tr>
+    </table>
+  </section>
+
+  <section class="ch-card ch-before">
+    <h2>話しかける前に</h2>
+    <ul>
+      <li><label><input type="checkbox"> 再起動しましたか</label></li>
+      <li><label><input type="checkbox"> ケーブルは挿さっていますか</label></li>
+      <li><label><input type="checkbox"> エラーの文を読みましたか</label></li>
+      <li><label><input type="checkbox"> 検索しましたか</label></li>
+    </ul>
+    <p class="ch-before-ok">全部やった人だけ、どうぞ。</p>
+  </section>
+
+  <section class="ch-card ch-faq">
+    <h2>よくある質問</h2>
+    <details><summary>インターネットが壊れました</summary><p>壊れていません。Wi-Fi が切れています。</p></details>
+    <details><summary>前はできたのに、急にできなくなりました</summary><p>更新が入りました。あなたのせいではありません。私のせいでもありません。</p></details>
+    <details><summary>ファイルが消えました</summary><p>デスクトップの右下、または「ダウンロード」にいます。</p></details>
+    <details><summary>急いでるんですけど</summary><p>私もです。</p></details>
+  </section>
+
+  
+  
+  <section class="ch-card" id="plugin-1" data-tag="search">
+    <h2 style="text-align:left">検索フォーム</h2>
+    
+    <div class="ch-card-body" style="text-align:left"><form onsubmit="alert('見本ページなので送信はできません。FC2上では送信されます。');return false" action="#" method="get"><p class="plugin-search"><input type="text" size="20" name="q" value="" maxlength="200"><br><input type="submit" value=" 検索 "></p></form></div>
+    
+  </section>
+  
+  <section class="ch-card" id="plugin-2" data-tag="category">
+    <h2 style="text-align:left">カテゴリ</h2>
+    
+    <div class="ch-card-body" style="text-align:left"><ul><li><a href="#">ちょっといいですか (96)</a></li><li><a href="#">プリンタ (21)</a></li><li><a href="#">自分の仕事 (11)</a></li></ul></div>
+    
+  </section>
+  
+  <section class="ch-card" id="plugin-3" data-tag="archives">
+    <h2 style="text-align:left">月別アーカイブ</h2>
+    
+    <div class="ch-card-body" style="text-align:left"><ul><li><a href="#">2026/12 (3)</a></li><li><a href="#">2026/11 (7)</a></li><li><a href="#">2026/10 (5)</a></li><li><a href="#">2026/09 (9)</a></li></ul></div>
+    
+  </section>
+  
+  
+  
+  
+  
+</aside>
+</div><!-- /ch-wrap -->
+
+<div class="ch-toast" role="status" aria-live="polite"></div>
+
+<footer class="ch-footer">
+  <p class="ch-ads"> </p>
+  <p>© 2026 <a href="index.html">それ、検索すると出ます</a> ・ <a href="#page-top">↑ 上へ</a></p>
+  <p class="ch-credit">theme: ちょっといいですか ／ 本当に困ったときは、ちゃんと情シスへ。</p>
+</footer>
+
+<script>
+/* ちょっといいですか ――
+   1) ページを開くたびに、今日の「ちょっといいですか」が1件増える。そのぶん自分の仕事が遅れる
+   2) チケットのステータスと問い合わせた人は、記事番号の末尾で決まる
+   3) 「代わりに検索してあげる」を押すと、件名を検索窓に打ち込んで、すぐ見つかる
+   数えた件数と検索した記録は、このブラウザの中だけの話 */
+(function () {
+  var WORK_START = 9, WORK_END = 18;   /* 勤務時間（本来の進み具合の計算に使う） */
+  var PENALTY = 6;                     /* 「ちょっといいですか」1件で遅れる割合（%） */
+  var K_DAY = "ch-day", K_DONE = "ch-searched";
+
+  var ASKERS = ["となりの席の人", "部長", "新人さん", "向かいの席の人", "取引先（電話）",
+                "経理の人", "昨日も来た人", "社長", "派遣さん", "名前を知らない人"];
+  var STATUS = [["解決済み", "is-done"], ["再起動で解決", "is-done"], ["対応中", "is-doing"],
+                ["ケーブルが抜けていた", "is-done"], ["様子見", "is-wait"], ["仕様です", "is-wait"],
+                ["自然に直った", "is-done"], ["本人が来ない", "is-wait"], ["電源が入っていなかった", "is-done"],
+                ["対応中", "is-doing"]];
+
+  function get(k, d) { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } }
+  function set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function hash(s) { var h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h; }
+
+  var toast = document.querySelector(".ch-toast"), toastTimer;
+  function say(msg) {
+    toast.textContent = msg;
+    toast.classList.add("is-on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove("is-on"); }, 3800);
+  }
+
+  /* 1) 今日の件数と、自分の仕事 */
+  var today = new Date().toDateString(), day = get(K_DAY, {});
+  if (day.d !== today) day = { d: today, n: 0 };
+  day.n += 1;
+  set(K_DAY, day);
+  var now = new Date(), h = now.getHours() + now.getMinutes() / 60;
+  var plan = Math.round(Math.min(1, Math.max(0, (h - WORK_START) / (WORK_END - WORK_START))) * 100);
+  var real = Math.max(0, plan - day.n * PENALTY);
+  function q(s) { return document.querySelector(s); }
+  if (q(".ch-count")) {
+    q(".ch-count").textContent = day.n;
+    q(".ch-plan-pct").textContent = plan + "%";
+    q(".ch-progress-pct").textContent = real + "%";
+    q(".ch-bar-plan").style.width = plan + "%";
+    q(".ch-bar-real").style.width = real + "%";
+  }
+
+  /* 2) ステータスと、問い合わせた人 */
+  var done = get(K_DONE, {});
+  function setStatus(a, text, cls) {
+    var s = a.querySelector(".ch-status");
+    if (!s) return;
+    s.textContent = text;
+    s.className = "ch-status " + cls;
+  }
+  document.querySelectorAll(".ch-ticket[data-no]").forEach(function (a) {
+    var no = parseInt(a.getAttribute("data-no"), 10) || 0, st = STATUS[no % 10];
+    var asker = a.querySelector(".ch-asker");
+    if (asker) asker.textContent = ASKERS[(no * 7) % ASKERS.length];
+    setStatus(a, st[0], st[1]);
+    if (done[no]) { a.classList.add("is-searched"); setStatus(a, "検索したら出た", "is-search"); }
+  });
+
+  /* 3) 代わりに検索してあげる */
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest(".ch-lookup-btn");
+    if (!b || b.disabled) return;
+    var a = b.closest(".ch-ticket"), box = a.querySelector(".ch-lookup-q");
+    var text = box.getAttribute("data-q") || "", i = 0;
+    var fast = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    b.disabled = true;
+    a.classList.remove("is-found");
+    a.classList.add("is-typing");
+    box.textContent = "";
+    (function type() {
+      if (fast) i = text.length;
+      box.textContent = text.slice(0, i);
+      if (i++ < text.length) { setTimeout(type, 70); return; }
+      setTimeout(function () {
+        var hs = hash(text);
+        var n = (12000 + hs % 8800000).toLocaleString();
+        var sec = (0.18 + (hs % 40) / 100).toFixed(2);
+        a.querySelector(".ch-lookup-stat").textContent = "約 " + n + " 件（" + sec + " 秒）";
+        a.querySelector(".ch-lookup-hit-t").textContent = "【解決】" + text + " ときの対処法まとめ";
+        a.querySelector(".ch-lookup-real").textContent = (12 + hs % 40) + "分";
+        a.classList.remove("is-typing");
+        a.classList.add("is-found", "is-searched");
+        setStatus(a, "検索したら出た", "is-search");
+        var no = a.getAttribute("data-no");
+        done[no] = 1;
+        set(K_DONE, done);
+        b.disabled = false;
+        b.textContent = "もう一回検索してあげる";
+        say("出ました。いちばん上です。");
+      }, fast ? 0 : 450);
+    })();
+  });
+
+  /* 話しかける前に：全部チェックしたら */
+  var checks = document.querySelectorAll(".ch-before input");
+  checks.forEach(function (c) {
+    c.addEventListener("change", function () {
+      var all = Array.prototype.every.call(checks, function (x) { return x.checked; });
+      document.querySelector(".ch-before").classList.toggle("is-ok", all);
+      if (all) say("全部やったんですね。……それでもだめなら、どうぞ。");
+    });
+  });
+})();
+</script>
+</body>
+</html>
