@@ -1,0 +1,755 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><!--not_index_area--><%sub_title> ｜ <!--/not_index_area--><%blog_name></title>
+<link rel="stylesheet" href="<%css_link>">
+<link rel="alternate" type="application/rss+xml" title="RSS" href="<%url>?xml">
+</head>
+<body id="page-top" class="km">
+
+<!-- ===== ヘッダー：くもった窓 ===== -->
+<header class="km-head">
+  <div class="km-curtain km-curtain-l" aria-hidden="true"></div>
+  <div class="km-curtain km-curtain-r" aria-hidden="true"></div>
+
+  <div class="km-window">
+    <div class="km-glass km-pane" data-kind="head" data-write="<%blog_name>" data-author="<%author_name>">
+      <canvas class="km-canvas" role="img" aria-label="くもった窓ガラスに、指で「<%blog_name>」と書いてある"></canvas>
+      <h1 class="km-title"><a href="<%url>"><%blog_name></a></h1>
+      <button type="button" class="km-breath" aria-label="窓に息を吹きかける">はぁーっ</button>
+      <p class="km-hint" aria-live="polite">指でなぞると書けます</p>
+    </div>
+  </div>
+
+  <div class="km-sill">
+    <div class="km-sill-top">
+      <div class="km-intro"><%introduction></div>
+      <svg class="km-mug" viewBox="0 0 60 64" aria-hidden="true">
+        <path class="km-steam" d="M24 18c-5-6 5-9 0-16M34 18c-5-6 5-9 0-16" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M10 24h34v22c0 8-6 14-14 14h-6c-8 0-14-6-14-14z" fill="#c8553d"/>
+        <path d="M44 30h4a7 7 0 0 1 0 14h-4" fill="none" stroke="#c8553d" stroke-width="4"/>
+        <path d="M14 28v16" stroke="#fff" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>
+        <ellipse cx="27" cy="24" rx="17" ry="3" fill="#7a3a22"/>
+      </svg>
+    </div>
+    <nav class="km-nav" aria-label="メインメニュー">
+      <a href="<%url>">ホーム</a>
+      <a href="<%url>archives.html">記事一覧</a>
+      <a href="#km-side">さがす</a>
+      <a href="<%url>?xml">RSS</a>
+    </nav>
+  </div>
+</header>
+
+<div class="km-wrap">
+<main id="main" class="km-main">
+
+<!--not_edit_area-->
+<!--not_titlelist_area-->
+  <!--category_area--><p class="km-where"><span>Category</span><%sub_title></p><!--/category_area-->
+  <!--date_area--><p class="km-where"><span>Archive</span><%sub_title></p><!--/date_area-->
+  <!--search_area--><p class="km-where"><span>Search</span>「<%search_word>」の検索結果</p><!--/search_area-->
+  <!--tag_area--><p class="km-where"><span>Tag</span><%tag_word></p><!--/tag_area-->
+
+<!--topentry-->
+  <article class="km-entry" id="entry-<%topentry_no>">
+    <!-- 記事の上の小窓。書いた日と、だれかのらくがき -->
+    <div class="km-mini km-pane" data-kind="mini" data-no="<%topentry_no>" data-date="<%topentry_year>-<%topentry_month>-<%topentry_day>" data-write="<%topentry_month>/<%topentry_day>" data-author="<%author_name>">
+      <canvas class="km-canvas" role="img" aria-label="くもった小窓に「<%topentry_month>/<%topentry_day>」と書いてある"></canvas>
+      <span class="km-bar km-bar-v" aria-hidden="true"></span>
+      <button type="button" class="km-breath km-breath-s" aria-label="小窓に息を吹きかける">はぁー</button>
+      <p class="km-hint" aria-live="polite"></p>
+    </div>
+
+    <header class="km-entry-head">
+      <p class="km-entry-meta">
+        <time datetime="<%topentry_year>-<%topentry_month>-<%topentry_day>"><%topentry_year>.<%topentry_month>.<%topentry_day> <%topentry_youbi> <%topentry_hour>:<%topentry_minute></time>
+        <a class="km-cat" href="<%topentry_category_link>"><%topentry_category></a>
+        <!--topentry_isnew--><span class="km-new">New</span><!--/topentry_isnew-->
+      </p>
+      <h2 class="km-entry-title"><a href="<%topentry_link>"><%topentry_title></a></h2>
+    </header>
+
+    <div class="km-entry-body"><%topentry_body></div>
+    <!--more_link--><p class="km-more"><a href="<%topentry_link>#more">続きを読む</a></p><!--/more_link-->
+    <!--more--><div id="more" class="km-entry-body km-entry-more"><%topentry_more></div><!--/more-->
+
+    <footer class="km-entry-foot">
+      <!--topentry_tag--><p class="km-tags"><!--tag_list--><a href="<%url>?tag=<%topentry_tag_list_parsename>">#<%topentry_tag_list_name></a><!--/tag_list--></p><!--/topentry_tag-->
+      <p class="km-entry-links">
+        <a href="<%topentry_link>">この記事のURL</a>
+        <!--allow_comment--><a href="<%topentry_link>#comments">コメント <b><%topentry_comment_num></b></a><!--/allow_comment-->
+      </p>
+    </footer>
+  </article>
+<!--/topentry-->
+
+  <nav class="km-pager" aria-label="ページ移動">
+  <!--not_permanent_area-->
+    <!--prevpage--><a class="km-turn km-turn-prev" href="<%prevpage_url>"><small>Newer</small>新しい記事</a><!--/prevpage-->
+    <!--nextpage--><a class="km-turn km-turn-next" href="<%nextpage_url>"><small>Older</small>前の記事</a><!--/nextpage-->
+  <!--/not_permanent_area-->
+  <!--permanent_area-->
+    <!--preventry--><a class="km-turn km-turn-prev" href="<%preventry_url>"><small>Newer</small><%preventry_title></a><!--/preventry-->
+    <!--nextentry--><a class="km-turn km-turn-next" href="<%nextentry_url>"><small>Older</small><%nextentry_title></a><!--/nextentry-->
+  <!--/permanent_area-->
+  </nav>
+<!--/not_titlelist_area-->
+
+<!--titlelist_area-->
+  <section class="km-entry km-toc">
+    <h2 class="km-sec-title"><span>Archives</span>記事一覧</h2>
+    <ol class="km-toc-list">
+    <!--titlelist-->
+      <li><a href="<%titlelist_url>"><span class="km-toc-d"><%titlelist_year>.<%titlelist_month>.<%titlelist_day></span><span class="km-toc-t"><%titlelist_title></span><span class="km-toc-c"><%titlelist_category></span></a></li>
+    <!--/titlelist-->
+    </ol>
+  </section>
+<!--/titlelist_area-->
+
+<!--comment_area-->
+  <section class="km-comments" id="comments">
+    <h2 class="km-sec-title"><span>Notes</span>窓辺のメモ</h2>
+    <div class="km-notes">
+    <!--comment-->
+      <article class="km-note" id="comment<%comment_no>">
+        <h3 class="km-note-title"><%comment_title></h3>
+        <div class="km-note-body"><%comment_body></div>
+        <p class="km-note-from"><b><%comment_url+name></b> <small><%comment_year>.<%comment_month>.<%comment_day> <%comment_hour>:<%comment_minute></small>
+        <!--comment_edit--><a class="km-note-edit" href="<%comment_edit_link>">編集</a><!--/comment_edit--></p>
+      </article>
+    <!--/comment-->
+    </div>
+    <p class="km-message" role="status"><%edit_message></p>
+
+    <form action="./" method="post" name="comment_form" id="comment_form" class="km-form">
+      <h3 class="km-form-title">メモを置いていく</h3>
+      <input type="hidden" name="mode" value="regist">
+      <input type="hidden" name="comment[no]" value="<%pno>">
+      <label>お名前<input type="text" name="comment[name]" autocomplete="name"></label>
+      <label>タイトル<input type="text" name="comment[title]"></label>
+      <label>メール<input type="text" inputmode="email" name="comment[mail]" autocomplete="email"></label>
+      <label>URL<input type="text" inputmode="url" name="comment[url]" autocomplete="url"></label>
+      <label class="km-wide">本文<textarea name="comment[body]" rows="6" required></textarea></label>
+      <label>パスワード<input type="password" name="comment[pass]" autocomplete="new-password"></label>
+      <!--accept_secret_comment--><label class="km-check"><input type="checkbox" name="comment[himitu]">管理者にだけ表示を許可する</label><!--/accept_secret_comment-->
+      <div class="km-wide km-actions"><button type="submit" class="km-btn">置いていく</button></div>
+    </form>
+  </section>
+<!--/comment_area-->
+<!--/not_edit_area-->
+
+<!--edit_area-->
+  <section class="km-comments">
+    <h2 class="km-sec-title"><span>Edit</span>メモの書き直し</h2>
+    <p class="km-message" role="status"><%edit_message></p>
+    <form action="./" method="post" class="km-form" id="comment_edit_form">
+      <input type="hidden" name="mode" value="edit">
+      <input type="hidden" name="mode2" value="edited">
+      <input type="hidden" name="edit[rno]" value="<%eno>">
+      <label>お名前<input type="text" name="edit[name]" value="<%edit_name>"></label>
+      <label>タイトル<input type="text" name="edit[title]" value="<%edit_title>"></label>
+      <label>メール<input type="text" name="edit[mail]" value="<%edit_mail>"></label>
+      <label>URL<input type="text" name="edit[url]" value="<%edit_url>"></label>
+      <label class="km-wide">本文<textarea name="edit[body]" rows="6"><%edit_body></textarea></label>
+      <label>パスワード<input type="password" name="edit[pass]" autocomplete="current-password"></label>
+      <label class="km-check"><input type="checkbox" name="edit[himitu]">管理者にだけ表示を許可する</label>
+      <div class="km-wide km-actions">
+        <button type="submit" class="km-btn">書き直す</button>
+        <button type="submit" name="edit[delete]" value="削除" formnovalidate class="km-btn km-btn-ghost">削除する</button>
+      </div>
+    </form>
+  </section>
+<!--/edit_area-->
+</main>
+
+<!-- ===== サイド ===== -->
+<aside class="km-side" id="km-side" aria-label="ブログ内ナビゲーション">
+
+  <section class="km-card km-meter">
+    <h3>窓のぐあい</h3>
+    <dl class="km-climate">
+      <div><dt>へや</dt><dd><b>21</b>℃</dd></div>
+      <div><dt>しつど</dt><dd><b>64</b>%</dd></div>
+      <div><dt>そと</dt><dd><b data-k="out">5</b>℃</dd></div>
+    </dl>
+    <p class="km-verdict" data-k="verdict">窓：くもっています</p>
+    <dl class="km-count">
+      <div><dt>指で書いた</dt><dd><b data-k="strokes">0</b>回</dd></div>
+      <div><dt>息をかけた</dt><dd><b data-k="breaths">0</b>回</dd></div>
+      <div><dt>流れたしずく</dt><dd><b data-k="drips">0</b>粒</dd></div>
+    </dl>
+    <button type="button" class="km-wipe">ぞうきんで拭く</button>
+    <p class="km-wipe-msg" aria-live="polite"></p>
+  </section>
+
+  <section class="km-card">
+    <h3>検索</h3>
+    <form class="km-search" action="<%url>" method="get" role="search">
+      <input type="search" name="q" placeholder="キーワード" aria-label="ブログ内検索">
+      <button type="submit">検索</button>
+    </form>
+  </section>
+
+  <section class="km-card">
+    <h3>最近の記事</h3>
+    <ul class="km-recent">
+      <!--recent--><li><a href="<%recent_link>"><small><%recent_month>/<%recent_day></small><%recent_title></a></li><!--/recent-->
+    </ul>
+  </section>
+
+  <section class="km-card">
+    <h3>カテゴリ</h3>
+    <ul class="km-cats">
+      <!--category-->
+      <!--category_sub_begin--><li class="km-sub"><ul><!--/category_sub_begin-->
+      <li><a href="<%category_link>"><%category_name></a> <small>(<%category_count>)</small></li>
+      <!--category_sub_end--></ul></li><!--/category_sub_end-->
+      <!--/category-->
+    </ul>
+  </section>
+
+  <section class="km-card">
+    <h3>月別アーカイブ</h3>
+    <ul class="km-archives">
+      <!--archive--><li><a href="<%archive_link>"><%archive_year>.<%archive_month></a> <small>(<%archive_count>)</small></li><!--/archive-->
+    </ul>
+  </section>
+
+<!--plugin-->
+  <!--plugin_first-->
+  <section class="km-card">
+    <h3 style="text-align:<%plugin_first_talign>"><%plugin_first_title></h3>
+    <!--plugin_first_description--><div style="text-align:<%plugin_first_ialign>"><%plugin_first_description></div><!--/plugin_first_description-->
+    <div style="text-align:<%plugin_first_align>"><%plugin_first_content></div>
+    <!--plugin_first_description2--><div style="text-align:<%plugin_first_ialign>"><%plugin_first_description2></div><!--/plugin_first_description2-->
+  </section>
+  <!--/plugin_first-->
+  <!--plugin_second-->
+  <section class="km-card">
+    <h3 style="text-align:<%plugin_second_talign>"><%plugin_second_title></h3>
+    <!--plugin_second_description--><div style="text-align:<%plugin_second_ialign>"><%plugin_second_description></div><!--/plugin_second_description-->
+    <div style="text-align:<%plugin_second_align>"><%plugin_second_content></div>
+    <!--plugin_second_description2--><div style="text-align:<%plugin_second_ialign>"><%plugin_second_description2></div><!--/plugin_second_description2-->
+  </section>
+  <!--/plugin_second-->
+  <!--plugin_third-->
+  <section class="km-card">
+    <h3 style="text-align:<%plugin_third_talign>"><%plugin_third_title></h3>
+    <!--plugin_third_description--><div style="text-align:<%plugin_third_ialign>"><%plugin_third_description></div><!--/plugin_third_description-->
+    <div style="text-align:<%plugin_third_align>"><%plugin_third_content></div>
+    <!--plugin_third_description2--><div style="text-align:<%plugin_third_ialign>"><%plugin_third_description2></div><!--/plugin_third_description2-->
+  </section>
+  <!--/plugin_third-->
+<!--/plugin-->
+</aside>
+</div><!-- /km-wrap -->
+
+<footer class="km-footer">
+  <div class="km-ads"><%ad> <%ad2></div>
+  <div class="km-footer-band">
+    <p>© <a href="<%url>"><%blog_name></a></p>
+    <p><a href="#page-top">ページの先頭へ</a></p>
+  </div>
+  <p class="km-credit">theme: くもったら、書く</p>
+</footer>
+
+<script>
+(function () {
+  /* くもった窓。指で書くと晴れて、しずくが垂れて、またくもる。
+     息をかけると、前に書いたあと（指の脂）が浮かび上がる。記録はこのブラウザの localStorage だけ */
+  var KEY = "kumori:" + location.hostname;
+  var st = {};
+  try { st = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { st = {}; }
+  st.strokes = st.strokes || 0; st.breaths = st.breaths || 0; st.drips = st.drips || 0;
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+
+  var REDUCED = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var FINGER = '"Yusei Magic", "Klee One", "Hiragino Maru Gothic ProN", sans-serif';
+  var DPR = Math.min(window.devicePixelRatio || 1, 1.5);
+  var hour = new Date().getHours();
+  var SKY = hour >= 7 && hour < 16 ? "day" : hour >= 16 && hour < 18 ? "dusk" : "night";
+
+  /* ---- メーター ---- */
+  var OUT_T = [5, 6, 9, 14, 19, 22, 26, 27, 23, 18, 12, 7];
+  function meter() {
+    var out = OUT_T[new Date().getMonth()] - (SKY === "night" ? 4 : 0);
+    var set = function (k, v) { var el = document.querySelector('[data-k="' + k + '"]'); if (el) el.textContent = v; };
+    set("out", out); set("strokes", st.strokes); set("breaths", st.breaths); set("drips", st.drips);
+    /* 21℃・64%の露点はだいたい14℃。外がそれより寒ければ窓はくもる */
+    set("verdict", out < 14 ? "窓：くもっています" : out < 20 ? "窓：ときどきくもります" : "窓：くもりません（気分でくもらせています）");
+  }
+
+  /* ---- 乱数（窓ごとに同じ景色になるように） ---- */
+  function rng(seed) { var s = seed % 2147483647; if (s <= 0) s += 2147483646; return function () { return (s = s * 16807 % 2147483647) / 2147483647; }; }
+
+  /* ---- 窓の外の景色 ---- */
+  function paintScene(c, w, h, seed, kind) {
+    var g = c.getContext("2d"), r = rng(seed), k = c.width / w;
+    g.save(); g.scale(k, k);
+    var sky = g.createLinearGradient(0, 0, 0, h);
+    if (SKY === "day") { sky.addColorStop(0, "#8ea3bb"); sky.addColorStop(1, "#d6dde5"); }
+    else if (SKY === "dusk") { sky.addColorStop(0, "#273366"); sky.addColorStop(.7, "#b46a6a"); sky.addColorStop(1, "#e7a36f"); }
+    else { sky.addColorStop(0, "#0b1330"); sky.addColorStop(.75, "#25305a"); sky.addColorStop(1, "#5a4157"); }
+    g.fillStyle = sky; g.fillRect(0, 0, w, h);
+    var night = SKY !== "day";
+    /* 遠いビルと近いビル */
+    for (var layer = 0; layer < 2; layer++) {
+      var x = -10;
+      while (x < w + 10) {
+        var bw = 30 + r() * (layer ? 90 : 60), bh = h * (layer ? .25 + r() * .35 : .35 + r() * .35);
+        if (kind === "mini") bh *= 1.2;
+        var top = h - bh;
+        g.fillStyle = layer ? (night ? "#121a33" : "#6f7d90") : (night ? "#1c2546" : "#8d9aab");
+        g.fillRect(x, top, bw, bh);
+        if (night || r() < .3) {
+          for (var wy = top + 8; wy < h - 6; wy += 11) for (var wx = x + 5; wx < x + bw - 6; wx += 9) {
+            if (r() < (night ? .32 : .08)) { g.fillStyle = r() < .8 ? "rgba(255,206,120,.9)" : "rgba(200,225,255,.85)"; g.fillRect(wx, wy, 4, 5); }
+          }
+        }
+        x += bw + r() * 8;
+      }
+    }
+    /* 地面の雪と街灯・車のあかり（くもりガラス越しにぼけて丸く光る） */
+    g.fillStyle = night ? "#3b4566" : "#eef1f4"; g.fillRect(0, h - h * .08, w, h * .08);
+    var n = Math.max(4, Math.round(w / 90));
+    for (var i = 0; i < n; i++) {
+      var lx = (i + .3 + r() * .4) * w / n, ly = h * (.55 + r() * .3), lr = 3 + r() * 4;
+      var col = r() < .2 ? "255,90,80" : r() < .5 ? "255,236,200" : "255,190,110";
+      var gl = g.createRadialGradient(lx, ly, 0, lx, ly, lr * 6);
+      gl.addColorStop(0, "rgba(" + col + "," + (night ? .95 : .5) + ")"); gl.addColorStop(.2, "rgba(" + col + ",.5)"); gl.addColorStop(1, "rgba(" + col + ",0)");
+      g.fillStyle = gl; g.beginPath(); g.arc(lx, ly, lr * 6, 0, 7); g.fill();
+    }
+    if (kind === "head" && night) {   /* 月 */
+      var mx = w * (.12 + r() * .1), my = h * .2;
+      var mg = g.createRadialGradient(mx, my, 0, mx, my, 60);
+      mg.addColorStop(0, "rgba(255,248,225,1)"); mg.addColorStop(.18, "rgba(255,248,225,.95)"); mg.addColorStop(.22, "rgba(255,240,210,.25)"); mg.addColorStop(1, "rgba(255,240,210,0)");
+      g.fillStyle = mg; g.beginPath(); g.arc(mx, my, 60, 0, 7); g.fill();
+    }
+    g.restore();
+  }
+
+  /* 縮めて広げるだけのぼかし（どのブラウザでも効く） */
+  function blurred(src, w, h, amt) {
+    var a = document.createElement("canvas"); a.width = Math.max(2, Math.round(w / amt)); a.height = Math.max(2, Math.round(h / amt));
+    var b = document.createElement("canvas"); b.width = Math.max(2, a.width * 3); b.height = Math.max(2, a.height * 3);
+    var o = document.createElement("canvas"); o.width = src.width; o.height = src.height;
+    a.getContext("2d").drawImage(src, 0, 0, a.width, a.height);
+    var bg = b.getContext("2d"); bg.imageSmoothingQuality = "high"; bg.drawImage(a, 0, 0, b.width, b.height);
+    var og = o.getContext("2d"); og.imageSmoothingQuality = "high"; og.drawImage(b, 0, 0, o.width, o.height);
+    return o;
+  }
+
+  /* ---- 霜（1年以上前の記事の小窓） ---- */
+  function paintFrost(c, w, h, seed) {
+    var g = c.getContext("2d"), r = rng(seed + 7), k = c.width / w;
+    g.save(); g.scale(k, k);
+    g.fillStyle = "rgba(235,244,252,.55)"; g.fillRect(0, 0, w, h);
+    g.strokeStyle = "rgba(255,255,255,.85)"; g.lineCap = "round";
+    function fern(x, y, ang, len, depth) {
+      if (depth <= 0 || len < 3) return;
+      var x2 = x + Math.cos(ang) * len, y2 = y + Math.sin(ang) * len;
+      g.lineWidth = Math.max(.6, depth * .5); g.beginPath(); g.moveTo(x, y); g.lineTo(x2, y2); g.stroke();
+      var steps = 4;
+      for (var i = 1; i <= steps; i++) {
+        var px = x + (x2 - x) * i / steps, py = y + (y2 - y) * i / steps;
+        fern(px, py, ang - .9 + (r() - .5) * .3, len * .42, depth - 1);
+        fern(px, py, ang + .9 + (r() - .5) * .3, len * .42, depth - 1);
+      }
+    }
+    var count = Math.round(w / 40) + 4;
+    for (var i = 0; i < count; i++) {
+      var edge = r(), x, y, a;
+      if (edge < .4) { x = r() * w; y = h; a = -Math.PI / 2 + (r() - .5) * 1.2; }
+      else if (edge < .6) { x = 0; y = r() * h; a = (r() - .5) * 1.2; }
+      else if (edge < .8) { x = w; y = r() * h; a = Math.PI + (r() - .5) * 1.2; }
+      else { x = r() * w; y = 0; a = Math.PI / 2 + (r() - .5) * 1.2; }
+      fern(x, y, a, 30 + r() * 50, 3);
+    }
+    for (var j = 0; j < w * h / 60; j++) { g.fillStyle = "rgba(255,255,255," + (.2 + r() * .5) + ")"; g.fillRect(r() * w, r() * h, 1, 1); }
+    g.restore();
+  }
+
+  /* ---- 小窓のらくがき（100×100 の箱に描く線） ---- */
+  function arc(cx, cy, rr, a0, a1, n) { var p = []; for (var i = 0; i <= n; i++) { var a = a0 + (a1 - a0) * i / n; p.push([cx + Math.cos(a) * rr, cy + Math.sin(a) * rr]); } return p; }
+  var DOODLES = [
+    { name: "にこちゃん", lines: [arc(50, 50, 40, 0, 6.3, 28), [[36, 38], [36, 44]], [[64, 38], [64, 44]], arc(50, 52, 22, .5, 2.64, 12)] },
+    { name: "ハート", lines: [[[50, 86], [16, 52], [10, 34], [18, 18], [34, 14], [50, 30], [66, 14], [82, 18], [90, 34], [84, 52], [50, 86]]] },
+    { name: "相合傘", umb: true, lines: [[[50, 6], [12, 40], [88, 40], [50, 6]], [[50, 6], [50, 92]], [[50, 92], [44, 96]],
+      [[50, 2], [46, -2], [44, 2], [50, 8], [56, 2], [54, -2], [50, 2]]] },
+    { name: "ねこ", lines: [[[18, 30], [22, 8], [38, 22], [62, 22], [78, 8], [82, 30], [86, 56], [72, 82], [50, 88], [28, 82], [14, 56], [18, 30]],
+      [[36, 48], [36, 52]], [[64, 48], [64, 52]], [[44, 62], [50, 66], [56, 62]], [[8, 56], [30, 60]], [[8, 66], [30, 64]], [[92, 56], [70, 60]], [[92, 66], [70, 64]]] },
+    { name: "雪だるま", lines: [arc(50, 28, 18, 0, 6.3, 20), arc(50, 70, 26, 0, 6.3, 24), [[44, 26], [44, 28]], [[56, 26], [56, 28]], [[24, 62], [6, 52]], [[76, 62], [94, 52]]] },
+    { name: "へのへのもへじ", chars: [["へ", 30, 22, 30], ["へ", 70, 22, 30], ["の", 30, 46, 30], ["の", 70, 46, 30], ["も", 50, 64, 30], ["へ", 50, 86, 26], ["じ", 92, 56, 40]] }
+  ];
+
+  var panes = [], running = false;
+
+  function Pane(el) {
+    var self = this;
+    this.el = el; this.kind = el.getAttribute("data-kind");
+    this.canvas = el.querySelector("canvas"); this.ctx = this.canvas.getContext("2d");
+    this.hint = el.querySelector(".km-hint");
+    this.no = parseInt(el.getAttribute("data-no") || "0", 10) || 0;
+    this.seed = this.kind === "head" ? 1913 : 97 + this.no * 131;
+    this.drops = []; this.snow = []; this.frost = 0; this.dirty = true; this.visible = true;
+    this.mask = document.createElement("canvas"); this.trace = document.createElement("canvas"); this.stamp = document.createElement("canvas");
+    var d = (el.getAttribute("data-date") || "").split("-");
+    this.age = d.length === 3 ? (Date.now() - new Date(+d[0], +d[1] - 1, +d[2]).getTime()) / 864e5 : 0;
+    if (this.kind === "mini") {
+      if (this.age > 730) this.frost = 2; else if (this.age > 365) this.frost = 1;
+      if (this.frost) el.classList.add("is-frost");
+    }
+    this.resize();
+    this.write(true);
+    if (this.kind === "head") this.loadTrace();
+    this.bind();
+    var btn = el.querySelector(".km-breath");
+    if (btn) btn.addEventListener("click", function () { self.breathe(); });
+    if (this.frost) this.say(this.frost > 1 ? "凍りついている。指では書けない" : "霜がついていて、指では書けない");
+    else if (this.kind === "mini") this.say("");
+  }
+
+  Pane.prototype.say = function (t) { if (this.hint) this.hint.textContent = t; };
+
+  Pane.prototype.resize = function () {
+    var r = this.canvas.getBoundingClientRect();
+    this.w = Math.max(40, Math.round(r.width)); this.h = Math.max(40, Math.round(r.height));
+    this.canvas.width = Math.round(this.w * DPR); this.canvas.height = Math.round(this.h * DPR);
+    this.mask.width = this.trace.width = this.stamp.width = this.w; this.mask.height = this.trace.height = this.stamp.height = this.h;
+    this.mask.getContext("2d").fillStyle = "#000"; this.mask.getContext("2d").fillRect(0, 0, this.w, this.h);
+    var sharp = document.createElement("canvas"); sharp.width = this.canvas.width; sharp.height = this.canvas.height;
+    paintScene(sharp, this.w, this.h, this.seed, this.kind);
+    this.sharp = sharp;
+    /* くもりの層：ぼけた景色＋白いもや＋細かい水滴 */
+    var fog = blurred(sharp, this.w, this.h, this.kind === "head" ? 22 : 14);
+    var fg = fog.getContext("2d"), r2 = rng(this.seed + 3), k = DPR;
+    var wash = fg.createLinearGradient(0, 0, 0, fog.height);   /* 下のほうが濃くくもる */
+    if (SKY === "day") { wash.addColorStop(0, "rgba(232,237,243,.55)"); wash.addColorStop(1, "rgba(240,243,247,.72)"); }
+    else { wash.addColorStop(0, "rgba(178,190,216,.5)"); wash.addColorStop(1, "rgba(206,214,232,.66)"); }
+    fg.fillStyle = wash; fg.fillRect(0, 0, fog.width, fog.height);
+    for (var i = 0; i < this.w * this.h / 70; i++) {
+      var x = r2() * fog.width, y = r2() * fog.height, s = (.3 + r2() * r2() * 1.8) * k;
+      fg.fillStyle = "rgba(255,255,255," + (.05 + r2() * .12) + ")"; fg.beginPath(); fg.arc(x, y, s, 0, 7); fg.fill();
+    }
+    this.fog = fog;
+    this.layer = document.createElement("canvas"); this.layer.width = this.canvas.width; this.layer.height = this.canvas.height;
+    if (this.frost) { this.frostC = document.createElement("canvas"); this.frostC.width = this.canvas.width; this.frostC.height = this.canvas.height; paintFrost(this.frostC, this.w, this.h, this.seed); }
+    if (this.kind === "head" && !REDUCED) {
+      this.snow = [];
+      for (var j = 0; j < Math.round(this.w / 14); j++) this.snow.push({ x: Math.random() * this.w, y: Math.random() * this.h, r: .8 + Math.random() * 1.8, v: 12 + Math.random() * 22, ph: Math.random() * 6 });
+    }
+    this.restamp();
+    this.dirty = true;
+  };
+
+  /* 前に書いたあと（trace）のところは、くもりにくい */
+  Pane.prototype.restamp = function () {
+    var g = this.stamp.getContext("2d");
+    g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, this.w, this.h);
+    g.fillStyle = "#000"; g.fillRect(0, 0, this.w, this.h);
+    g.globalCompositeOperation = "destination-out"; g.globalAlpha = .62; g.drawImage(this.trace, 0, 0); g.globalAlpha = 1;
+  };
+
+  /* 指で一点ぬぐう */
+  Pane.prototype.dab = function (x, y, rad, into) {
+    var m = this.mask.getContext("2d");
+    m.globalCompositeOperation = "destination-out";
+    var gr = m.createRadialGradient(x, y, 0, x, y, rad);
+    gr.addColorStop(0, "rgba(0,0,0,1)"); gr.addColorStop(.7, "rgba(0,0,0,.95)"); gr.addColorStop(1, "rgba(0,0,0,0)");
+    m.fillStyle = gr; m.beginPath(); m.arc(x, y, rad, 0, 7); m.fill();
+    if (into !== false) {
+      var t = this.trace.getContext("2d");
+      t.fillStyle = "#000"; t.beginPath(); t.arc(x, y, rad * .8, 0, 7); t.fill();
+    }
+    this.dirty = true;
+  };
+  Pane.prototype.line = function (x0, y0, x1, y1, rad) {
+    var d = Math.hypot(x1 - x0, y1 - y0), n = Math.max(1, Math.ceil(d / (rad * .35)));
+    for (var i = 1; i <= n; i++) this.dab(x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n, rad);
+  };
+
+  /* 文字を指で書く：文字の形に透明を打ち抜いてから、太い丸ペンでなぞる */
+  Pane.prototype.text = function (str, x, y, size, maxW) {
+    var m = this.mask.getContext("2d"), t = this.trace.getContext("2d");
+    m.save(); m.globalCompositeOperation = "destination-out";
+    m.font = size + "px " + FINGER; m.textAlign = "center"; m.textBaseline = "middle";
+    var w = m.measureText(str).width;
+    if (maxW && w > maxW) { size = Math.floor(size * maxW / w); m.font = size + "px " + FINGER; w = m.measureText(str).width; }
+    m.lineJoin = m.lineCap = "round"; m.lineWidth = size * .09; m.strokeStyle = "#000";
+    m.shadowColor = "rgba(0,0,0,1)"; m.shadowBlur = size * .06;
+    m.fillText(str, x, y); m.strokeText(str, x, y);
+    m.restore();
+    t.save(); t.font = size + "px " + FINGER; t.textAlign = "center"; t.textBaseline = "middle"; t.lineWidth = size * .07; t.lineJoin = "round";
+    t.fillText(str, x, y); t.strokeText(str, x, y); t.restore();
+    this.dirty = true;
+    return { w: w, size: size };
+  };
+
+  Pane.prototype.doodle = function (dd, ox, oy, sc, author) {
+    var self = this;
+    if (dd.chars) { for (var i = 0; i < dd.chars.length; i++) { var c = dd.chars[i]; this.text(c[0], ox + c[1] * sc, oy + c[2] * sc, c[3] * sc); } return; }
+    dd.lines.forEach(function (ln) { for (var j = 1; j < ln.length; j++) self.line(ox + ln[j - 1][0] * sc, oy + ln[j - 1][1] * sc, ox + ln[j][0] * sc, oy + ln[j][1] * sc, Math.max(3, 4.5 * sc)); });
+    if (dd.umb) {
+      var name = (author || "").slice(0, 4) || "わたし";
+      this.text(name, ox + 28 * sc, oy + 68 * sc, 15 * sc, 40 * sc);
+      this.text("？", ox + 72 * sc, oy + 68 * sc, 17 * sc);
+    }
+  };
+
+  /* 書いてあるもの：ヘッダーはブログ名、小窓は日付とらくがき */
+  Pane.prototype.write = function (first) {
+    var str = this.el.getAttribute("data-write") || "", w = this.w, h = this.h;
+    if (this.kind === "head") {
+      var size = Math.min(h * .34, 96), res = this.text(str, w / 2, h * .47, size, w * .84);
+      this.wrote = { x: w / 2 - res.w / 2, w: res.w, y: h * .47 + res.size * .42 };
+      this.spawnAlong(this.wrote.x, this.wrote.w, this.wrote.y, Math.max(4, Math.round(res.w / 55)));
+      if (first) this.reveal();
+    } else {
+      var half = w / 2;
+      this.text(str.replace(/^0/, "").replace("/0", "/"), half / 2, h / 2, Math.min(h * .48, 54), half * .8);
+      var dd = DOODLES[this.no % DOODLES.length], sc = Math.min(h * .78, half * .7) / 100;
+      this.doodle(dd, half + half / 2 - 50 * sc, h / 2 - 50 * sc, sc, this.el.getAttribute("data-author"));
+      /* 書いた日から時間がたっているほど、くもり直している */
+      var refog = this.age < 1 ? 0 : Math.min(.72, .25 + this.age / 120);
+      this.restamp();
+      for (var i = 0; i < 8; i++) this.fogStep(refog / 8 * 1.2);
+      if (!this.frost && this.age < 2) this.spawnAlong(w * .1, w * .8, h * .7, 3);
+    }
+  };
+
+  /* ヘッダーの字は、左から右へ書いていく */
+  Pane.prototype.reveal = function () {
+    if (REDUCED) return;
+    var self = this, done = this.mask, full = document.createElement("canvas");
+    full.width = this.w; full.height = this.h; full.getContext("2d").drawImage(done, 0, 0);
+    var start = null, dur = 1600, x0 = this.wrote.x - 20, x1 = this.wrote.x + this.wrote.w + 20;
+    this.revealing = function (now) {
+      if (start === null) start = now;   /* 時刻は rAF のものにそろえる */
+      var p = Math.min(1, (now - start) / dur), cut = x0 + (x1 - x0) * p;
+      var m = done.getContext("2d");
+      m.globalCompositeOperation = "source-over"; m.clearRect(0, 0, self.w, self.h);
+      m.fillStyle = "#000"; m.fillRect(0, 0, self.w, self.h);
+      m.save(); m.beginPath(); m.rect(0, 0, cut, self.h); m.clip(); m.clearRect(0, 0, cut, self.h); m.drawImage(full, 0, 0); m.restore();
+      self.dirty = true;
+      if (p >= 1) finish();
+    };
+    /* 書き終わり：切り口の線が残らないよう、全体を描き直す */
+    function finish() {
+      if (!self.revealing) return;
+      self.revealing = null;
+      var m = done.getContext("2d");
+      m.globalCompositeOperation = "source-over"; m.clearRect(0, 0, self.w, self.h); m.drawImage(full, 0, 0);
+      self.dirty = true; self.draw(0);
+    }
+    setTimeout(finish, dur + 800);   /* 描画が間引かれる環境でも、かならず書き終える */
+  };
+
+  /* しずく */
+  Pane.prototype.spawnAlong = function (x, w, y, n) {
+    var base = this.kind === "head" && !REDUCED ? 1800 : 400;   /* ヘッダーは書き終わってから垂れる */
+    for (var i = 0; i < n; i++) this.drops.push(this.newDrop(x + Math.random() * w, y + Math.random() * 6, base + Math.random() * 2400));
+  };
+  Pane.prototype.newDrop = function (x, y, wait) {
+    return { x: x, y: y, r: 2 + Math.random() * 2.2, v: 0, go: 0, wait: wait || 0, wob: Math.random() * 6, counted: false };
+  };
+  Pane.prototype.stepDrops = function (dt) {
+    for (var i = this.drops.length - 1; i >= 0; i--) {
+      var d = this.drops[i];
+      if (d.wait > 0) { d.wait -= dt * 1000; continue; }
+      if (!d.counted) { d.counted = true; st.drips++; tick(); }
+      /* 止まったり、急に走ったり */
+      if (d.go <= 0) { d.go = Math.random() < .55 ? .2 + Math.random() * .9 : -(.2 + Math.random() * .8); d.v = d.go > 0 ? 18 + Math.random() * 60 : 0; }
+      if (d.go > 0) { d.go -= dt; var ny = d.y + d.v * dt; d.wob += dt * 3; var nx = d.x + Math.sin(d.wob) * .25;
+        var n = Math.ceil((ny - d.y) / 1.5); for (var j = 1; j <= n; j++) this.dab(d.x + (nx - d.x) * j / n, d.y + (ny - d.y) * j / n, d.r * .85, false);
+        d.x = nx; d.y = ny; d.r -= dt * .12; }
+      else { d.go += dt; if (d.go > 0) d.go = 0; }
+      if (d.y > this.h + 6 || d.r < .9) this.drops.splice(i, 1);
+      this.dirty = true;
+    }
+  };
+
+  /* くもり直す（前に書いたあとは、くもるのが遅い） */
+  Pane.prototype.fogStep = function (a) {
+    var m = this.mask.getContext("2d");
+    m.globalCompositeOperation = "source-over"; m.globalAlpha = a; m.drawImage(this.stamp, 0, 0); m.globalAlpha = 1;
+    this.dirty = true;
+  };
+
+  Pane.prototype.breathe = function () {
+    var self = this;
+    st.breaths++; save(); tick();
+    this.el.classList.remove("is-breath"); void this.el.offsetWidth; this.el.classList.add("is-breath");
+    var t0 = null;
+    this.breathing = function (now) {
+      if (t0 === null) t0 = now;
+      var p = (now - t0) / 900;
+      self.fogStep(.16);
+      if (p >= 1) {
+        self.breathing = null;
+        /* 指の脂のあとだけ、細かい水滴がつかずに浮かび上がる */
+        var m = self.mask.getContext("2d");
+        m.globalCompositeOperation = "destination-out"; m.globalAlpha = .55; m.drawImage(self.trace, 0, 0); m.globalAlpha = 1;
+        if (self.frost > 0) {
+          self.frost = Math.max(0, self.frost - .34);
+          if (self.frost <= 0.01) { self.frost = 0; self.el.classList.remove("is-frost"); self.say("霜がとけた。書けるようになった"); }
+          else self.say(self.frost > 1 ? "まだ凍っている。もうすこし" : "霜がうすくなってきた");
+        } else self.say(self.kind === "head" ? "前に書いたあとが、浮かんできた" : "書いたあとが浮かんできた");
+        self.dirty = true;
+      }
+    };
+    wake();
+  };
+
+  Pane.prototype.bind = function () {
+    var self = this, cv = this.canvas, down = false, lx = 0, ly = 0, len = 0, pts = [];
+    function pos(e) { var r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * self.w / r.width, (e.clientY - r.top) * self.h / r.height]; }
+    cv.addEventListener("pointerdown", function (e) {
+      if (self.frost > 0) { self.say(self.frost > 1 ? "ガリガリ……凍っていて書けない。息でとかす" : "ガリガリ……霜で書けない。息でとかす"); return; }
+      down = true; len = 0; pts = []; var p = pos(e); lx = p[0]; ly = p[1];
+      try { cv.setPointerCapture(e.pointerId); } catch (er) {}
+      self.dab(lx, ly, self.kind === "head" ? 11 : 8); pts.push(p); wake();
+    });
+    cv.addEventListener("pointermove", function (e) {
+      if (!down) return;
+      var p = pos(e), r = self.kind === "head" ? 11 : 8;
+      len += Math.hypot(p[0] - lx, p[1] - ly);
+      self.line(lx, ly, p[0], p[1], r); lx = p[0]; ly = p[1];
+      if (pts.length < 400) pts.push(p);
+      e.preventDefault();
+    });
+    function up() {
+      if (!down) return; down = false;
+      st.strokes++; tick();
+      /* 書いた線の下のほうから、ときどきしずくが垂れる */
+      var n = Math.min(6, Math.floor(len / 70) + (Math.random() < .5 ? 1 : 0));
+      pts.sort(function (a, b) { return b[1] - a[1]; });
+      for (var i = 0; i < n; i++) { var p = pts[Math.floor(Math.random() * Math.min(pts.length, 1 + pts.length / 3))]; self.drops.push(self.newDrop(p[0], p[1] + 4, 300 + Math.random() * 1500)); }
+      self.restamp();
+      if (self.kind === "head") { self.say(""); self.saveTrace(); }
+    }
+    cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up); cv.addEventListener("lostpointercapture", up);
+  };
+
+  /* ヘッダーに書いたあとは、次に来たときも窓に残っている */
+  Pane.prototype.saveTrace = function () {
+    var self = this; clearTimeout(this.saveT);
+    this.saveT = setTimeout(function () {
+      try {
+        var s = document.createElement("canvas"); s.width = Math.round(self.w / 2); s.height = Math.round(self.h / 2);
+        s.getContext("2d").drawImage(self.trace, 0, 0, s.width, s.height);
+        localStorage.setItem(KEY + ":trace", s.toDataURL("image/png"));
+      } catch (e) {}
+    }, 800);
+  };
+  Pane.prototype.loadTrace = function () {
+    var self = this, url;
+    try { url = localStorage.getItem(KEY + ":trace"); } catch (e) {}
+    if (!url) { this.say("指でなぞると書けます。くもったら、はぁーっと"); return; }
+    var img = new Image();
+    img.onload = function () { self.trace.getContext("2d").drawImage(img, 0, 0, self.w, self.h); self.restamp(); self.say("前に書いたあとが、残っているかもしれない"); };
+    img.src = url;
+  };
+  Pane.prototype.wipeAll = function () {
+    this.trace.getContext("2d").clearRect(0, 0, this.w, this.h);
+    var m = this.mask.getContext("2d"); m.globalCompositeOperation = "source-over"; m.fillStyle = "#000"; m.fillRect(0, 0, this.w, this.h);
+    this.restamp(); this.drops = [];
+    try { localStorage.removeItem(KEY + ":trace"); } catch (e) {}
+    this.dirty = true;
+  };
+
+  Pane.prototype.draw = function (dt) {
+    var g = this.ctx, W = this.canvas.width, H = this.canvas.height, k = DPR;
+    var animSnow = this.snow.length > 0;
+    if (!this.dirty && !animSnow) return;
+    g.globalCompositeOperation = "source-over";
+    g.drawImage(this.sharp, 0, 0);
+    if (animSnow) {
+      g.fillStyle = "rgba(255,255,255,.85)";
+      for (var i = 0; i < this.snow.length; i++) {
+        var s = this.snow[i]; s.y += s.v * dt; s.ph += dt; if (s.y > this.h + 4) { s.y = -4; s.x = Math.random() * this.w; }
+        g.beginPath(); g.arc((s.x + Math.sin(s.ph) * 6) * k, s.y * k, s.r * k, 0, 7); g.fill();
+      }
+    }
+    var L = this.layer.getContext("2d");
+    L.globalCompositeOperation = "source-over"; L.clearRect(0, 0, W, H); L.drawImage(this.fog, 0, 0);
+    L.globalCompositeOperation = "destination-in"; L.imageSmoothingEnabled = true; L.drawImage(this.mask, 0, 0, W, H);
+    g.drawImage(this.layer, 0, 0);
+    if (this.frostC && this.frost > 0) { g.globalAlpha = Math.min(1, this.frost); g.drawImage(this.frostC, 0, 0); g.globalAlpha = 1; }
+    for (var j = 0; j < this.drops.length; j++) {
+      var d = this.drops[j]; if (d.wait > 0) continue;
+      var x = d.x * k, y = d.y * k, r = d.r * k;
+      g.fillStyle = "rgba(20,30,50,.18)"; g.beginPath(); g.ellipse(x, y + r * .25, r * 1.05, r * 1.2, 0, 0, 7); g.fill();
+      g.fillStyle = "rgba(255,255,255,.22)"; g.beginPath(); g.ellipse(x, y, r * .9, r * 1.05, 0, 0, 7); g.fill();
+      g.fillStyle = "rgba(255,255,255,.85)"; g.beginPath(); g.arc(x - r * .3, y - r * .35, r * .28, 0, 7); g.fill();
+    }
+    this.dirty = false;
+  };
+
+  /* ---- ループ：見えている窓だけ動かす ---- */
+  var last = 0, fogClock = 0;
+  function frame(now) {
+    var dt = Math.min(.05, (now - (last || now)) / 1000); last = now; fogClock += dt;
+    var refog = fogClock > .4; if (refog) fogClock = 0;
+    for (var i = 0; i < panes.length; i++) {
+      var p = panes[i]; if (!p.visible) continue;
+      if (p.revealing) p.revealing(now);
+      if (p.breathing) p.breathing(now);
+      if (refog && !p.revealing) p.fogStep(p.kind === "head" ? .011 : .014);
+      p.stepDrops(dt);
+      p.draw(dt);
+    }
+    if (document.hidden) { running = false; return; }
+    requestAnimationFrame(frame);
+  }
+  function wake() { if (!running && !document.hidden) { running = true; last = 0; requestAnimationFrame(frame); } }
+  document.addEventListener("visibilitychange", wake);
+
+  var tickT;
+  function tick() { clearTimeout(tickT); tickT = setTimeout(function () { save(); meter(); }, 300); }
+
+  function start() {
+    var els = document.querySelectorAll(".km-pane");
+    for (var i = 0; i < els.length; i++) {
+      try { panes.push(new Pane(els[i])); } catch (e) { continue; }
+    }
+    if (panes.length) document.body.classList.add("km-ready");
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { for (var j = 0; j < panes.length; j++) if (panes[j].el === e.target) { panes[j].visible = e.isIntersecting; panes[j].dirty = true; } });
+      }, { rootMargin: "80px" });
+      panes.forEach(function (p) { io.observe(p.el); });
+    }
+    var rt; window.addEventListener("resize", function () {
+      clearTimeout(rt); rt = setTimeout(function () {
+        panes.forEach(function (p) {
+          var r = p.canvas.getBoundingClientRect();
+          if (Math.abs(r.width - p.w) < 2 && Math.abs(r.height - p.h) < 2) return;
+          var old = document.createElement("canvas"); old.width = p.w; old.height = p.h; old.getContext("2d").drawImage(p.trace, 0, 0);
+          p.resize(); p.trace.getContext("2d").drawImage(old, 0, 0, p.w, p.h); p.restamp(); p.write(false);
+        });
+      }, 250);
+    });
+    var wipe = document.querySelector(".km-wipe"), wmsg = document.querySelector(".km-wipe-msg");
+    if (wipe) wipe.addEventListener("click", function () {
+      if (panes[0] && panes[0].kind === "head") panes[0].wipeAll();
+      if (wmsg) wmsg.textContent = "窓をきれいに拭いた。書いたあとも消えた。……すぐまたくもる。";
+      panes[0] && panes[0].say(""); wake();
+    });
+    meter(); wake();
+  }
+
+  /* 指文字のフォントを待ってから書く（待ちすぎない） */
+  var started = false;
+  function go() { if (started) return; started = true; start(); }
+  if (document.fonts && document.fonts.load) {
+    var sample = Array.prototype.map.call(document.querySelectorAll(".km-pane"), function (e) { return e.getAttribute("data-write") + e.getAttribute("data-author"); }).join("") + "へのも？じわたし0123456789/";
+    document.fonts.load('40px "Yusei Magic"', sample).then(go, go);
+    setTimeout(go, 1500);
+  } else go();
+})();
+</script>
+</body>
+</html>
