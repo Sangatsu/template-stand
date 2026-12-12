@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>新しい鉛筆をおろして、その日のうちに2cm削った ｜ 削りすぎの机</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="alternate" type="application/rss+xml" title="RSS" href="#">
+</head>
+<body id="page-top" class="pc-desk">
+
+<!-- ===== ヘッダー：ブログ名と、透明な鉛筆削り ===== -->
+<header class="pc-head">
+  <div class="pc-head-label">
+    <p class="pc-kicker">PENCIL SHARPENER ／ 削りかすの記録</p>
+    <h1 class="pc-blog-title"><a href="index.html">削りすぎの机</a></h1>
+    <p class="pc-grades" aria-hidden="true"><i>6B</i><i>4B</i><i>2B</i><i>B</i><i>HB</i><i>F</i><i>H</i><i>2H</i></p>
+    <div class="pc-intro">鉛筆を削るのが好きです。書くより削っている時間のほうが長い気がします。とがったら、もうひと回し。</div>
+  </div>
+
+  <figure class="pc-machine" aria-label="透明な鉛筆削り">
+    <svg class="pc-sharpener" viewBox="0 0 420 260" aria-hidden="true">
+      <defs>
+        <linearGradient id="pcGlass" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#5f86ff" stop-opacity=".55"/>
+          <stop offset=".55" stop-color="#2f55d8" stop-opacity=".5"/>
+          <stop offset="1" stop-color="#1c3bb0" stop-opacity=".68"/>
+        </linearGradient>
+        <linearGradient id="pcDial" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#cdb98f"/><stop offset=".45" stop-color="#f3e6c6"/><stop offset="1" stop-color="#bba57a"/>
+        </linearGradient>
+        <clipPath id="pcDialClip"><rect x="16" y="86" width="44" height="114" rx="10"/></clipPath>
+        <clipPath id="pcDrawer"><rect x="72" y="150" width="266" height="66" rx="8"/></clipPath>
+      </defs>
+      <ellipse cx="205" cy="246" rx="178" ry="10" fill="rgba(60,35,10,.22)"/>
+      <!-- 横のダイヤル（とがり具合） -->
+      <rect x="16" y="86" width="44" height="114" rx="10" fill="url(#pcDial)" stroke="#9c875c" stroke-width="2"/>
+      <g clip-path="url(#pcDialClip)"><g class="pc-knurl" stroke="#a8925f" stroke-width="2">
+        <line x1="16" y1="70" x2="60" y2="70"/><line x1="16" y1="78" x2="60" y2="78"/><line x1="16" y1="86" x2="60" y2="86"/><line x1="16" y1="94" x2="60" y2="94"/><line x1="16" y1="102" x2="60" y2="102"/><line x1="16" y1="110" x2="60" y2="110"/><line x1="16" y1="118" x2="60" y2="118"/><line x1="16" y1="126" x2="60" y2="126"/><line x1="16" y1="134" x2="60" y2="134"/><line x1="16" y1="142" x2="60" y2="142"/><line x1="16" y1="150" x2="60" y2="150"/><line x1="16" y1="158" x2="60" y2="158"/><line x1="16" y1="166" x2="60" y2="166"/><line x1="16" y1="174" x2="60" y2="174"/><line x1="16" y1="182" x2="60" y2="182"/><line x1="16" y1="190" x2="60" y2="190"/><line x1="16" y1="198" x2="60" y2="198"/><line x1="16" y1="206" x2="60" y2="206"/><line x1="16" y1="214" x2="60" y2="214"/>
+      </g></g>
+      <!-- 差し込み口と、挿さっている鉛筆 -->
+      <rect x="372" y="88" width="48" height="22" fill="#2e5e3e"/>
+      <rect x="372" y="88" width="48" height="7" fill="#3f7a52"/>
+      <rect x="326" y="76" width="56" height="46" rx="7" fill="url(#pcGlass)" stroke="#1d3aa8" stroke-width="3"/>
+      <g stroke="rgba(255,255,255,.55)" stroke-width="2"><line x1="340" y1="80" x2="340" y2="118"/><line x1="350" y1="80" x2="350" y2="118"/><line x1="360" y1="80" x2="360" y2="118"/></g>
+      <!-- 本体（透明な青） -->
+      <path d="M52 112 Q52 70 96 70 L170 70 Q186 50 214 50 L318 50 Q344 50 344 78 L344 206 Q344 232 318 232 L78 232 Q52 232 52 206 Z" fill="url(#pcGlass)" stroke="#1d3aa8" stroke-width="3.5"/>
+      <!-- 中の刃と歯車（透けて見える） -->
+      <g class="pc-gear">
+        <circle cx="262" cy="112" r="28" fill="rgba(70,45,40,.55)" stroke="rgba(40,25,20,.55)" stroke-width="9" stroke-dasharray="6 5"/>
+        <circle cx="262" cy="112" r="10" fill="rgba(200,210,230,.6)"/>
+        <path d="M262 102 L326 106 L326 116 L262 122 Z" fill="rgba(210,220,235,.55)"/>
+      </g>
+      <!-- 削りかすの引き出し -->
+      <rect x="72" y="150" width="266" height="66" rx="8" fill="rgba(255,255,255,.08)" stroke="rgba(18,36,140,.65)" stroke-width="2.5"/>
+      <g clip-path="url(#pcDrawer)"><g class="pc-pile" transform="translate(0 66)">
+        <path d="M72 162 q10 -10 20 -2 q8 -9 18 -1 q9 -11 20 -1 q8 -8 18 0 q10 -10 20 -1 q9 -9 18 0 q10 -11 20 -1 q8 -8 18 0 q10 -10 20 -2 q9 -9 18 0 q10 -10 20 -1 q8 -9 18 0 q10 -10 20 0 L340 290 L72 290 Z" fill="#c9965a"/>
+        <path d="M80 178 q8 -6 16 0 M118 172 q9 -7 18 0 M160 180 q8 -6 16 0 M200 170 q9 -7 18 0 M246 178 q8 -6 16 0 M288 172 q9 -7 18 0 M100 196 q8 -6 16 0 M180 198 q9 -7 18 0 M262 196 q8 -6 16 0" fill="none" stroke="#8a5a2c" stroke-width="2"/>
+        <g><circle cx="96" cy="166" r="3" fill="#2e5e3e"/><circle cx="142" cy="170" r="3" fill="#d23a2e"/><circle cx="188" cy="164" r="3" fill="#f2c230"/><circle cx="226" cy="172" r="3" fill="#24386b"/><circle cx="270" cy="166" r="3" fill="#2f5fc4"/><circle cx="316" cy="170" r="3" fill="#7a2430"/><circle cx="120" cy="188" r="3" fill="#222"/><circle cx="214" cy="190" r="3" fill="#2e5e3e"/><circle cx="300" cy="190" r="3" fill="#d23a2e"/></g>
+      </g></g>
+      <!-- 文字と、つや -->
+      <text x="92" y="128" class="pc-case-name">KEZURI</text>
+      <text x="94" y="144" class="pc-case-sub">POINT ADJUSTABLE SHARPENER</text>
+      <path d="M66 110 Q68 86 96 84 L160 84" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="5" stroke-linecap="round"/>
+      <path d="M330 70 L330 200" stroke="rgba(255,255,255,.35)" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="104" cy="200" r="7" fill="rgba(255,255,255,.85)"/>
+    </svg>
+    <button type="button" class="pc-dial" aria-label="ダイヤルを回して、とがり具合を変える"></button>
+    <figcaption class="pc-mc-cap">
+      <span class="pc-dial-now">とがり具合：<b>ふつう</b></span>
+      <span>削りかす <b class="pc-box-g">0.00</b> g（<b class="pc-box-pct">0</b>%）</span>
+      <button type="button" class="pc-dump">削りかすを捨てる</button>
+    </figcaption>
+  </figure>
+</header>
+
+<div class="pc-wrap">
+<main id="main" class="pc-main">
+
+
+
+  
+  
+  
+  
+
+
+  <article class="pc-entry" id="entry-50" data-no="50" data-date="2026-12-11">
+    <header class="pc-entry-head">
+      <p class="pc-no">No.50 <span class="pc-grade-chip">HB</span> <span class="pc-state-chip">新品</span></p>
+      <h2 class="pc-title"><a href="permanent.html">新しい鉛筆をおろして、その日のうちに2cm削った</a></h2>
+      <p class="pc-sub">
+        <span class="pc-date">削った日 2026.12.11 19:12</span>
+        <a class="pc-cat" href="#">削った</a>
+        <span class="pc-new">削りたて</span>
+      </p>
+    </header>
+
+    <!-- この記事の鉛筆。押すと削る（そして折れる）。下は17.6cmの定規 -->
+    <div class="pc-bench">
+      <button type="button" class="pc-pencil" aria-label="この鉛筆を削る">
+        <i class="pc-holder"></i><i class="pc-eraser"></i><i class="pc-ferrule"></i><i class="pc-body"><span class="pc-label"></span></i><i class="pc-cone"></i>
+      </button>
+      <p class="pc-ruler" aria-hidden="true"><i>0</i><i>5</i><i>10</i><i>15cm</i></p>
+    </div>
+
+    <!-- 削った記録（JavaScriptが動かす） -->
+    <div class="pc-gauge">
+      <p>長さ <b class="pc-len-num">176.0</b> mm</p>
+      <p>とがり <b class="pc-sharp-num">0</b>%</p>
+      <p>折れた芯 <b class="pc-break-num">0</b> 本</p>
+      <p class="pc-say" role="status" aria-live="polite">鉛筆を押すと、削ります。</p>
+    </div>
+
+    <div class="pc-body-text"><p>机の上に、青くて透明な鉛筆削りがあります。横のダイヤルを回すとカリカリ削れて、中に削りかすがたまっていくのが見える。これがいいんです。今日は新しい<strong>HBの鉛筆</strong>をおろしました。</p>
+<h2>削った手順</h2>
+<ul><li>差し込み口に挿す → ダイヤルを回す</li><li>手応えが軽くなる → とがった合図</li><li>もうひと回しする → <strong>ポキッ</strong></li></ul>
+<h3>とがり具合と、折れる確率（体感）</h3>
+<table><tr><th>ダイヤル</th><th>とがり</th><th>折れる</th></tr><tr><td>ふつう</td><td>ほどほど</td><td>たまに</td></tr><tr><td>とがらせる</td><td>しっかり</td><td>よく</td></tr><tr><td>とがらせすぎる</td><td>針</td><td>だいたい</td></tr></table>
+<blockquote>とがったところで止めればいい。それができたら苦労はしない。</blockquote>
+<hr>
+<p>一本おろしたその日に、もう2cm短くなりました。</p></div>
+
+    
+    <div id="more" class="pc-more-body"><p class="pc-more-mark">― 削りかすの下から出てきたメモ ―</p><div class="pc-body-text"><p>（追記）削りかすの引き出しを開けたら、折れた芯の先が7本出てきました。全部この一週間のぶんです。</p></div></div>
+
+    <footer class="pc-entry-foot">
+      <span class="pc-tags"><a href="index.html?tag=x">#HB</a><a href="index.html?tag=y">#また折れた</a></span>
+      <a class="pc-permalink" href="permanent.html">この鉛筆 ↗</a>
+      <a class="pc-count" href="permanent.html#comments">余白の書きこみ <b>2</b></a>
+    </footer>
+  </article>
+
+
+  <nav class="pc-pager" aria-label="ページ移動">
+  
+  
+    
+    <a class="pc-chip pc-chip-next" href="#"><small>古い記事 →</small>ふでばこの底の鉛筆を、またとがらせてしまった</a>
+  
+  </nav>
+
+
+
+
+
+  <section class="pc-notes" id="comments">
+    <h2 class="pc-section-title">余白の書きこみ</h2>
+    
+      <article class="pc-note" id="comment1" data-no="1">
+        <span class="pc-stub" aria-hidden="true"></span>
+        <div class="pc-note-text">
+          <h3 class="pc-note-title">わかります</h3>
+          <div class="pc-note-body">とがった瞬間に、もうひと回ししたくなるんですよね。そして折れる。</div>
+          <p class="pc-note-from">ダイヤル <small>2026/12/12 08:11</small>
+          </p>
+        </div>
+      </article>
+    
+      <article class="pc-note" id="comment2" data-no="2">
+        <span class="pc-stub" aria-hidden="true"></span>
+        <div class="pc-note-text">
+          <h3 class="pc-note-title">Re: 2cm</h3>
+          <div class="pc-note-body">うちの鉛筆は、書いた長さより削った長さのほうが長いと思います。</div>
+          <p class="pc-note-from">削りかす <small>2026/12/12 08:12</small>
+          <a class="pc-note-edit" href="#">書きなおす</a></p>
+        </div>
+      </article>
+    
+    <p class="pc-message" role="status"></p>
+
+    <form onsubmit="alert('見本ページなので送信はできません。FC2上では送信されます。');return false" action="./" method="post" name="comment_form" id="comment_form" class="pc-form">
+      <h3 class="pc-form-title">余白に書きこむ</h3>
+      <input type="hidden" name="mode" value="regist">
+      <input type="hidden" name="comment[no]" value="50">
+      <label>お名前<input type="text" name="comment[name]" autocomplete="name"></label>
+      <label>件名<input type="text" name="comment[title]"></label>
+      <label>メール<input type="text" inputmode="email" name="comment[mail]" autocomplete="email"></label>
+      <label>URL<input type="text" inputmode="url" name="comment[url]" autocomplete="url"></label>
+      <label class="pc-wide">本文<textarea name="comment[body]" rows="6" required></textarea></label>
+      <label>パスワード<input type="password" name="comment[pass]" autocomplete="new-password"></label>
+      <label class="pc-check"><input type="checkbox" name="comment[himitu]">管理者にだけ見せる（ふでばこの底に書く）</label>
+      <div class="pc-wide pc-actions">
+        <button type="submit" class="pc-btn">書きこむ</button>
+      </div>
+    </form>
+  </section>
+
+
+
+
+</main>
+
+<!-- ===== サイドバー：ふでばこ と プラグイン ===== -->
+<aside class="pc-side" aria-label="サイドバー">
+  <section class="pc-case">
+    <h2 class="pc-case-head">ふでばこ</h2>
+    <img class="pc-case-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' fill='%23eef1fb'/%3E%3Cpath d='M10 34h40v12H10z' fill='%232e5e3e'/%3E%3Cpath d='M50 34l20 6-20 6z' fill='%23e8c48f'/%3E%3Cpath d='M64 38l6 2-6 2z' fill='%2334343a'/%3E%3C/svg%3E" alt="" width="64" height="64">
+    <dl>
+      <dt>持ち主</dt><dd>カリカリ</dd>
+      <dt>鉛筆</dt><dd>50 本</dd>
+      <dt>削った回数</dt><dd><b class="pc-all-crank">0</b> 回</dd>
+      <dt>折れた芯</dt><dd><b class="pc-all-break">0</b> 本</dd>
+      <dt>ちびた鉛筆</dt><dd><b class="pc-all-stub">0</b> 本</dd>
+      <dt>削りかすを捨てた</dt><dd><b class="pc-all-dump">0</b> 回</dd>
+      <dt>いちばん短い</dt><dd class="pc-shortest">—</dd>
+    </dl>
+    <h3 class="pc-tray-head">ふでばこの中<small>このページの鉛筆</small></h3>
+    <ol class="pc-tray" aria-label="このページの鉛筆の長さ"></ol>
+  </section>
+
+  
+  
+  <section class="pc-card" id="plugin-1" data-tag="search">
+    <h2 style="text-align:left">検索フォーム</h2>
+    
+    <div class="pc-card-body" style="text-align:left"><form onsubmit="alert('見本ページなので送信はできません。FC2上では送信されます。');return false" action="#" method="get"><p class="plugin-search"><input type="text" size="20" name="q" value="" maxlength="200"><br><input type="submit" value=" 検索 "></p></form></div>
+    
+  </section>
+  
+  <section class="pc-card" id="plugin-2" data-tag="category">
+    <h2 style="text-align:left">カテゴリ</h2>
+    
+    <div class="pc-card-body" style="text-align:left"><ul><li><a href="#">削った (24)</a></li><li><a href="#">折れた (13)</a></li><li><a href="#">ふでばこの底 (6)</a></li><li><a href="#">ちびた (3)</a></li></ul></div>
+    
+  </section>
+  
+  <section class="pc-card" id="plugin-3" data-tag="archives">
+    <h2 style="text-align:left">月別アーカイブ</h2>
+    
+    <div class="pc-card-body" style="text-align:left"><ul><li><a href="#">2026/12 (3)</a></li><li><a href="#">2026/11 (7)</a></li><li><a href="#">2026/10 (5)</a></li><li><a href="#">2026/09 (8)</a></li></ul></div>
+    
+  </section>
+  
+  
+  
+  
+  
+</aside>
+</div><!-- /pc-wrap -->
+
+<footer class="pc-footer">
+  <p class="pc-ads"> </p>
+  <p>© 2026 <a href="index.html">削りすぎの机</a> ・ <a href="#page-top">↑ 上へ</a></p>
+  <p class="pc-credit">theme: また芯が折れた ／ 記事の鉛筆を押すと、削ります</p>
+</footer>
+
+<script>try{if(localStorage.getItem('pc-box')===null)localStorage.setItem('pc-box','58')}catch(e){}</script>
+<script>
+/* また芯が折れた ――
+   1) 記事ごとに、記事番号の末尾で決まる鉛筆が1本付く（硬さと軸の色）
+   2) 押すと削る。とがるほど長さは減り、削りかすは鉛筆削りにたまる（このブラウザに保存）
+   3) とがりきってからも削ると、ときどき芯が折れる。また削る。また短くなる
+   4) 記事の日付から時間がたつほど、最初から短い。2年たつと補助軸に挿さっている
+   5) 削りかすが満杯になると刃が回らない。ヘッダーの「捨てる」で空にする */
+(function () {
+  var PENCILS = [   /* [硬さ, 軸の色, 文字の色] 記事番号の末尾で決まる */
+    ["HB", "#2e5e3e", "#f3d98a"], ["B", "#f2c230", "#2a2420"], ["2B", "#7a2430", "#f3d98a"],
+    ["F", "#24386b", "#f0f0f0"], ["H", "#222226", "#d8c27a"], ["2H", "#d9b27c", "#3a2a1a"],
+    ["4B", "#f4f1ea", "#24386b"], ["6B", "#5b3a8a", "#f3e6ff"], ["赤", "#d23a2e", "#fff3e0"],
+    ["赤青", "linear", "#ffffff"]
+  ];
+  var FULL = 176;        /* 新品の長さ（mm） */
+  var MIN = 30;          /* これより短いと削れない */
+  var PER_CRANK = 0.4;   /* 1回削ると減る長さ（mm） */
+  var G_PER_MM = 0.023;  /* 削りかすの重さ（g/mm） */
+  var BOX = 120;         /* 削りかすの容量（回） */
+  var DIAL = [           /* [名前, とがる速さ, とがりきったあと折れる確率] */
+    ["ふつう", .25, .3], ["とがらせる", .34, .45], ["とがらせすぎる", .5, .65]
+  ];
+  var STATES = [         /* [何日たったら, 状態, 最初の長さ] */
+    [0, "新品", 176], [30, "使いかけ", 148], [180, "ふでばこの底", 112],
+    [365, "ちびてきた", 78], [730, "補助軸行き", 50]
+  ];
+  var SAY = [
+    "カリカリカリ…", "ガリガリ、と手応え。", "削りかすがくるんと丸まった。", "いい匂いがする。",
+    "ダイヤルの手が止まらない。", "まだ少し丸い気がする。", "もうひと回し。"
+  ];
+  var SAY_SHARP = [
+    "とがった。でも、もうひと回し。", "これ以上ないくらいとがっている。もうひと回し。",
+    "指に刺さりそう。もうひと回し。", "完璧。……もうひと回しだけ。"
+  ];
+  var SAY_BREAK = [
+    "ポキッ。芯が折れた。", "ポキッ。また折れた。", "ポキッ。中で折れていたらしい。",
+    "ポキッ。ノートに黒い点がついた。", "ポキッ。……削りなおそう。"
+  ];
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+  function num(k, d) { var v = parseFloat(store(k)); return isNaN(v) ? d : v; }
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---- ヘッダーの鉛筆削り：ダイヤルと削りかす ---- */
+  var dial = num("pc-dial", 0) | 0;
+  var dialBtn = document.querySelector(".pc-dial");
+  var knurl = document.querySelector(".pc-knurl"), gear = document.querySelector(".pc-gear");
+  var pile = document.querySelector(".pc-pile"), machine = document.querySelector(".pc-sharpener");
+  var spin = 0;
+  function boxFill() { return num("pc-box", 0); }
+  function turnParts(n) {
+    spin += n;
+    if (knurl) knurl.style.transform = "translateY(" + ((spin * 3) % 8) + "px)";
+    if (gear) gear.style.transform = "rotate(" + (spin * 40) + "deg)";
+  }
+  function showBox() {
+    var b = boxFill(), f = Math.min(1, b / BOX);
+    if (pile) pile.setAttribute("transform", "translate(0 " + (66 * (1 - f)).toFixed(1) + ")");
+    var g = document.querySelector(".pc-box-g"), p = document.querySelector(".pc-box-pct");
+    if (g) g.textContent = (b * PER_CRANK * G_PER_MM).toFixed(2);
+    if (p) p.textContent = Math.round(f * 100);
+    document.body.classList.toggle("is-full", f >= 1);
+    var dn = document.querySelector(".pc-dial-now b");
+    if (dn) dn.textContent = DIAL[dial][0];
+  }
+  if (dialBtn) dialBtn.addEventListener("click", function () {
+    dial = (dial + 1) % DIAL.length;
+    store("pc-dial", dial);
+    turnParts(3);
+    showBox();
+  });
+  var dump = document.querySelector(".pc-dump");
+  if (dump) dump.addEventListener("click", function () {
+    if (boxFill() <= 0) { dump.textContent = "もう空っぽ"; setTimeout(function () { dump.textContent = "削りかすを捨てる"; }, 1400); return; }
+    store("pc-box", 0);
+    store("pc-dumped", num("pc-dumped", 0) + 1);
+    if (machine && !reduce) { machine.classList.remove("is-tip"); void machine.offsetWidth; machine.classList.add("is-tip"); }
+    showBox();
+    updateCase();
+  });
+
+  /* ---- 記事の鉛筆 ---- */
+  var lens = {};   /* 記事番号 → いまの長さ */
+  document.querySelectorAll(".pc-entry[data-no]").forEach(function (en) {
+    var no = parseInt(en.getAttribute("data-no"), 10) || 0;
+    var pc = PENCILS[no % 10];
+    var pen = en.querySelector(".pc-pencil"), say = en.querySelector(".pc-say");
+    if (pc[1] === "linear") en.classList.add("is-redblue"); else en.style.setProperty("--c", pc[1]);
+    en.style.setProperty("--c-text", pc[2]);
+    if (pc[0].indexOf("赤") === 0) en.style.setProperty("--lead", "#c8281e");   /* 赤鉛筆の芯は赤 */
+    en.querySelector(".pc-grade-chip").textContent = pc[0];
+    en.querySelector(".pc-label").textContent = pc[0] === "赤青" ? "赤｜青" : pc[0] === "赤" ? "赤鉛筆" : pc[0];
+
+    /* 削った日からの日数で、最初の長さを決める */
+    var d = new Date(en.getAttribute("data-date").replace(/-/g, "/"));
+    var age = isNaN(d) ? 0 : Math.floor((Date.now() - d) / 864e5);
+    var st = STATES[0];
+    STATES.forEach(function (s) { if (age >= s[0]) st = s; });
+
+    var len = num("pc-len-" + no, st[2]);
+    var sharp = num("pc-sharp-" + no, st[2] < FULL ? .55 : 0);   /* 使いかけは少しとがっている */
+    var broke = num("pc-break-" + no, 0);
+    en.querySelector(".pc-state-chip").textContent = st[1];
+
+    function show() {
+      en.querySelector(".pc-len-num").textContent = len.toFixed(1);
+      en.querySelector(".pc-sharp-num").textContent = Math.round(sharp * 100);
+      en.querySelector(".pc-break-num").textContent = broke;
+      en.style.setProperty("--len", (len / FULL).toFixed(4));
+      en.style.setProperty("--sharp", sharp.toFixed(3));
+      en.classList.toggle("is-short", len < 80);
+      en.classList.toggle("is-done", len <= MIN);
+      en.classList.toggle("is-sharp", sharp >= 1);
+      lens[no] = len;
+    }
+    show();
+    if (len <= MIN) say.textContent = "おつかれさまでした。もう削れません。";
+
+    function curls(n, color) {
+      if (reduce) return;
+      var tip = en.querySelector(".pc-bench");
+      for (var i = 0; i < n; i++) {
+        var c = document.createElement("i");
+        c.className = "pc-curl";
+        c.style.setProperty("--dx", (Math.random() * 60 - 10) + "px");
+        c.style.setProperty("--rot", (Math.random() * 540 - 270) + "deg");
+        c.style.setProperty("--edge", color || pc[1]);
+        c.style.animationDelay = (i * 60) + "ms";
+        tip.appendChild(c);
+        setTimeout(function (el) { return function () { el.remove(); }; }(c), 1200 + i * 60);
+      }
+    }
+
+    pen.addEventListener("click", function () {
+      if (len <= MIN) { say.textContent = "もう削れない。補助軸に挿しても、指が届かない。"; return; }
+      if (boxFill() >= BOX) { say.textContent = "刃が回らない。削りかすがいっぱいだ。（ヘッダーで捨てる）"; return; }
+      var dl = DIAL[dial];
+      len = Math.max(MIN, len - PER_CRANK);
+      store("pc-box", boxFill() + 1);
+      store("pc-crank-" + no, num("pc-crank-" + no, 0) + 1);
+      var msg;
+      if (sharp >= 1 && Math.random() < dl[2]) {   /* とがりきったあとは、ときどき折れる */
+        broke++;
+        len = Math.max(MIN, len - 1.5);
+        sharp = .15;
+        msg = pick(SAY_BREAK) + "（" + broke + "本目）";
+        en.classList.remove("is-snap"); void en.offsetWidth; en.classList.add("is-snap");
+        store("pc-break-" + no, broke);
+      } else if (sharp >= 1) {
+        msg = pick(SAY_SHARP);
+      } else {
+        sharp = Math.min(1, sharp + dl[1]);
+        msg = sharp >= 1 ? "とがった。" : pick(SAY);
+      }
+      if (len <= MIN) msg = "ちびた。おつかれさまでした。";
+      store("pc-len-" + no, len.toFixed(2));
+      store("pc-sharp-" + no, sharp.toFixed(3));
+      say.textContent = msg;
+      pen.classList.remove("is-crank"); void pen.offsetWidth; pen.classList.add("is-crank");
+      curls(3);
+      turnParts(1);
+      show();
+      showBox();
+      updateCase();
+    });
+  });
+
+  /* ---- サイドバーのふでばこ ---- */
+  function updateCase() {
+    var crank = 0, brk = 0, stub = 0;
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i), v = parseFloat(localStorage.getItem(k)) || 0;
+        if (k.indexOf("pc-crank-") === 0) crank += v;
+        if (k.indexOf("pc-break-") === 0) brk += v;
+        if (k.indexOf("pc-len-") === 0 && v <= MIN) stub++;
+      }
+    } catch (e) {}
+    function set(sel, v) { var el = document.querySelector(sel); if (el) el.textContent = v; }
+    set(".pc-all-crank", crank);
+    set(".pc-all-break", brk);
+    set(".pc-all-stub", stub);
+    set(".pc-all-dump", num("pc-dumped", 0));
+    var s = null;
+    Object.keys(lens).forEach(function (k) { if (!s || lens[k] < s.l) s = { l: lens[k], no: k }; });
+    set(".pc-shortest", s ? "No." + s.no + "（" + s.l.toFixed(1) + "mm）" : "—");
+    var ol = document.querySelector(".pc-tray");
+    if (ol) {
+      ol.innerHTML = "";
+      Object.keys(lens).sort(function (a, b) { return b - a; }).forEach(function (k) {
+        var li = document.createElement("li"), pc = PENCILS[k % 10];
+        li.style.setProperty("--c", pc[1] === "linear" ? "#d23a2e" : pc[1]);
+        li.style.setProperty("--len", (lens[k] / FULL).toFixed(4));
+        li.innerHTML = "<i></i><span>No." + k + " " + pc[0] + " " + lens[k].toFixed(0) + "mm</span>";
+        ol.appendChild(li);
+      });
+    }
+  }
+  showBox();
+  updateCase();
+
+  /* 余白の書きこみ（コメント）は、コメント番号で鉛筆の色を変える */
+  document.querySelectorAll(".pc-note").forEach(function (s) {
+    var n = parseInt(s.getAttribute("data-no"), 10) || 0, pc = PENCILS[(n * 3 + 1) % 9];
+    s.style.setProperty("--c", pc[1]);
+  });
+  document.querySelectorAll(".pc-list-stub").forEach(function (d, i) {
+    var pc = PENCILS[(i * 3) % 9];
+    d.style.setProperty("--c", pc[1]);
+  });
+})();
+</script>
+</body>
+</html>
