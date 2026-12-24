@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ひとりでも乾杯</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="alternate" type="application/rss+xml" title="RSS" href="index.html?xml">
+</head>
+<body id="page-top" class="hk">
+
+<!-- ===== 絵の部品（記事ごとの品） ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="hk-i0" viewBox="0 0 100 100"><!-- 一切れのケーキ -->
+    <ellipse cx="50" cy="80" rx="44" ry="11" fill="#d9d3c4"/><ellipse cx="50" cy="77" rx="44" ry="11" fill="#fff"/>
+    <path d="M18 50l62-10v30l-62 10z" fill="#edc986"/><path d="M18 60l62-10v6l-62 10z" fill="#fff8ec"/><path d="M18 62l62-10v2l-62 10z" fill="#b4473f"/>
+    <path d="M18 50l40-20q18 0 22 10z" fill="#fffaf0"/><path d="M18 50l62-10v5l-62 10z" fill="#fff3df"/>
+    <path d="M52 34q-6-12 5-15 12 0 9 12-4 8-14 3z" fill="#b4473f"/><path d="M57 19l-4-4M59 19l3-5" stroke="#5f7a63" stroke-width="3" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="hk-i1" viewBox="0 0 100 100"><!-- 自分あてのプレゼント -->
+    <path d="M18 42h64v44H18z" fill="#5f7a63"/><path d="M13 32h74v14H13z" fill="#6f8c73"/><path d="M44 32h12v54H44z" fill="#e3c27c"/>
+    <path d="M50 32q-24-2-22-14 8-10 22 14 14-24 22-14 2 12-22 14z" fill="none" stroke="#e3c27c" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M60 54l26-5 4 18-26 5z" fill="#fffaf0"/><text x="75" y="65" font-size="10" text-anchor="middle" fill="#4a4038" transform="rotate(-11 75 62)">自分</text>
+  </symbol>
+  <symbol id="hk-i2" viewBox="0 0 100 100"><!-- 一本だけのチキン -->
+    <ellipse cx="50" cy="80" rx="42" ry="10" fill="#d9d3c4"/><ellipse cx="50" cy="77" rx="42" ry="10" fill="#fff"/>
+    <path d="M58 52l22-24" stroke="#f3e6cd" stroke-width="8" stroke-linecap="round"/><path d="M64 46l12-13" stroke="#b4473f" stroke-width="12"/>
+    <path d="M22 72q-10-20 10-32 20-8 32 8 4 20-16 28-18 4-26-4z" fill="#a9652f"/><path d="M28 58q4-12 16-12" stroke="#d79a5a" stroke-width="5" fill="none" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="hk-i3" viewBox="0 0 100 100"><!-- 余った帽子 -->
+    <path d="M50 16l28 66q-28 10-56 0z" fill="#b4473f"/><path d="M42 36l19 6M34 54l35 9M27 70l42 11" stroke="#f3ddb0" stroke-width="5"/><circle cx="50" cy="15" r="8" fill="#f3ddb0"/>
+    <path d="M24 82q-6 12 8 12" fill="none" stroke="#8b857a" stroke-width="2"/>
+  </symbol>
+  <symbol id="hk-i4" viewBox="0 0 100 100"><!-- 鳴らしたあとのクラッカー -->
+    <path d="M14 86l24-46 20 20z" fill="#d6a548"/><ellipse cx="48" cy="50" rx="6" ry="15" transform="rotate(-45 48 50)" fill="#6b4c22"/><path d="M14 86q-8 2-6 8" stroke="#8b857a" stroke-width="2" fill="none"/>
+    <path d="M52 44q14-6 10-18t12-12M56 52q12 2 18-8t16-2M55 58q10 8 6 18t10 14" fill="none" stroke="#b4473f" stroke-width="3.5" stroke-linecap="round"/><path d="M56 48q18-6 26-26" fill="none" stroke="#5f7a63" stroke-width="3.5" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="hk-i5" viewBox="0 0 100 100"><!-- 気の抜けたシャンメリー -->
+    <ellipse cx="50" cy="90" rx="17" ry="4" fill="#c9c3b6"/><path d="M50 60v28" stroke="#b9c0bf" stroke-width="4"/><path d="M36 12h28q3 48-14 50-17-2-14-50z" fill="#e3e6e1"/><path d="M37 34h26q-1 26-13 27-12-1-13-27z" fill="#e6bd62"/><circle cx="50" cy="48" r="2" fill="#fff6dc"/>
+  </symbol>
+</svg>
+
+<!-- ===== ヘッダー：ひとりのパーティー会場 ===== -->
+<header class="hk-head">
+  <div class="hk-room" id="hk-room">
+    <svg class="hk-scene" viewBox="0 0 1200 440" role="img" aria-label="暗い部屋のこたつで、とんがり帽子をかぶった人がひとり、ホールケーキに向かっている。向かいの座布団には、余った帽子がひとつ置いてある">
+      <defs>
+        <radialGradient id="hk-glow"><stop offset="0" stop-color="#ffd58a" stop-opacity=".75"/><stop offset=".35" stop-color="#f0a95a" stop-opacity=".32"/><stop offset="1" stop-color="#f0a95a" stop-opacity="0"/></radialGradient>
+        <pattern id="hk-quilt" width="34" height="34" patternUnits="userSpaceOnUse"><path fill="#7d3b38" d="M0 0h34v34H0z"/><path fill="#8f4a43" d="M0 0h17v34H0z"/><path fill="#a4645a" fill-opacity=".6" d="M0 0h34v17H0z"/><path stroke="#d8b48e" stroke-opacity=".5" d="M0 8h34M8 0v34"/></pattern>
+        <linearGradient id="hk-sky" x2="0" y2="1"><stop offset="0" stop-color="#121b2b"/><stop offset="1" stop-color="#2b3950"/></linearGradient>
+        <clipPath id="hk-wallclip"><path d="M0-100h1200v450H0z"/></clipPath>
+        <path id="hk-me" d="M352 396q-8-88 26-122 16-14 26-18-10-14-8-32 4-22 24-28l14-62 32 58q16 14 12 38-2 12-8 14l0 10q-4 8-18 6 24 14 34 44l0 92z"/>
+      </defs>
+
+      <!-- 窓の外。向かいのマンションはあかるい -->
+      <g transform="translate(-100 0)">
+        <path fill="#59605f" d="M150 92h176v170H150z"/><path fill="url(#hk-sky)" d="M160 102h156v150H160z"/>
+        <path fill="#1a2233" d="M178 142h74v110h-74zM262 170h54v82h-54z"/>
+        <path fill="#f3c777" d="M186 152h12v11h-12zM206 152h12v11h-12zM226 172h12v11h-12zM186 192h12v11h-12zM206 192h12v11h-12zM226 212h12v11h-12zM186 212h12v11h-12zM270 182h10v10h-10zM288 182h10v10h-10zM270 202h10v10h-10zM288 222h10v10h-10z"/>
+        <g class="hk-snow" fill="#e8edf0"><circle cx="172" cy="112" r="2"/><circle cx="204" cy="126" r="1.6"/><circle cx="246" cy="108" r="2.2"/><circle cx="282" cy="132" r="1.7"/><circle cx="304" cy="114" r="2"/><circle cx="226" cy="140" r="1.4"/></g>
+        <path d="M238 102v150" stroke="#59605f" stroke-width="7"/><path fill="#697170" d="M142 258h192v9H142z"/>
+      </g>
+
+      <!-- いまの時刻の時計 -->
+      <g transform="translate(930 190)"><circle r="29" fill="#8b8a80"/><circle r="24" fill="#cfcabb"/><path d="M0-20v4M0 20v-4M20 0h-4M-20 0h4" stroke="#6b675d" stroke-width="2"/><path id="hk-hh" d="M0 2v-13" stroke="#39383a" stroke-width="3.5" stroke-linecap="round" transform="rotate(210)"/><path id="hk-mm" d="M0 3v-20" stroke="#39383a" stroke-width="2" stroke-linecap="round" transform="rotate(24)"/></g>
+
+      <!-- 段ボールの上の、小さいツリー -->
+      <g>
+        <path fill="#7a6248" d="M940 306h104v72H940z"/><path fill="#8d7355" d="M940 306h104v10H940z"/><path fill="#a48a69" d="M984 306h14v30h-14z"/>
+        <path fill="#4a3a2c" d="M986 292h12v14h-12z"/><path fill="#3f5a49" d="M992 216l18 28h-9l18 26h-10l16 24h-66l16-24h-10l18-26h-9z"/>
+        <g class="hk-led"><circle cx="992" cy="240" r="3.4" fill="#f0c96f"/><circle cx="1003" cy="262" r="3.4" fill="#d5675a"/><circle cx="982" cy="266" r="3.4" fill="#555e5a"/><circle cx="974" cy="286" r="3.4" fill="#f0c96f"/><circle cx="1010" cy="286" r="3.4" fill="#8fb7c4"/></g>
+      </g>
+
+      <!-- 壁にうつる影も、ひとつ -->
+      <g clip-path="url(#hk-wallclip)"><use class="hk-shadow" href="#hk-me" transform="translate(-215 -105) scale(1.25)" fill="#151b1e"/></g>
+      <circle class="hk-glow" cx="600" cy="225" r="330" fill="url(#hk-glow)"/>
+
+      <!-- 向かいの座布団と、余った帽子 -->
+      <path fill="#4d5a61" d="M766 392q-8-20 12-22h84q20 2 12 22-6 10-54 10t-54-10z"/><path fill="#62717a" d="M772 384q0-12 14-13h68q14 1 14 13-48 8-96 0z"/>
+      <path fill="#b0574d" d="M820 306l24 70q-24 8-48 0z"/><path d="M813 328l17 5M806 347l32 8M800 364l34 8" stroke="#e8cf9f" stroke-width="4"/><circle cx="820" cy="305" r="7" fill="#e8cf9f"/>
+
+      <!-- 本人 -->
+      <g>
+        <path fill="#46525c" d="M352 396q-8-88 26-122 24-22 50-20 34 2 50 50l6 92z"/><path fill="#59666f" d="M428 254q34 2 50 50l6 60q-14-66-56-110z"/>
+        <path fill="#c99b78" d="M432 236h22v24q-12 8-22 0z"/><path fill="#d9ab85" d="M430 204q28-8 38 10l1 12 6 8-6 3q0 18-14 18-22 0-27-20z"/>
+        <path fill="#2b2726" d="M400 232q-8-34 20-42 34-6 46 20-14 2-22-2 0 14-8 20 2 16-6 24-22 0-30-20z"/>
+        <path fill="#b4473f" d="M424 126l36 66q-22 12-44 6z"/><path d="M420 148l16 0M420 166l26-2M418 184l38-5" stroke="#f3ddb0" stroke-width="5"/><circle cx="424" cy="124" r="8" fill="#f3ddb0"/>
+        <path d="M428 200q22 22 24 54" fill="none" stroke="#efe6d2" stroke-width="1.3"/>
+      </g>
+
+      <!-- こたつ -->
+      <path fill="url(#hk-quilt)" d="M468 300h264q18 50 44 88-20 14-52 8-40 10-84 2-44 8-86-2-40 8-74-2-34 6-54-6 28-40 42-88z"/>
+      <path fill="#8d623d" d="M492 262h216l32 36H460z"/><path fill="#a87a4f" d="M496 265h208l22 25H474z"/><path fill="#66452a" d="M460 298h280v9H460z"/>
+      <path d="M432 282q22 18 56 6" fill="none" stroke="#59666f" stroke-width="19" stroke-linecap="round"/><circle cx="492" cy="286" r="8.5" fill="#d9ab85"/>
+      <!-- 瓶と、ふたつのグラス -->
+      <path fill="#2f4a3b" d="M676 276v-34q0-8 5-13v-19h10v19q5 5 5 13v34z"/><path fill="#d6b56a" d="M680 206h12v18h-12z"/><path fill="#e9dfc6" d="M676 246h20v18h-20z"/>
+      <g fill="#dfe6e4" fill-opacity=".45" stroke="#e9efec" stroke-opacity=".7"><path d="M509 236h13q1 24-6.500 25-7.500-1-6.500-25z"/><path d="M515.500 261v18M509 280h13"/><path d="M707 246h13q1 24-6.500 25-7.500-1-6.500-25z"/><path d="M713.500 271v18M707 290h13"/></g>
+      <path fill="#e6bd62" d="M510 246h11q0 13-5.500 14-5.500-1-5.500-14z"/>
+      <!-- ケーキ（切れ数は下のスクリプトが描く） -->
+      <ellipse cx="600" cy="279" rx="74" ry="17" fill="#b9b3a6"/><ellipse cx="600" cy="277" rx="74" ry="17" fill="#efeadd"/>
+      <g id="hk-cake"></g>
+      <g id="hk-candle"><path fill="#e8dcc2" d="M597 210h6v32h-6z"/><path d="M597 218l6-4M597 227l6-4M597 236l6-4" stroke="#b4473f" stroke-width="2"/><path d="M600 210v-5" stroke="#3a3230" stroke-width="1.500"/>
+        <g class="hk-flame"><path fill="#f7b04a" d="M600 184q10 13 5 20-5 5-10 0-5-7 5-20z"/><path fill="#fff3c9" d="M600 193q5 7 2.500 11-2.500 2-5 0-2.500-4 2.500-11z"/></g>
+        <path class="hk-smoke" d="M600 203q-8-14 0-26t-2-28" fill="none" stroke="#cfd6d6" stroke-width="2.500" stroke-linecap="round"/></g>
+    </svg>
+    <div class="hk-dark" aria-hidden="true"></div>
+    <div class="hk-bits" id="hk-bits" aria-hidden="true"></div>
+    <h1 class="hk-title"><a href="index.html">ひとりでも乾杯</a></h1>
+  </div>
+
+  <div class="hk-bar">
+    <div class="hk-lead">
+      <div class="hk-intro">本日のパーティーは、定刻どおり始まりました。</div>
+      <p class="hk-say" id="hk-say" aria-live="polite"></p>
+    </div>
+    <div class="hk-do">
+      <button type="button" id="hk-blow">ろうそくを消す</button>
+      <button type="button" id="hk-eat">もう一切れ食べる</button>
+      <button type="button" id="hk-pop">クラッカーを鳴らす</button>
+      <button type="button" id="hk-tidy" hidden>自分で片づける</button>
+    </div>
+  </div>
+  <nav class="hk-nav" aria-label="メインメニュー">
+    <a href="index.html">ホーム</a>
+    <a href="index.htmlarchives.html">記事一覧</a>
+    <a href="#hk-side">さがす</a>
+    <a href="index.html?xml">RSS</a>
+  </nav>
+</header>
+
+<div class="hk-wrap">
+<main id="main" class="hk-main">
+
+
+
+  
+  
+  
+  
+
+
+  <article class="hk-entry" id="entry-48">
+    <!-- 値引きシール。書いた日から時間がたつほど安くなる -->
+    <p class="hk-seal" data-date="2026-12-24" hidden></p>
+
+    <header class="hk-entry-head">
+      <svg class="hk-item" data-no="48" viewBox="0 0 100 100" aria-hidden="true"><use href="#hk-i0"/></svg>
+      <div>
+      <p class="hk-entry-meta">
+        <time datetime="2026-12-24">2026.12.24 Thu 19:04</time>
+        <a class="hk-cat" href="#">ひとりの行事</a>
+        <span class="hk-new">New</span>
+      </p>
+      <h2 class="hk-entry-title"><a href="permanent.html">四人ですと言ってしまった</a></h2>
+      </div>
+    </header>
+
+    <div class="hk-entry-body"><p>予約の電話で「何名様ですか」と聞かれて、とっさに「四人です」と言ってしまいました。だから、ホールです。</p>
+<p>ろうそくは<strong>「何本おつけしますか」</strong>と聞かれて、一本だけもらいました。</p>
+<h3>今夜の段取り</h3>
+<ul><li>18:00　飾りつけ（折り紙）</li><li>19:00　乾杯（シャンメリー）</li><li>19:02　プレゼント交換</li><li>19:03　片づけ</li></ul>
+<blockquote>プレゼントは、開ける前から中身を知っています。先週、自分で選んだので。</blockquote></div>
+    <p class="hk-more"><a href="permanent.html#more">続きを読む</a></p>
+    
+
+    <footer class="hk-entry-foot">
+      <p class="hk-tags"><a href="index.html?tag=x">#ケーキ</a><a href="index.html?tag=y">#欠席</a></p>
+      <p class="hk-entry-links">
+        <a href="permanent.html">この記事のURL</a>
+        <a href="permanent.html#comments">コメント <b>3</b></a>
+      </p>
+    </footer>
+  </article>
+
+  <article class="hk-entry" id="entry-45">
+    <!-- 値引きシール。書いた日から時間がたつほど安くなる -->
+    <p class="hk-seal" data-date="2026-12-16" hidden></p>
+
+    <header class="hk-entry-head">
+      <svg class="hk-item" data-no="45" viewBox="0 0 100 100" aria-hidden="true"><use href="#hk-i0"/></svg>
+      <div>
+      <p class="hk-entry-meta">
+        <time datetime="2026-12-16">2026.12.16 Wed 21:30</time>
+        <a class="hk-cat" href="#">買ったもの</a>
+        
+      </p>
+      <h2 class="hk-entry-title"><a href="permanent.html">帽子は二個セットだった</a></h2>
+      </div>
+    </header>
+
+    <div class="hk-entry-body"><p>百円ショップで、とんがり帽子を買いました。<em>二個セット</em>しか売っていませんでした。</p>
+<p>もうひとつは、向かいの座布団に置いてあります。</p></div>
+    
+    
+
+    <footer class="hk-entry-foot">
+      <p class="hk-tags"><a href="index.html?tag=x">#ケーキ</a><a href="index.html?tag=y">#欠席</a></p>
+      <p class="hk-entry-links">
+        <a href="permanent.html">この記事のURL</a>
+        <a href="permanent.html#comments">コメント <b>0</b></a>
+      </p>
+    </footer>
+  </article>
+
+  <article class="hk-entry" id="entry-11">
+    <!-- 値引きシール。書いた日から時間がたつほど安くなる -->
+    <p class="hk-seal" data-date="2025-12-24" hidden></p>
+
+    <header class="hk-entry-head">
+      <svg class="hk-item" data-no="11" viewBox="0 0 100 100" aria-hidden="true"><use href="#hk-i0"/></svg>
+      <div>
+      <p class="hk-entry-meta">
+        <time datetime="2025-12-24">2025.12.24 Wed 20:15</time>
+        <a class="hk-cat" href="#">ひとりの行事</a>
+        
+      </p>
+      <h2 class="hk-entry-title"><a href="permanent.html">クラッカーの音</a></h2>
+      </div>
+    </header>
+
+    <div class="hk-entry-body"><p>クラッカーを鳴らしたら、思ったより大きな音がして、となりの部屋の笑い声が一瞬やみました。</p>
+<p>紙テープは自分で拾いました。</p></div>
+    
+    
+
+    <footer class="hk-entry-foot">
+      <p class="hk-tags"><a href="index.html?tag=x">#ケーキ</a><a href="index.html?tag=y">#欠席</a></p>
+      <p class="hk-entry-links">
+        <a href="permanent.html">この記事のURL</a>
+        <a href="permanent.html#comments">コメント <b>1</b></a>
+      </p>
+    </footer>
+  </article>
+
+
+  <nav class="hk-pager" aria-label="ページ移動">
+  
+    
+    <a class="hk-turn hk-turn-next" href="#"><small>Older</small>前の記事</a>
+  
+  
+  </nav>
+
+
+
+
+
+
+
+
+</main>
+
+<!-- ===== サイド ===== -->
+<aside class="hk-side" id="hk-side" aria-label="ブログ内ナビゲーション">
+
+  <section class="hk-card hk-seat">
+    <h3>向かいの席</h3>
+    <svg viewBox="0 0 240 110" aria-hidden="true">
+      <ellipse cx="120" cy="66" rx="66" ry="34" fill="#c9c6bd"/><ellipse cx="120" cy="64" rx="66" ry="34" fill="#e4e1d8"/><ellipse cx="120" cy="64" rx="46" ry="22" fill="#d6d3ca"/>
+      <path d="M34 34v22M28 34v14q0 8 6 8t6-8V34M34 56v40" fill="none" stroke="#aab0b2" stroke-width="3" stroke-linecap="round"/>
+      <path d="M206 96V34q-10 8-8 34h8" fill="#aab0b2" stroke="#aab0b2" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M92 74l10-34h38l10 34z" fill="#f3ead8"/><path d="M92 74h58l-5 7H97z" fill="#cbbfa8"/>
+      <text x="121" y="63" text-anchor="middle" font-size="13" fill="#6d6459">空席</text>
+    </svg>
+    <dl class="hk-count">
+      <div><dt>出席</dt><dd><b>1</b>名</dd></div>
+      <div><dt>ケーキの残り</dt><dd><b data-k="cake">5</b>／6切れ</dd></div>
+      <div><dt>鳴らしたクラッカー</dt><dd><b data-k="pop">0</b>個</dd></div>
+      <div><dt data-k="xl">クリスマスまで</dt><dd><b data-k="xd">-</b>日</dd></div>
+    </dl>
+    <p class="hk-verdict" data-k="verdict">お皿は、いちおう二人分出してあります。</p>
+  </section>
+
+  <section class="hk-card">
+    <h3>検索</h3>
+    <form onsubmit="alert('見本ページなので送信はできません。FC2上では送信されます。');return false" class="hk-search" action="index.html" method="get" role="search">
+      <input type="search" name="q" placeholder="キーワード" aria-label="ブログ内検索">
+      <button type="submit">検索</button>
+    </form>
+  </section>
+
+  <section class="hk-card">
+    <h3>最近の記事</h3>
+    <ul class="hk-recent">
+      <li><a href="permanent.html"><small>12/24</small>四人ですと言ってしまった</a></li><li><a href="permanent.html"><small>12/16</small>帽子は二個セットだった</a></li><li><a href="permanent.html"><small>12/24</small>クラッカーの音</a></li>
+    </ul>
+  </section>
+
+  <section class="hk-card">
+    <h3>カテゴリ</h3>
+    <ul class="hk-cats">
+      
+      
+      <li><a href="#">ひとりの行事</a> <small>(12)</small></li>
+      
+      
+      
+      <li><a href="#">買ったもの</a> <small>(9)</small></li>
+      
+      
+      
+      <li><a href="#">残りもの</a> <small>(24)</small></li>
+      
+      
+      
+      <li><a href="#">だれかの話</a> <small>(1)</small></li>
+      
+      
+    </ul>
+  </section>
+
+  <section class="hk-card">
+    <h3>月別アーカイブ</h3>
+    <ul class="hk-archives">
+      <li><a href="#">2026.12</a> <small>(1)</small></li><li><a href="#">2026.11</a> <small>(8)</small></li><li><a href="#">2026.10</a> <small>(6)</small></li><li><a href="#">2026.09</a> <small>(4)</small></li><li><a href="#">2026.08</a> <small>(2)</small></li><li><a href="#">2026.07</a> <small>(9)</small></li><li><a href="#">2026.06</a> <small>(7)</small></li><li><a href="#">2026.05</a> <small>(5)</small></li><li><a href="#">2026.04</a> <small>(3)</small></li><li><a href="#">2026.03</a> <small>(1)</small></li><li><a href="#">2026.02</a> <small>(8)</small></li><li><a href="#">2026.01</a> <small>(6)</small></li><li><a href="#">2025.12</a> <small>(4)</small></li><li><a href="#">2025.11</a> <small>(2)</small></li><li><a href="#">2025.10</a> <small>(9)</small></li><li><a href="#">2025.09</a> <small>(7)</small></li><li><a href="#">2025.08</a> <small>(5)</small></li><li><a href="#">2025.07</a> <small>(3)</small></li><li><a href="#">2025.06</a> <small>(1)</small></li><li><a href="#">2025.05</a> <small>(8)</small></li><li><a href="#">2025.04</a> <small>(6)</small></li><li><a href="#">2025.03</a> <small>(4)</small></li><li><a href="#">2025.02</a> <small>(2)</small></li><li><a href="#">2025.01</a> <small>(9)</small></li><li><a href="#">2024.12</a> <small>(7)</small></li><li><a href="#">2024.11</a> <small>(5)</small></li><li><a href="#">2024.10</a> <small>(3)</small></li><li><a href="#">2024.09</a> <small>(1)</small></li><li><a href="#">2024.08</a> <small>(8)</small></li><li><a href="#">2024.07</a> <small>(6)</small></li>
+    </ul>
+  </section>
+
+
+  
+  <section class="hk-card">
+    <h3 style="text-align:left">プロフィール</h3>
+    
+    <div style="text-align:left">sato<br>幹事と、参加者と、片づけをやっています。</div>
+    
+  </section>
+  
+  
+  
+
+</aside>
+</div><!-- /hk-wrap -->
+
+<footer class="hk-footer">
+  <div class="hk-ads"> </div>
+  <div class="hk-footer-band">
+    <p>© <a href="index.html">ひとりでも乾杯</a></p>
+    <p><a href="#page-top">ページの先頭へ</a></p>
+  </div>
+  <p class="hk-credit">theme: ホールで買ってしまった</p>
+</footer>
+<script>
+(function () {
+  /* ひとりのパーティーの進行係。記録はこのブラウザの localStorage だけ */
+  var KEY = "hitokire:" + location.hostname, st = {};
+  try { st = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { st = {}; }
+  if (typeof st.cake !== "number") st.cake = 5;
+  st.pop = st.pop || 0; st.floor = st.floor || 0; st.ate = st.ate || 0;
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+  function $(id) { return document.getElementById(id); }
+  function each(sel, fn) { Array.prototype.forEach.call(document.querySelectorAll(sel), fn); }
+  function set(k, v) { each('[data-k="' + k + '"]', function (el) { el.textContent = v; }); }
+  function say(t) { $("hk-say").textContent = t; }
+  var REDUCED = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var now = new Date(), today = now.getFullYear() + "-" + (now.getMonth() + 1) + "-" + now.getDate();
+  var room = $("hk-room");
+
+  /* ---- ブログ名を一文字ずつの折り紙にして、ひもに吊る。最後の一枚だけテープがはがれる ---- */
+  var title = document.querySelector(".hk-title"), link = title.querySelector("a"), name = link.textContent.trim();
+  function garland() {
+    var chars = Array.from(name), W = Math.min(room.clientWidth - 24, 980), min = room.clientWidth < 600 ? 30 : 40;
+    if (!chars.length) return;
+    var perRow = Math.max(4, Math.floor(W / (min + 4))), rows = Math.ceil(chars.length / perRow), per = Math.ceil(chars.length / rows);
+    var size = Math.min(room.clientWidth < 600 ? 46 : 78, Math.floor(W / per) - 6);
+    if (rows > 1) size = Math.min(size, rows > 2 ? 34 : 46);
+    link.textContent = ""; link.setAttribute("aria-label", name);
+    title.style.setProperty("--s", size + "px");
+    for (var r = 0; r < rows; r++) {
+      var part = chars.slice(r * per, (r + 1) * per), row = document.createElement("span");
+      row.className = "hk-string"; row.setAttribute("aria-hidden", "true");
+      var sag = Math.min(26, 6 + part.length * 2.5);
+      row.innerHTML = '<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 0Q50 200 100 0" vector-effect="non-scaling-stroke"/></svg>';
+      row.firstChild.style.height = sag + "px";
+      part.forEach(function (c, i) {
+        var f = document.createElement("span"), t = (i + .5 + 1) / (part.length + 2);
+        f.className = "hk-flag" + (/\s/.test(c) ? " is-gap" : "") + (r === rows - 1 && i === part.length - 1 && part.length > 2 ? " is-loose" : "");
+        f.style.marginTop = (4 * t * (1 - t) * sag) + "px";
+        f.style.setProperty("--r", ((i * 37 + r * 11) % 7 - 3) + "deg");
+        f.textContent = c; row.appendChild(f);
+      });
+      link.appendChild(row);
+    }
+    title.classList.add("is-up");
+  }
+
+  /* ---- ホールケーキ。残りの切れ数ぶんだけ描く ---- */
+  var ORDER = [90, 30, 150, 330, 210, 270];   /* 手前から食べる */
+  function cake() {
+    var CX = 600, CY = 242, RX = 58, RY = 15, H = 32, left = ORDER.slice(6 - st.cake), out = "";
+    function P(a, h, k) { a = a * Math.PI / 180; k = k === undefined ? 1 : k; return (CX + RX * k * Math.cos(a)).toFixed(1) + " " + (CY + RY * k * Math.sin(a) + h).toFixed(1); }
+    function arc(a, b, h) { var s = []; for (var i = 0; i <= 8; i++) s.push(P(a + (b - a) * i / 8, h)); return s; }
+    function poly(p, c) { out += '<path fill="' + c + '" d="M' + p.join("L") + 'Z"/>'; }
+    function face(a) {
+      [[0, 1, "#e7c07a"], [0, .14, "#fff6e4"], [.46, .62, "#fff6e4"], [.51, .57, "#b4473f"]].forEach(function (b) {
+        poly([P(0, H * b[0], 0), P(a, H * b[0]), P(a, H * b[1]), P(0, H * b[1], 0)], b[2]);
+      });
+    }
+    left.slice().sort(function (a, b) { return Math.sin(a * Math.PI / 180) - Math.sin(b * Math.PI / 180); }).forEach(function (m) {
+      var a = m - 30, b = m + 30, has = function (x) { return left.indexOf((x + 360) % 360) >= 0; };
+      if (!has(m - 60) && Math.cos(a * Math.PI / 180) < 0) face(a);
+      if (!has(m + 60) && Math.cos(b * Math.PI / 180) > 0) face(b);
+      if (m < 180) poly(arc(a, b, 0).concat(arc(b, a, H)), m === 30 ? "#e9dbc0" : m === 150 ? "#f2e6cd" : "#f7edd8");
+      poly([P(0, 0, 0)].concat(arc(a, b, 0)), "#fffaf0");
+      var s = P(m, -5, .68).split(" ");
+      out += '<circle cx="' + s[0] + '" cy="' + (+s[1] + 4) + '" r="7.500" fill="#fff"/><path fill="#b4473f" d="M' + s[0] + " " + (+s[1] - 8) + 'q9 2 6 9-6 7-12 0-3-7 6-9z"/>';
+    });
+    $("hk-cake").innerHTML = out;
+    $("hk-candle").setAttribute("transform", st.cake ? "" : "translate(0 30)");
+    set("cake", st.cake);
+    $("hk-eat").textContent = st.cake ? "もう一切れ食べる" : "半額のを買ってくる";
+  }
+  $("hk-eat").addEventListener("click", function () {
+    if (!st.cake) { st.cake = 6; st.ate = 0; say("またホールで買ってしまった。"); }
+    else {
+      if (st.day !== today) { st.day = today; st.ate = 0; }
+      if (st.ate >= 2) { say("もう入らない。つづきは、あした。"); return; }
+      st.ate++; st.cake--;
+      say(st.cake ? ["おいしい。だれにも言わずに食べた。", "すこし、しょっぱい。"][st.ate - 1] : "食べきった。だれも見ていなかった。");
+    }
+    save(); cake();
+  });
+
+  /* ---- ろうそく ---- */
+  var lit = true;
+  $("hk-blow").addEventListener("click", function () {
+    lit = !lit; room.classList.toggle("is-out", !lit);
+    this.textContent = lit ? "ろうそくを消す" : "もう一度つける";
+    say(lit ? "もう一度つけた。まだ終わりにしたくない。" : "ふーっ。拍手はなかった。");
+  });
+
+  /* ---- クラッカー。紙くずは片づけるまで床に残る ---- */
+  var COL = ["#b4473f", "#e3c27c", "#6f8c73", "#d9d3c4", "#8fb7c4"], bits = $("hk-bits");
+  function scatter(n, fly) {
+    for (var i = 0; i < n; i++) {
+      var b = document.createElement("i"), x = 50 + (Math.random() + Math.random() - 1) * 46, y = 88 + Math.random() * 10, a = Math.random() * 360;
+      b.style.cssText = "left:" + x + "%;top:" + y + "%;background:" + COL[i % 5] + ";width:" + (4 + Math.random() * 9) + "px;height:" + (3 + Math.random() * 3) + "px;transform:rotate(" + a + "deg)";
+      bits.appendChild(b);
+      if (fly && !REDUCED && b.animate) {
+        var w = room.clientWidth, h = room.clientHeight, dx = (42 - x) / 100 * w, dy = (62 - y) / 100 * h;
+        b.animate([
+          { transform: "translate(" + dx + "px," + dy + "px) rotate(0deg)", easing: "cubic-bezier(.1,.7,.4,1)" },
+          { transform: "translate(" + dx * .35 + "px," + (dy - h * (.15 + Math.random() * .35)) + "px) rotate(" + a * 2 + "deg)", offset: .3, easing: "ease-in" },
+          { transform: "rotate(" + a + "deg)" }
+        ], { duration: 1600 + Math.random() * 1800, fill: "backwards" });
+      }
+    }
+    $("hk-tidy").hidden = !bits.children.length;
+  }
+  var POPS = ["パンッ。……思ったより響いた。", "パンッ。となりの部屋が、すこし静かになった。", "パンッ。おめでとう、と自分で言った。"];
+  $("hk-pop").addEventListener("click", function () {
+    say(POPS[st.pop % POPS.length]); st.pop++;
+    var n = Math.min(36, 180 - st.floor); st.floor += n; save(); set("pop", st.pop); scatter(n, true);
+  });
+  $("hk-tidy").addEventListener("click", function () {
+    st.floor = 0; save(); bits.textContent = ""; this.hidden = true;
+    say("散らかした人と、片づける人が、同じ。"); $("hk-pop").focus();
+  });
+
+  /* ---- 記事：品と、値引きシール ---- */
+  each(".hk-item", function (el) { el.firstElementChild.setAttribute("href", "#hk-i" + ((parseInt(el.getAttribute("data-no"), 10) || 0) % 6)); });
+  each(".hk-seal", function (el) {
+    var d = el.getAttribute("data-date").split("-"), age = Math.floor((new Date(now.getFullYear(), now.getMonth(), now.getDate()) - new Date(+d[0], d[1] - 1, +d[2])) / 864e5 + .5);
+    if (isNaN(age)) return;
+    var t = age < 1 ? ["本日", "かぎり"] : age < 7 ? ["2割", "引き"] : age < 30 ? ["3割", "引き"] : age < 365 ? ["半額", ""] : ["見切り", "品"];
+    el.innerHTML = "<b>" + t[0] + "</b>" + (t[1] ? "<span>" + t[1] + "</span>" : ""); el.hidden = false;
+    if (age >= 30) el.classList.add("is-cheap");
+  });
+
+  /* ---- 当日まで・終わってから ---- */
+  var m = now.getMonth(), day = now.getDate(), y = now.getFullYear(), base = new Date(y, m, day);
+  if (m === 11 && day >= 25) {
+    set("xl", "クリスマスが終わって"); set("xd", day - 25);
+    set("verdict", day === 25 ? "メリークリスマス。返事はありません。" : "飾りは、まだ片づけていません。");
+  } else {
+    set("xd", Math.round((new Date(y, 11, 25) - base) / 864e5));
+    if (m === 11 && day === 24) set("verdict", "今夜はイブです。お皿は二人分出してあります。");
+    else if (m !== 11) set("verdict", "準備だけは、もう始めています。");
+  }
+  $("hk-hh").setAttribute("transform", "rotate(" + (now.getHours() % 12 * 30 + now.getMinutes() / 2) + ")");
+  $("hk-mm").setAttribute("transform", "rotate(" + now.getMinutes() * 6 + ")");
+
+  garland(); cake(); set("pop", st.pop); if (st.floor) scatter(st.floor, false);
+  var rw = room.clientWidth, rt;
+  window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(function () { if (room.clientWidth !== rw) { rw = room.clientWidth; garland(); } }, 200); });
+})();
+</script>
+
+</body>
+</html>
