@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><!--not_index_area--><%sub_title> ｜ <!--/not_index_area--><%blog_name></title>
+<link rel="stylesheet" href="<%css_link>">
+<link rel="alternate" type="application/rss+xml" title="RSS" href="<%url>?xml">
+</head>
+<body id="page-top" class="nm">
+
+<!-- ===== 商品の絵 ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <!-- おせち側 -->
+  <symbol id="nm-kama" viewBox="0 0 100 100"><!-- 良いかまぼこ（紅白・板つき） -->
+    <path fill="#b3202c" d="M26 12h48v40H26z"/><path fill="none" stroke="#e8c25a" stroke-width="2" d="M29 15h42v34H29z"/><text x="50" y="36" font-size="20" font-weight="700" text-anchor="middle" fill="#f6dc8c">寿</text>
+    <path fill="#d9647c" d="M12 82V64a21 21 0 0 1 42 0v18z"/><path fill="#ee8499" d="M6 88V70a21 21 0 0 1 42 0v18z"/><path fill="#fffdf6" d="M11 88V71a16 16 0 0 1 32 0v17z"/>
+    <path fill="#dcd8cc" d="M56 82V64a21 21 0 0 1 42 0v18z"/><path fill="#fff" stroke="#cfcabc" d="M51 88V70a21 21 0 0 1 42 0v18z"/><path fill="#f6f2e6" d="M56 88V71a16 16 0 0 1 32 0v17z"/>
+    <path fill="#dcae6c" d="M3 88h94v7H3z"/><path fill="#b98747" d="M3 95h94v4H3z"/>
+  </symbol>
+  <symbol id="nm-date" viewBox="0 0 100 100"><!-- 伊達巻 -->
+    <circle cx="57" cy="44" r="33" fill="#c98a2c"/>
+    <circle cx="50" cy="48" r="33" fill="#f5cc4c"/><circle cx="50" cy="48" r="32.500" fill="none" stroke="#e3ab30" stroke-width="10" stroke-linecap="round" stroke-dasharray="0 11.345"/><circle cx="50" cy="48" r="32" fill="#f8d65f"/>
+    <path fill="none" stroke="#b8702b" stroke-width="3.400" stroke-linecap="round" d="M46 48a5 5 0 0 1 10 0a10 10 0 0 1-20 0a15 15 0 0 1 30 0a20 20 0 0 1-40 0a25.500 25.500 0 0 1 51 0"/>
+    <path fill="#2b2320" d="M8 84h84l-5 15H13z"/><path fill="#fff" d="M24 80h52v16H24z"/><text x="50" y="92.500" font-size="13" font-weight="700" text-anchor="middle" fill="#b3202c">伊達巻</text>
+  </symbol>
+  <symbol id="nm-mame" viewBox="0 0 100 100"><!-- 黒豆 -->
+    <path fill="#3a2a33" d="M12 44h76l-8 55H20z"/><g fill="#17101a"><circle cx="24" cy="56" r="8"/><circle cx="40" cy="53" r="8"/><circle cx="57" cy="55" r="8"/><circle cx="74" cy="54" r="8"/><circle cx="28" cy="88" r="8"/><circle cx="46" cy="91" r="8"/><circle cx="64" cy="90" r="8"/></g>
+    <g fill="#8b7a88"><circle cx="21" cy="53" r="2"/><circle cx="37" cy="50" r="2"/><circle cx="54" cy="52" r="2"/><circle cx="71" cy="51" r="2"/><circle cx="43" cy="88" r="2"/><circle cx="61" cy="87" r="2"/></g>
+    <path fill="#d5a93c" d="M8 34h84v11H8z"/><path fill="#efcf74" d="M8 34h84v4H8z"/><ellipse cx="50" cy="71" rx="26" ry="13" fill="#fffaf0"/><text x="50" y="77" font-size="17" font-weight="700" text-anchor="middle" fill="#2b2320">黒豆</text>
+  </symbol>
+  <symbol id="nm-kuri" viewBox="0 0 100 100"><!-- 栗きんとん -->
+    <path fill="#e9a91f" d="M14 46q2-14 18-12 8-12 22-4 14-6 20 5 12 0 12 13z"/><g fill="#f9cf4a"><path d="M20 46q0-14 13-15 13 2 12 15z"/><path d="M52 46q0-16 14-17 14 3 13 17z"/></g><path d="M27 37q4-4 9-2M60 36q4-4 9-2" stroke="#fff0b5" stroke-width="2.500" fill="none" stroke-linecap="round"/>
+    <path fill="#f2bb30" d="M8 46h84l-9 53H17z"/><path fill="#fff" fill-opacity=".55" d="M8 46h84l-1 6H9z"/><path fill="#b3202c" d="M20 64h60v22H20z"/><text x="50" y="79.500" font-size="11" font-weight="700" text-anchor="middle" fill="#fff3cd">栗きんとん</text>
+  </symbol>
+  <symbol id="nm-mochi" viewBox="0 0 100 100"><!-- 鏡餅 -->
+    <path fill="#2f7a4d" d="M50 18q12-14 22-8-6 12-22 10z"/><circle cx="50" cy="27" r="12" fill="#ee8a22"/><path d="M44 21q3-3 7-3" stroke="#ffd08c" stroke-width="2.500" fill="none" stroke-linecap="round"/>
+    <ellipse cx="50" cy="50" rx="25" ry="14" fill="#fff" stroke="#cfcabc"/><ellipse cx="50" cy="69" rx="36" ry="16" fill="#fff" stroke="#cfcabc"/>
+    <path fill="#c8202f" d="M44 38h12v44H44z" opacity=".9"/><path fill="#c8202f" d="M12 80h76v19H12z"/><path fill="#fff" d="M12 80h76v5H12z"/><circle cx="50" cy="92" r="4" fill="#f0cf6d"/>
+  </symbol>
+  <symbol id="nm-kobu" viewBox="0 0 100 100"><!-- 昆布巻 -->
+    <g fill="#33402c"><rect x="28" y="44" width="46" height="20" rx="10"/><rect x="6" y="64" width="44" height="21" rx="10"/><rect x="51" y="64" width="44" height="21" rx="10"/></g>
+    <g fill="#55664a"><rect x="34" y="47" width="34" height="4" rx="2"/><rect x="12" y="67" width="32" height="4" rx="2"/><rect x="57" y="67" width="32" height="4" rx="2"/></g>
+    <g fill="#e6cd92"><path d="M47 43h8v22h-8zM24 63h8v23h-8zM69 63h8v23h-8z"/></g>
+    <path fill="#a3222d" d="M2 83h96l-6 16H8z"/><path fill="#e0b64f" d="M2 83h96l-1 4H3z"/><path fill="#fffaf0" d="M28 87h44v11H28z"/><text x="50" y="96.500" font-size="10.500" font-weight="700" text-anchor="middle" fill="#2b2320">昆布巻</text>
+  </symbol>
+  <symbol id="nm-shime" viewBox="0 0 100 100"><!-- しめ飾り -->
+    <circle cx="50" cy="46" r="27" fill="none" stroke="#c9a14a" stroke-width="13"/><circle cx="50" cy="46" r="27" fill="none" stroke="#ecd08a" stroke-width="11" stroke-dasharray="6 3"/>
+    <path fill="#fff" stroke="#cfcabc" d="M32 66h13v10h-6v10h-6v12H22V86h6V76h4zM68 66H55v10h6v10h6v12h11V86h-6V76h-4z"/>
+    <path fill="#2f7a4d" d="M50 26L24 10l20 4-6-12 14 12L66 2l-6 12 18-4z"/><circle cx="50" cy="24" r="10" fill="#ee8a22"/><path fill="#c8202f" d="M50 72l-15-7v15zM50 72l15-7v15z"/><circle cx="50" cy="72" r="5" fill="#e0b64f"/>
+  </symbol>
+  <!-- クリスマス側 -->
+  <symbol id="nm-boot" viewBox="0 0 100 100"><!-- お菓子の長靴 -->
+    <circle cx="36" cy="17" r="10" fill="#f0c437"/><circle cx="62" cy="18" r="9" fill="#5aa7c8"/><path fill="#8c5a34" d="M42 4h14v22H42z"/><path fill="#fff" d="M42 9h14v5H42z"/>
+    <path fill="#cf2434" d="M28 28h40v34q24 4 26 22v15H28z"/><path fill="#a81826" d="M28 91h66v8H28z"/><rect x="22" y="22" width="52" height="17" rx="8" fill="#fff"/><path fill="#e8e6e0" d="M26 33h44q-2 6-6 6H30q-4 0-4-6z"/>
+    <path d="M34 46l28 26M34 60l22 22M62 46L34 74M66 64L40 88" stroke="#f3a9ae" stroke-width="1.500"/>
+  </symbol>
+  <symbol id="nm-shan" viewBox="0 0 100 100"><!-- シャンメリー -->
+    <g id="nm-btl"><path fill="#1c6b45" d="M10 99V56q0-10 9-16V24h14v16q9 6 9 16v43z"/><path fill="#e3bb4b" d="M18 6h16v26H18z"/><path fill="#c39a2f" d="M18 26h16v6H18z"/><path fill="#fff" d="M10 62h32v24H10z"/><path fill="#cf2434" d="M26 65l8 17H18z"/><path fill="#5da47e" d="M14 50q2-5 6-7v13h-6z"/></g>
+    <use href="#nm-btl" x="48"/>
+  </symbol>
+  <symbol id="nm-chick" viewBox="0 0 100 100"><!-- ローストチキン -->
+    <path fill="#a3541f" d="M6 68q-2-28 26-32 20-2 30 12l16-12 8 9-15 14q-2 24-32 26-30 0-33-17z"/><path fill="#c9742f" d="M12 62q2-18 22-20 16 0 22 12-12-4-22 0-12 4-22 8z"/><path fill="#fff" d="M70 40l14-20 14 14-18 16z"/><path fill="#cf2434" d="M67 42l6-5 11 12-6 5z"/>
+    <path fill="#23201f" d="M0 78h100l-7 21H7z"/><path fill="#4d4846" d="M0 78h100l-1 4H1z"/><path fill="#3a9a62" d="M8 78q6-9 12 0 6-9 12 0 6-9 12 0z"/>
+  </symbol>
+  <symbol id="nm-cake" viewBox="0 0 100 100"><!-- クリスマスケーキの箱 -->
+    <path fill="#fff" stroke="#cfcabc" d="M6 40h88v59H6z"/><path fill="#1c6b45" d="M2 30h96v13H2z"/><path fill="#dfeef0" d="M18 52h64v38H18z"/><path fill="#fff6e6" d="M26 66h48v22H26z"/><path fill="#e9c27a" d="M26 74h48v6H26z"/><g fill="#cf2434"><circle cx="34" cy="63" r="5"/><circle cx="50" cy="62" r="5"/><circle cx="66" cy="63" r="5"/></g>
+    <path fill="none" stroke="#e3bb4b" stroke-width="5" d="M50 30q-22-4-18-14 8-8 18 14 10-22 18-14 4 10-18 14z"/>
+  </symbol>
+  <symbol id="nm-ginger" viewBox="0 0 100 100"><!-- ジンジャーブレッド -->
+    <path fill="#eaf3f3" stroke="#b9cccc" d="M18 28h64l6 71H12z"/><path fill="#eaf3f3" stroke="#b9cccc" d="M30 6h40l-8 20H38z"/><path fill="#cf2434" d="M32 22h36v8H32zM50 26l-16-9v18zM50 26l16-9v18z"/>
+    <path fill="#b06a30" d="M50 38a12 12 0 0 1 9 20h13q6 1 6 6t-6 6H60l8 18q1 6-5 7-4 0-6-4l-7-13-7 13q-2 4-6 4-6-1-5-7l8-18H28q-6-1-6-6t6-6h13a12 12 0 0 1 9-20z"/><g fill="#fff"><circle cx="46" cy="49" r="1.800"/><circle cx="54" cy="49" r="1.800"/><circle cx="50" cy="66" r="2.200"/><circle cx="50" cy="75" r="2.200"/></g><path d="M45 54q5 4 10 0" stroke="#fff" stroke-width="1.800" fill="none"/>
+  </symbol>
+  <symbol id="nm-tree" viewBox="0 0 100 100"><!-- 卓上ツリー -->
+    <path fill="#7a5232" d="M44 74h12v12H44z"/><path fill="#1c6b45" d="M50 12l20 26H60l20 22H66l20 20H14l20-20H20l20-22H30z"/><path fill="#cf2434" d="M30 82h40l-5 17H35z"/><path fill="#f0c437" d="M50 2l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z"/>
+    <g><circle cx="44" cy="40" r="4" fill="#cf2434"/><circle cx="60" cy="52" r="4" fill="#f0c437"/><circle cx="38" cy="62" r="4" fill="#fff"/><circle cx="56" cy="72" r="4" fill="#cf2434"/><circle cx="28" cy="76" r="4" fill="#f0c437"/><circle cx="74" cy="75" r="4" fill="#fff"/></g>
+  </symbol>
+</svg>
+
+<!-- ===== ヘッダー：年末の冷蔵ケース ===== -->
+<header class="nm-head" id="nm-head">
+  <div class="nm-ceil" aria-hidden="true"><i class="nm-moll"></i><i class="nm-bana"></i></div>
+  <div class="nm-sign"><h1 class="nm-title"><a href="<%url>"><%blog_name></a></h1></div>
+  <!-- 棚の中身は下のスクリプトが、日付と画面の幅にあわせて並べる -->
+  <div class="nm-case" id="nm-case" role="img" aria-label="スーパーの冷蔵ケース。左に売れ残りのクリスマス商品、すぐ右に紅白かまぼこや伊達巻などのおせちが並んでいる">
+    <div class="nm-deck"></div><div class="nm-deck"></div><div class="nm-deck"></div>
+  </div>
+  <div class="nm-bar">
+    <div class="nm-lead">
+      <div class="nm-intro"><%introduction></div>
+      <p class="nm-say" id="nm-say" aria-live="polite"></p>
+    </div>
+    <div class="nm-do">
+      <button type="button" id="nm-swap">クリスマスを1つ下げる</button>
+      <button type="button" id="nm-cart">良いかまぼこをカゴに入れる</button>
+    </div>
+  </div>
+  <nav class="nm-nav" aria-label="メインメニュー">
+    <a href="<%url>">ホーム</a>
+    <a href="<%url>archives.html">記事一覧</a>
+    <a href="#nm-side">さがす</a>
+    <a href="<%url>?xml">RSS</a>
+  </nav>
+</header>
+
+<div class="nm-wrap">
+<main id="main" class="nm-main">
+
+<!--not_edit_area-->
+<!--not_titlelist_area-->
+  <!--category_area--><p class="nm-where"><span>カテゴリ</span><%sub_title></p><!--/category_area-->
+  <!--date_area--><p class="nm-where"><span>月別</span><%sub_title></p><!--/date_area-->
+  <!--search_area--><p class="nm-where"><span>検索</span>「<%search_word>」の検索結果</p><!--/search_area-->
+  <!--tag_area--><p class="nm-where"><span>タグ</span><%tag_word></p><!--/tag_area-->
+
+<!--topentry-->
+  <article class="nm-entry" id="entry-<%topentry_no>">
+    <!-- 記事の棚。並ぶ品は記事番号で変わる -->
+    <div class="nm-strip" data-no="<%topentry_no>" aria-hidden="true"></div>
+
+    <header class="nm-entry-head">
+      <!-- 値札：値段のかわりに日付 -->
+      <p class="nm-price">
+        <a class="nm-cat" href="<%topentry_category_link>"><%topentry_category></a>
+        <time datetime="<%topentry_year>-<%topentry_month>-<%topentry_day>"><small><%topentry_year>年 <%topentry_youbi></small><b><%topentry_month>/<%topentry_day></b><small><%topentry_hour>:<%topentry_minute></small></time>
+      </p>
+      <h2 class="nm-entry-title"><!--topentry_isnew--><span class="nm-new">新入荷</span><!--/topentry_isnew--><a href="<%topentry_link>"><%topentry_title></a></h2>
+    </header>
+
+    <div class="nm-entry-body"><%topentry_body></div>
+    <!--more_link--><p class="nm-more"><a href="<%topentry_link>#more">続きを読む</a></p><!--/more_link-->
+    <!--more--><div id="more" class="nm-entry-body nm-entry-more"><%topentry_more></div><!--/more-->
+
+    <footer class="nm-entry-foot">
+      <!--topentry_tag--><p class="nm-tags"><!--tag_list--><a href="<%url>?tag=<%topentry_tag_list_parsename>">#<%topentry_tag_list_name></a><!--/tag_list--></p><!--/topentry_tag-->
+      <p class="nm-entry-links">
+        <a href="<%topentry_link>">この記事のURL</a>
+        <!--allow_comment--><a href="<%topentry_link>#comments">コメント <b><%topentry_comment_num></b></a><!--/allow_comment-->
+      </p>
+    </footer>
+  </article>
+<!--/topentry-->
+
+  <nav class="nm-pager" aria-label="ページ移動">
+  <!--not_permanent_area-->
+    <!--prevpage--><a class="nm-turn nm-turn-prev" href="<%prevpage_url>">新しい記事</a><!--/prevpage-->
+    <!--nextpage--><a class="nm-turn nm-turn-next" href="<%nextpage_url>">前の記事</a><!--/nextpage-->
+  <!--/not_permanent_area-->
+  <!--permanent_area-->
+    <!--preventry--><a class="nm-turn nm-turn-prev" href="<%preventry_url>"><small>新しい記事</small><%preventry_title></a><!--/preventry-->
+    <!--nextentry--><a class="nm-turn nm-turn-next" href="<%nextentry_url>"><small>前の記事</small><%nextentry_title></a><!--/nextentry-->
+  <!--/permanent_area-->
+  </nav>
+<!--/not_titlelist_area-->
+
+<!--titlelist_area-->
+  <section class="nm-entry nm-toc">
+    <h2 class="nm-sec-title">記事一覧</h2>
+    <ol class="nm-toc-list">
+    <!--titlelist-->
+      <li><a href="<%titlelist_url>"><span class="nm-toc-d"><%titlelist_year>.<%titlelist_month>.<%titlelist_day></span><span class="nm-toc-t"><%titlelist_title></span><span class="nm-toc-c"><%titlelist_category></span></a></li>
+    <!--/titlelist-->
+    </ol>
+  </section>
+<!--/titlelist_area-->
+
+<!--comment_area-->
+  <section class="nm-comments" id="comments">
+    <h2 class="nm-sec-title">ご意見箱</h2>
+    <div class="nm-notes">
+    <!--comment-->
+      <article class="nm-note" id="comment<%comment_no>">
+        <h3 class="nm-note-title"><%comment_title></h3>
+        <div class="nm-note-body"><%comment_body></div>
+        <p class="nm-note-from"><b><%comment_url+name></b> <small><%comment_year>.<%comment_month>.<%comment_day> <%comment_hour>:<%comment_minute></small>
+        <!--comment_edit--><a class="nm-note-edit" href="<%comment_edit_link>">編集</a><!--/comment_edit--></p>
+      </article>
+    <!--/comment-->
+    </div>
+    <p class="nm-message" role="status"><%edit_message></p>
+
+    <form action="./" method="post" name="comment_form" id="comment_form" class="nm-form">
+      <h3 class="nm-form-title">ご意見・ご感想をどうぞ</h3>
+      <input type="hidden" name="mode" value="regist">
+      <input type="hidden" name="comment[no]" value="<%pno>">
+      <label>お名前<input type="text" name="comment[name]" autocomplete="name"></label>
+      <label>タイトル<input type="text" name="comment[title]"></label>
+      <label>メール<input type="text" inputmode="email" name="comment[mail]" autocomplete="email"></label>
+      <label>URL<input type="text" inputmode="url" name="comment[url]" autocomplete="url"></label>
+      <label class="nm-wide">本文<textarea name="comment[body]" rows="6" required></textarea></label>
+      <label>パスワード<input type="password" name="comment[pass]" autocomplete="new-password"></label>
+      <!--accept_secret_comment--><label class="nm-check"><input type="checkbox" name="comment[himitu]">管理者にだけ表示を許可する</label><!--/accept_secret_comment-->
+      <div class="nm-wide nm-actions"><button type="submit" class="nm-btn">投稿する</button></div>
+    </form>
+  </section>
+<!--/comment_area-->
+<!--/not_edit_area-->
+
+<!--edit_area-->
+  <section class="nm-comments">
+    <h2 class="nm-sec-title">コメントの編集</h2>
+    <p class="nm-message" role="status"><%edit_message></p>
+    <form action="./" method="post" class="nm-form" id="comment_edit_form">
+      <input type="hidden" name="mode" value="edit">
+      <input type="hidden" name="mode2" value="edited">
+      <input type="hidden" name="edit[rno]" value="<%eno>">
+      <label>お名前<input type="text" name="edit[name]" value="<%edit_name>"></label>
+      <label>タイトル<input type="text" name="edit[title]" value="<%edit_title>"></label>
+      <label>メール<input type="text" name="edit[mail]" value="<%edit_mail>"></label>
+      <label>URL<input type="text" name="edit[url]" value="<%edit_url>"></label>
+      <label class="nm-wide">本文<textarea name="edit[body]" rows="6"><%edit_body></textarea></label>
+      <label>パスワード<input type="password" name="edit[pass]" autocomplete="current-password"></label>
+      <label class="nm-check"><input type="checkbox" name="edit[himitu]">管理者にだけ表示を許可する</label>
+      <div class="nm-wide nm-actions">
+        <button type="submit" class="nm-btn">保存する</button>
+        <button type="submit" name="edit[delete]" value="削除" formnovalidate class="nm-btn nm-btn-ghost">削除する</button>
+      </div>
+    </form>
+  </section>
+<!--/edit_area-->
+</main>
+
+<!-- ===== サイド ===== -->
+<aside class="nm-side" id="nm-side" aria-label="ブログ内ナビゲーション">
+
+  <section class="nm-card nm-today">
+    <h3>本日の売り場</h3>
+    <div class="nm-kama">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#nm-kama"/></svg>
+      <p>良いかまぼこ<b data-k="price">-</b><small data-k="why"></small></p>
+    </div>
+    <dl class="nm-count">
+      <div><dt>いつものかまぼこ ¥128</dt><dd>年内入荷なし</dd></div>
+      <div><dt>クリスマス</dt><dd><b data-k="xm">-</b>列</dd></div>
+      <div><dt>お正月</dt><dd><b data-k="ny">-</b>列</dd></div>
+      <div><dt>店内BGM</dt><dd data-k="bgm">-</dd></div>
+      <div><dt>カゴの中</dt><dd data-k="cart">-</dd></div>
+      <div><dt>お会計</dt><dd><b data-k="sum">-</b></dd></div>
+    </dl>
+  </section>
+
+  <section class="nm-card">
+    <h3>検索</h3>
+    <form class="nm-search" action="<%url>" method="get" role="search">
+      <input type="search" name="q" placeholder="キーワード" aria-label="ブログ内検索">
+      <button type="submit">検索</button>
+    </form>
+  </section>
+
+  <section class="nm-card">
+    <h3>最近の記事</h3>
+    <ul class="nm-recent">
+      <!--recent--><li><a href="<%recent_link>"><small><%recent_month>/<%recent_day></small><%recent_title></a></li><!--/recent-->
+    </ul>
+  </section>
+
+  <section class="nm-card">
+    <h3>カテゴリ</h3>
+    <ul class="nm-cats">
+      <!--category-->
+      <!--category_sub_begin--><li class="nm-sub"><ul><!--/category_sub_begin-->
+      <li><a href="<%category_link>"><%category_name></a> <small>(<%category_count>)</small></li>
+      <!--category_sub_end--></ul></li><!--/category_sub_end-->
+      <!--/category-->
+    </ul>
+  </section>
+
+  <section class="nm-card">
+    <h3>月別アーカイブ</h3>
+    <ul class="nm-archives">
+      <!--archive--><li><a href="<%archive_link>"><%archive_year>.<%archive_month></a> <small>(<%archive_count>)</small></li><!--/archive-->
+    </ul>
+  </section>
+
+<!--plugin-->
+  <!--plugin_first-->
+  <section class="nm-card">
+    <h3 style="text-align:<%plugin_first_talign>"><%plugin_first_title></h3>
+    <!--plugin_first_description--><div style="text-align:<%plugin_first_ialign>"><%plugin_first_description></div><!--/plugin_first_description-->
+    <div style="text-align:<%plugin_first_align>"><%plugin_first_content></div>
+    <!--plugin_first_description2--><div style="text-align:<%plugin_first_ialign>"><%plugin_first_description2></div><!--/plugin_first_description2-->
+  </section>
+  <!--/plugin_first-->
+  <!--plugin_second-->
+  <section class="nm-card">
+    <h3 style="text-align:<%plugin_second_talign>"><%plugin_second_title></h3>
+    <!--plugin_second_description--><div style="text-align:<%plugin_second_ialign>"><%plugin_second_description></div><!--/plugin_second_description-->
+    <div style="text-align:<%plugin_second_align>"><%plugin_second_content></div>
+    <!--plugin_second_description2--><div style="text-align:<%plugin_second_ialign>"><%plugin_second_description2></div><!--/plugin_second_description2-->
+  </section>
+  <!--/plugin_second-->
+  <!--plugin_third-->
+  <section class="nm-card">
+    <h3 style="text-align:<%plugin_third_talign>"><%plugin_third_title></h3>
+    <!--plugin_third_description--><div style="text-align:<%plugin_third_ialign>"><%plugin_third_description></div><!--/plugin_third_description-->
+    <div style="text-align:<%plugin_third_align>"><%plugin_third_content></div>
+    <!--plugin_third_description2--><div style="text-align:<%plugin_third_ialign>"><%plugin_third_description2></div><!--/plugin_third_description2-->
+  </section>
+  <!--/plugin_third-->
+<!--/plugin-->
+</aside>
+</div><!-- /nm-wrap -->
+
+<footer class="nm-footer">
+  <div class="nm-ads"><%ad> <%ad2></div>
+  <div class="nm-footer-band">
+    <p>© <a href="<%url>"><%blog_name></a></p>
+    <p><a href="#page-top">ページの先頭へ</a></p>
+  </div>
+  <p class="nm-credit">theme: もう伊達巻が並んでいる</p>
+</footer>
+<script>
+(function () {
+  /* 売り場の係。記録はこのブラウザの localStorage だけ */
+  var KEY = "nenmatsu:" + location.hostname, st = {};
+  try { st = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { st = {}; }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+  function $(id) { return document.getElementById(id); }
+  function each(sel, fn) { Array.prototype.forEach.call(document.querySelectorAll(sel), fn); }
+  function set(k, v) { each('[data-k="' + k + '"]', function (el) { el.textContent = v; }); }
+  function say(t) { $("nm-say").textContent = t; }
+
+  /* ---- 日付。12/1〜1/7 は暦どおり、それ以外の季節はずっと 12/25 の売り場 ---- */
+  var now = new Date(), m = now.getMonth() + 1, d = now.getDate(), day = now.getFullYear() + "-" + m + "-" + d;
+  var t = m === 12 ? d : m === 1 && d <= 7 ? 31 + d : 25;
+  if (st.day !== day) { st.day = day; st.gone = []; }   /* 日が変わると、夜のうちに並べ直されている */
+  /* クリスマスが占める割合 */
+  var share = t < 20 ? .86 - t * .012 : t < 24 ? .6 : t === 24 ? .52 : t === 25 ? .42 : t === 26 ? .17 : 0;
+  /* 良いかまぼこの値段 */
+  var price = t < 15 ? 398 : t < 25 ? 780 : t < 28 ? 980 : t < 31 ? 1280 : t === 31 ? 1480 : t < 35 ? 980 : 490;
+  function yen(n) { return "¥" + String(n).replace(/(\d)(?=(\d{3})+$)/g, "$1,"); }
+
+  /* id, 札の名前, 値段 */
+  var NY = [["kama", "良いかまぼこ", price], ["date", "伊達巻", 798], ["mochi", "鏡餅", 598], ["mame", "黒豆", 498], ["kuri", "栗きんとん", 898], ["kobu", "昆布巻", 698], ["shime", "しめ飾り", 980]];
+  var XM = [["cake", "ケーキ", 2980], ["boot", "お菓子の長靴", 498], ["chick", "チキン", 598], ["shan", "シャンメリー", 398], ["tree", "卓上ツリー", 780], ["ginger", "クッキー", 298]];
+  var XROW = [[4, 3, 5, 1], [1, 5, 3, 4], [0, 2, 0, 3]], NROW = [[6, 2, 3, 4], [0, 1, 5, 3], [1, 0, 4, 0]];
+  function svg(id) { return '<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#nm-' + id + '"/></svg>'; }
+
+  /* ---- 棚に並べる ---- */
+  var box = $("nm-case"), decks = box.querySelectorAll(".nm-deck"), slots = [], cols = 0;
+  function pick(r, c) {
+    var edge = Math.round(cols * share) + (share ? [1, 0, -1][r] : 0), key = r + "-" + c;
+    var x = share ? c < edge : r === 1 && c === Math.floor(cols * .4);   /* 26日をすぎても、長靴がひとつ残る */
+    if (x && st.gone.indexOf(key) < 0) return { x: true, p: share ? XM[XROW[r][Math.floor(c / 2) % 4]] : XM[1] };
+    return { x: false, p: NY[NROW[r][Math.floor((cols - 1 - c) / 2) % 4]] };
+  }
+  function fill(fresh) {
+    var w = box.clientWidth, left = 0;
+    cols = Math.max(4, Math.floor(w / (w < 600 ? 74 : 102)));
+    slots = [];
+    Array.prototype.forEach.call(decks, function (deck, r) {
+      var html = "", prev = "";
+      deck.style.setProperty("--cols", cols);
+      for (var c = 0; c < cols; c++) {
+        var s = pick(r, c), p = s.p, key = r + "-" + c, cut = s.x && t >= 25;
+        s.key = key; s.c = c; slots.push(s); if (s.x) left++;
+        html += '<div class="nm-slot' + (s.x ? " is-x" : "") + (key === fresh ? " is-in" : "") + '" data-i="' + (slots.length - 1) + '">' + svg(p[0]) +
+          (cut && (c + r) % 2 === 0 ? '<b class="nm-off">半額</b>' : "") +
+          (p[0] !== prev ? '<span class="nm-tag"><small' + (c + 1 < cols && pick(r, c + 1).p[0] === p[0] ? "" : " hidden") + ">" + p[1] + "</small><b>" + yen(cut ? p[2] / 2 : p[2]) + "</b></span>" : "") + "</div>";
+        prev = p[0];
+      }
+      deck.innerHTML = html;
+    });
+    $("nm-head").style.setProperty("--x", Math.round(left / slots.length * 100) + "%");
+    set("xm", left); set("ny", slots.length - left);
+    set("bgm", left > slots.length * .3 ? "鈴の鳴るやつ" : left ? "鈴の鳴るやつ（途中から琴）" : "琴のやつ");
+    $("nm-swap").textContent = left ? "クリスマスを1つ下げる" : "奥からサンタが出てきた";
+    return left;
+  }
+  var LINES = ["さっきまで25日でした。", "メリークリスマス、の札も外しました。", "サンタの顔を、伏せて台車に積みました。", "空いたところには、もう次が来ています。", "鈴の音はまだ流れています。"];
+  function swap(s) {
+    st.gone.push(s.key); save();
+    var left = fill(s.key), q = pick(+s.key.split("-")[0], s.c).p;
+    say(left ? s.p[1] + "を下げて、" + q[1] + "を出しました。" + LINES[st.gone.length % LINES.length] : "クリスマスが、なかったことになりました。よいお年を。");
+  }
+  $("nm-swap").addEventListener("click", function () {
+    var xs = slots.filter(function (s) { return s.x; }).sort(function (a, b) { return b.c - a.c; });
+    if (xs.length) return swap(xs[0]);
+    st.gone = []; save(); fill(); say("バックヤードに、まだありました。");
+  });
+  box.addEventListener("click", function (e) {
+    var el = e.target.closest(".nm-slot"); if (!el) return;
+    var s = slots[+el.getAttribute("data-i")];
+    if (s.x) swap(s);
+    else say(s.p[0] === "kama" ? "良いかまぼこ、" + yen(price) + "。いつものは、どこにもありません。" : s.p[1] + "、" + yen(s.p[2]) + "。去年もこのくらいした気がします。");
+  });
+
+  /* ---- カゴ ---- */
+  function cart() {
+    $("nm-cart").textContent = st.cart ? "やっぱり棚に戻す" : "良いかまぼこをカゴに入れる";
+    set("cart", st.cart ? "良いかまぼこ 1" : "から");
+    set("sum", yen(st.cart ? price : 0));
+  }
+  $("nm-cart").addEventListener("click", function () {
+    st.cart = !st.cart; save(); cart();
+    say(st.cart ? yen(price) + "。かまぼこに。……でも、お正月だから。" : "値段を見て、戻しました。戻した場所は合っています。");
+  });
+  set("price", yen(price));
+  set("why", t < 25 ? "これから上がります。" : t < 31 ? "大みそかまで上がります。" : t === 31 ? "きょうがいちばん高い日です。" : "落ちついてきました。");
+
+  /* ---- 記事の棚：おせちの列に、ひとつだけクリスマスがまぎれている ---- */
+  function strips() {
+    each(".nm-strip", function (el) {
+      var no = +el.getAttribute("data-no") || 0, w = el.clientWidth, n = Math.max(3, Math.floor(w / (w < 420 ? 72 : 90))), out = "", odd = (no * 5 + 1) % n;
+      var a = NY[no % 7], b = NY[(no + 1) % 7], x = XM[no % 6];
+      for (var i = 0; i < n; i++) out += svg((i === odd ? x : i < n / 2 ? a : b)[0]);
+      el.style.setProperty("--n", n); el.innerHTML = out;
+    });
+  }
+
+  fill(); cart(); strips();
+  var lastW = window.innerWidth, timer;
+  window.addEventListener("resize", function () {
+    if (window.innerWidth === lastW) return;
+    lastW = window.innerWidth; clearTimeout(timer); timer = setTimeout(function () { fill(); strips(); }, 150);
+  });
+})();
+</script>
+</body>
+</html>
