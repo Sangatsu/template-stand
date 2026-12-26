@@ -200,7 +200,7 @@ if (ndToday().length) document.documentElement.classList.add("is-birthday");
 
   <section class="nd-card">
     <h3>月別アーカイブ</h3>
-    <ul class="nd-archives">
+    <ul class="nd-archives" tabindex="0" aria-label="月別アーカイブ">
       <!--archive--><li><a href="<%archive_link>"><%archive_year>.<%archive_month></a> <small>(<%archive_count>)</small></li><!--/archive-->
     </ul>
   </section>

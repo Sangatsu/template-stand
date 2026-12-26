@@ -36,6 +36,7 @@ var ND_BIRTHDAYS = ["12-28"];
 - 動きを減らす設定（prefers-reduced-motion）のときは、炎のゆれと紙吹雪を止める
 
 ## カスタマイズ
+- 月別アーカイブの高さ … `style.css` の `.nd-archives` の `max-height`（これより長いと中でスクロール）
 - ふだんの色 … `style.css` 冒頭の `:root`
 - 誕生日の色 … 後半の `.is-birthday`（`--bg` スポンジ、`--cream` クリーム、`--sky` 壁とテーブルクロス）
 

@@ -97,6 +97,7 @@ html:not(.is-birthday) .nd-on, .is-birthday .nd-off { display: none; }
 .nd-card small { color: var(--sub); }
 .nd-recent small { margin-right: .7em; }
 .nd-card .nd-sub ul { padding-left: 1em; }
+.nd-card .nd-archives { max-height: 272px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }   /* 月別：長くなったら中でスクロール */
 .nd-search { display: flex; gap: 6px; }
 .nd-search input { flex: 1; min-width: 0; }
 .nd-search button { flex: none; padding: 8px 12px; font-size: 14px; }
