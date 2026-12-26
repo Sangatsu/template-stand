@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+/* ▼▼ 誕生日をここに書く ▼▼
+   "12-28"            … 月-日だけ
+   "2001-12-28"       … 年も書くと、ろうそくが年齢の数字になる
+   "12-28 うちの犬"   … 名前をつけると、その名前でお祝いする（なければブログの管理者名）
+   カンマで区切れば何人でも：["12-28", "4-27 うちの犬"]                         */
+var ND_BIRTHDAYS = ["12-28"];
+/* ▲▲ ここまで ▲▲ */
+
+/* 日付は日本時間で見る。URLの末尾に #tanjoubi をつけると、いつでも当日の姿を確認できる */
+function ndToday() {
+  var d = new Date(Date.now() + 9 * 3600000), y = d.getUTCFullYear(), m = d.getUTCMonth() + 1, day = d.getUTCDate();
+  var leap = new Date(Date.UTC(y, 1, 29)).getUTCMonth() === 1, all = [];
+  ND_BIRTHDAYS.forEach(function (t) {
+    var r = /^\s*(?:(\d{4})-)?(\d{1,2})-(\d{1,2})(?:\s+(.+?))?\s*$/.exec(t);
+    if (!r) return;
+    var bm = +r[2], bd = +r[3];
+    if (bm === 2 && bd === 29 && !leap) bd = 28;   /* うるう日生まれは、平年は2月28日に祝う */
+    all.push({ hit: bm === m && bd === day, age: r[1] ? y - r[1] : 0, name: r[4] || "" });
+  });
+  var hit = all.filter(function (b) { return b.hit; });
+  if (!hit.length && location.hash === "#tanjoubi") hit = all.length ? [all[0]] : [{ age: 0, name: "" }];
+  return hit;
+}
+if (ndToday().length) document.documentElement.classList.add("is-birthday");
+</script>
+<title>日々のこと</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="alternate" type="application/rss+xml" title="RSS" href="index.html?xml">
+</head>
+<body id="page-top" class="nd">
+
+<header class="nd-header">
+  <!-- 誕生日だけ出る：ガーランドと、ケーキの上のいちごとろうそく（中身は下のスクリプトが立てる） -->
+  <div class="nd-party nd-on"><div class="nd-top" id="nd-top"></div></div>
+  <div class="nd-head">
+    <div class="nd-plate">
+      <p class="nd-msg nd-on" id="nd-msg" data-author="sato" aria-live="polite"></p>
+      <h1 class="nd-title"><a href="index.html">日々のこと</a></h1>
+    </div>
+    <div class="nd-intro">日記とメモ。</div>
+    <button type="button" class="nd-blow nd-on" id="nd-blow">ろうそくを吹き消す</button>
+  </div>
+  <nav class="nd-nav" aria-label="メインメニュー">
+    <a href="index.html">ホーム</a>
+    <a href="index.htmlarchives.html">記事一覧</a>
+    <a href="#nd-side">さがす</a>
+    <a href="index.html?xml">RSS</a>
+  </nav>
+</header>
+
+<div class="nd-wrap">
+<main id="main" class="nd-main">
+
+
+
+  
+  
+  
+  
+
+
+  <article class="nd-entry" id="entry-31">
+
+    <header class="nd-entry-head">
+      <p class="nd-entry-meta">
+        <time datetime="2026-12-25">2026.12.25 Fri 20:10</time>
+        <a class="nd-cat" href="#">日記</a>
+        <span class="nd-new">NEW</span>
+      </p>
+      <h2 class="nd-entry-title"><a href="permanent.html">電球を替えた</a></h2>
+    </header>
+
+    <div class="nd-entry-body"><p>台所の電球が切れたので、駅前の電器屋で買ってきました。前と同じものがなく、<strong>少し明るいほう</strong>にしました。</p>
+<p>つけてみたら、思っていたより明るいです。</p>
+<h3>買ったもの</h3>
+<ul><li>電球　1個</li><li>単三電池　4本</li><li>牛乳</li></ul>
+<blockquote>口金のサイズは、買う前に確認したほうがいいです。</blockquote></div>
+    
+    <div id="more" class="nd-entry-body nd-entry-more"><p>（追記）古い電球は、不燃ごみの日に出します。</p></div>
+
+    <footer class="nd-entry-foot">
+      <p class="nd-tags"><a href="index.html?tag=x">#台所</a><a href="index.html?tag=y">#買い物</a></p>
+      <p class="nd-entry-links">
+        <a href="permanent.html">この記事のURL</a>
+        <a href="permanent.html#comments">コメント <b>3</b></a>
+      </p>
+    </footer>
+  </article>
+
+
+  <nav class="nd-pager" aria-label="ページ移動">
+  
+  
+    
+    <a class="nd-turn nd-turn-next" href="#"><small>前の記事</small>図書館に行った</a>
+  
+  </nav>
+
+
+
+
+
+  <section class="nd-comments" id="comments">
+    <h2 class="nd-sec-title"><span class="nd-off">コメント</span><span class="nd-on">寄せ書き</span></h2>
+    <div class="nd-notes">
+    
+      <article class="nd-note" id="comment1">
+        <h3 class="nd-note-title">うちも</h3>
+        <div class="nd-note-body">うちも先週替えました。明るいと、ほこりが目立ちますね。</div>
+        <p class="nd-note-from"><b>みかん</b> <small>2026.12.25 22:11</small>
+        </p>
+      </article>
+    
+      <article class="nd-note" id="comment2">
+        <h3 class="nd-note-title">口金</h3>
+        <div class="nd-note-body">E26とE17、いつも間違えます。</div>
+        <p class="nd-note-from"><b>ゆうた</b> <small>2026.12.25 22:12</small>
+        <a class="nd-note-edit" href="#">編集</a></p>
+      </article>
+    
+      <article class="nd-note" id="comment3">
+        <h3 class="nd-note-title">Re: 電球</h3>
+        <div class="nd-note-body">LEDにすると当分替えなくていいですよ。</div>
+        <p class="nd-note-from"><b>tanaka</b> <small>2026.12.25 22:13</small>
+        </p>
+      </article>
+    
+    </div>
+    <p class="nd-message" role="status"></p>
+
+    <form onsubmit="alert('見本ページなので送信はできません。FC2上では送信されます。');return false" action="./" method="post" name="comment_form" id="comment_form" class="nd-form">
+      <h3 class="nd-form-title"><span class="nd-off">コメントを書く</span><span class="nd-on">お祝いを書く</span></h3>
+      <input type="hidden" name="mode" value="regist">
+      <input type="hidden" name="comment[no]" value="31">
+      <label>お名前<input type="text" name="comment[name]" autocomplete="name"></label>
+      <label>タイトル<input type="text" name="comment[title]"></label>
+      <label>メール<input type="text" inputmode="email" name="comment[mail]" autocomplete="email"></label>
+      <label>URL<input type="text" inputmode="url" name="comment[url]" autocomplete="url"></label>
+      <label class="nd-wide">本文<textarea name="comment[body]" rows="6" required></textarea></label>
+      <label>パスワード<input type="password" name="comment[pass]" autocomplete="new-password"></label>
+      <label class="nd-check"><input type="checkbox" name="comment[himitu]">管理者にだけ表示を許可する</label>
+      <div class="nd-wide nd-actions"><button type="submit" class="nd-btn"><span class="nd-off">送信</span><span class="nd-on">おくる</span></button></div>
+    </form>
+  </section>
+
+
+
+
+</main>
+
+<!-- ===== サイド ===== -->
+<aside class="nd-side" id="nd-side" aria-label="ブログ内ナビゲーション">
+
+  <section class="nd-card">
+    <h3>検索</h3>
+    <form onsubmit="alert('見本ページなので送信はできません。FC2上では送信されます。');return false" class="nd-search" action="index.html" method="get" role="search">
+      <input type="search" name="q" placeholder="キーワード" aria-label="ブログ内検索">
+      <button type="submit">検索</button>
+    </form>
+  </section>
+
+  <section class="nd-card">
+    <h3>最近の記事</h3>
+    <ul class="nd-recent">
+      <li><a href="permanent.html"><small>12/25</small>電球を替えた</a></li><li><a href="permanent.html"><small>12/19</small>図書館に行った</a></li><li><a href="permanent.html"><small>12/13</small>自転車の空気</a></li>
+    </ul>
+  </section>
+
+  <section class="nd-card">
+    <h3>カテゴリ</h3>
+    <ul class="nd-cats">
+      
+      
+      <li><a href="#">日記</a> <small>(21)</small></li>
+      
+      
+      
+      <li><a href="#">メモ</a> <small>(7)</small></li>
+      
+      
+      
+      <li><a href="#">買ったもの</a> <small>(3)</small></li>
+      
+      
+    </ul>
+  </section>
+
+  <section class="nd-card">
+    <h3>月別アーカイブ</h3>
+    <ul class="nd-archives">
+      <li><a href="#">2026.12</a> <small>(1)</small></li><li><a href="#">2026.11</a> <small>(8)</small></li><li><a href="#">2026.10</a> <small>(6)</small></li><li><a href="#">2026.09</a> <small>(4)</small></li><li><a href="#">2026.08</a> <small>(2)</small></li><li><a href="#">2026.07</a> <small>(9)</small></li><li><a href="#">2026.06</a> <small>(7)</small></li><li><a href="#">2026.05</a> <small>(5)</small></li>
+    </ul>
+  </section>
+
+
+  
+  <section class="nd-card">
+    <h3 style="text-align:left">プロフィール</h3>
+    
+    <div style="text-align:left">sato<br>日記を書いています。</div>
+    
+  </section>
+  
+  
+  
+
+</aside>
+</div>
+
+<footer class="nd-footer">
+  <div class="nd-footer-in">
+    <div class="nd-ads"> </div>
+    <div class="nd-footer-band">
+      <p>© <a href="index.html">日々のこと</a></p>
+      <p><a href="#page-top">ページの先頭へ</a></p>
+    </div>
+    <p class="nd-credit">theme: なんでもない日</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement, top = document.getElementById("nd-top"), msg = document.getElementById("nd-msg"), blow = document.getElementById("nd-blow");
+  var REDUCED = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var COLORS = ["#e2304a", "#ffd53d", "#2f86c9", "#46a86b", "#fffdf8"], shown = "", who = "", timers = [];
+
+  var FLAME = '<g class="nd-flame"><path fill="#ff9d2e" d="M20 2q15 19 8 30-8 8-16 0-7-11 8-30z"/><path fill="#fff2b0" d="M20 15q7 10 4 15-4 4-8 0-3-5 4-15z"/></g><path class="nd-smoke" d="M20 34q-9-9 0-18t0-16" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M20 34v10" stroke="#5a2f22" stroke-width="2.500"/>';
+  function candle(c) {
+    return '<button type="button" class="nd-candle" aria-label="ろうそくを吹き消す"><svg viewBox="0 0 40 140" aria-hidden="true"><path fill="' + c + '" d="M12 43h16v97H12z"/><path fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="5" d="M10 64l20-12M10 84l20-12M10 104l20-12M10 124l20-12M10 144l20-12"/>' + FLAME + '</svg></button>';
+  }
+  function digit(n, c) {
+    return '<button type="button" class="nd-candle nd-digit" aria-label="ろうそくを吹き消す"><svg viewBox="-20 0 80 140" aria-hidden="true"><path fill="#fff" stroke="#d9c7b4" d="M17 112h6v28h-6z"/><text x="20" y="117" text-anchor="middle" font-size="86" fill="' + c + '" stroke="#fff" stroke-width="7" paint-order="stroke">' + n + '</text>' + FLAME + '</svg></button>';
+  }
+  var BERRY = '<svg class="nd-berry" viewBox="0 0 80 84" aria-hidden="true"><path fill="#fffdf8" d="M4 84q-6-16 9-20 2-12 16-10 11-9 24 0 13-1 14 10 14 5 9 20z"/><path fill="none" stroke="#ecdccb" stroke-width="2.500" stroke-linecap="round" d="M15 70q8 7 17 1M36 74q10 6 20-2"/><path fill="#e2304a" d="M40 4q27 2 25 25-5 25-25 34-20-9-25-34Q13 6 40 4z"/><path fill="#ff7c86" d="M24 18q4-8 11-8-8 6-9 16-4-2-2-8z"/><path stroke="#ffe08a" stroke-width="3" stroke-linecap="round" d="M40 18v3M52 24v3M31 32v3M45 36v3M55 38v2M37 48v3"/></svg>';
+
+  function build(list) {
+    var age = list.length === 1 ? list[0].age : 0, seq = [], i;
+    if (age > 0) {
+      seq = [BERRY, candle(COLORS[2]), BERRY];
+      String(age).split("").forEach(function (n, k) { seq.push(digit(n, COLORS[k % 2 ? 2 : 0])); });
+      seq.push(BERRY, candle(COLORS[3]), BERRY);
+    } else {
+      for (i = 0; i < 15; i++) seq.push(i % 2 ? candle([COLORS[2], COLORS[0], COLORS[3], COLORS[1]][(i - 1) / 2 % 4]) : BERRY);
+    }
+    top.innerHTML = seq.join("");
+    who = list.map(function (b) { return b.name || (msg.getAttribute("data-author") || "管理人") + "さん"; }).join("と");
+    lit();
+  }
+  function lit() { msg.textContent = "今日は、" + who + "の誕生日です"; blow.textContent = "ろうそくを吹き消す"; }
+  function candles() { return Array.prototype.filter.call(top.querySelectorAll(".nd-candle"), function (c) { return c.offsetWidth; }); }
+  function out(c) {
+    if (c.classList.contains("is-out")) return;
+    c.classList.add("is-out");
+    if (candles().every(function (x) { return x.classList.contains("is-out"); })) {
+      msg.textContent = who + "、お誕生日おめでとう！"; blow.textContent = "もう一度、火をつける"; confetti();
+    }
+  }
+  function stop() { timers.forEach(clearTimeout); timers = []; }
+  function confetti() {
+    if (REDUCED) return;
+    var box = document.createElement("div"), h = "", i;
+    box.className = "nd-confetti"; box.setAttribute("aria-hidden", "true");
+    for (i = 0; i < 90; i++) h += '<i style="left:' + (Math.random() * 100).toFixed(1) + '%;background:' + COLORS[i % 5] + ';animation-delay:' + (Math.random() * 1.4).toFixed(2) + 's;animation-duration:' + (2.6 + Math.random() * 2).toFixed(2) + 's;--x:' + Math.round(Math.random() * 160 - 80) + 'px"></i>';
+    box.innerHTML = h; document.body.appendChild(box);
+    setTimeout(function () { box.remove(); }, 6500);
+  }
+  top.addEventListener("click", function (e) { var c = e.target.closest(".nd-candle"); if (c) out(c); });
+  blow.addEventListener("click", function () {
+    var list = candles(), rest = list.filter(function (c) { return !c.classList.contains("is-out"); });
+    stop();
+    if (!rest.length) { list.forEach(function (c) { c.classList.remove("is-out"); }); lit(); return; }
+    rest.forEach(function (c, i) { timers.push(setTimeout(function () { out(c); }, i * 110)); });
+  });
+
+  /* 開いたまま日付が変わったら、その場で変身する（終わったら、何ごともなかったように戻る） */
+  function check() {
+    var list = ndToday(), key = list.length ? JSON.stringify(list) : "";
+    if (key === shown) return;
+    shown = key; stop();
+    root.classList.toggle("is-birthday", !!key);
+    if (!key) { top.innerHTML = ""; return; }
+    if (!document.getElementById("nd-font")) {
+      var l = document.createElement("link");
+      l.id = "nd-font"; l.rel = "stylesheet"; l.href = "https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&display=swap";
+      document.head.appendChild(l);
+    }
+    build(list);
+  }
+  check();
+  setInterval(check, 15000);
+  window.addEventListener("hashchange", check);
+})();
+</script>
+</body>
+</html>

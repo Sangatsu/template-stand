@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+/* ▼▼ 誕生日をここに書く ▼▼
+   "12-28"            … 月-日だけ
+   "2001-12-28"       … 年も書くと、ろうそくが年齢の数字になる
+   "12-28 うちの犬"   … 名前をつけると、その名前でお祝いする（なければブログの管理者名）
+   カンマで区切れば何人でも：["12-28", "4-27 うちの犬"]                         */
+var ND_BIRTHDAYS = ["12-28"];
+/* ▲▲ ここまで ▲▲ */
+
+/* 日付は日本時間で見る。URLの末尾に #tanjoubi をつけると、いつでも当日の姿を確認できる */
+function ndToday() {
+  var d = new Date(Date.now() + 9 * 3600000), y = d.getUTCFullYear(), m = d.getUTCMonth() + 1, day = d.getUTCDate();
+  var leap = new Date(Date.UTC(y, 1, 29)).getUTCMonth() === 1, all = [];
+  ND_BIRTHDAYS.forEach(function (t) {
+    var r = /^\s*(?:(\d{4})-)?(\d{1,2})-(\d{1,2})(?:\s+(.+?))?\s*$/.exec(t);
+    if (!r) return;
+    var bm = +r[2], bd = +r[3];
+    if (bm === 2 && bd === 29 && !leap) bd = 28;   /* うるう日生まれは、平年は2月28日に祝う */
+    all.push({ hit: bm === m && bd === day, age: r[1] ? y - r[1] : 0, name: r[4] || "" });
+  });
+  var hit = all.filter(function (b) { return b.hit; });
+  if (!hit.length && location.hash === "#tanjoubi") hit = all.length ? [all[0]] : [{ age: 0, name: "" }];
+  return hit;
+}
+if (ndToday().length) document.documentElement.classList.add("is-birthday");
+</script>
+<title><!--not_index_area--><%sub_title> ｜ <!--/not_index_area--><%blog_name></title>
+<link rel="stylesheet" href="<%css_link>">
+<link rel="alternate" type="application/rss+xml" title="RSS" href="<%url>?xml">
+</head>
+<body id="page-top" class="nd">
+
+<header class="nd-header">
+  <!-- 誕生日だけ出る：ガーランドと、ケーキの上のいちごとろうそく（中身は下のスクリプトが立てる） -->
+  <div class="nd-party nd-on"><div class="nd-top" id="nd-top"></div></div>
+  <div class="nd-head">
+    <div class="nd-plate">
+      <p class="nd-msg nd-on" id="nd-msg" data-author="<%author_name>" aria-live="polite"></p>
+      <h1 class="nd-title"><a href="<%url>"><%blog_name></a></h1>
+    </div>
+    <div class="nd-intro"><%introduction></div>
+    <button type="button" class="nd-blow nd-on" id="nd-blow">ろうそくを吹き消す</button>
+  </div>
+  <nav class="nd-nav" aria-label="メインメニュー">
+    <a href="<%url>">ホーム</a>
+    <a href="<%url>archives.html">記事一覧</a>
+    <a href="#nd-side">さがす</a>
+    <a href="<%url>?xml">RSS</a>
+  </nav>
+</header>
+
+<div class="nd-wrap">
+<main id="main" class="nd-main">
+
+<!--not_edit_area-->
+<!--not_titlelist_area-->
+  <!--category_area--><p class="nd-where"><span>カテゴリ</span><%sub_title></p><!--/category_area-->
+  <!--date_area--><p class="nd-where"><span>月別</span><%sub_title></p><!--/date_area-->
+  <!--search_area--><p class="nd-where"><span>検索</span>「<%search_word>」の検索結果</p><!--/search_area-->
+  <!--tag_area--><p class="nd-where"><span>タグ</span><%tag_word></p><!--/tag_area-->
+
+<!--topentry-->
+  <article class="nd-entry" id="entry-<%topentry_no>">
+
+    <header class="nd-entry-head">
+      <p class="nd-entry-meta">
+        <time datetime="<%topentry_year>-<%topentry_month>-<%topentry_day>"><%topentry_year>.<%topentry_month>.<%topentry_day> <%topentry_youbi> <%topentry_hour>:<%topentry_minute></time>
+        <a class="nd-cat" href="<%topentry_category_link>"><%topentry_category></a>
+        <!--topentry_isnew--><span class="nd-new">NEW</span><!--/topentry_isnew-->
+      </p>
+      <h2 class="nd-entry-title"><a href="<%topentry_link>"><%topentry_title></a></h2>
+    </header>
+
+    <div class="nd-entry-body"><%topentry_body></div>
+    <!--more_link--><p class="nd-more"><a href="<%topentry_link>#more">続きを読む</a></p><!--/more_link-->
+    <!--more--><div id="more" class="nd-entry-body nd-entry-more"><%topentry_more></div><!--/more-->
+
+    <footer class="nd-entry-foot">
+      <!--topentry_tag--><p class="nd-tags"><!--tag_list--><a href="<%url>?tag=<%topentry_tag_list_parsename>">#<%topentry_tag_list_name></a><!--/tag_list--></p><!--/topentry_tag-->
+      <p class="nd-entry-links">
+        <a href="<%topentry_link>">この記事のURL</a>
+        <!--allow_comment--><a href="<%topentry_link>#comments">コメント <b><%topentry_comment_num></b></a><!--/allow_comment-->
+      </p>
+    </footer>
+  </article>
+<!--/topentry-->
+
+  <nav class="nd-pager" aria-label="ページ移動">
+  <!--not_permanent_area-->
+    <!--prevpage--><a class="nd-turn nd-turn-prev" href="<%prevpage_url>">新しい記事</a><!--/prevpage-->
+    <!--nextpage--><a class="nd-turn nd-turn-next" href="<%nextpage_url>">前の記事</a><!--/nextpage-->
+  <!--/not_permanent_area-->
+  <!--permanent_area-->
+    <!--preventry--><a class="nd-turn nd-turn-prev" href="<%preventry_url>"><small>次の記事</small><%preventry_title></a><!--/preventry-->
+    <!--nextentry--><a class="nd-turn nd-turn-next" href="<%nextentry_url>"><small>前の記事</small><%nextentry_title></a><!--/nextentry-->
+  <!--/permanent_area-->
+  </nav>
+<!--/not_titlelist_area-->
+
+<!--titlelist_area-->
+  <section class="nd-entry nd-toc">
+    <h2 class="nd-sec-title">記事一覧</h2>
+    <ol class="nd-toc-list">
+    <!--titlelist-->
+      <li><a href="<%titlelist_url>"><span class="nd-toc-d"><%titlelist_year>.<%titlelist_month>.<%titlelist_day></span><span class="nd-toc-t"><%titlelist_title></span><span class="nd-toc-c"><%titlelist_category></span></a></li>
+    <!--/titlelist-->
+    </ol>
+  </section>
+<!--/titlelist_area-->
+
+<!--comment_area-->
+  <section class="nd-comments" id="comments">
+    <h2 class="nd-sec-title"><span class="nd-off">コメント</span><span class="nd-on">寄せ書き</span></h2>
+    <div class="nd-notes">
+    <!--comment-->
+      <article class="nd-note" id="comment<%comment_no>">
+        <h3 class="nd-note-title"><%comment_title></h3>
+        <div class="nd-note-body"><%comment_body></div>
+        <p class="nd-note-from"><b><%comment_url+name></b> <small><%comment_year>.<%comment_month>.<%comment_day> <%comment_hour>:<%comment_minute></small>
+        <!--comment_edit--><a class="nd-note-edit" href="<%comment_edit_link>">編集</a><!--/comment_edit--></p>
+      </article>
+    <!--/comment-->
+    </div>
+    <p class="nd-message" role="status"><%edit_message></p>
+
+    <form action="./" method="post" name="comment_form" id="comment_form" class="nd-form">
+      <h3 class="nd-form-title"><span class="nd-off">コメントを書く</span><span class="nd-on">お祝いを書く</span></h3>
+      <input type="hidden" name="mode" value="regist">
+      <input type="hidden" name="comment[no]" value="<%pno>">
+      <label>お名前<input type="text" name="comment[name]" autocomplete="name"></label>
+      <label>タイトル<input type="text" name="comment[title]"></label>
+      <label>メール<input type="text" inputmode="email" name="comment[mail]" autocomplete="email"></label>
+      <label>URL<input type="text" inputmode="url" name="comment[url]" autocomplete="url"></label>
+      <label class="nd-wide">本文<textarea name="comment[body]" rows="6" required></textarea></label>
+      <label>パスワード<input type="password" name="comment[pass]" autocomplete="new-password"></label>
+      <!--accept_secret_comment--><label class="nd-check"><input type="checkbox" name="comment[himitu]">管理者にだけ表示を許可する</label><!--/accept_secret_comment-->
+      <div class="nd-wide nd-actions"><button type="submit" class="nd-btn"><span class="nd-off">送信</span><span class="nd-on">おくる</span></button></div>
+    </form>
+  </section>
+<!--/comment_area-->
+<!--/not_edit_area-->
+
+<!--edit_area-->
+  <section class="nd-comments">
+    <h2 class="nd-sec-title">コメントの編集</h2>
+    <p class="nd-message" role="status"><%edit_message></p>
+    <form action="./" method="post" class="nd-form" id="comment_edit_form">
+      <input type="hidden" name="mode" value="edit">
+      <input type="hidden" name="mode2" value="edited">
+      <input type="hidden" name="edit[rno]" value="<%eno>">
+      <label>お名前<input type="text" name="edit[name]" value="<%edit_name>"></label>
+      <label>タイトル<input type="text" name="edit[title]" value="<%edit_title>"></label>
+      <label>メール<input type="text" name="edit[mail]" value="<%edit_mail>"></label>
+      <label>URL<input type="text" name="edit[url]" value="<%edit_url>"></label>
+      <label class="nd-wide">本文<textarea name="edit[body]" rows="6"><%edit_body></textarea></label>
+      <label>パスワード<input type="password" name="edit[pass]" autocomplete="current-password"></label>
+      <label class="nd-check"><input type="checkbox" name="edit[himitu]">管理者にだけ表示を許可する</label>
+      <div class="nd-wide nd-actions">
+        <button type="submit" class="nd-btn">更新</button>
+        <button type="submit" name="edit[delete]" value="削除" formnovalidate class="nd-btn nd-btn-ghost">削除</button>
+      </div>
+    </form>
+  </section>
+<!--/edit_area-->
+</main>
+
+<!-- ===== サイド ===== -->
+<aside class="nd-side" id="nd-side" aria-label="ブログ内ナビゲーション">
+
+  <section class="nd-card">
+    <h3>検索</h3>
+    <form class="nd-search" action="<%url>" method="get" role="search">
+      <input type="search" name="q" placeholder="キーワード" aria-label="ブログ内検索">
+      <button type="submit">検索</button>
+    </form>
+  </section>
+
+  <section class="nd-card">
+    <h3>最近の記事</h3>
+    <ul class="nd-recent">
+      <!--recent--><li><a href="<%recent_link>"><small><%recent_month>/<%recent_day></small><%recent_title></a></li><!--/recent-->
+    </ul>
+  </section>
+
+  <section class="nd-card">
+    <h3>カテゴリ</h3>
+    <ul class="nd-cats">
+      <!--category-->
+      <!--category_sub_begin--><li class="nd-sub"><ul><!--/category_sub_begin-->
+      <li><a href="<%category_link>"><%category_name></a> <small>(<%category_count>)</small></li>
+      <!--category_sub_end--></ul></li><!--/category_sub_end-->
+      <!--/category-->
+    </ul>
+  </section>
+
+  <section class="nd-card">
+    <h3>月別アーカイブ</h3>
+    <ul class="nd-archives">
+      <!--archive--><li><a href="<%archive_link>"><%archive_year>.<%archive_month></a> <small>(<%archive_count>)</small></li><!--/archive-->
+    </ul>
+  </section>
+
+<!--plugin-->
+  <!--plugin_first-->
+  <section class="nd-card">
+    <h3 style="text-align:<%plugin_first_talign>"><%plugin_first_title></h3>
+    <!--plugin_first_description--><div style="text-align:<%plugin_first_ialign>"><%plugin_first_description></div><!--/plugin_first_description-->
+    <div style="text-align:<%plugin_first_align>"><%plugin_first_content></div>
+    <!--plugin_first_description2--><div style="text-align:<%plugin_first_ialign>"><%plugin_first_description2></div><!--/plugin_first_description2-->
+  </section>
+  <!--/plugin_first-->
+  <!--plugin_second-->
+  <section class="nd-card">
+    <h3 style="text-align:<%plugin_second_talign>"><%plugin_second_title></h3>
+    <!--plugin_second_description--><div style="text-align:<%plugin_second_ialign>"><%plugin_second_description></div><!--/plugin_second_description-->
+    <div style="text-align:<%plugin_second_align>"><%plugin_second_content></div>
+    <!--plugin_second_description2--><div style="text-align:<%plugin_second_ialign>"><%plugin_second_description2></div><!--/plugin_second_description2-->
+  </section>
+  <!--/plugin_second-->
+  <!--plugin_third-->
+  <section class="nd-card">
+    <h3 style="text-align:<%plugin_third_talign>"><%plugin_third_title></h3>
+    <!--plugin_third_description--><div style="text-align:<%plugin_third_ialign>"><%plugin_third_description></div><!--/plugin_third_description-->
+    <div style="text-align:<%plugin_third_align>"><%plugin_third_content></div>
+    <!--plugin_third_description2--><div style="text-align:<%plugin_third_ialign>"><%plugin_third_description2></div><!--/plugin_third_description2-->
+  </section>
+  <!--/plugin_third-->
+<!--/plugin-->
+</aside>
+</div>
+
+<footer class="nd-footer">
+  <div class="nd-footer-in">
+    <div class="nd-ads"><%ad> <%ad2></div>
+    <div class="nd-footer-band">
+      <p>© <a href="<%url>"><%blog_name></a></p>
+      <p><a href="#page-top">ページの先頭へ</a></p>
+    </div>
+    <p class="nd-credit">theme: なんでもない日</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement, top = document.getElementById("nd-top"), msg = document.getElementById("nd-msg"), blow = document.getElementById("nd-blow");
+  var REDUCED = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var COLORS = ["#e2304a", "#ffd53d", "#2f86c9", "#46a86b", "#fffdf8"], shown = "", who = "", timers = [];
+
+  var FLAME = '<g class="nd-flame"><path fill="#ff9d2e" d="M20 2q15 19 8 30-8 8-16 0-7-11 8-30z"/><path fill="#fff2b0" d="M20 15q7 10 4 15-4 4-8 0-3-5 4-15z"/></g><path class="nd-smoke" d="M20 34q-9-9 0-18t0-16" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M20 34v10" stroke="#5a2f22" stroke-width="2.500"/>';
+  function candle(c) {
+    return '<button type="button" class="nd-candle" aria-label="ろうそくを吹き消す"><svg viewBox="0 0 40 140" aria-hidden="true"><path fill="' + c + '" d="M12 43h16v97H12z"/><path fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="5" d="M10 64l20-12M10 84l20-12M10 104l20-12M10 124l20-12M10 144l20-12"/>' + FLAME + '</svg></button>';
+  }
+  function digit(n, c) {
+    return '<button type="button" class="nd-candle nd-digit" aria-label="ろうそくを吹き消す"><svg viewBox="-20 0 80 140" aria-hidden="true"><path fill="#fff" stroke="#d9c7b4" d="M17 112h6v28h-6z"/><text x="20" y="117" text-anchor="middle" font-size="86" fill="' + c + '" stroke="#fff" stroke-width="7" paint-order="stroke">' + n + '</text>' + FLAME + '</svg></button>';
+  }
+  var BERRY = '<svg class="nd-berry" viewBox="0 0 80 84" aria-hidden="true"><path fill="#fffdf8" d="M4 84q-6-16 9-20 2-12 16-10 11-9 24 0 13-1 14 10 14 5 9 20z"/><path fill="none" stroke="#ecdccb" stroke-width="2.500" stroke-linecap="round" d="M15 70q8 7 17 1M36 74q10 6 20-2"/><path fill="#e2304a" d="M40 4q27 2 25 25-5 25-25 34-20-9-25-34Q13 6 40 4z"/><path fill="#ff7c86" d="M24 18q4-8 11-8-8 6-9 16-4-2-2-8z"/><path stroke="#ffe08a" stroke-width="3" stroke-linecap="round" d="M40 18v3M52 24v3M31 32v3M45 36v3M55 38v2M37 48v3"/></svg>';
+
+  function build(list) {
+    var age = list.length === 1 ? list[0].age : 0, seq = [], i;
+    if (age > 0) {
+      seq = [BERRY, candle(COLORS[2]), BERRY];
+      String(age).split("").forEach(function (n, k) { seq.push(digit(n, COLORS[k % 2 ? 2 : 0])); });
+      seq.push(BERRY, candle(COLORS[3]), BERRY);
+    } else {
+      for (i = 0; i < 15; i++) seq.push(i % 2 ? candle([COLORS[2], COLORS[0], COLORS[3], COLORS[1]][(i - 1) / 2 % 4]) : BERRY);
+    }
+    top.innerHTML = seq.join("");
+    who = list.map(function (b) { return b.name || (msg.getAttribute("data-author") || "管理人") + "さん"; }).join("と");
+    lit();
+  }
+  function lit() { msg.textContent = "今日は、" + who + "の誕生日です"; blow.textContent = "ろうそくを吹き消す"; }
+  function candles() { return Array.prototype.filter.call(top.querySelectorAll(".nd-candle"), function (c) { return c.offsetWidth; }); }
+  function out(c) {
+    if (c.classList.contains("is-out")) return;
+    c.classList.add("is-out");
+    if (candles().every(function (x) { return x.classList.contains("is-out"); })) {
+      msg.textContent = who + "、お誕生日おめでとう！"; blow.textContent = "もう一度、火をつける"; confetti();
+    }
+  }
+  function stop() { timers.forEach(clearTimeout); timers = []; }
+  function confetti() {
+    if (REDUCED) return;
+    var box = document.createElement("div"), h = "", i;
+    box.className = "nd-confetti"; box.setAttribute("aria-hidden", "true");
+    for (i = 0; i < 90; i++) h += '<i style="left:' + (Math.random() * 100).toFixed(1) + '%;background:' + COLORS[i % 5] + ';animation-delay:' + (Math.random() * 1.4).toFixed(2) + 's;animation-duration:' + (2.6 + Math.random() * 2).toFixed(2) + 's;--x:' + Math.round(Math.random() * 160 - 80) + 'px"></i>';
+    box.innerHTML = h; document.body.appendChild(box);
+    setTimeout(function () { box.remove(); }, 6500);
+  }
+  top.addEventListener("click", function (e) { var c = e.target.closest(".nd-candle"); if (c) out(c); });
+  blow.addEventListener("click", function () {
+    var list = candles(), rest = list.filter(function (c) { return !c.classList.contains("is-out"); });
+    stop();
+    if (!rest.length) { list.forEach(function (c) { c.classList.remove("is-out"); }); lit(); return; }
+    rest.forEach(function (c, i) { timers.push(setTimeout(function () { out(c); }, i * 110)); });
+  });
+
+  /* 開いたまま日付が変わったら、その場で変身する（終わったら、何ごともなかったように戻る） */
+  function check() {
+    var list = ndToday(), key = list.length ? JSON.stringify(list) : "";
+    if (key === shown) return;
+    shown = key; stop();
+    root.classList.toggle("is-birthday", !!key);
+    if (!key) { top.innerHTML = ""; return; }
+    if (!document.getElementById("nd-font")) {
+      var l = document.createElement("link");
+      l.id = "nd-font"; l.rel = "stylesheet"; l.href = "https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&display=swap";
+      document.head.appendChild(l);
+    }
+    build(list);
+  }
+  check();
+  setInterval(check, 15000);
+  window.addEventListener("hashchange", check);
+})();
+</script>
+</body>
+</html>
